@@ -1,0 +1,7 @@
+[
+    { key: "9308043U", n: "Jennifer Matrix", s: "F", m: "9308062C", f: "9308044X", a: ["C", "F", "K"], pid:"9308043U" },
+    { key: "9308063E", n: "Vincent Benedict", s: "M", m: "9308062C", f: "9308044X", a: ["B", "H", "K"], pid:"9308063E" },
+    { key: "9308062C", n: "Helen Tasker", s: "F", m: 0, f: 0, vir:"9308044X" , a: ["A", "S"], pid:"9308062C" },
+    { key: "9308044X", n: "John Matrix", s: "M", m: 0, f: 0, ux:"9308062C", a: ["E", "S"], pid:"9308044X" }
+   
+  ]
