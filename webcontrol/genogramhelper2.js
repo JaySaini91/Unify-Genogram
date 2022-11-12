@@ -1,13 +1,22 @@
+
+function renderGenoDiagramData(transformedDataSet, focusElement){
+
+  setupDiagram(myDiagram, transformedDataSet, focusElement);
+}
+
 function refreshSetupDiagram() {
 
   setupDiagram(myDiagram, [
     { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" },
     { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother" },
     { key: 3, n: "John Connor", s: "M", m: -3, f: -4, a: ["B", "H", "K"], pid: "9308063E", rel:"Uncle" },
-    { key: -1, n: "Helen Tasker", s: "F", m: 0, f: 0, vir: -2, a: ["A", "S"], pid: "9308062C", rel:"Mother" },
+    { key: -1, n: "Helen Tasker", s: "F", m: -5, f: -6, vir: -2, a: ["A", "S"], pid: "9308062C", rel:"Mother" },
     { key: -2, n: "John Matrix", s: "M", m: -3, f: -4, ux: -1, a: ["E", "S"], pid: "9308044X", rel:"Father" },
     { key: -3, n: "Sarah Connor", s: "F", m: 0, f: 0, vir: -4, a: ["A", "S"], pid: "9308118D", rel:"Grand-Mother" },
-    { key: -4, n: "Kyle Reese", s: "M", m: 0, f: 0, ux: -3, a: ["E", "S"], pid: "9308117A", rel:"Grand-Father" }
+    { key: -4, n: "Kyle Reese", s: "M", m: 0, f: 0, ux: -3, a: ["E", "S"], pid: "9308117A", rel:"Grand-Father" },
+    // Helen Taskers's parents
+    { key: -6, n: "John Tasker", s: "M", m: 0, f: 0, ux: -5, a: ["E", "S"], pid: "F308117A", rel:"Maternal Grand Father" },
+    { key: -5, n: "Unknown", s: "UF", m: 0, f: 0, vir: -6, pid: "F208117A", rel:"Maternal Grand Mother" }
 
 
   ], 1)
@@ -235,8 +244,54 @@ function initGenogram() {
                   "ButtonBorder.fill": "white",
                   "_buttonFillOver": "skyblue"
                 },
-                $(go.TextBlock, "Change Color"),
-                { click: changeColor })
+                $(go.TextBlock, "Reload"),
+                { click: reloadDiagram })
+              // more ContextMenuButtons would go here
+            )  // end Adornment
+      }
+    ));
+
+    // Template for unknown
+    myDiagram.nodeTemplateMap.add("UF",  // female
+    $(go.Node, "Vertical",
+      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
+      new go.Binding("opacity", "hide", h => h ? 0 : 1),
+      new go.Binding("pickable", "hide", h => !h),
+      $(go.Panel,
+        { name: "ICON" },
+        $(go.Shape, "Circle",
+          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
+        $(go.Panel,
+          { // for each attribute show a Shape at a particular place in the overall circle
+            itemTemplate:
+              $(go.Panel,
+                $(go.Shape,
+                  { stroke: null, strokeWidth: 0 },
+                  new go.Binding("fill", "", attrFill),
+                  new go.Binding("geometry", "", femaleGeometry))
+              ),
+            margin: 1
+          },
+          new go.Binding("itemArray", "a")
+        )
+      ),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
+        new go.Binding("text", "n")),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(100,255,255,0.5)" },
+        new go.Binding("text", "rel")),        
+      { click: onclickOfNode },
+      {
+          contextMenu:     // define a context menu for each node
+            $("ContextMenu",  // that has one button
+              $("ContextMenuButton",
+                {
+                  "ButtonBorder.fill": "white",
+                  "_buttonFillOver": "skyblue"
+                },
+                $(go.TextBlock, "Search and Link"),
+                { click: reloadDiagram })
               // more ContextMenuButtons would go here
             )  // end Adornment
       }

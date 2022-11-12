@@ -1,0 +1,4 @@
+- Call Authentication API.
+- Call the contact api and read the "contactid" field from response.
+- Call the hs_involvedperson api and read the "hs_involvedpersonid" from response tuples.
+- Loop through all the tuple and add the response to the collection.
