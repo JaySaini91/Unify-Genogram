@@ -26,8 +26,13 @@
       function init() {
          var personID = "9308043U"
          loadSettings = getSettings();
-         initGenogram()
-         let genogramRenderer = new GenogramRenderer(loadSettings)
+         let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
+         let authenticator = new AppAuthenticator(loadSettings);
+         loadSettings.authenticator = authenticator;
+         loadSettings.relationshipLookup  = relationshipLookUp;
+
+         initGenogram();
+         let genogramRenderer = new GenogramRenderer(loadSettings);
          loadSettings.render = genogramRenderer; 
          //alert(genogramRenderer.render(loadSettings))
          //console.log(genogramRenderer.render(loadSettings));
@@ -44,6 +49,7 @@
          settings.edit = "false";
          settings.canvasContainer = myDiagramDiv;
          settings.serviceURL = "";
+         settings.level = 2;
          return settings
 
       }
