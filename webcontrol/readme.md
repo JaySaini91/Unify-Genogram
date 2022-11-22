@@ -22,3 +22,17 @@ Limitations -
 - Father and son relationship will not show if mother is not there.
 - If a grandfather relationship is mentioned how will it be shown. Currently it will not show if relationship between parents and grand father is not shown.
 - How to show uncle relationships in the diagram.
+
+Implementation plan - 
+- Read all relations of a person. - 30 mins
+- Add a variable called depth. - 5 mins
+- Create static strings for person field names. - 5 mins
+- Write logic to recursively loop through person depth. - 30 mins
+- Add all person records to a collection. - 10 mins
+- Add the graph lib. https://github.com/dagrejs/graphlib/wiki/API-Reference#alg-floyd-warshall - 10 mins
+- Create a graph to traverse the relationship. - 30 mins
+- Create a template genogram template for all possible relationships. - 60 mins
+- Write the transformation logic for the genogram tree. - 30 mins
+- Populate the genogram template for all relationships. - 30 mins
+- Create template for unknown person. - 20 mins
+- Write logic to save Genogram image to on person record - 30 mins. - Jason

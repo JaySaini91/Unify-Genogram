@@ -116,6 +116,9 @@ class CRMODataProvider extends DataProvider{
 
     getPersonDetailsFromResponse(dataset){
         var jsonResponse = JSON.parse(dataset);
+        var fullName = jsonResponse.value[0].fullname
+        var contactID = jsonResponse.value[0].contactid
+        var personID = jsonResponse.value[0].hs_personid; 
        // alert(jsonResponse.value)
 
     }
