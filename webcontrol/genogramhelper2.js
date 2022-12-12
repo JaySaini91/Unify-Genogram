@@ -16,7 +16,8 @@ function refreshSetupDiagram() {
     { key: -4, n: "Kyle Reese", s: "M", m: 0, f: 0, ux: -3, a: ["E", "S"], pid: "9308117A", rel:"Grand-Father" },
     // Helen Taskers's parents
     { key: -6, n: "John Tasker", s: "M", m: 0, f: 0, ux: -5, a: ["E", "S"], pid: "F308117A", rel:"Maternal Grand Father" },
-    { key: -5, n: "Unknown", s: "UF", m: 0, f: 0, vir: -6, pid: "F208117A", rel:"Maternal Grand Mother" }
+    { key: -5, n: "Unknown", s: "UF", m: 0, f: 0, vir: -6, pid: "F208117A", rel:"Maternal Grand Mother" },
+    { key: -7, n: "Unknown", s: "UF", m: 0, f: 0,  pid: "F208118A", rel:"Partner" }
 
 
   ], 1)

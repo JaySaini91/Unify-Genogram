@@ -111,12 +111,28 @@ class CRMODataProvider extends DataProvider{
     //method to return the string
     readData(personID){
 
-        var dataset = this.callAPI();
-        this.getPersonDetailsFromResponse(dataset);
+        var personEndpoint = "https://unify-commonpoc.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+
+        var dataset = this.callAPI(personEndpoint);
+        var personObj = this.getPersonDetailsFromResponse(dataset);
+        this.addGraphNode(personObj);
+        this.getPersonRelationships(personObj, 0); // Current level is sent as 0
+        console.debug(this.loadSettings.graph.nodes())
+        console.debug(this.loadSettings.graph.edges())
 
         return null;
     }
-   
+
+    addGraphNode(personObj){
+        var graph = this.loadSettings.graph;
+        graph.setNode(personObj.personID, personObj);
+    }
+
+    addGraphEdge(sourcePersonObj, targetPersonObj, rel){
+
+        var graph = this.loadSettings.graph;
+        graph.setEdge(sourcePersonObj.personID, targetPersonObj.personID, rel);
+    }
 
     getPersonDetailsFromResponse(dataset){
         var personObj = new Object();
@@ -129,32 +145,52 @@ class CRMODataProvider extends DataProvider{
 
     }
 
-    getPersonRelationships(contactID){
+    getPersonRelationships(personObj, currentLevel){
+        var contactID = personObj.contactID;
+        if (currentLevel >= this.loadSettings.level) // Recursion exit
+            return; 
+        if (this.loadSettings._person_rel_read_check[contactID]){
+            console.debug("Contact details for = "+ contactID +"have already been retrived, hence exiting");
+            return ;
+        }
 
-        var relationshipUrlString = ""
+        var relationshipUrlString = "https://unify-commonpoc.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
+
         var dataset = this.callAPI(relationshipUrlString);
-        this.getPersonDetailsFromResponse(dataset);
+        // Check for API response
+        this.loadSettings._person_rel_read_check[contactID] = true ; // This is to mark that the relationship for this person have already been retrived.
+        this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
         return null;
 
 
     }
 
-    parsePersonRelationshipsResponse(dataset){
+    parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
         var jsonResponse = JSON.parse(dataset);
-        jsonResponse.value.forEach(rel => {
+        //jsonResponse.value.forEach(rel => 
+        
+        for (var i=0; i < jsonResponse.value.length; i++)
+        { // Loop  through relationships
+            var rel = jsonResponse.value[i];
 
         console.log (rel._hs_involvementrole_value, rel.hs_name);
-        alert(rel._hs_involvementrole_value + rel.hs_name);
-        var personObj = new Object();
+        //alert(rel._hs_involvementrole_value + rel.hs_name);
+        var toPersonObj = new Object();
       
-        personObj.fullName = rel.hs_name;
-        personObj.relationship_id = rel._hs_involvementrole_value;
-        personObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
-        personObj.contactID = rel._hs_preferredname_value;
-        personObj.personID = jsonResponse.value[0].hs_personid;
+        toPersonObj.fullName = rel.hs_name;
+        toPersonObj.relationship_id = rel._hs_involvementrole_value;
+        toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
+        toPersonObj.contactID = rel._hs_preferredname_value;
+        toPersonObj.personID = jsonResponse.value[0].hs_personid;
+        this.addGraphNode(toPersonObj);
+        console.log("Add graph node = "+ toPersonObj.personID)
+        this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName )
+        console.log("add edge "+ fromPersonObj.personID + " "+ toPersonObj.personID)
         // Now put this object in the graphlib instance
+        this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
 
-       });
+       }
+       //);
 
     }
 
@@ -213,7 +249,7 @@ class AppAuthenticator extends RelationshipLookup{
     //method to return the string
     getToken(){
 
-      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWNvbW1vbnBvYy5hcGkuY3JtNi5keW5hbWljcy5jb20iLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWF0IjoxNjY4MDgzNDA5LCJuYmYiOjE2NjgwODM0MDksImV4cCI6MTY2ODA4NzMwOSwiYWlvIjoiRTJaZ1lEZ2VxOC9semRpU1phTXZjUEw1bVF2ckFBPT0iLCJhcHBpZCI6ImQ4NTM0YTY0LTQxYjUtNDI1Mi1hZmQ3LTY0YTA2NWU3ZDllNyIsImFwcGlkYWNyIjoiMSIsImlkcCI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJvaWQiOiI0YTkwNTRlNy03NzYxLTQzY2ItOWNkMC01ZmRlYWViNmU5OTQiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6IjRhOTA1NGU3LTc3NjEtNDNjYi05Y2QwLTVmZGVhZWI2ZTk5NCIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6Ikw5OTVEdVktemtDSXVOOFlOOEdzQUEiLCJ2ZXIiOiIxLjAifQ.VMTuXWQmzC0szD_zOhjP737lLJhEaEmbHySJfc4BVBgIjuuRqtSR1AsTjU99lLTD3V7egPrP3Ha5u2R_K5rvo5ZgHwODHcngseTXnxRc3vxvA8gDY9UJmoFbUM2ptssq2Fs9iPuHzJ4VdcTMcjDnU80MoJpnag2T8PXQQFfPKTOH2SoitaSJLeuFnr9L7RAvyl1ERpW8nCJDe4Dc2uzdgb8PCK_QOlSM-A4iEPJnNyf6t-aHhnrwmGJsUaIyrmiUhWVTmCbCVy-P7bVEOZT8EoGA4Bfq7ZgDdIcP0JLXoUk88NUONQisWMWbr2vIMfpxGvLzNww6vA4Va9DVZneDIg"
+      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSIsImtpZCI6IjJaUXBKM1VwYmpBWVhZR2FYRUpsOGxWMFRPSSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWNvbW1vbnBvYy5hcGkuY3JtNi5keW5hbWljcy5jb20iLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWF0IjoxNjY5NDY2MDM4LCJuYmYiOjE2Njk0NjYwMzgsImV4cCI6MTY2OTQ2OTkzOCwiYWlvIjoiRTJZQWdyWVRMTXpkS1dMaERzbE1nYk9WMHdFPSIsImFwcGlkIjoiZDg1MzRhNjQtNDFiNS00MjUyLWFmZDctNjRhMDY1ZTdkOWU3IiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6IjRhOTA1NGU3LTc3NjEtNDNjYi05Y2QwLTVmZGVhZWI2ZTk5NCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNGE5MDU0ZTctNzc2MS00M2NiLTljZDAtNWZkZWFlYjZlOTk0IiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiMElUSGdPNUFWVUdLZVgwcmd4TUlBUSIsInZlciI6IjEuMCJ9.VMrQ2CwwZ8_4-BKQeFdki6wrIASDumuSHwMyh1np5sz4lUURoZzATGtptfBIMrq-m9VvKdTAlQfaZd2MQPwis0_DsnlSKtWXOR3nTtdimP4AQ1cNu2WgojUTQvNw82LkAu5XPfp7gcmb419-yTdetEelEWF2iagzg21PzptWGBx7pezscJdBvWQLbKaNN-5Y7Cy6fxGm7eW6wmb18rT3RLHeA182VJmomkK-ARHZIJEEPRvdlcLYiU5YA7rRuQUKkUEZn36NU2a_ld9qenOrC0soeamHjRCY45umUbM6HqnDECdhpwmlUJAZF3HIUEoYBX0hTcUS0WIL4EhcxDUTig"
         
     }
 }

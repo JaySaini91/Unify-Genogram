@@ -36,3 +36,9 @@ Implementation plan -
 - Populate the genogram template for all relationships. - 30 mins
 - Create template for unknown person. - 20 mins
 - Write logic to save Genogram image to on person record - 30 mins. - Jason
+
+External Librabries -
+- https://gitbrent.github.io/bootstrap4-toggle/
+- Bootstrap
+- GoJS
+- GraphLib
