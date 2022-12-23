@@ -1,6 +1,8 @@
-CREATE Table Person ( 
-                Id uniqueidentifier Primary Key
-                , Name Varchar(300)
-                , AGE INT
-                , Gender varchar (25)
-                , CulturalStatus varchar(200)) as Node
+CREATE Table HouseHold ( 
+              					 id UNIQUEIDENTIFIER primary key
+                                ,personid UNIQUEIDENTIFIER
+                                ,PersonName varchar(640)
+                                ,PersonType varchar(700)
+                                ,[Address] varchar(2600)
+                               
+                                ) as Node
