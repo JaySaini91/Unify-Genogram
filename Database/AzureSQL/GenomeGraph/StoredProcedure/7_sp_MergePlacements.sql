@@ -42,6 +42,8 @@ BEGIN
 	Values(src.from_id
 		  ,src.to_id
 		  ,src.PlacementType
-		  );
-END;
+		  )
+	WHEN NOT MATCHED BY SOURCE THEN
+	 DELETE;
+END
 
