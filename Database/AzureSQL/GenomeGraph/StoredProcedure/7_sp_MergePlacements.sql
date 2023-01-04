@@ -6,24 +6,24 @@ BEGIN
 	SET NOCOUNT ON;
     
 	Merge dbo.Placements as Tgt
-	USING ( Select * from
+	USING (  Select * from
 				( Select 
 					(Select $node_id From dbo.person where id= s.hs_person) as from_id
 				   ,( SELECT nodeid from 
-				   		( Select $node_id as nodeid From dbo.ServiceOutlet where id= so.ServieOutletKey
+				   		( Select $node_id as nodeid From dbo.ServiceOutlet where id= COALESCE(so.ServiceOutletKey,cast('00000000-0000-0000-0000-000000000000' as UNIQUEIDENTIFIER))
 				     		UNION
-					 	   SELECT $node_id as nodeid From dbo.carer where id= c.id
+					 	   SELECT $node_id as nodeid From dbo.carer where id= COALESCE(c.id,cast('00000000-0000-0000-0000-000000000000' as UNIQUEIDENTIFIER))
 						) nt 
 						where nt.nodeid is not null
 						) as to_id
 				   
-				    ,CASE when so.ServieOutletKey is not null THEN 'Service Outlet'
+				    ,CASE when so.ServiceOutletKey is not null THEN 'Service Outlet'
 		  				WHEN c.id is not null then 'Carer'
 					 END as PlacementType
 				    
 				 FROM dbo.stg_placements s
 				 LEFT JOIN dbo.stg_serviceoutlet so on s.hs_carerorcareservicename = so.ServiceOutletAlternateName
-				 LEFT JOIN dbo.stg_carer c on s.hs_carerorcareservicename =c.id
+				 LEFT JOIN dbo.stg_carer c on s.hs_carerorcareservicename =c.carername
 				 WHERE s.hs_enddate is Null
 				 AND s.hs_carerorcareservicename is not null
 				) t

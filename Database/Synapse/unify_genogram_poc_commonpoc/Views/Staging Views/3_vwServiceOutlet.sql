@@ -2,7 +2,7 @@
 CREATE or ALTER  VIEW [dbo].[vw_ServiceOutlet] AS
  
   SELECT  
-		[ServieOutletKey] = dim.accountid
+		[ServiceOutletKey] = dim.accountid
 		,[ServiceOutlet] = dim.name
 		,[ServiceOutletAlternateName]=dim.hs_alternatename
 		,[ServiceProviderKey] = dim.Parentaccountid
