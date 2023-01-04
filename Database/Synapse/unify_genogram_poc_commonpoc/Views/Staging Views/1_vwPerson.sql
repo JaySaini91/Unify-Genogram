@@ -1,6 +1,7 @@
 
 
-CREATE or ALTER view [dbo].[vwPerson] as
+CREATE or ALTER view [dbo].[vwPerson]
+as
 
 WITH dimCulturalIdentity AS (
 	SELECT [Cultural Identity Id]
@@ -21,7 +22,7 @@ WITH dimCulturalIdentity AS (
 				 WHEN [Option] = 717710002 THEN 200 
 				 WHEN [Option] IS NULL THEN 1000 ELSE
 				 900 END
- 			FROM [unify_ods_reports_spdb_dev06].[dbo].[GlobalOptionsetMetadata] 
+ 			FROM [dbo].[GlobalOptionsetMetadata] 
 	       WHERE [OptionSetName] = 'hs_culturalbackground'
 	     ) T
 	UNION 
@@ -40,13 +41,14 @@ WITH dimCulturalIdentity AS (
 	   , [Age] = CONVERT(INT, FLOOR(CONVERT(FLOAT, DATEDIFF(DAY,dim.hs_birthdate,GETDATE())) / 365.25))  
 	   , [CulturalStatus] = COALESCE(dimCulturalIdentity.[Cultural Identity], 'Not Specified')
 	  
-    FROM  [unify_ods_reports_spdb_dev06].[ca].[vw_unify_contact_current] dim
+	FROM  [dbo].[vw_raw_unify_contact_current] dim
 	
-	LEFT OUTER JOIN  [unify_ods_reports_spdb_dev06].[ca].[vw_unify_hs_genderreference_current] dimSex
+	LEFT OUTER JOIN  [dbo].[vw_raw_unify_hs_genderreference_current] dimSex
 	  ON dim.hs_sexref = dimSex.Id 
 	LEFT OUTER JOIN dimCulturalIdentity
 	 ON COALESCE(dim.hs_culturalbackground, -1) = dimCulturalIdentity.[Cultural Identity Id] 
 
+ 
  
  
 

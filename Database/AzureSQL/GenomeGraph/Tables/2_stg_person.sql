@@ -1,5 +1,6 @@
 Create Table stg_person(
                 Id uniqueidentifier Primary Key
+                ,PersonID varchar(50)
                 , Name Varchar(300)
                 , AGE INT
                 , Gender varchar (25)

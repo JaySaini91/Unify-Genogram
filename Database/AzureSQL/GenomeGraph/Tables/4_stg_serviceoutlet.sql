@@ -1,11 +1,11 @@
 Create Table dbo.stg_serviceoutlet(
-               [ServieOutletKey]  UNIQUEIDENTIFIER primary key
-		        ,[ServiceOutlet]  varchar(200)
-		        ,[ServiceOutletAlternateName] varchar(200)
+               [ServiceOutletKey]  UNIQUEIDENTIFIER primary key
+		        ,[ServiceOutlet]  varchar(640)
+		        ,[ServiceOutletAlternateName] varchar(400)
 		        ,[ServiceProviderKey] uniqueidentifier
-		        ,[ServiceProvider] varchar(200)
-		        ,[ServiceOutletServiceTypeid] uniqueidentifier
-		        ,[ServiceOutletServiceType] varchar(200)
+		        ,[ServiceProvider] varchar(640)
+		        ,[ServiceOutletServiceTypeid] bigint
+		        ,[ServiceOutletServiceType] varchar(700)
 		        ,[BusinessUnitRegionKey] uniqueidentifier
-		            ,[BusinessUnitRegion] varchar(200)
+		            ,[BusinessUnitRegion] varchar(640)
                 )

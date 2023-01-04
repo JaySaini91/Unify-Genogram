@@ -31,5 +31,7 @@ BEGIN
 	 	  ,src.hs_carerentitytype
 		  ,src.hs_type
 		  ,src.hs_carerentitystatus
-		  ,src.carerentity_serviceoutletname);
+		  ,src.carerentity_serviceoutletname)
+	WHEN NOT MATCHED BY SOURCE THEN
+	 DELETE;
 END;

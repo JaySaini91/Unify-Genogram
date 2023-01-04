@@ -31,5 +31,7 @@ BEGIN
 		  ,src.Name
 		  ,src.Gender
 		  ,src.Age
-		  ,src.CulturalStatus);
+		  ,src.CulturalStatus)
+	WHEN NOT MATCHED BY SOURCE THEN
+	 DELETE;
 END;

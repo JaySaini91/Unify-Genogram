@@ -4,7 +4,7 @@ CREATE or ALTER VIEW [dbo].[vw_raw_unify_hs_involvementrole_current] AS
 		SELECT * FROM (
         SELECT  *
             , IsCurrent = CASE WHEN ROW_NUMBER() OVER (PARTITION BY Id ORDER BY VersionNumber DESC) = 1 THEN 1 ELSE 0 END
-          FROM [dataverse_unifycommonp_unqb02a9d9c11ce4e8b9a61e896f6022].[dbo].[hs_involvementrole]
+          FROM [dataverse_unifydevelop_unqf012344d4ff642aa873915de62f17].[dbo].[hs_involvementrole]
 		  
         ) T
 WHERE IsCurrent = 1

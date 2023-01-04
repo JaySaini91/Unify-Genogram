@@ -14,10 +14,10 @@ BEGIN
     ON (tgt.Id = src.ID)
 	WHEN MATCHED THEN
 		Update SET tgt.personid = src.personid
-		,tgt.personid = Src.personid
+
 		,tgt.PersonName = Src.PersonName
 		,tgt.PersonType = Src.PersonType
-		,tgt.[Adddress] = Src.[Address]
+		,tgt.[Address] = Src.[Address]
 	WHEN NOT MATCHED BY TARGET THEN
 	 INSERT ( id
 			  ,personid
@@ -28,5 +28,7 @@ BEGIN
 			,src.personid
 			,src.PersonName
 			,src.PersonType
-			,src.[Address]);
+			,src.[Address])
+	WHEN NOT MATCHED BY SOURCE THEN
+	 DELETE;
 END;

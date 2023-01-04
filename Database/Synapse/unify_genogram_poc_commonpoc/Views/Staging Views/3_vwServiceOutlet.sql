@@ -2,15 +2,15 @@
 CREATE or ALTER  VIEW [dbo].[vw_ServiceOutlet] AS
  
   SELECT  
-		[ServieOutlet Key] = dim.accountid
-		,[Service Outlet] = dim.name
-		,[Service Outlet AlternateName]=dim.hs_alternatename
-		,[ServiceProvider Key] = dim.Parentaccountid
-		,[Service Provider]=dimParent.name
-		,[Service outlet service typeid] = dim.hs_servicetype
-		,[Service outlet service type] = dimServiceType.Localizedlabel
-		,[Business Unit Region Key] = dim.hs_businessunitregion
-		,[Business Unit Region]= dimBu.name
+		[ServieOutletKey] = dim.accountid
+		,[ServiceOutlet] = dim.name
+		,[ServiceOutletAlternateName]=dim.hs_alternatename
+		,[ServiceProviderKey] = dim.Parentaccountid
+		,[ServiceProvider]=dimParent.name
+		,[ServiceOutletServiceTypeid] = dim.hs_servicetype
+		,[ServiceOutletServiceType] = dimServiceType.Localizedlabel
+		,[BusinessUnitRegionKey] = dim.hs_businessunitregion
+		,[BusinessUnitRegion]= dimBu.name
 
 		
 FROM  [dbo].[vw_raw_unify_account_current] dim
@@ -22,6 +22,6 @@ LEFT  JOIN  [dbo].[vw_raw_unify_businessunit_current] dimBu on dimBu.id= dim.hs_
 Where dimOrgType.hs_name ='Service Outlet'
 
 	
-GO
+ 
 
 

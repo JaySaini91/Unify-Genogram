@@ -39,6 +39,8 @@ BEGIN
 		  ,src.RelationshipType
 		  ,src.FromDate
 		  ,src.ToDate
-		  ,src.IsCurrent);
+		  ,src.IsCurrent)
+	WHEN NOT MATCHED BY SOURCE THEN
+	 DELETE;
 END;
 
