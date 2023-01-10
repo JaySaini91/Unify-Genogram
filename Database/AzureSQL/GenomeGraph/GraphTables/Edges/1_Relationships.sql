@@ -3,4 +3,5 @@ CREATE TABLE Relationships (
                         ,FromDate date
                         ,toDate date
                         ,IsCurrent bit
-                        ,RelationshipLevel int) AS EDGE
+                        ,RelationshipLevel int
+                        ,EcoMapLevel int) AS EDGE
