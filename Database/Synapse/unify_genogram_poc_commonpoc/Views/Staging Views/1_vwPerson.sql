@@ -1,6 +1,8 @@
 
 
-CREATE or ALTER view [dbo].[vwPerson]
+
+
+Create Or ALTER   view [dbo].[vwPerson]
 as
 
 WITH dimCulturalIdentity AS (
@@ -35,13 +37,16 @@ WITH dimCulturalIdentity AS (
   )
  
   SELECT [ID] = dim.Id 
-       , [PersonID] = COALESCE(dim.[hs_personid], '---')
-       , [Name] = COALESCE(dim.fullname,'---')
+       , [PersonID] = dim.[hs_personid]
+       , [Name] = dim.fullname
 	   , [Gender] = COALESCE(dimSex.hs_name, 'Unknown')
 	   , [Age] = CONVERT(INT, FLOOR(CONVERT(FLOAT, DATEDIFF(DAY,dim.hs_birthdate,GETDATE())) / 365.25))  
 	   , [CulturalStatus] = COALESCE(dimCulturalIdentity.[Cultural Identity], 'Not Specified')
+	   , [PrimaryContactAddress] =dimPrimaryAddress.hs_name
 	  
 	FROM  [dbo].[vw_raw_unify_contact_current] dim
+		LEFT OUTER JOIN [dbo].[vw_raw_unify_hs_address_current] dimPrimaryAddress
+	  ON dim.hs_primaryaddress = dimPrimaryAddress.Id
 	
 	LEFT OUTER JOIN  [dbo].[vw_raw_unify_hs_genderreference_current] dimSex
 	  ON dim.hs_sexref = dimSex.Id 
@@ -50,6 +55,6 @@ WITH dimCulturalIdentity AS (
 
  
  
- 
+GO
 
 
