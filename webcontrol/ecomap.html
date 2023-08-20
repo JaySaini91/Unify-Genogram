@@ -6,7 +6,7 @@
 
   <script src="https://unpkg.com/gojs@2.2.17/extensions/RadialLayout.js"></script>
     <script id="code">
-    var layerThickness = 70;  // how thick each ring should be
+    var layerThickness = 100;  // how thick each ring should be
 
     function init() {
 
@@ -33,7 +33,7 @@
                 node.diagram.model.setDataProperty(node.data, "radius", radius);
               }
             }),
-            "animationManager.isEnabled": false
+            "animationManager.isEnabled": true
           });
 
       var commonToolTip =
@@ -129,43 +129,53 @@
     }
 
     function generateGraph() {
+      
+
       var names = [
-        "Joshua", "Daniel", "Robert", "Noah", "Anthony",
-        "Elizabeth", "Addison", "Alexis", "Ella", "Samantha",
-        "Joseph", "Scott", "James", "Ryan", "Benjamin",
-        "Walter", "Gabriel", "Christian", "Nathan", "Simon",
-        "Isabella", "Emma", "Olivia", "Sophia", "Ava",
-        "Emily", "Madison", "Tina", "Elena", "Mia",
-        "Jacob", "Ethan", "Michael", "Alexander", "William",
-        "Natalie", "Grace", "Lily", "Alyssa", "Ashley",
-        "Sarah", "Taylor", "Hannah", "Brianna", "Hailey",
-        "Christopher", "Aiden", "Matthew", "David", "Andrew",
-        "Kaylee", "Juliana", "Leah", "Anna", "Allison",
-        "John", "Samuel", "Tyler", "Dylan", "Jonathan"
+        "Jennifer Matrix", " ","Vincent Benedict (Brother)", "John Matrix (Father)", "Helen Tasker (Mother)", "John Cornor (Uncle)",
+        "John Tasker(Maternal Grandfather)", , "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
+      
       ];
 
       var nodeDataArray = [];
       for (var i = 0; i < names.length; i++) {
-        nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
+        //nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
+        nodeDataArray.push({ key: i, text: names[i], color: '#247145'});
       }
 
       var linkDataArray = [];
       var num = nodeDataArray.length;
-      for (var i = 0; i < num * 2; i++) {
+      linkDataArray.push({ from: 0, to: 1, color: '#FFD700'});
+     // linkDataArray.push({ from: 0, to: 2, color: '#240000'});
+      linkDataArray.push({ from: 1, to: 3, color: 200});
+      linkDataArray.push({ from: 1, to: 4, color: 200});
+      linkDataArray.push({ from: 4, to: 5, color: 200});
+      //linkDataArray.push({ from: 0, to: 5, color: 200});
+      /*
+      for (var i = 10; i < num * 2; i++) {
         var a = Math.floor(Math.random() * num);
         var b = Math.floor(Math.random() * num / 4) + 1;
-        linkDataArray.push({ from: a, to: (a + b) % num, color: go.Brush.randomColor(0, 127) });
+        //linkDataArray.push({ from: a, to: (a + b) % num, color: go.Brush.randomColor(0, 127) });
+        //linkDataArray.push({ from: a, to: (a + b) % num, color: 0});
+        if(i % 2 == 0)
+        linkDataArray.push({ from: 0, to: 2, color: 0});
+        else
+        linkDataArray.push({ from: 0, to: 3, color: 0});
       }
+      */
 
       myDiagram.model = new go.GraphLinksModel(nodeDataArray, linkDataArray);
 
       // layout based on a random person
-      var someone = nodeDataArray[Math.floor(Math.random() * nodeDataArray.length)];
+      //var someone = nodeDataArray[Math.floor(Math.random() * nodeDataArray.length)];
+      var someone = nodeDataArray[0];
+ 
       var somenode = myDiagram.findNodeForData(someone);
       nodeClicked(null, somenode);
     }
 
     function nodeClicked(e, root) {
+     //RETURN ;
       var diagram = root.diagram;
       if (diagram === null) return;
       // all other nodes should be visible and use the default category

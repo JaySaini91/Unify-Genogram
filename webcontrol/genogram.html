@@ -15,6 +15,7 @@
    <script src="geno_dataapi.js"></script>
    <script src="/WebResources/hs_graphlib"></script>
    <script src="graphlib.js"></script>
+   <script type="text/javascript" src="graphsample.json"></script>
    <!-- Latest compiled and minified CSS -->
    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 
@@ -26,8 +27,10 @@
    <script src="https://use.fontawesome.com/ae8d15b2f5.js"></script>
    <link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/css/bootstrap4-toggle.min.css" rel="stylesheet">  
    <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>
+
    <script id="code">
       function init() {
+         //getAccessToken(); This needs to be deleted
          var personID = "9308043U"
          loadSettings = getSettings();
          var g = new graphlib.Graph();
@@ -39,10 +42,37 @@
          loadSettings.personID = personID;
          loadSettings.graph = g ;
          initGenogram();
-         let genogramRenderer = new GenogramRenderer(loadSettings);
+         //let genogramRenderer = new GenogramRenderer(loadSettings);
+         //alert ("sample renderer called");
+         let genogramRenderer = new SampleDataGenogramRenderer(loadSettings);
          loadSettings.render = genogramRenderer; 
-         //alert(genogramRenderer.render(loadSettings))
+         genogramRenderer.render(loadSettings);
          //console.log(genogramRenderer.render(loadSettings));
+      }
+
+      function getAccessToken(){ // This needs to be deleted
+
+                     var myHeaders = new Headers();
+            myHeaders.append("Content-Type", "application/x-www-form-urlencoded");
+            //myHeaders.append("Cookie", "esctx=XXX; fpc=XXX; stsservicecookie=estsfd; x-ms-gateway-slice=estsfd");
+
+            var urlencoded = new URLSearchParams();
+            urlencoded.append("grant_type", "client_credentials");
+            urlencoded.append("client_id", "05ee53cb-5f96-480f-9b88-ef4397ac8571");
+            urlencoded.append("client_secret", "-7gi-JWFM_1nV_Z--_1pw69uoA8Hi18UH9");
+            urlencoded.append("resource", "https://unify-genopoc.api.crm6.dynamics.com");
+
+            var requestOptions = {
+            method: 'POST',
+            headers: myHeaders,
+            body: urlencoded,
+            redirect: 'follow'
+            };
+
+            fetch("https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token", requestOptions)
+            .then(response => response.text())
+            .then(result => console.log(result))
+            .catch(error => console.log('error', error));
       }
 
       function reloadDiagram(){
