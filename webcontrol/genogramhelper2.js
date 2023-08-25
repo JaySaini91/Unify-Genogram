@@ -172,6 +172,9 @@ function initGenogram() {
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
           new go.Binding("text", "rel")),
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+            new go.Binding("text", "pid")),
          { click: onclickOfNode }
     ));
 
@@ -202,8 +205,11 @@ function initGenogram() {
         { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "n")),
         $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(100,255,255,0.5)" },
+          { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
           new go.Binding("text", "rel")),
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+            new go.Binding("text", "pid")),
          { click: onclickOfNode }
     ));
 
@@ -280,8 +286,11 @@ function initGenogram() {
         { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
         new go.Binding("text", "n")),
       $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(100,255,255,0.5)" },
-        new go.Binding("text", "rel")),        
+        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "rel")),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+          new go.Binding("text", "pid")),        
       { click: onclickOfNode },
       {
           contextMenu:     // define a context menu for each node
@@ -753,10 +762,12 @@ class GenogramLayout extends go.LayeredDigraphLayout {
 
 function printDiagram() {
   console.log("print diagram called")
-  myDiagram.makeImageData({
+  var img = myDiagram.makeImageData({
     scale: 1.5,
-    size: new go.Size(100, 100)
+    size: new go.Size(100, 100),
+    type: "image/jpeg"
   });
+  PrintContent(img);
 }
 
 function makeJPEG() {

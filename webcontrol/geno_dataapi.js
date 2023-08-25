@@ -25,7 +25,8 @@ class GenogramRenderer extends Renderer{
         //return (`call to render genogram ${this.loadSettings.mode}`);
         let dataProvider = null;
         if (loadSettings.mode == SETTING_MODE_CRM)
-        dataProvider = new CRMODataProvider(loadSettings);        
+        //dataProvider = new CRMODataProvider(loadSettings);    
+        dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
         loadSettings.DataProvider = dataProvider
         
         var backendDataSet = dataProvider.readData(loadSettings); // TO DO Implementation pending
@@ -148,7 +149,8 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
                 gNode.key = otherIndex;
                 otherIndex ++ ;
                 gNode.rel = elementData.relationshipName;
-                gNode.s = "M";
+                //gNode.s = "M";
+                gNode.s = this.getSex(elementData.sexText);
                 gNode.m=0;
                 gNode.f=0;
             }
@@ -176,7 +178,7 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
                         currentNode.f = relativeNodeKey;
                         FatherKey = relativeNodeKey;
                         currentNode.s = "M"
-                        currentNode.a = ["E", "S"];
+                        currentNode.a = ["E"];
                         if(MotherKey !=0 ){
                             relativeNode.ux = MotherKey ; 
                         }
@@ -215,6 +217,23 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
         });
         return null;
     }
+
+    /**Does this person has no listed parent? */
+    isParentNotRecordedAtSource(pNode) {
+
+        return false;
+
+    }
+
+    /*Determine gender code for genogram*/
+
+    getSex(sexText){
+        if(sexText){
+            if(sexText == "Male") return "M";
+            if(sexText == "Female") return "F";    
+        }
+        else return "UF";
+    }
 }
 
 class DataProvider{
@@ -237,6 +256,8 @@ class DataProvider{
         req.setRequestHeader("OData-Version", "4.0");
         req.setRequestHeader("Accept", "application/json");
         req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+        //req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+        req.setRequestHeader("Prefer",'odata.include-annotations="OData.Community.Display.V1.FormattedValue"');
         req.setRequestHeader("Authorization",this.loadSettings.authenticator.getToken());
         req.onreadystatechange = function () {
             if (this.readyState === 4) {
@@ -479,7 +500,7 @@ class AppAuthenticator extends RelationshipLookup{
     //method to return the string
     getToken(){
 
-      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWdlbm9wb2MuYXBpLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTY5MDQxNjczMywibmJmIjoxNjkwNDE2NzMzLCJleHAiOjE2OTA0MjA2MzMsImFpbyI6IkUyRmdZTGhXbWhQUzRuQ2ljSFBEdTVRcG0rZWtBZ0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJmR2NvYWxXYm1rYUd2N0VzMXZFRUFBIiwidmVyIjoiMS4wIiwieG1zX2NhZSI6IjEifQ.VKDgS5ReWrfqndF3PqTpscKtdkdcXBwsQoqujn5ScUHZFJg6RLxS6B5KJllVZhFV15Rmg8YMmOIs8UERrTaSyO5olCEneOdWy09Cesc_sU_2RXA02urbKUcebvard18QAR2GVXUykuRn_W9emroPuqCcZ1loK0PR86X4fCavPgXI3hcYc7WyLU2I2q5fU_hnCciDjirOzwhHeq5XTiI_fPTEIpLOT0iXt4waJzGm0_6Xi-rYofmRHuHSDUaALZqU9ESH79wBiQOZFZJ6LdjS_NeXwa-bOzGmTz5OFc_pLwXDFLHuFlUJfxkQJIjdVGxoNn683nFaWoCpJgaMRh4NBA"
+      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTI5NTM5MDAsIm5iZiI6MTY5Mjk1MzkwMCwiZXhwIjoxNjkyOTU3ODAwLCJhaW8iOiJFMkZnWURENDQ2U1RKL0JkbVh2aGw0c3VyOFQ0QUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoicURyRVV5c0R0ME9XR1NPOHVtd3dBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.cThlmSYJelt1oSgg3aP0xYbP2jdQwzypAOG-x_CidJThkTJ7uxK6l-rmpFOHHbJA-RoU0WReFcXRzWh0Dw3ObPSYF_AOi1AUZ11OGft1AGEkhEFuzE-v-AOxCa95-IQ7IVfSMKlKdit8wVBh4MAA_IpKMY__e7o8UtDvw061HFJeRkQNe4eax0iFBxZSiPenikvRRFtJ0ZX0aRDfuRqtzVIi59SaqJN6rTRp59ZEw2oAw1440TPUkJC5Vze4RvoIhbN28INQVaG8pfQ88l-CcHVA5ksTHgtN6ZgMJqhttzWcXFqiU-rtkJLeiFV68p1qk7lYdGCb8ny_wyyrz8qeKw"
         
     }
 }
@@ -492,7 +513,7 @@ class UnifyCRMODataProvider extends DataProvider{
     //method to return the string
     readData(personID){
 
-        var personEndpoint = "https://unify-genopoc.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
         var dataset = this.callAPI(personEndpoint);
         var personObj = this.getPersonDetailsFromResponse(dataset);
@@ -525,6 +546,11 @@ class UnifyCRMODataProvider extends DataProvider{
         personObj.fullName = jsonResponse.value[0].fullname
         personObj.contactID = jsonResponse.value[0].contactid
         personObj.personID = jsonResponse.value[0].hs_personid; 
+        /*Add Sex* */
+        personObj.sexType = jsonResponse.value[0].hs_sexassignedatbirth ;
+        personObj.sexText = jsonResponse.value[0]["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        /*Add Death */
+        personObj.passed = jsonResponse.value[0].hs_personpassed ; // true false
         if(personObj.personID) personObj.personID = personObj.personID.trim();
         return personObj;
        // alert(jsonResponse.value)
@@ -539,7 +565,8 @@ class UnifyCRMODataProvider extends DataProvider{
             return ;
         }
 
-        var relationshipUrlString = "https://unify-genopoc.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
+        //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
+        var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=(hs_personto/contactid%20eq%20"+contactID+")&$expand=hs_person($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
 
         var dataset = this.callAPI(relationshipUrlString);
         // Check for API response
@@ -562,12 +589,17 @@ class UnifyCRMODataProvider extends DataProvider{
         //alert(rel._hs_involvementrole_value + rel.hs_name);
         var toPersonObj = new Object();
       
-        toPersonObj.fullName = rel.hs_name;
-        toPersonObj.relationship_id = rel._hs_involvementrole_value;
-        toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
-        toPersonObj.contactID = rel._hs_preferredname_value;
+        toPersonObj.fullName = rel.hs_person.fullname;
+        toPersonObj.relationship_id = rel["_record2roleid_value"];
+        toPersonObj.relationshipName = rel["_record2roleid_value@OData.Community.Display.V1.FormattedValue"]
+        //toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
+        toPersonObj.contactID = rel.hs_person.contactid;
         //toPersonObj.personID = jsonResponse.value[0].hs_personid; // This is error 
-        toPersonObj.personID = rel.hs_personid;
+        toPersonObj.personID = rel.hs_person.hs_personid;
+        toPersonObj.sexType = rel.hs_person.hs_sexassignedatbirth ;
+        toPersonObj.sexText = rel.hs_person["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.passed = rel.hs_person.hs_personpassed ;
+        toPersonObj.sexText = rel.hs_person["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
         if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
         this.addGraphNode(toPersonObj);
         console.log("Add graph node = "+ toPersonObj.personID)
@@ -581,56 +613,7 @@ class UnifyCRMODataProvider extends DataProvider{
 
     }
 
-    parsePersonRelationshipsResponse_v2(fromPersonObj, dataset, currentLevel){
-        var jsonResponse = JSON.parse(dataset);
-        //jsonResponse.value.forEach(rel => 
-        
-        for (var i=0; i < jsonResponse.value.length; i++)
-        { // Loop  through relationships
-            var rel = jsonResponse.value[i];
-
-        console.log (rel._hs_involvementrole_value, rel.hs_name);
-        //alert(rel._hs_involvementrole_value + rel.hs_name);
-        var toPersonObj = new Object();
-      
-        toPersonObj.fullName = rel.hs_name;
-        toPersonObj.relationship_id = rel._hs_involvementrole_value;
-        toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
-        toPersonObj.contactID = rel._hs_preferredname_value;
-        //toPersonObj.personID = jsonResponse.value[0].hs_personid; // This is error 
-        toPersonObj.personID = rel.hs_personid;
-        if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
-        this.addGraphNode(toPersonObj);
-        console.log("Add graph node = "+ toPersonObj.personID)
-        this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName )
-        console.log("add edge "+ fromPersonObj.personID + " "+ toPersonObj.personID)
-        // Now put this object in the graphlib instance
-        //this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
-
-       }
-
-       for (var i=0; i < jsonResponse.value.length; i++)
-        { // Loop  through relationships
-            var rel = jsonResponse.value[i];
-
-        console.log (rel._hs_involvementrole_value, rel.hs_name);
-        //alert(rel._hs_involvementrole_value + rel.hs_name);
-        var toPersonObj = new Object();
-      
-        toPersonObj.fullName = rel.hs_name;
-        toPersonObj.relationship_id = rel._hs_involvementrole_value;
-        toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
-        toPersonObj.contactID = rel._hs_preferredname_value;
-        //toPersonObj.personID = jsonResponse.value[0].hs_personid; // This is error 
-        toPersonObj.personID = rel.hs_personid;
-        if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
-       
-        this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
-
-       }
-      
-
-    }
+   
 
 
 
