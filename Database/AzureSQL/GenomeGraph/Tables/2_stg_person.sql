@@ -4,4 +4,5 @@ Create Table stg_person(
                 , Name Varchar(300)
                 , AGE INT
                 , Gender varchar (25)
-                , CulturalStatus varchar(200))
+                , CulturalStatus varchar(200)
+                ,PrimaryContactAddress varchar(2600))

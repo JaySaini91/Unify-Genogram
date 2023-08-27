@@ -11,6 +11,7 @@ BEGIN
 				   ,Gender
 				   ,Age
 				   ,CulturalStatus
+				   ,PrimaryContactAddress
 			From dbo.stg_person) as Src
     ON (tgt.Id = src.ID)
 	WHEN MATCHED THEN
@@ -19,19 +20,22 @@ BEGIN
 		,tgt.Age = Src.Age
 		,tgt.Gender = Src.Gender
 		,tgt.CulturalStatus = Src.CulturalStatus
+		,tgt.PrimaryContactAddress = Src.PrimaryContactAddress
 	WHEN NOT MATCHED BY TARGET THEN
 	 INSERT (ID
 			,PersonID
 			,Name
 			,Gender
 			,Age
-			,CulturalStatus)
+			,CulturalStatus
+			,PrimaryContactAddress)
 	Values(src.ID
 		  ,src.PersonID
 		  ,src.Name
 		  ,src.Gender
 		  ,src.Age
-		  ,src.CulturalStatus)
+		  ,src.CulturalStatus
+		  ,src.PrimaryContactAddress)
 	WHEN NOT MATCHED BY SOURCE THEN
 	 DELETE;
 END;

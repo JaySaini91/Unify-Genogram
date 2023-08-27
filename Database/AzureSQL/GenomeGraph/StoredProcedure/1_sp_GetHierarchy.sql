@@ -6,8 +6,10 @@ Begin
 			, p1.[Name] FromPerson 
 			, p1.personid as FromPersonId
 			,p1.CulturalStatus FromCulturalStatus
+			,p1.PrimaryContactAddress FromContactAddress
 			, P2.[Name] ToPerson, p2.PersonId as ToPersonID
 			,p2.CulturalStatus ToCulturalStatus
+			,p2.PrimaryContactAddress ToContactAddress
 			,relativeOf.RelationshipType
 			,relativeOf.EcoMapLevel
 	FROM dbo.Person p1, dbo.Relationships relativeOf, dbo.Person p2
@@ -20,8 +22,10 @@ Begin
 			, p1.[Name] FromPerson 
 			, p1.personid as FromPersonId
 			,p1.CulturalStatus FromCulturalStatus
+			,p1.PrimaryContactAddress FromContactAddress
 			, P2.[Name] ToPerson, p2.PersonId as ToPersonID
 			,p2.CulturalStatus ToCulturalStatus
+			,p2.PrimaryContactAddress ToContactAddress
 			,relativeOf.RelationshipType
 			,relativeOf.EcoMapLevel
 	FROM cte c, dbo.person p1, dbo.Relationships relativeOf, dbo.person p2
@@ -29,7 +33,16 @@ Begin
 	and c.xlevel < 5
 	  AND MATCH ( p1-(relativeOf)->p2 )
 	)
-	SELECT Distinct xlevel, fromPerson,FromPersonId,ToPerson,ToPersonID,RelationshipType
+	SELECT Distinct xlevel
+					, fromPerson
+					,FromPersonId
+					,FromCulturalStatus
+					,FromContactAddress
+					,ToPerson
+					,ToPersonID
+					,ToCulturalStatus
+					ToContactAddress
+					,RelationshipType
 	FROM cte
 	ORDER BY   xlevel ,FromPerson, ToPerson
 END

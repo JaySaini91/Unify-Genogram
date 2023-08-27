@@ -4,4 +4,5 @@ CREATE Table Person (
                 , Name Varchar(300)
                 , AGE INT
                 , Gender varchar (25)
-                , CulturalStatus varchar(200)) as Node
+                , CulturalStatus varchar(200)
+                ,PrimaryContactAddress varchar(2600)) as Node
