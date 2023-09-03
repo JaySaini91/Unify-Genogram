@@ -1,0 +1,243 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <body>
+  <script src="https://unpkg.com/gojs@2.3.10/release/go.js"></script>
+  <p>
+    This is a minimalist HTML and JavaScript skeleton of the GoJS Sample
+    <a href="https://gojs.net/latest/samples/euler.html">euler.html</a>. It was automatically generated from a button on the sample page,
+    and does not contain the full HTML. It is intended as a starting point to adapt for your own usage.
+    For many samples, you may need to inspect the
+    <a href="https://github.com/NorthwoodsSoftware/GoJS/blob/master/samples/euler.html">full source on Github</a>
+    and copy other files or scripts.
+  </p>
+  <div id="allSampleContent" class="p-4 w-full">
+  <script src="https://unpkg.com/gojs@2.3.10/extensions/HyperlinkText.js"></script>
+    <script id="code">
+    function init() {
+
+      // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
+      // For details, see https://gojs.net/latest/intro/buildingObjects.html
+      const $ = go.GraphObject.make;
+
+      myDiagram =
+        new go.Diagram("myDiagramDiv",
+          { isReadOnly: true, allowSelect: false, contentAlignment: go.Spot.Center });
+
+      myDiagram.nodeTemplate =
+        $(go.Node, "Auto",
+          { locationSpot: go.Spot.Center },
+          new go.Binding("location", "loc", go.Point.parse),
+          $(go.Shape, "Ellipse",
+            { fill: "transparent" },
+            new go.Binding("stroke", "color"),
+            new go.Binding("strokeWidth", "width"),
+            new go.Binding("strokeDashArray", "dash")),
+          $("HyperlinkText",
+            node => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(node.data.text),
+            node => node.data.text,
+            { margin: 1, maxSize: new go.Size(80, 80), textAlign: "center" })
+        );
+
+      myDiagram.nodeTemplateMap.add("center",
+        $(go.Node, "Spot",
+          { locationSpot: go.Spot.Center },
+          new go.Binding("location", "loc", go.Point.parse),
+          $(go.Shape, "Circle",
+            {
+              fill: "rgba(128,128,128,0.1)", stroke: null,
+              width: 550, height: 550
+            }),
+          $(go.Shape, "Circle",
+            {
+              fill: "rgba(128,128,128,0.05)", stroke: null,
+              width: 400, height: 400
+            }),
+          $(go.Shape, "Circle",
+            {
+              fill: "rgba(128,128,128,0.033)", stroke: null,
+              width: 250, height: 250
+            }),
+          $(go.Panel, "Spot",
+            $(go.Shape, "Circle",
+              { isPanelMain: true, fill: "transparent", portId: "" },
+              new go.Binding("stroke", "hicolor"),
+              new go.Binding("strokeWidth", "hiwidth")),
+            $(go.Shape, "Circle",
+              { isPanelMain: true, fill: "transparent" },
+              new go.Binding("stroke", "color"),
+              new go.Binding("strokeWidth", "width"),
+              new go.Binding("strokeDashArray", "dash")),
+            $("HyperlinkText",
+              node => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(node.data.text),
+              node => node.data.text,
+              { margin: 1, maxSize: new go.Size(80, 80), textAlign: "center" })
+          )
+        ));
+
+      myDiagram.linkTemplate =
+        $(go.Link,
+          $(go.Shape,
+            new go.Binding("stroke", "color"),
+            new go.Binding("strokeWidth", "width"),
+            new go.Binding("strokeDashArray", "dash"))
+        );
+
+      var nodeDataArray2 = [
+        //{ key: 1, text: "Cognitive Procedural", loc: "300 300", category: "center" },
+        //{ key: 2, text: "Cognitive Problem Solving", loc: "600 300", category: "center", hicolor: "lightblue", hiwidth: 7 },
+        { key: 1, text: "Cognitive Procedural", loc: "300 300" },
+        { key: 2, text: "Cognitive Problem Solving", loc: "600 300",  hicolor: "lightblue", hiwidth: 7 },
+        { key: 11, text: "Logical Reasoning", loc: "450 275" },
+        { key: 12, text: "Scaffolding", loc: "450 325" },
+        { key: 13, text: "Part Task Training", loc: "425 400" },
+        { key: 21, text: "Training Wheels", loc: "325 125" },
+        { key: 22, text: "Exploratory Learning", loc: "250 150" },
+        { key: 23, text: "Learner Control", loc: "650 150" },
+        { key: 31, text: "Overlearning", loc: "450 475" }
+      ];
+
+      var nodeDataArray = [
+        //{ key: 1, text: "Cognitive Procedural", loc: "300 300", category: "center" },
+        //{ key: 2, text: "Cognitive Problem Solving", loc: "600 300", category: "center", hicolor: "lightblue", hiwidth: 7 },
+        { key: 1, text: "Cognitive Procedural" },
+        { key: 2, text: "Cognitive Problem Solving",  hicolor: "lightblue", hiwidth: 7 },
+        { key: 11, text: "Logical Reasoning"},
+        { key: 12, text: "Scaffolding" },
+        { key: 13, text: "Part Task Training" },
+        { key: 21, text: "Training Wheels" },
+        { key: 22, text: "Exploratory Learning" },
+        { key: 23, text: "Learner Control" },
+        { key: 31, text: "Overlearning" }
+      ];
+      var linkDataArray = [
+        { from: 1, to: 11, color: "gray" },
+        { from: 1, to: 12, color: "gray", dash: [3, 2] },
+        { from: 1, to: 13, color: "olive", width: 2 },
+        { from: 1, to: 21, color: "olive", width: 3 },
+        { from: 1, to: 22, color: "olive", width: 2 },
+        { from: 1, to: 23, color: "crimson", width: 2 },
+        { from: 1, to: 31 },
+        { from: 2, to: 11, color: "gray" },
+        { from: 2, to: 12, color: "olive", width: 2 },
+        { from: 2, to: 13, color: "gray", dash: [3, 2] },
+        { from: 2, to: 21, color: "crimson", width: 2 },
+        { from: 2, to: 22, color: "crimson", width: 2 },
+        { from: 2, to: 23, color: "black", width: 3 },
+        { from: 2, to: 31, color: "black", dash: [3, 2] }
+      ];
+      myDiagram.model = new go.GraphLinksModel(nodeDataArray, linkDataArray);
+    }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+
+<div id="sample">
+  <div id="myDiagramDiv" style="border: 1px solid black; width: 100%; height: 600px; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0); cursor: auto;"><canvas tabindex="0" width="1054" height="598" style="position: absolute; top: 0px; left: 0px; z-index: 2; user-select: none; touch-action: none; width: 1054px; height: 598px; cursor: auto;"></canvas><div style="position: absolute; overflow: auto; width: 1054px; height: 598px; z-index: 1;"><div style="position: absolute; width: 1px; height: 1px;"></div></div></div>
+  <p> A sample of a Euler diagram: that is, a means of representing various sets and their relationships with one another. Euler diagrams have much in common with Venn diagrams.
+    This diagram is read-only, but clicking on a node will search Wikipedia
+    with a query string generated from the "text" property of the node data.
+  </p>
+<p class="text-xs">GoJS version 2.3.10. Copyright 1998-2023 by Northwoods Software.</p></div>
+    <p><a href="https://github.com/NorthwoodsSoftware/GoJS/blob/master/samples/euler.html" target="_blank">View this sample page's source on GitHub</a></p><pre class=" language-js">
+    <span class="token keyword">function</span> <span class="token function">init</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+      <span class="token comment">// Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make</span>
+      <span class="token comment">// For details, see https://gojs.net/latest/intro/buildingObjects.html</span>
+      <span class="token keyword">const</span> $ <span class="token operator">=</span> go<span class="token punctuation">.</span>GraphObject<span class="token punctuation">.</span>make<span class="token punctuation">;</span>
+
+      myDiagram <span class="token operator">=</span>
+        <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Diagram</span><span class="token punctuation">(</span><span class="token string">"myDiagramDiv"</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> isReadOnly<span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> allowSelect<span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span> contentAlignment<span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Center <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+      myDiagram<span class="token punctuation">.</span>nodeTemplate <span class="token operator">=</span>
+        <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Node<span class="token punctuation">,</span> <span class="token string">"Auto"</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> locationSpot<span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Center <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"location"</span><span class="token punctuation">,</span> <span class="token string">"loc"</span><span class="token punctuation">,</span> go<span class="token punctuation">.</span>Point<span class="token punctuation">.</span>parse<span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Ellipse"</span><span class="token punctuation">,</span>
+            <span class="token punctuation">{</span> fill<span class="token operator">:</span> <span class="token string">"transparent"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"stroke"</span><span class="token punctuation">,</span> <span class="token string">"color"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeWidth"</span><span class="token punctuation">,</span> <span class="token string">"width"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeDashArray"</span><span class="token punctuation">,</span> <span class="token string">"dash"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">"HyperlinkText"</span><span class="token punctuation">,</span>
+            <span class="token parameter">node</span> <span class="token operator">=&gt;</span> <span class="token string">"https://en.wikipedia.org/w/index.php?search="</span> <span class="token operator">+</span> <span class="token function">encodeURIComponent</span><span class="token punctuation">(</span>node<span class="token punctuation">.</span>data<span class="token punctuation">.</span>text<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token parameter">node</span> <span class="token operator">=&gt;</span> node<span class="token punctuation">.</span>data<span class="token punctuation">.</span>text<span class="token punctuation">,</span>
+            <span class="token punctuation">{</span> margin<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> maxSize<span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Size</span><span class="token punctuation">(</span><span class="token number">80</span><span class="token punctuation">,</span> <span class="token number">80</span><span class="token punctuation">)</span><span class="token punctuation">,</span> textAlign<span class="token operator">:</span> <span class="token string">"center"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+      myDiagram<span class="token punctuation">.</span>nodeTemplateMap<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span><span class="token string">"center"</span><span class="token punctuation">,</span>
+        <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Node<span class="token punctuation">,</span> <span class="token string">"Spot"</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> locationSpot<span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Center <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"location"</span><span class="token punctuation">,</span> <span class="token string">"loc"</span><span class="token punctuation">,</span> go<span class="token punctuation">.</span>Point<span class="token punctuation">.</span>parse<span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Circle"</span><span class="token punctuation">,</span>
+            <span class="token punctuation">{</span>
+              fill<span class="token operator">:</span> <span class="token string">"rgba(128,128,128,0.1)"</span><span class="token punctuation">,</span> stroke<span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+              width<span class="token operator">:</span> <span class="token number">550</span><span class="token punctuation">,</span> height<span class="token operator">:</span> <span class="token number">550</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Circle"</span><span class="token punctuation">,</span>
+            <span class="token punctuation">{</span>
+              fill<span class="token operator">:</span> <span class="token string">"rgba(128,128,128,0.05)"</span><span class="token punctuation">,</span> stroke<span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+              width<span class="token operator">:</span> <span class="token number">400</span><span class="token punctuation">,</span> height<span class="token operator">:</span> <span class="token number">400</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Circle"</span><span class="token punctuation">,</span>
+            <span class="token punctuation">{</span>
+              fill<span class="token operator">:</span> <span class="token string">"rgba(128,128,128,0.033)"</span><span class="token punctuation">,</span> stroke<span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+              width<span class="token operator">:</span> <span class="token number">250</span><span class="token punctuation">,</span> height<span class="token operator">:</span> <span class="token number">250</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Panel<span class="token punctuation">,</span> <span class="token string">"Spot"</span><span class="token punctuation">,</span>
+            <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Circle"</span><span class="token punctuation">,</span>
+              <span class="token punctuation">{</span> isPanelMain<span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> fill<span class="token operator">:</span> <span class="token string">"transparent"</span><span class="token punctuation">,</span> portId<span class="token operator">:</span> <span class="token string">""</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+              <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"stroke"</span><span class="token punctuation">,</span> <span class="token string">"hicolor"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+              <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeWidth"</span><span class="token punctuation">,</span> <span class="token string">"hiwidth"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token string">"Circle"</span><span class="token punctuation">,</span>
+              <span class="token punctuation">{</span> isPanelMain<span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> fill<span class="token operator">:</span> <span class="token string">"transparent"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+              <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"stroke"</span><span class="token punctuation">,</span> <span class="token string">"color"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+              <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeWidth"</span><span class="token punctuation">,</span> <span class="token string">"width"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+              <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeDashArray"</span><span class="token punctuation">,</span> <span class="token string">"dash"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">"HyperlinkText"</span><span class="token punctuation">,</span>
+              <span class="token parameter">node</span> <span class="token operator">=&gt;</span> <span class="token string">"https://en.wikipedia.org/w/index.php?search="</span> <span class="token operator">+</span> <span class="token function">encodeURIComponent</span><span class="token punctuation">(</span>node<span class="token punctuation">.</span>data<span class="token punctuation">.</span>text<span class="token punctuation">)</span><span class="token punctuation">,</span>
+              <span class="token parameter">node</span> <span class="token operator">=&gt;</span> node<span class="token punctuation">.</span>data<span class="token punctuation">.</span>text<span class="token punctuation">,</span>
+              <span class="token punctuation">{</span> margin<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> maxSize<span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Size</span><span class="token punctuation">(</span><span class="token number">80</span><span class="token punctuation">,</span> <span class="token number">80</span><span class="token punctuation">)</span><span class="token punctuation">,</span> textAlign<span class="token operator">:</span> <span class="token string">"center"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+          <span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+      myDiagram<span class="token punctuation">.</span>linkTemplate <span class="token operator">=</span>
+        <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Link<span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"stroke"</span><span class="token punctuation">,</span> <span class="token string">"color"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeWidth"</span><span class="token punctuation">,</span> <span class="token string">"width"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">"strokeDashArray"</span><span class="token punctuation">,</span> <span class="token string">"dash"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+      <span class="token keyword">var</span> nodeDataArray <span class="token operator">=</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Cognitive Procedural"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"300 300"</span><span class="token punctuation">,</span> category<span class="token operator">:</span> <span class="token string">"center"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Cognitive Problem Solving"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"600 300"</span><span class="token punctuation">,</span> category<span class="token operator">:</span> <span class="token string">"center"</span><span class="token punctuation">,</span> hicolor<span class="token operator">:</span> <span class="token string">"lightblue"</span><span class="token punctuation">,</span> hiwidth<span class="token operator">:</span> <span class="token number">7</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">11</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Logical Reasoning"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"450 275"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Scaffolding"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"450 325"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">13</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Part Task Training"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"425 400"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">21</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Training Wheels"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"325 125"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">22</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Exploratory Learning"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"250 150"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">23</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Learner Control"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"650 150"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> key<span class="token operator">:</span> <span class="token number">31</span><span class="token punctuation">,</span> text<span class="token operator">:</span> <span class="token string">"Overlearning"</span><span class="token punctuation">,</span> loc<span class="token operator">:</span> <span class="token string">"450 475"</span> <span class="token punctuation">}</span>
+      <span class="token punctuation">]</span><span class="token punctuation">;</span>
+      <span class="token keyword">var</span> linkDataArray <span class="token operator">=</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">11</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"gray"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"gray"</span><span class="token punctuation">,</span> dash<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">13</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"olive"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">21</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"olive"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">22</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"olive"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">23</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"crimson"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">31</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">11</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"gray"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"olive"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">13</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"gray"</span><span class="token punctuation">,</span> dash<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">21</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"crimson"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">22</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"crimson"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">23</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"black"</span><span class="token punctuation">,</span> width<span class="token operator">:</span> <span class="token number">3</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> from<span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> to<span class="token operator">:</span> <span class="token number">31</span><span class="token punctuation">,</span> color<span class="token operator">:</span> <span class="token string">"black"</span><span class="token punctuation">,</span> dash<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
+      <span class="token punctuation">]</span><span class="token punctuation">;</span>
+      myDiagram<span class="token punctuation">.</span>model <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>GraphLinksModel</span><span class="token punctuation">(</span>nodeDataArray<span class="token punctuation">,</span> linkDataArray<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'DOMContentLoaded'</span><span class="token punctuation">,</span> init<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  </pre></div>
+  </body>
+  </html>

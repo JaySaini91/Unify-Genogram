@@ -1,5 +1,12 @@
 var SETTING_MODE_CRM = 'crm'
 var SETTING_MODE_GRAPH = 'graph'
+var REL_FATHER = "Father"
+var REL_MOTHER = "Mother"
+var REL_SON = "Son"
+var REL_DAUGHTER =  "Daughter"
+var REL_BROTHER = "Brother"
+var REL_SISTER = "Sister"
+var REL_COUSIN = "Cousin"
 
 // Abstract 
 
@@ -68,6 +75,34 @@ class SampleDataGenogramRenderer extends Renderer{
     }
 }
 
+// Implementation
+class D3GraphRenderer extends Renderer{
+    constructor(loadSettings){
+        super(loadSettings);
+        this.loadSettings = loadSettings;
+    }
+    //method to return the string
+    render(loadSettings){
+        this.loadSettings = loadSettings
+        //return (`call to render genogram ${this.loadSettings.mode}`);
+        let dataProvider = null;
+        if (loadSettings.mode == SETTING_MODE_CRM)
+        //dataProvider = new CRMODataProvider(loadSettings);    
+        dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
+        loadSettings.DataProvider = dataProvider
+        var backendDataSet = null ;
+        //var backendDataSet = dataProvider.readData(loadSettings); // TO DO Implementation pending
+        //this.loadSettings.graph = graphlib.json.read(JSON.parse(graphsample)) // Initialize the graph object
+        
+        let transformationProvider = new D3GraphTransformer(loadSettings);
+        var transformedDataSet = transformationProvider.transform(backendDataSet); // TO DO Implementation pending
+       // renderGenoDiagramData(this.loadSettings.renderInput, 1);
+        loadD3Graph(transformedDataSet); // This methid can be bought inline into this class
+
+    }
+
+   
+}
 
 class TransformationProvider{
     constructor(loadSettings){
@@ -76,6 +111,63 @@ class TransformationProvider{
     //method to return the string
     transform(dataset){
         return null;
+    }
+}
+
+class D3GraphTransformer extends TransformationProvider{
+    constructor(loadSettings){
+        super(loadSettings);
+        this.loadSettings = loadSettings;
+    }
+    //method to return the string
+    transform(dataset){
+
+        var graph_json = graphlib.json.write(this.loadSettings.graph);
+        var tnodes = []
+        var allnodes = graph_json.nodes;       
+        allnodes.forEach( snode => {
+            var tnode = new Object();
+            tnode.id = snode.v;
+            tnode.labels = [snode.v];
+            tnode.properties = new Object();
+            tnode.properties.fullName = snode.value.fullName;
+            tnode.properties.contactID = snode.value.contactID;
+            tnodes.push(tnode);
+        })
+
+        var alledges = graph_json.edges;
+        var trelationships = []
+        var i = 1
+        alledges.forEach( sedge => {
+            var trelationship = new Object();
+            trelationship.id = i+++"" ;
+            trelationship.type = sedge.value;
+            if(!trelationship.type)
+            trelationship.type = "Unknown"
+            trelationship.startNode = sedge.v;
+            trelationship.endNode = sedge.w;
+            trelationship.properties = {};
+            trelationships.push(trelationship);       
+
+        })
+
+        var transformedResponse = new Object();
+
+        transformedResponse.results = []
+        var data = []
+        var graphParent = new Object();
+        var graph = new Object() ;
+        graph.nodes = tnodes;
+        graph.relationships = trelationships;
+        graphParent.graph = graph
+        data.push(graphParent);
+        var results_data = new Object();
+        results_data.columns = ["user", "entity"];
+        results_data.data = data;
+        transformedResponse.results.push(results_data);
+        transformedResponse.errors = [] ;
+        console.debug(JSON.stringify(transformedResponse));
+        return transformedResponse ;
     }
 }
 
@@ -135,8 +227,16 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
         allNodes.forEach(element => {
             console.log(element);
             console.log(g.node(element))
+           
             var elementData = g.node(element)
             var gNode = {n:elementData.fullName,pid: elementData.personID, a: ["C", "F", "K"]};
+            //this.isParentNotRecordedAtSource(element); // Debugging this statement
+            //this.hasRelationship(element,REL_FATHER);
+            this.findFamily(element);
+            if(!this.hasBiologicalRelationship(element)) {
+             console.debug(element + "has no biological relationship");
+                return; // Exist if this person has no biological relationships in the system. This will placed in a separate group.
+            }
             if(element == this.loadSettings.personID){
                 //gNode = { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" }
                 gNode.rel = "self" ;
@@ -157,12 +257,14 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
             //let genogramNode = { key: k, n: elementData.fullName, s: "PF", m: 0, f: 0, a: ["C", "F", "K"], pid: elementData.personID, group: 'Relationship'};
             this.loadSettings.renderInput.push(gNode)
         });
-
+        console.debug("After initial array creation");
+        console.debug(this.loadSettings.renderInput); // TODO: Disable this
         // Find parents
-        
+        console.debug(JSON.stringify(graphlib.json.write(this.loadSettings.graph)))
         allNodes.forEach(element => {
             var elementData = g.node(element)
             var currentNode = this.loadSettings.renderInput.find(id => id.pid == element);
+            if(currentNode == null) return;
             var currentNodeKey = currentNode.key;
             var outEdges = g.outEdges(element);
             var FatherKey = 0 ;
@@ -173,14 +275,18 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
                 {
                     var relativePersonID = rel.w; 
                     var relativeNode =   this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
+                    if(relativeNode == null) {
+                        console.debug("Unexpected: Biological relationship should have return relationhip - "+ relativePersonID)
+                        return;
+                    }
                     var relativeNodeKey = relativeNode.key; 
                     if(relationshipLabel == "Father")  {
                         currentNode.f = relativeNodeKey;
                         FatherKey = relativeNodeKey;
-                        currentNode.s = "M"
+                        //currentNode.s = "M" // Why is current node set as Male. This is wrong. 
                         currentNode.a = ["E"];
                         if(MotherKey !=0 ){
-                            relativeNode.ux = MotherKey ; 
+                            relativeNode.ux = MotherKey ; // Set mother has wife of father. Only represents biological parents not their separation status
                         }
                     }  
                     if(relationshipLabel == "Mother")  {
@@ -215,13 +321,70 @@ class GenogramCRMTransformationProvider extends TransformationProvider{
 
            
         });
+        console.debug(this.loadSettings.renderInput);
         return null;
     }
 
-    /**Does this person has no listed parent? */
-    isParentNotRecordedAtSource(pNode) {
+    /** Check if a person has need parental relationship to be derived */
+    findFamily(pNode){
 
-        return false;
+        var father = this.hasRelationship(pNode, REL_FATHER);
+        var mother = this.hasRelationship(pNode, REL_MOTHER);
+        var brother = this.hasRelationship(pNode, REL_BROTHER);
+        var sister = this.hasRelationship(pNode, REL_SISTER);
+        var gender = "Male";
+        var siblingLink = null ;
+        if((father.length <= 0 && mother.length <= 0) && (brother.length >0 || sister.length > 0))
+        {
+            /** Has no parents on record */
+            var siblingLink = null ;
+            var siblingFather = null;
+            var siblingMother = null ;
+            if(brother.length >0 ){
+                siblingLink = brother[0];
+            } else if(sister.length >0 ){
+                siblingLink = sister[0];
+            }
+
+            siblingFather = this.hasRelationship(pNode, REL_FATHER);
+            siblingMother = this.hasRelationship(pNode, REL_MOTHER);
+            if(siblingMother.length > 0 && siblingFather.length > 0 ){
+                this.loadSettings.DataProvider.addGraphEdge(pNode,siblingFather, REL_SON )
+                this.loadSettings.DataProvider.addGraphEdge(siblingFather,pNode, REL_FATHER )
+
+                this.loadSettings.DataProvider.addGraphEdge(pNode,siblingMother, REL_SON )
+                this.loadSettings.DataProvider.addGraphEdge(siblingMother,pNode, REL_MOTHER )
+            }
+
+        }
+
+    }
+
+    hasBiologicalRelationship(pNode){
+
+        return (this.hasRelationship(pNode,REL_FATHER).length> 0 || 
+        this.hasRelationship(pNode,REL_MOTHER).length> 0 ||
+        this.hasRelationship(pNode,REL_BROTHER).length> 0 ||
+        this.hasRelationship(pNode,REL_SISTER).length> 0 || 
+        this.hasRelationship(pNode,REL_SON).length> 0 ||
+        this.hasRelationship(pNode,REL_DAUGHTER).length> 0);
+
+    }
+
+   
+
+        /**Does this person has no listed parent? */
+    hasRelationship(pNode,relationshipName) {
+        var g = this.loadSettings.graph;
+        // var myEdges = g.outEdges(pNode);
+        // if(myEdges == null) return true;
+        console.debug ("Has " + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).length +" " + relationshipName);
+        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName) ;
+       // var relNodes = g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName);
+      //  if(relNodes.length > 0)
+        //    console.debug ("Has" + relationshipName);
+    
+       // return false;
 
     }
 
@@ -500,7 +663,7 @@ class AppAuthenticator extends RelationshipLookup{
     //method to return the string
     getToken(){
 
-      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTI5NTM5MDAsIm5iZiI6MTY5Mjk1MzkwMCwiZXhwIjoxNjkyOTU3ODAwLCJhaW8iOiJFMkZnWURENDQ2U1RKL0JkbVh2aGw0c3VyOFQ0QUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoicURyRVV5c0R0ME9XR1NPOHVtd3dBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.cThlmSYJelt1oSgg3aP0xYbP2jdQwzypAOG-x_CidJThkTJ7uxK6l-rmpFOHHbJA-RoU0WReFcXRzWh0Dw3ObPSYF_AOi1AUZ11OGft1AGEkhEFuzE-v-AOxCa95-IQ7IVfSMKlKdit8wVBh4MAA_IpKMY__e7o8UtDvw061HFJeRkQNe4eax0iFBxZSiPenikvRRFtJ0ZX0aRDfuRqtzVIi59SaqJN6rTRp59ZEw2oAw1440TPUkJC5Vze4RvoIhbN28INQVaG8pfQ88l-CcHVA5ksTHgtN6ZgMJqhttzWcXFqiU-rtkJLeiFV68p1qk7lYdGCb8ny_wyyrz8qeKw"
+      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTM3MTA4MjIsIm5iZiI6MTY5MzcxMDgyMiwiZXhwIjoxNjkzNzE0NzIyLCJhaW8iOiJFMkZnWU1oNU9JWFQ3ZTBHb1M4ZlR1OFIycmYrRWdBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiYW9kekdEMktJMFNqdEtKTHFxVVVBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.lQ-IxJbBdsDHu8ODJa8SyPUqJQ22SG7rqaYiJkfFjbTy4Uorx53_oZbBJhwTSYoWuwzpbp-qG2GmBDxO-3YSwciPqtjYUg50Wa7xtdHMNOIhmGrgUWZYE70_gJgP66Ju3gwrL_GQHG-4skhlv-LYuUbLIbqCiQzTqdW_AsVuI2UfuCVFuBfCcc4H5fjS1KNzus573Ds42SQF5pKhRWWb6Cis3alBe8M6L9Ri_4ioIAmLaBzBltAZvZnWL4u3V4h5nF-YZK9aC2kQ0xolHn10Hw9DU2O8B6i8RqQ2LbwiDw5Ssk95SjYlqzFq_BGzD3CNYLK4g9s_jiv9scp6NLyRVg"
         
     }
 }
@@ -566,7 +729,7 @@ class UnifyCRMODataProvider extends DataProvider{
         }
 
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
-        var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=(hs_personto/contactid%20eq%20"+contactID+")&$expand=hs_person($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
+        var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
 
         var dataset = this.callAPI(relationshipUrlString);
         // Check for API response
@@ -589,17 +752,17 @@ class UnifyCRMODataProvider extends DataProvider{
         //alert(rel._hs_involvementrole_value + rel.hs_name);
         var toPersonObj = new Object();
       
-        toPersonObj.fullName = rel.hs_person.fullname;
+        toPersonObj.fullName = rel.record2id_contact.fullname;
         toPersonObj.relationship_id = rel["_record2roleid_value"];
         toPersonObj.relationshipName = rel["_record2roleid_value@OData.Community.Display.V1.FormattedValue"]
         //toPersonObj.relationshipName = this.loadSettings.relationshipLookup.getRelationshipName(rel._hs_involvementrole_value);
-        toPersonObj.contactID = rel.hs_person.contactid;
+        toPersonObj.contactID = rel.record2id_contact.contactid;
         //toPersonObj.personID = jsonResponse.value[0].hs_personid; // This is error 
-        toPersonObj.personID = rel.hs_person.hs_personid;
-        toPersonObj.sexType = rel.hs_person.hs_sexassignedatbirth ;
-        toPersonObj.sexText = rel.hs_person["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
-        toPersonObj.passed = rel.hs_person.hs_personpassed ;
-        toPersonObj.sexText = rel.hs_person["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.personID = rel.record2id_contact.hs_personid;
+        toPersonObj.sexType = rel.record2id_contact.hs_sexassignedatbirth ;
+        toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.passed = rel.record2id_contact.hs_personpassed ;
+        toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
         if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
         this.addGraphNode(toPersonObj);
         console.log("Add graph node = "+ toPersonObj.personID)
