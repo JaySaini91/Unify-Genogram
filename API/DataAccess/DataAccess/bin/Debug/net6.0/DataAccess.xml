@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DataAccess</name>
+    </assembly>
+    <members>
+        <member name="M:DataAccess.Controllers.PersonController.GetPerson">
+            <summary>
+            returns a list of person vertices
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
