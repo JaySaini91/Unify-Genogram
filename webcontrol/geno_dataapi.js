@@ -167,7 +167,33 @@ class D3GraphTransformer extends TransformationProvider{
         transformedResponse.results.push(results_data);
         transformedResponse.errors = [] ;
         console.debug(JSON.stringify(transformedResponse));
+        this.removeReverseRelatiionships(transformedResponse);
         return transformedResponse ;
+    }
+
+    removeReverseRelatiionships(gData){
+
+                
+                
+        gData.results[0].data[0].graph.relationships.forEach(pelement => {
+            for (var i=0; i<gData.results[0].data[0].graph.relationships.length; i++ )
+            {
+                if(pelement.remove) return ;
+                var currentElement = gData.results[0].data[0].graph.relationships[i];
+                if (pelement.startNode == currentElement.endNode && pelement.endNode == currentElement.startNode ){
+                    currentElement.remove = true;
+                }
+            }
+        });
+
+        gData.results[0].data[0].graph.relationships.filter(element => element.remove === true).forEach(pelement => { 
+            console.debug(gData.results[0].data[0].graph.relationships.indexOf(pelement))
+            gData.results[0].data[0].graph.relationships.splice(gData.results[0].data[0].graph.relationships.indexOf(pelement), 1)
+            //delete pelement
+        })
+        console.log(gData);
+        
+
     }
 }
 
@@ -663,7 +689,7 @@ class AppAuthenticator extends RelationshipLookup{
     //method to return the string
     getToken(){
 
-      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTM3MTA4MjIsIm5iZiI6MTY5MzcxMDgyMiwiZXhwIjoxNjkzNzE0NzIyLCJhaW8iOiJFMkZnWU1oNU9JWFQ3ZTBHb1M4ZlR1OFIycmYrRWdBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiYW9kekdEMktJMFNqdEtKTHFxVVVBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.lQ-IxJbBdsDHu8ODJa8SyPUqJQ22SG7rqaYiJkfFjbTy4Uorx53_oZbBJhwTSYoWuwzpbp-qG2GmBDxO-3YSwciPqtjYUg50Wa7xtdHMNOIhmGrgUWZYE70_gJgP66Ju3gwrL_GQHG-4skhlv-LYuUbLIbqCiQzTqdW_AsVuI2UfuCVFuBfCcc4H5fjS1KNzus573Ds42SQF5pKhRWWb6Cis3alBe8M6L9Ri_4ioIAmLaBzBltAZvZnWL4u3V4h5nF-YZK9aC2kQ0xolHn10Hw9DU2O8B6i8RqQ2LbwiDw5Ssk95SjYlqzFq_BGzD3CNYLK4g9s_jiv9scp6NLyRVg"
+      return "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyIsImtpZCI6Ii1LSTNROW5OUjdiUm9meG1lWm9YcWJIWkdldyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTM4MzMyODcsIm5iZiI6MTY5MzgzMzI4NywiZXhwIjoxNjkzODM3MTg3LCJhaW8iOiJFMkZnWUxpK0svbnVMaHVMMHBuM1hvbUpyZkhyQVFBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiX2ZZWVo5QVZGMGFzMFVXUlBCMGxBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.btdAJUl6EIkV9BysBwxN_dXOZ7qYVUmUvQReAVMipFjlXgDoeg5yy_VLuDnGzfL_hJfji87kY7EeA8q0AFjJDVWWI5vmWhGK8-kuJXma2OGgPfnpfQ-FAxLAm-1DsLUMZbSQKN63D2DtcpVbrIqhnlfloEXlI1zsJjCRe26MrmckqaKDUmAIgItuM_26QL5cMgnG7c4Xt7c7RwE-fFDbtMwVnYe5eZoh_2ec0d6avMYLppE2yD3xZm0JV5cKQd9TxV18W4XeqkqiE9uiNaZS6_4az3c0-kdF5DncIjpj4pVbDCdqdRIYk8Qotr9st9hcRkFKbEp1b06TsNy0uA3MJw"
         
     }
 }

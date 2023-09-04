@@ -28,13 +28,40 @@
         <script type="text/javascript">
             function readData(){
                 //fetch('./neo4jd3/json/neo4jData_v1.json')
-                fetch('./neo4jd3/json/d3response.json')
+                fetch('./neo4jd3/json/d3response_original.json')
                         .then((response) => response.json())
                         .then((json) => initD3(json));
             }
+
+            function processGraphResponse(gData){
+
+                
+                
+                gData.results[0].data[0].graph.relationships.forEach(pelement => {
+                    for (i=0; i<gData.results[0].data[0].graph.relationships.length; i++ )
+                    {
+                        if(pelement.remove) return ;
+                        var currentElement = gData.results[0].data[0].graph.relationships[i];
+                        if (pelement.startNode == currentElement.endNode && pelement.endNode == currentElement.startNode ){
+                            currentElement.remove = true;
+                        }
+                    }
+                });
+
+                gData.results[0].data[0].graph.relationships.filter(element => element.remove === true).forEach(pelement => { 
+                    console.debug(gData.results[0].data[0].graph.relationships.indexOf(pelement))
+                    gData.results[0].data[0].graph.relationships.splice(gData.results[0].data[0].graph.relationships.indexOf(pelement), 1)
+                    //delete pelement
+                })
+                console.log(gData);
+                
+
+            }
             function initD3(nData) {
 
+
                 console.log(nData)
+                processGraphResponse(nData)
 
                 neo4jData = nData;
                 var neo4jd3 = new Neo4jd3('#neo4jd3', {

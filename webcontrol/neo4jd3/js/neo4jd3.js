@@ -292,7 +292,7 @@ function Neo4jD3(_selector, _options) {
                 .attr('fill', '#000000')
                 .attr('font-size', '8px')
                 .attr('pointer-events', 'none')
-                .attr('text-anchor', 'middle')
+                .attr('text-anchor', 'middle')// Mohan
                 .text(function(d) {
                     return d.type;
                 });
