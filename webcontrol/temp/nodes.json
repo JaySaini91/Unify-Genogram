@@ -1,0 +1,99 @@
+[
+    {
+        "n": "Aaron Smith",
+        "pid": "9500348H",
+        "a": [
+            "E"
+        ],
+        "rel": "self",
+        "key": 1,
+        "s": "F",
+        "m": 3,
+        "f": 6
+    },
+    {
+        "n": "Ana Mitch",
+        "pid": "9500003E",
+        "a": [
+            "E"
+        ],
+        "key": 2,
+        "rel": "Daughter",
+        "s": "F",
+        "m": 0,
+        "f": 1
+    },
+    {
+        "n": "Abby Jones",
+        "pid": "9500554P",
+        "a": [
+            "C",
+            "F",
+            "K"
+        ],
+        "key": 3,
+        "rel": "Mother",
+        "s": "F",
+        "m": 0,
+        "f": 0,
+        "vir": 5,
+        "ux": 5
+    },
+    {
+        "n": "BelleOne AliasOne",
+        "pid": "9500289E",
+        "a": [
+            "A",
+            "S"
+        ],
+        "key": 4,
+        "rel": "Sister",
+        "s": "F",
+        "m": 3,
+        "f": 5
+    },
+    {
+        "n": "Ted Smith",
+        "pid": "9501292U",
+        "a": [
+            "C",
+            "F",
+            "K"
+        ],
+        "key": 5,
+        "rel": "Father",
+        "s": "M",
+        "m": 0,
+        "f": 0,
+        "ux": 3
+    },
+    {
+        "n": "Ann Joseph",
+        "pid": "9500158X",
+        "a": [
+            "C",
+            "F",
+            "K"
+        ],
+        "key": 6,
+        "rel": "Father",
+        "s": "M",
+        "m": 0,
+        "f": 0,
+        "ux": 3
+    },
+    {
+        "n": "Alvin",
+        "pid": "9500367U",
+        "a": [
+            "C",
+            "F",
+            "K"
+        ],
+        "key": 7,
+        "rel": "Brother-in-law",
+        "s": "UF",
+        "m": 0,
+        "f": 0
+    }
+]
