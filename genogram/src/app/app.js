@@ -6,6 +6,7 @@ import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { initGenogram } from "./genogram/genogramhelper2.js";
 import * as go from 'gojs';
 import * as graphlib  from "@dagrejs/graphlib";
+import * as d3 from "d3";
 
 var loadSettings;
 let myDiagram;
@@ -72,7 +73,7 @@ export function genoapp_init() {
     settings.edit = "false";
     settings.canvasContainer = myDiagramDiv;
     settings.serviceURL = "";
-    settings.level = 5;
+    settings.level = 3;
     return settings
 
  }

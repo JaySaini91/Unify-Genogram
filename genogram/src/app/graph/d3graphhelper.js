@@ -1,3 +1,5 @@
+import * as d3 from 'd3';
+import * as Neo4jd3 from "../lib/neo4jd3/js/neo4jd3" 
 export function loadD3Graph(renderInput) {
 
                
