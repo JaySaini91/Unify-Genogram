@@ -17,11 +17,11 @@ export class GenogramRenderer extends Renderer{
         //dataProvider = new CRMODataProvider(loadSettings);    
         dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
         loadSettings.DataProvider = dataProvider
-        
-        var backendDataSet = dataProvider.readData(loadSettings); // Commented as this code has been  moved to parent.
+        // This is assuming that data has already been feteched.
+        //var backendDataSet = dataProvider.readData(loadSettings); // Commented as this code has been  moved to parent.
         
         let transformationProvider = new GenogramCRMTransformationProvider(loadSettings);
-        var transformedDataSet = transformationProvider.transform(backendDataSet); // TO DO Implementation pending
+        var transformedDataSet = transformationProvider.transform(null); // This transforms the associated graph.
         renderGenoDiagramData(this.loadSettings.renderInput, 1);
 
     }

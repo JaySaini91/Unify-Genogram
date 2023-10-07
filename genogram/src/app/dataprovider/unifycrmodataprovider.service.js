@@ -7,7 +7,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         this.loadSettings = loadSettings;
     }
     //method to return the string
-    readData(personID){
+    async readData(personID){
 
         var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
@@ -19,7 +19,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         console.debug(this.loadSettings.graph.edges())
         console.debug(JSON.stringify(graphlib.json.write(this.loadSettings.graph)))
 
-        return null;
+       /// return null;
     }
 
     /* Moved to Data Provider Class*/
