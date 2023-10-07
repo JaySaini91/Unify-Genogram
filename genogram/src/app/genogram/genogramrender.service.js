@@ -18,7 +18,7 @@ export class GenogramRenderer extends Renderer{
         dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
         loadSettings.DataProvider = dataProvider
         
-        var backendDataSet = dataProvider.readData(loadSettings); // TO DO Implementation pending
+        var backendDataSet = dataProvider.readData(loadSettings); // Commented as this code has been  moved to parent.
         
         let transformationProvider = new GenogramCRMTransformationProvider(loadSettings);
         var transformedDataSet = transformationProvider.transform(backendDataSet); // TO DO Implementation pending

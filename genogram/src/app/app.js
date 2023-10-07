@@ -4,9 +4,10 @@ import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.servi
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { initGenogram } from "./genogram/genogramhelper2.js";
+import {UnifyCRMODataProvider} from "./dataprovider/unifycrmodataprovider.service";
 import * as go from 'gojs';
 import * as graphlib  from "@dagrejs/graphlib";
-import * as d3 from "d3";
+//import * as d3 from "d3";
 
 var loadSettings;
 let myDiagram;
@@ -15,6 +16,8 @@ export function genoapp_init() {
     //getAccessToken(); This needs to be deleted
     //var personID = "9308043U"
     var personID = "9500348H" // Aaron Smith SIT11
+    
+    personID = (location.hostname.indexOf("crm6.dynamics.com") > 0)?"9312169N":"9500348H";
     loadSettings = getSettings();
     var g = new graphlib.Graph(); // TODO: how to import this
     let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
@@ -25,15 +28,24 @@ export function genoapp_init() {
     loadSettings.personID = personID;
     loadSettings.graph = g;
     initGenogram();
-    let genogramRenderer = new GenogramRenderer(loadSettings);
-    //alert ("sample renderer called");
-    // genogramRenderer = new SampleDataGenogramRenderer(loadSettings);
-    loadSettings.render = genogramRenderer;
-    genogramRenderer.render(loadSettings);
+    //Load data //
+    let dataProvider = null;
+   if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
+      dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
+      loadSettings.DataProvider = dataProvider;
+   // One of data provider.
+   var backendDataSet = dataProvider.readData(loadSettings);//).then(({data})=>{ }); 
 
-    let d3graphRederer = new D3GraphRenderer(loadSettings);
+   console.debug("data red from CRM");
+
+   let genogramRenderer = new GenogramRenderer(loadSettings);
+   loadSettings.render = genogramRenderer;
+   genogramRenderer.render(loadSettings);
+
+   let d3graphRederer = new D3GraphRenderer(loadSettings);
     
-    d3graphRederer.render(loadSettings);
+   d3graphRederer.render(loadSettings);
+
    
  }
 

@@ -1,3 +1,5 @@
+import { retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+
 export class DataProvider{
     constructor(loadSettings){
         
@@ -8,8 +10,19 @@ export class DataProvider{
         return null;
     }
 
-    callAPI( urlString){
-        var req = new XMLHttpRequest();
+    callAPI(urlString){
+
+        if (location.hostname.indexOf("crm6.dynamics.com") > 0)
+        { 
+            console.debug("executing in dynamics")
+            var entityLogicalName = (urlString.indexOf("connections") > 0)? "connection":"contact"; // Temporary fix.
+            //var responseText = await  this.callXRMAPI(urlString, entityLogicalName) ;
+            return responseText;
+        }
+        else{
+            console.debug("executing in local setup");
+        }
+                var req = new XMLHttpRequest();
         if (!urlString)
              urlString = "https://unify-genopoc.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%279308043U%27)"
         
@@ -35,6 +48,20 @@ export class DataProvider{
         req.send();
         //alert(req.responseText) // Comment in prod
         return req.responseText;
+
+    }
+
+    async callXRMAPI( urlString, entityLogicalName){
+
+    //if(!entityLogicalName)        entityLogicalName = "connections" ;
+       var queryString = urlString.split(entityLogicalName).pop();
+       console.debug ("urlstring = " + urlString +" \n entityLogicalName = "+ entityLogicalName +" \n querystring = "+ queryString);
+       //const config = new WebApiConfig('9.1');
+       //const req = await retrieveMultiple(config, entityLogicalName,  queryString);
+   
+       const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
+       console.debug("Retrived successfully");
+       return req.responseText;
 
     }
 
