@@ -1,0 +1,83 @@
+import { retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+
+export class DataProvider{
+    constructor(loadSettings){
+        
+        this.loadSettings = loadSettings;
+    }
+    //method to return the string
+    readData(dataset){
+        return null;
+    }
+
+    callAPI(urlString){
+
+        if (location.hostname.indexOf("crm6.dynamics.com") > 0)
+        { 
+            console.debug("executing in dynamics")
+            var entityLogicalName = (urlString.indexOf("connections") > 0)? "connection":"contact"; // Temporary fix.
+            //var responseText = await  this.callXRMAPI(urlString, entityLogicalName) ;
+            return responseText;
+        }
+        else{
+            console.debug("executing in local setup");
+        }
+                var req = new XMLHttpRequest();
+        if (!urlString)
+             urlString = "https://unify-genopoc.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%279308043U%27)"
+        
+        req.open("GET", urlString, false); // true will make a sync call.
+        req.setRequestHeader("OData-MaxVersion", "4.0");
+        req.setRequestHeader("OData-Version", "4.0");
+        req.setRequestHeader("Accept", "application/json");
+        req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+        //req.setRequestHeader("Content-Type", "application/json; charset=utf-8");
+        req.setRequestHeader("Prefer",'odata.include-annotations="OData.Community.Display.V1.FormattedValue"');
+        req.setRequestHeader("Authorization",this.loadSettings.authenticator.getToken());
+        req.onreadystatechange = function () {
+            if (this.readyState === 4) {
+                req.onreadystatechange = null;
+                if (this.status === 200) {
+                    var a = 1;
+                } else {
+    
+                }
+            }
+        };
+        //req.send(JSON.stringify(entity));
+        req.send();
+        //alert(req.responseText) // Comment in prod
+        return req.responseText;
+
+    }
+
+    async callXRMAPI( urlString, entityLogicalName){
+
+    //if(!entityLogicalName)        entityLogicalName = "connections" ;
+       var queryString = urlString.split(entityLogicalName).pop();
+       console.debug ("urlstring = " + urlString +" \n entityLogicalName = "+ entityLogicalName +" \n querystring = "+ queryString);
+       //const config = new WebApiConfig('9.1');
+       //const req = await retrieveMultiple(config, entityLogicalName,  queryString);
+   
+       const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
+       console.debug("Retrived successfully");
+       return req.responseText;
+
+    }
+
+    addGraphNode(personObj){
+        var graph = this.loadSettings.graph;
+        graph.setNode(personObj.personID, personObj);
+    }
+
+    addGraphEdge(sourcePersonObj, targetPersonObj, rel){
+
+        var graph = this.loadSettings.graph;
+        graph.setEdge(sourcePersonObj.personID, targetPersonObj.personID, rel);
+    }
+
+   
+    authenticate(){
+
+    }
+}

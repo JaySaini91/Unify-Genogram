@@ -1,0 +1,9 @@
+export var SETTING_MODE_CRM = 'crm'
+export var SETTING_MODE_GRAPH = 'graph'
+export var REL_FATHER = "Father"
+export var REL_MOTHER = "Mother"
+export var REL_SON = "Son"
+export var REL_DAUGHTER =  "Daughter"
+export var REL_BROTHER = "Brother"
+export var REL_SISTER = "Sister"
+export var REL_COUSIN = "Cousin"

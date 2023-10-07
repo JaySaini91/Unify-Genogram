@@ -1,17 +1,30 @@
 {
   "name": "genogram",
   "version": "1.0.0",
-  "private":true,
+  "private": true,
   "description": "genogram",
-  "main": "index.js",  
+  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "webpack" 
+    "start": "webpack --config webpack.dev.js"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "bootstrap": "^3.4.1",
+    "css-loader": "^6.8.1",
+    "node-sass": "^9.0.0",
+    "sass-loader": "^13.3.2",
+    "style-loader": "^3.3.3",
     "webpack": "^5.88.2",
     "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "@dagrejs/graphlib": "^2.1.13",
+    "@types/xrm": "^9.0.74",
+    "d3": "^7.8.5",
+    "dataverse-webapi": "^2.4.2",
+    "gojs": "^2.3.11",
+    "graphlib": "^2.1.8"
   }
 }
