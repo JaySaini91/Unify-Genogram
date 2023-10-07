@@ -6,11 +6,11 @@ export class DataProvider{
         this.loadSettings = loadSettings;
     }
     //method to return the string
-    readData(dataset){
+    async readData(dataset){
         return null;
     }
 
-    callAPI(urlString){
+    async callAPI(urlString){
 
         if (location.hostname.indexOf("crm6.dynamics.com") > 0)
         { 

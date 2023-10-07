@@ -11,10 +11,10 @@ export class UnifyCRMODataProvider extends DataProvider{
 
         var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
-        var dataset = this.callAPI(personEndpoint);
+        var dataset = await this.callAPI(personEndpoint);
         var personObj = this.getPersonDetailsFromResponse(dataset);
         this.addGraphNode(personObj);
-        this.getPersonRelationships(personObj, 0); // Current level is sent as 0
+        await this.getPersonRelationships(personObj, 0); // Current level is sent as 0
         console.debug(this.loadSettings.graph.nodes())
         console.debug(this.loadSettings.graph.edges())
         console.debug(JSON.stringify(graphlib.json.write(this.loadSettings.graph)))
@@ -52,7 +52,7 @@ export class UnifyCRMODataProvider extends DataProvider{
        // alert(jsonResponse.value)
     }
 
-    getPersonRelationships(personObj, currentLevel){
+    async getPersonRelationships(personObj, currentLevel){
         var contactID = personObj.contactID;
         if (currentLevel >= this.loadSettings.level) // Recursion exit
         {
@@ -67,7 +67,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
         var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
 
-        var dataset = this.callAPI(relationshipUrlString); // Move the lines below to .then function()
+        var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
         this.loadSettings._person_rel_read_check[contactID] = true ; // This is to mark that the relationship for this person have already been retrived.
         this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
