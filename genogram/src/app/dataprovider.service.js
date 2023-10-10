@@ -4,6 +4,7 @@ export class DataProvider{
     constructor(loadSettings){
         
         this.loadSettings = loadSettings;
+        this.apicalls = 0;
     }
     //method to return the string
     async readData(dataset){
@@ -17,7 +18,13 @@ export class DataProvider{
             console.debug("executing in dynamics")
             var entityLogicalName = (urlString.indexOf("connections") > 0)? "connection":"contact"; // Temporary fix.
             //var responseText = await  this.callXRMAPI(urlString, entityLogicalName) ;
-            return responseText;
+            var queryString = urlString.split(entityLogicalName+"s").pop();
+            console.debug ("urlstring = " + urlString +" \n entityLogicalName = "+ entityLogicalName +" \n querystring = "+ queryString);
+            const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
+            console.debug("Retrived successfully using CRM authentication");
+            
+            return JSON.stringify({"value":req.entities});
+                      
         }
         else{
             console.debug("executing in local setup");
@@ -26,7 +33,9 @@ export class DataProvider{
         if (!urlString)
              urlString = "https://unify-genopoc.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%279308043U%27)"
         
+        this.apicalls++ ; 
         req.open("GET", urlString, false); // true will make a sync call.
+        console.debug("API Calls Count =" + this.apicalls);
         req.setRequestHeader("OData-MaxVersion", "4.0");
         req.setRequestHeader("OData-Version", "4.0");
         req.setRequestHeader("Accept", "application/json");

@@ -27,7 +27,7 @@ export function genoapp_init() {
     loadSettings._person_rel_read_check = new Object();
     loadSettings.personID = personID;
     loadSettings.graph = g;
-    initGenogram();
+    //initGenogram();
     //Load data //
     let dataProvider = null;
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
@@ -36,7 +36,7 @@ export function genoapp_init() {
    // One of data provider.
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
       console.debug("data red from CRM");
-
+      initGenogram();
       let genogramRenderer = new GenogramRenderer(loadSettings);
       loadSettings.render = genogramRenderer;
       genogramRenderer.render(loadSettings);

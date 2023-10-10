@@ -24,9 +24,19 @@
       rel="stylesheet">
    <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>   
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <script id="code">
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTY5NTIwMDAsIm5iZiI6MTY5Njk1MjAwMCwiZXhwIjoxNjk2OTU1OTAwLCJhaW8iOiJFMkZnWUZndEpqMGxNZlcyeHJ4YzdTMDFiSk9VQUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiMnZnS184dC0wa1NBWEZIWE5qWW9BQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.WiYi3MOT7zTWuKQRetJcNkIRZ0q6uQJO2aJyshn66HydiSi2UtwnIAiUWyWUUfx2I_6r-W7NXlWodqjNMwzA5FxBWhIcsPdWQ87cQyTqkDPIvVWAcBRWkJDXfWLkTIHoTp2jy-CpCZ5rceg_JM3VWgWGrH490yQbIioh1m0LRs4YMJ12yS-CzmJsbGn9wWB0w9YBm4Rul2GWOrVwLax7R_GjeaeDeCbb6Co29I5LrTCeyI9IqFJHuNFSwH67sZ0ar0TG4bAdIdNHHu5isfBaInPDE4khJQMztbbv-kIAnm9Od8rlWX6voYA4uuQkJh1A23H4pw-14lU-9xg7oUDfQg"
+
+   </script>
    
    <!--label for="fname">Person Identifier</label><br>
    <input type="text" id="personid" name="person_identifier"-->
+   <!--div class="progress">
+      <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%;">
+        60%
+      </div>
+    </div-->
+   
    <ul class="nav nav-tabs">
       <li class="nav-item">
          <a class="nav-link active" data-toggle="tab" href="#genogram_tab">Genogram</a>
@@ -81,6 +91,37 @@
 
                </div>
 
+            </div>
+         </div>
+         <div class="container">
+            <div class="row">
+                 <div id="filter-panel" class="collapse filter-panel">
+                     <div class="panel panel-default">
+                         <div class="panel-body">
+                             <form class="form-inline" role="form">
+                                 
+                                 <div class="form-group">
+                                     <label class="filter-col" style="margin-right:0;" for="pref-search">Person Reference:</label>
+                                     <input type="text" class="form-control input-sm" id="pref-search">
+                                 </div><!-- form group [search] -->
+                                 <!--div class="form-group">
+                                     <label class="filter-col" style="margin-right:0;" for="pref-orderby">Order by:</label>
+                                     <select id="pref-orderby" class="form-control">
+                                         <option>Descendent</option>
+                                     </select>                                
+                                 </div--> <!-- form group [order by] --> 
+                                 <div class="form-group">    
+                                     <button type="submit" class="btn btn-default filter-col">
+                                         <span class="glyphicon glyphicon-record"></span> Search
+                                     </button>  
+                                 </div>
+                             </form>
+                         </div>
+                     </div>
+                 </div>    
+                 <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#filter-panel">
+                     <span class="glyphicon glyphicon-cog"></span> Advanced Search
+                 </button>
             </div>
          </div>
          <div class="container">
