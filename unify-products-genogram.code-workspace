@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../examples/taylor-async/ps-javascript-asynchronous-programming"
+		},
+		{
+			"path": "../unify-architecture/Unify_architecture"
+		}
+	],
+	"settings": {}
+}
