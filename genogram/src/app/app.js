@@ -27,24 +27,27 @@ export function genoapp_init() {
     loadSettings._person_rel_read_check = new Object();
     loadSettings.personID = personID;
     loadSettings.graph = g;
-    initGenogram();
+    //initGenogram();
     //Load data //
     let dataProvider = null;
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
       loadSettings.DataProvider = dataProvider;
    // One of data provider.
-   var backendDataSet = dataProvider.readData(loadSettings);//).then(({data})=>{ }); 
+   var backendDataSet = dataProvider.readData(loadSettings).then(() => {
+      console.debug("data red from CRM");
+      initGenogram();
+      let genogramRenderer = new GenogramRenderer(loadSettings);
+      loadSettings.render = genogramRenderer;
+      genogramRenderer.render(loadSettings);
+   
+      let d3graphRederer = new D3GraphRenderer(loadSettings);
+       
+      d3graphRederer.render(loadSettings);
+   
 
-   console.debug("data red from CRM");
-
-   let genogramRenderer = new GenogramRenderer(loadSettings);
-   loadSettings.render = genogramRenderer;
-   genogramRenderer.render(loadSettings);
-
-   let d3graphRederer = new D3GraphRenderer(loadSettings);
-    
-   d3graphRederer.render(loadSettings);
+    }); 
+    console.debug("Am done--------------");
 
    
  }
