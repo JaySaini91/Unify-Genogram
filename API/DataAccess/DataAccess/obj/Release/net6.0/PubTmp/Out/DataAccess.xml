@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DataAccess</name>
+    </assembly>
+    <members>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.GetRelationshipByFromAndTo(System.Guid,System.Guid)">
+            <summary>
+            Get Relationship details from GUID and To GUID
+            </summary>
+            <param name="FromGUID"></param>
+            <param name="ToGUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.GetRelationshipByID(System.Guid)">
+            <summary>
+            Get Relationship details by primary key
+            </summary>
+            <param name="ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.DeleteRelationship(System.Guid)">
+            <summary>
+            Delete Relationship between two people
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPersonRelationship(System.String)">
+            <summary>
+            returns a list of person vertices and relationships with other person
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPerson(System.String)">
+            <summary>
+            Get Person details based on PersonID 
+            </summary>
+            <param name="PersonID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPersonByGuid(System.Guid)">
+            <summary>
+            Get person details based on guid
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(DataAccess.Models.Records.PersonV)">
+            <summary>
+            Upsert person details, if doesn't exists, it just creates the person vertex
+            </summary>
+            <param name="personV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.DeletePerson(System.Guid)">
+            <summary>
+            Delete Person Vertex by providing GUID of the person
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetHierarchy(System.String)">
+            <summary>
+            Get Hierachy information of given person id 
+            </summary>
+            <param name="personid"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
