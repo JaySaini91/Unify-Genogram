@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+   <meta name="description" content="">
+   <meta name="viewport" content="width=device-width">
+
+   <style>
+      .neo4jd3 {
+         height: 1000px;
+         overflow: hidden;
+      }
+   </style>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+
+   <script id="code">
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTcxMTY0MzUsIm5iZiI6MTY5NzExNjQzNSwiZXhwIjoxNjk3MTIwMzM1LCJhaW8iOiJFMkZnWUZob3YwS29hc0dWaHk4MER2OXlTV2QrQ1FBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiSV9jOHBmMFgtRTZnQUwtQ0V5Y05BQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.hue4MlfeGb06u4MlguFt5yHInk9ab8YAeOYCX1XagA4LMPONR4-Nc94Xo6YOwWsz2aVFZ6TfxOE_9yN-LTgF3PFPBqsMSJ8Y1DmD4KYRJQ6rT3m8wWHBpEun5u1K4S01QlayitKsiN8yIJPejxvDa66NuiH7YtLpu7_Mv-7_QnZ6o7IoPd-lxkFbHv5_hpaJ83mhsJ7W21Bgtf8gLJ8BcjPU6gmQ6CnNenRuWNJjShJZcYDdxNjeXgkpNwwGPfiWnwHlNuZhdFOuMVcUQZEV1HQx6lERZ05_S5Ad02MZwsdCfYFkKGLuOy9D1UDhuS3x74Y-J2VNx2unHqf3YEKu9g"
+
+   </script>
+   <main>
+      <div class="container">
+         <ul class="nav nav-tabs">
+            <li class="nav-item">
+               <a class="nav-link active" data-toggle="tab" href="#genogram_tab">Genogram</a>
+            </li>
+            <li class="nav-item">
+               <a class="nav-link" data-toggle="tab" href="#echomap">EchoMaps</a>
+            </li>
+            <li class="nav-item">
+               <a class="nav-link" data-toggle="tab" href="#graph">Graph</a>
+            </li>
+         </ul>
+      </div>
+      <div class="tab-content" id="myTabContent">
+         <div class="tab-pane fade in active" id="genogram_tab">
+            <div id="myDiagramDiv"
+               style="background-color1: rgb(248, 248, 248); border1: 1px solid black; width: 100%; height: 600px; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0);">
+               <canvas tabindex="0" width="1581" height="897"
+                  style="position: absolute; top: 0px; left: 0px; z-index: 2; user-select: none; touch-action: none; width: 1054px; height: 598px;">This
+                  text is displayed if your browser does not support the Canvas HTML element.</canvas>
+               <div style="position: absolute; overflow: auto; width: 1054px; height: 598px; z-index: 1;">
+                  <div style="position: absolute; width: 1px; height: 1px;"></div>
+               </div>
+            </div>
+         </div>
+         <div class="tab-pane fade" id="echomap">
+            <h3>Menu 1</h3>
+            <p>Some content in menu 1.</p>
+         </div>
+         <div class="tab-pane fade" id="graph">
+            <div id="neo4jd3"></div>
+            <!--script src="./src/app/lib/neo4jd3/js/d3.min.js"></script-->
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.6.0/d3.js"></script>
+         </div>
+      </div>
+   </main>
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"></script>
+   <script src="./dist/main.js"></script>
+   <script src="/WebResources/hs_genogram_main.js"></script>
+
+</body>
+
+
+</html>
