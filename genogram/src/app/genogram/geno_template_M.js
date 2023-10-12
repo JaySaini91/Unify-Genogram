@@ -1,9 +1,10 @@
 import * as go from 'gojs';
-import {attrFill} from "./genogramhelper2"
-import {maleGeometry} from "./genogramhelper2"
-import {onclickOfNode} from "./genogramhelper2"
+//import {attrFill} from "./genogramhelper2"
+//import {maleGeometry} from "./genogramhelper2"
+//import {onclickOfNode} from "./genogramhelper2"
 
-export function createTemplate_M(myDiagram){
+export function createTemplate_M( myDiagram, handlers){
+  const $ = go.GraphObject.make;
 myDiagram.nodeTemplateMap.add("M",  // male
     $(go.Node, "Vertical",
       { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
@@ -19,8 +20,8 @@ myDiagram.nodeTemplateMap.add("M",  // male
               $(go.Panel,
                 $(go.Shape,
                   { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", maleGeometry))
+                  new go.Binding("fill", "", handlers.attrFill),
+                  new go.Binding("geometry", "", handlers.maleGeometry))
               ),
             margin: 1
           },
@@ -36,6 +37,6 @@ myDiagram.nodeTemplateMap.add("M",  // male
           $(go.TextBlock,
             { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
             new go.Binding("text", "pid")),
-         { click: onclickOfNode }
+         { click: handlers.onclickOfNode }
     ));
           }

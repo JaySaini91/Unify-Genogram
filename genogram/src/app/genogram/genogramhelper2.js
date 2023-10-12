@@ -1,6 +1,10 @@
 
 import { reloadDiagram } from "../app"; 
 import * as go from 'gojs';
+import { createTemplate_M } from "./geno_template_M";
+import { createTemplate_F } from "./geno_template_F";
+import { createTemplate_PF } from "./geno_template_PF";
+import { createTemplate_UF } from "./geno_template_UF";
 
 export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
@@ -146,171 +150,21 @@ export function initGenogram() {
 
 
   // two different node templates, one for each sex,
-  // named by the category value in the node data object
-  myDiagram.nodeTemplateMap.add("M",  // male
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Square",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall square
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", maleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "n")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "rel")),
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-            new go.Binding("text", "pid")),
-         { click: onclickOfNode }
-    ));
+  // named by the category value in the node data object\
 
-  myDiagram.nodeTemplateMap.add("F",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "n")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "rel")),
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-            new go.Binding("text", "pid")),
-         { click: onclickOfNode }
-    ));
+  var handlers = new Object();
+  handlers.attrFill = attrFill;
+  handlers.maleGeometry = maleGeometry;
+  handlers.femaleGeometry = femaleGeometry;
+  handlers.onclickOfNode = onclickOfNode;
+  handlers.reloadDiagram = reloadDiagram;
+  createTemplate_M(myDiagram,handlers) // Male
+  createTemplate_F(myDiagram,handlers) // Female
+  createTemplate_PF(myDiagram,handlers) // Selected Person
+  createTemplate_UF(myDiagram,handlers) // Unknown Person
+  
 
-    myDiagram.nodeTemplateMap.add("PF",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
-        new go.Binding("text", "n")),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(100,255,255,0.5)" },
-        new go.Binding("text", "rel")),        
-      { click: onclickOfNode },
-      {
-          contextMenu:     // define a context menu for each node
-            $("ContextMenu",  // that has one button
-              $("ContextMenuButton",
-                {
-                  "ButtonBorder.fill": "white",
-                  "_buttonFillOver": "skyblue"
-                },
-                $(go.TextBlock, "Reload"),
-                { click: reloadDiagram })
-              // more ContextMenuButtons would go here
-            )  // end Adornment
-      }
-    ));
-
-    // Template for unknown
-    myDiagram.nodeTemplateMap.add("UF",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
-        new go.Binding("text", "n")),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "rel")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "pid")),        
-      { click: onclickOfNode },
-      {
-          contextMenu:     // define a context menu for each node
-            $("ContextMenu",  // that has one button
-              $("ContextMenuButton",
-                {
-                  "ButtonBorder.fill": "white",
-                  "_buttonFillOver": "skyblue"
-                },
-                $(go.TextBlock, "Search and Link"),
-                { click: reloadDiagram })
-              // more ContextMenuButtons would go here
-            )  // end Adornment
-      }
-    ));
-
+ 
     
 
   // the representation of each label node -- nothing shows on a Marriage Link
