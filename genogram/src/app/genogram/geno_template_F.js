@@ -3,19 +3,33 @@ import * as go from 'gojs';
 //import {maleGeometry} from "./genogramhelper2"
 //import {onclickOfNode} from "./genogramhelper2"
 
+/*
+The Male template needs the following attributes in a array:
+a: ["B", "H"] - This hows green in the 4th pie.
+Add "S" - if passed away.
+
+*/
+
 export function createTemplate_F(myDiagram, handlers) {
   const $ = go.GraphObject.make;
-  myDiagram.nodeTemplateMap.add("F",  // female
+  myDiagram.nodeTemplateMap.add("F",  // Female
     $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
+      {
+        locationSpot: go.Spot.Center, locationObjectName: "ICON",
+        selectionObjectName: "ICON"
+      },
       new go.Binding("opacity", "hide", h => h ? 0 : 1),
       new go.Binding("pickable", "hide", h => !h),
       $(go.Panel,
         { name: "ICON" },
         $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
+        { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
+        $(go.Picture, {
+          column: 0, width: 30, height: 30,
+          margin: 0, imageStretch: go.GraphObject.UniformToFill
+        }, new go.Binding("source", "pathU")),
         $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
+          { // for each attribute show a Shape at a particular place in the overall square
             itemTemplate:
               $(go.Panel,
                 $(go.Shape,
@@ -28,15 +42,59 @@ export function createTemplate_F(myDiagram, handlers) {
           new go.Binding("itemArray", "a")
         )
       ),
+      $(go.Panel, "Table",
+        $(go.Picture, {
+          column: 0,width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathT")),
+        $(go.Picture, {
+          column: 1,width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathA")
+        )),
       $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "n")),
       $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "rel")),
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "pid")),
-      { click: handlers.onclickOfNode }
+      { click: handlers.onclickOfNode },
+      {
+        contextMenu:     // define a context menu for each node
+          $("ContextMenu",  // that has one button
+            $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 1 +"),
+              { click: EntryPoint.expandNode1 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 2 +"),
+              { click: EntryPoint.expandNode2 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 3 +"),
+              { click: EntryPoint.expandNode3 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand"),
+              { click: EntryPoint.expandNode })
+            // more ContextMenuButtons would go here
+          )  // end Adornment
+    }
     ));
 }

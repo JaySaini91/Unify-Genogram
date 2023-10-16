@@ -3,8 +3,9 @@ import { reloadDiagram } from "../app";
 import * as go from 'gojs';
 import { createTemplate_M } from "./geno_template_M";
 import { createTemplate_F } from "./geno_template_F";
-import { createTemplate_PF } from "./geno_template_PF";
-import { createTemplate_UF } from "./geno_template_UF";
+import { createTemplate_FOCUS } from "./geno_template_FOCUS";
+import { createTemplate_NB } from "./geno_template_NB";
+
 
 export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
@@ -12,7 +13,7 @@ export function renderGenoDiagramData(transformedDataSet, focusElement){
   setupDiagram(myDiagram, transformedDataSet, focusElement);
 }
 
-function refreshSetupDiagram() {
+export function refreshSetupDiagram() {
 
   setupDiagram(myDiagram, [
     { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" },
@@ -81,11 +82,11 @@ export function initGenogram() {
   function attrFill(a) {
     switch (a) {
       case "A": return "#00af54"; // green
-      case "B": return "#f27935"; // orange
+      case "B": return "#e69aaf"; // pink Orange #f27935
       case "C": return "#d4071c"; // red
       case "D": return "#70bdc2"; // cyan
       case "E": return "#fcf384"; // gold
-      case "F": return "#e69aaf"; // pink
+      case "F": return "#f27935"; // orange   pink #e69aaf
       case "G": return "#08488f"; // blue
       case "H": return "#866310"; // brown
       case "I": return "#9270c2"; // purple
@@ -148,6 +149,19 @@ export function initGenogram() {
     }
   }
 
+  function nonbinaryGeometry(a) {
+    return tlarc
+ 
+  }
+
+  function expandNode_old(e, nodeObj){
+
+    console.debug("request to load");
+    var personId = nodeObj.part.data.pid ;
+
+
+  }
+
 
   // two different node templates, one for each sex,
   // named by the category value in the node data object\
@@ -156,12 +170,15 @@ export function initGenogram() {
   handlers.attrFill = attrFill;
   handlers.maleGeometry = maleGeometry;
   handlers.femaleGeometry = femaleGeometry;
+  handlers.nonbinaryGeometry = nonbinaryGeometry;
   handlers.onclickOfNode = onclickOfNode;
   handlers.reloadDiagram = reloadDiagram;
+  //handlers.expandNode = expandNode;
   createTemplate_M(myDiagram,handlers) // Male
   createTemplate_F(myDiagram,handlers) // Female
-  createTemplate_PF(myDiagram,handlers) // Selected Person
-  createTemplate_UF(myDiagram,handlers) // Unknown Person
+  createTemplate_FOCUS(myDiagram,handlers) // Selected Person
+  createTemplate_NB(myDiagram,handlers) // Selected Person
+
   
 
  
@@ -618,7 +635,18 @@ class GenogramLayout extends go.LayeredDigraphLayout {
   }
 }
 
-function printDiagram() {
+export function printDiagram(){
+  //alert("click called")
+  var db = myDiagram.documentBounds.copy();
+  var boundswidth = db.width;
+  var boundsheight = db.height;
+  var svg = myDiagram.makeImage({size : new go.Size(boundswidth,boundsheight)});
+  var newTab = window.open();
+  newTab.document.body.appendChild(svg);
+  return ;
+}
+
+function printDiagram1() {
   console.log("print diagram called")
   var img = myDiagram.makeImageData({
     scale: 1.5,
