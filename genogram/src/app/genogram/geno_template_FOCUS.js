@@ -1,0 +1,129 @@
+import * as go from 'gojs';
+//import {attrFill} from "./genogramhelper2"
+//import {maleGeometry} from "./genogramhelper2"
+//import {onclickOfNode} from "./genogramhelper2"
+
+/*
+These are the rules for template population
+ pathU: "./unknownperson.png" // Unknown
+ pathT: "./images/person_status_torres_strait_islander.png" // Torresrait islander
+ pathT: "./person_status_aboriginal.png" // Aboriginal
+ a: []   // Unknown
+ a: ["B", "H"] and  s: "M" // Male
+ a: ["J"] and  and s: "F" // Female
+ a: ["S"] // Passed Away
+ s:"O" // Focus person
+
+
+a: [] - Pass empty array
+Add "S" - if passed away.
+For unknown person set a=[] and pathU for the row in the data array.
+ { key: 11, n: "Dan", s: "M", m: 3, f: 2, a: [] ,  pathU: "./unknownperson.png", pathT: "./person_status_torres_strait_islander.png"},
+
+For Torrestrait islander set pathT
+ { key: 11, n: "Dan", s: "M", m: 3, f: 2, a: [] ,  pathT: "./person_status_torres_strait_islander.png"},
+
+For Aboriginal set pathA
+ { key: 11, n: "Dan", s: "M", m: 3, f: 2, a: [] ,  pathA: "./unknownperson.png", pathT: "./person_status_aboriginal.png"},
+
+ For Father a = ["B", "H"]
+
+{ key: 11, n: "Dan", s: "M", m: 3, f: 2, a: ["B", "H"] },
+
+ For Mother, set a = ["J"]
+
+{ key: 11, n: "Dan", s: "M", m: 3, f: 2, a: ["J"] },
+
+
+ If passed away, set a = ["S"]
+
+*/
+
+export function createTemplate_FOCUS(myDiagram, handlers) {
+  const $ = go.GraphObject.make;
+  myDiagram.nodeTemplateMap.add("O",  // Female
+    $(go.Node, "Vertical",
+      {
+        locationSpot: go.Spot.Center, locationObjectName: "ICON",
+        selectionObjectName: "ICON"
+      },
+      new go.Binding("opacity", "hide", h => h ? 0 : 1),
+      new go.Binding("pickable", "hide", h => !h),
+      $(go.Panel,
+        { name: "ICON" },
+        $(go.Shape, "BpmnTaskUser",
+          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
+        $(go.Picture, {
+          column: 0, width: 30, height: 30,
+          margin: 0, imageStretch: go.GraphObject.UniformToFill
+        }, new go.Binding("source", "pathU")),
+        $(go.Panel,
+          { // for each attribute show a Shape at a particular place in the overall square
+            itemTemplate:
+              $(go.Panel,
+                $(go.Shape,
+                  { stroke: null, strokeWidth: 0 },
+                  new go.Binding("fill", "", handlers.attrFill),
+                  new go.Binding("geometry", "", handlers.maleGeometry))
+              ),
+            margin: 1
+          },
+          new go.Binding("itemArray", "a")
+        )
+      ),
+      $(go.Panel, "Table",
+        $(go.Picture, {
+          column: 0,
+          margin: 2
+        }, new go.Binding("source", "pathT")),
+        $(go.Picture, {
+          column: 1,
+          margin: 2
+        }, new go.Binding("source", "pathA")
+        )),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "n")),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "rel")),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "pid")),
+      { click: handlers.onclickOfNode },
+      {
+        contextMenu:     // define a context menu for each node
+          $("ContextMenu",  // that has one button
+            $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 1 +"),
+              { click: EntryPoint.expandNode1 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 2 +"),
+              { click: EntryPoint.expandNode2 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand 3 +"),
+              { click: EntryPoint.expandNode3 }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Expand"),
+              { click: EntryPoint.expandNode })
+            // more ContextMenuButtons would go here
+          )  // end Adornment
+    }
+    ));
+}

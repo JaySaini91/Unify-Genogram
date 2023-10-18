@@ -10,5 +10,7 @@
 			"path": "../unify-architecture/Unify_architecture"
 		}
 	],
-	"settings": {}
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "unify-products-genogram"
+	}
 }

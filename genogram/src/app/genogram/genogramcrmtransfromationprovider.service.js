@@ -65,7 +65,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
             console.log(g.node(element))
            
             var elementData = g.node(element)
-            var gNode = {n:elementData.fullName,pid: elementData.personID, a: ["C", "F", "K"]};
+            var gNode = {n:elementData.fullName,pid: elementData.personID, a: []};
             //this.isParentNotRecordedAtSource(element); // Debugging this statement
             //this.hasRelationship(element,CONSTANTS.REL_FATHER);
          
@@ -78,16 +78,20 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                 //gNode = { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" }
                 gNode.rel = "self" ;
                 gNode.key = 1 ;
-                gNode.s = "PF"
+                gNode.s = "O"
                 gNode.m=0;
                 gNode.f=0;
             }
             else{
                 gNode.key = otherIndex;
+                if(otherIndex == 13){
+                    console.debug("--------------------Problem-------------------");
+                }
                 otherIndex ++ ;
                 gNode.rel = elementData.relationshipName;
                 //gNode.s = "M";
                 gNode.s = this.getSex(elementData.sexText);
+                this.setAllIndicatiors(gNode,elementData)
                 gNode.m=0;
                 gNode.f=0;
             }
@@ -121,7 +125,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                         currentNode.f = relativeNodeKey;
                         FatherKey = relativeNodeKey;
                         //currentNode.s = "M" // Why is current node set as Male. This is wrong. 
-                        currentNode.a = ["E"];
+                        //currentNode.a = ["E"];
                         if(MotherKey !=0 ){
                             relativeNode.ux = MotherKey ; // Set mother has wife of father. Only represents biological parents not their separation status
                         }
@@ -129,8 +133,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                     if(relationshipLabel == "Mother")  {
                         currentNode.m = relativeNodeKey;
                         MotherKey = relativeNodeKey;
-                        currentNode.s = "F"   
-                        currentNode.a = ["A", "S"];
+                        //currentNode.s = "F" // Why is current node sex setup?   
+                        //currentNode.a = ["A", "S"];
                         if(FatherKey !=0 ){
                             relativeNode.ux = FatherKey ; 
                         }
@@ -163,6 +167,68 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
         return null;
     }
 
+    setAllIndicatiors(nodeObj, nodeData){
+        if(nodeData.unknownParent){
+            this.setUnknownIndicators(nodeObj);
+            return ;
+        }
+
+        if(nodeData.passed){
+            this.setDeathIndicators(nodeObj);
+        }
+   
+        //("M" == this.getSex(nodeData.sexText))?this.setMaleIndicators(nodeObj):this.setFemaleMaleIndicators(nodeObj);
+
+        switch(this.getSex(nodeData.sexText)){
+            case "M": this.setMaleIndicators(nodeObj); break;
+            case "F":  this.setFemaleMaleIndicators(nodeObj); break;       
+            //case "NB": Then what?     
+        }
+
+        switch (nodeData.culturalbackground) {
+            case 717710001: this.setTorresstraitislanderIndicators(nodeObj);this.setAboriginalIndicators(nodeObj) ; // "Both Aboriginal and Torres Strait Islander"
+            case 717710004: this.setAboriginalIndicators(nodeObj); // Aboriginal
+            case 717710000: this.setTorresstraitislanderIndicators(nodeObj); // "Torres Strait Islander"            
+          }
+        
+
+    }
+
+    setMaleIndicators(nodeObj){
+
+        nodeObj.a.push("F");
+       // nodeObj.a.push("H");
+    }
+
+    setFemaleMaleIndicators(nodeObj){
+
+        nodeObj.a.push("B");
+        //nodeObj.a.push("H");
+    }
+
+    setDeathIndicators(nodeObj){
+
+        nodeObj.a.push("S");       
+    }
+
+    setTorresstraitislanderIndicators(nodeObj){
+
+        nodeObj.pathT="./hs_person_status_torres_strait_islander.png";       
+    }
+
+    setAboriginalIndicators(nodeObj){
+
+        nodeObj.pathA = "./hs_person_status_aboriginal.png";       
+    }
+
+    setUnknownIndicators(nodeObj){
+
+        nodeObj.pathU="./hs_unknownperson.png";       
+    }
+
+
+
+
     findSingleFathers(pNode){
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
         var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
@@ -175,7 +241,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
           //  personObj.personID = jsonResponse.value[0].hs_personid; 
          // "sexType": 717710002,
           //"sexText": "Male",
-            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Female"} ;
+            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Female", "unknownParent":true} ;
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},newParent,CONSTANTS.REL_MOTHER );
             this.loadSettings.DataProvider.addGraphEdge(newParent,{'personID':pNode},CONSTANTS.REL_SON );
@@ -195,7 +261,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
           //  personObj.personID = jsonResponse.value[0].hs_personid; 
          // "sexType": 717710002,
           //"sexText": "Male",
-            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Male"} ;
+            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Male", "unknownParent":true} ;
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},newParent,CONSTANTS.REL_FATHER );
             this.loadSettings.DataProvider.addGraphEdge(newParent,{'personID':pNode},CONSTANTS.REL_SON );
@@ -277,10 +343,13 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
     /*Determine gender code for genogram*/
 
     getSex(sexText){
-        if(sexText){
-            if(sexText == "Male") return "M";
-            if(sexText == "Female") return "F";    
+  
+
+        switch(sexText){
+            case "Male": return "M";
+            case "Female": return "F";
+            case "Non-binary": return "NB";
+            default: return "M";
         }
-        else return "UF";
     }
 }

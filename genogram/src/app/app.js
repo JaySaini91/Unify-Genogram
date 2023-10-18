@@ -7,15 +7,19 @@ import { initGenogram } from "./genogram/genogramhelper2.js";
 import {UnifyCRMODataProvider} from "./dataprovider/unifycrmodataprovider.service";
 import * as go from 'gojs';
 import * as graphlib  from "@dagrejs/graphlib";
+import * as goFigures from "./lib/Figures.js" 
 //import * as d3 from "d3";
 
 var loadSettings;
 let myDiagram;
 
-export function genoapp_init() {
+export function genoapp_init(personIdInput) {
     //getAccessToken(); This needs to be deleted
     //var personID = "9308043U"
+    
     var personID = "9500348H" // Aaron Smith SIT11
+    if(personIdInput != null)
+    personID = personIdInput
     
     personID = (location.hostname.indexOf("crm6.dynamics.com") > 0)?"9312169N":"9500348H";
     loadSettings = getSettings();
@@ -41,15 +45,45 @@ export function genoapp_init() {
       loadSettings.render = genogramRenderer;
       genogramRenderer.render(loadSettings);
    
-      let d3graphRederer = new D3GraphRenderer(loadSettings);
+      //let d3graphRederer = new D3GraphRenderer(loadSettings);
+      loadSettings.graphRender = new D3GraphRenderer(loadSettings);
        
-      d3graphRederer.render(loadSettings);
+      loadSettings.graphRender.render(loadSettings);
    
+
+    })
+    .catch((e)=>{
+
+      console.debug("Initializing Blank Genogram");
+      initGenogram();
+      let genogramRenderer = new GenogramRenderer(loadSettings);
+      loadSettings.render = genogramRenderer;
+      loadSettings.graphRender = new D3GraphRenderer(loadSettings);
 
     }); 
     console.debug("Am done--------------");
 
    
+ }
+
+ export function appendPersonGraphToDiagram(personIdInput, depth){
+
+   var personID = personIdInput // Aaron Smith SIT11
+   loadSettings.personID = personID;
+   loadSettings.level = depth; // ensure it is an integer less that 25
+   loadSettings._person_rel_read_check = new Object();
+   //loadSettings.DataProvider.
+   loadSettings.DataProvider.readData(loadSettings).then(() => {
+      console.debug("adding new person graph to diagram");
+      //initGenogram(); already initialized.
+
+      loadSettings.render.render(loadSettings);
+      loadSettings.graphRender.render(loadSettings);
+   
+
+    }); 
+ 
+
  }
 
  function getAccessToken() { // This needs to be deleted
@@ -82,13 +116,21 @@ export function genoapp_init() {
     loadSettings.render.render(loadSettings)
  }
 
+ export function addPersonandExplorePersonIDToDiagram(personIdInput, depth){
+   appendPersonGraphToDiagram(personIdInput, depth);
+ }
+
+ export function createGenogramVersion(){
+  loadSettings.DataProvider.createGenogramVersion( "test", "171f7f7d-a561-ee11-8df0-00224893374f", "9500001X", "{ \"ids\": [ \"f31406b8-4bf4-ed11-8849-000d3a6b17d9\" ]  }", "Added mother", null);
+ }
+
  function getSettings() {
     let settings = new Object();
     settings.mode = CONSTANTS.SETTING_MODE_CRM;
     settings.edit = "false";
     settings.canvasContainer = myDiagramDiv;
     settings.serviceURL = "";
-    settings.level = 3;
+    settings.level = 1;
     return settings
 
  }

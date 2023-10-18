@@ -1,6 +1,11 @@
 
 import { reloadDiagram } from "../app"; 
 import * as go from 'gojs';
+import { createTemplate_M } from "./geno_template_M";
+import { createTemplate_F } from "./geno_template_F";
+import { createTemplate_FOCUS } from "./geno_template_FOCUS";
+import { createTemplate_NB } from "./geno_template_NB";
+
 
 export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
@@ -8,7 +13,7 @@ export function renderGenoDiagramData(transformedDataSet, focusElement){
   setupDiagram(myDiagram, transformedDataSet, focusElement);
 }
 
-function refreshSetupDiagram() {
+export function refreshSetupDiagram() {
 
   setupDiagram(myDiagram, [
     { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" },
@@ -62,6 +67,7 @@ export function initGenogram() {
       {
         initialAutoScale: go.Diagram.Uniform,
         "undoManager.isEnabled": true,
+        "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
         // when a node is selected, draw a big yellow circle behind it
         nodeSelectionAdornmentTemplate:
           $(go.Adornment, "Auto",
@@ -77,11 +83,11 @@ export function initGenogram() {
   function attrFill(a) {
     switch (a) {
       case "A": return "#00af54"; // green
-      case "B": return "#f27935"; // orange
+      case "B": return "#e69aaf"; // pink Orange #f27935
       case "C": return "#d4071c"; // red
       case "D": return "#70bdc2"; // cyan
       case "E": return "#fcf384"; // gold
-      case "F": return "#e69aaf"; // pink
+      case "F": return "#f27935"; // orange   pink #e69aaf
       case "G": return "#08488f"; // blue
       case "H": return "#866310"; // brown
       case "I": return "#9270c2"; // purple
@@ -144,173 +150,39 @@ export function initGenogram() {
     }
   }
 
+  function nonbinaryGeometry(a) {
+    return tlarc
+ 
+  }
+
+  function expandNode_old(e, nodeObj){
+
+    console.debug("request to load");
+    var personId = nodeObj.part.data.pid ;
+
+
+  }
+
 
   // two different node templates, one for each sex,
-  // named by the category value in the node data object
-  myDiagram.nodeTemplateMap.add("M",  // male
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Square",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall square
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", maleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "n")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "rel")),
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-            new go.Binding("text", "pid")),
-         { click: onclickOfNode }
-    ));
+  // named by the category value in the node data object\
 
-  myDiagram.nodeTemplateMap.add("F",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "n")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "rel")),
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-            new go.Binding("text", "pid")),
-         { click: onclickOfNode }
-    ));
+  var handlers = new Object();
+  handlers.attrFill = attrFill;
+  handlers.maleGeometry = maleGeometry;
+  handlers.femaleGeometry = femaleGeometry;
+  handlers.nonbinaryGeometry = nonbinaryGeometry;
+  handlers.onclickOfNode = onclickOfNode;
+  handlers.reloadDiagram = reloadDiagram;
+  //handlers.expandNode = expandNode;
+  createTemplate_M(myDiagram,handlers) // Male
+  createTemplate_F(myDiagram,handlers) // Female
+  createTemplate_FOCUS(myDiagram,handlers) // Selected Person
+  createTemplate_NB(myDiagram,handlers) // Selected Person
 
-    myDiagram.nodeTemplateMap.add("PF",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
-        new go.Binding("text", "n")),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(100,255,255,0.5)" },
-        new go.Binding("text", "rel")),        
-      { click: onclickOfNode },
-      {
-          contextMenu:     // define a context menu for each node
-            $("ContextMenu",  // that has one button
-              $("ContextMenuButton",
-                {
-                  "ButtonBorder.fill": "white",
-                  "_buttonFillOver": "skyblue"
-                },
-                $(go.TextBlock, "Reload"),
-                { click: reloadDiagram })
-              // more ContextMenuButtons would go here
-            )  // end Adornment
-      }
-    ));
+  
 
-    // Template for unknown
-    myDiagram.nodeTemplateMap.add("UF",  // female
-    $(go.Node, "Vertical",
-      { locationSpot: go.Spot.Center, locationObjectName: "ICON", selectionObjectName: "ICON" },
-      new go.Binding("opacity", "hide", h => h ? 0 : 1),
-      new go.Binding("pickable", "hide", h => !h),
-      $(go.Panel,
-        { name: "ICON" },
-        $(go.Shape, "Circle",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall circle
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", attrFill),
-                  new go.Binding("geometry", "", femaleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
-      ),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(200,255,255,0.5)" },
-        new go.Binding("text", "n")),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(120, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "rel")),
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-          new go.Binding("text", "pid")),        
-      { click: onclickOfNode },
-      {
-          contextMenu:     // define a context menu for each node
-            $("ContextMenu",  // that has one button
-              $("ContextMenuButton",
-                {
-                  "ButtonBorder.fill": "white",
-                  "_buttonFillOver": "skyblue"
-                },
-                $(go.TextBlock, "Search and Link"),
-                { click: reloadDiagram })
-              // more ContextMenuButtons would go here
-            )  // end Adornment
-      }
-    ));
-
+ 
     
 
   // the representation of each label node -- nothing shows on a Marriage Link
@@ -764,7 +636,18 @@ class GenogramLayout extends go.LayeredDigraphLayout {
   }
 }
 
-function printDiagram() {
+export function printDiagram(){
+  //alert("click called")
+  var db = myDiagram.documentBounds.copy();
+  var boundswidth = db.width;
+  var boundsheight = db.height;
+  var svg = myDiagram.makeImage({size : new go.Size(boundswidth,boundsheight)});
+  var newTab = window.open();
+  newTab.document.body.appendChild(svg);
+  return ;
+}
+
+function printDiagram1() {
   console.log("print diagram called")
   var img = myDiagram.makeImageData({
     scale: 1.5,

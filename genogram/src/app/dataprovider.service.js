@@ -1,4 +1,4 @@
-import { retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+import { execute, retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
 
 export class DataProvider{
     constructor(loadSettings){
@@ -71,6 +71,68 @@ export class DataProvider{
        const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
        console.debug("Retrived successfully");
        return req.responseText;
+
+    }
+
+    createGenogramVersion( personId, contactId, imageData, sourceData, comments, uiCallback){
+
+        var Sdk = window.Sdk || {};
+        Sdk.CreateGenogramVersionRequest = function (personId, contactId, imageData, sourceData, comments){
+            this.personId = personId;
+            this.contactId = contactId;
+            this.imageData = imageData;
+            this.sourceData = sourceData;
+            this.comments = comments ;
+        }
+
+        Sdk.CreateGenogramVersionRequest.prototype.getMetadata = function (){
+            return {
+                boundParameter: null,
+
+                parameterTypes: {
+                    "contactId":{
+                        "typeName": "Edm.String",
+                        "structuralProperty":1
+                    },
+                    "personId":{
+                        "typeName": "Edm.Guid",
+                        "structuralProperty":1
+                    },
+                    "imageData":{
+                        "typeName": "Edm.String",
+                        "structuralProperty":1
+                    },
+                    "sourceData":{
+                        "typeName": "Edm.String",
+                        "structuralProperty":1
+                    },
+                    "comments":{
+                        "typeName": "Edm.String",
+                        "structuralProperty":1
+                    }
+
+                },
+                operationType: 0,
+                operationName: "hs_creategenogramversion",
+            }
+        }
+
+        var requestObject = new Sdk.CreateGenogramVersionRequest(personId, contactId, imageData, sourceData, comments);
+
+        window.parent.Xrm.WebApi.online.execute(requestObject).then(function (response) {
+            if (response.ok) {
+                console.log("Status: %s %s", response.status, response.statusText);
+                // The WinOpportunityRequest does not return any response body content. So we
+                // need not access the response.json() property.
+        
+                // Perform other operations as required.
+            }
+        })
+        .catch(function(error) {
+            console.log(error.message);
+            // handle error conditions
+        });
+
 
     }
 
