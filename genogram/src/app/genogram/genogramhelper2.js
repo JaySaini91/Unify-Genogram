@@ -67,6 +67,7 @@ export function initGenogram() {
       {
         initialAutoScale: go.Diagram.Uniform,
         "undoManager.isEnabled": true,
+        "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
         // when a node is selected, draw a big yellow circle behind it
         nodeSelectionAdornmentTemplate:
           $(go.Adornment, "Auto",

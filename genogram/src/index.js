@@ -4,6 +4,7 @@ import {genoapp_init} from "./app/app";
 import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
+import {createGenogramVersion} from "./app/app"
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
 if(dataDepthInputID) dataDepthInputID.value = 1
@@ -24,6 +25,16 @@ export function searchAndLoadPersonGraph(event){
     
 
     addPersonandExplorePersonIDToDiagram(inputPersonID.value, dataDepthInputID.value);
+}
+
+export function saveGenogramVersion(){
+
+    //alert("create version called")
+    console.debug("save Genogram called");
+
+    //createGenogramVersion
+    createGenogramVersion()
+
 }
 
 

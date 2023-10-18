@@ -51,6 +51,15 @@ export function genoapp_init(personIdInput) {
       loadSettings.graphRender.render(loadSettings);
    
 
+    })
+    .catch((e)=>{
+
+      console.debug("Initializing Blank Genogram");
+      initGenogram();
+      let genogramRenderer = new GenogramRenderer(loadSettings);
+      loadSettings.render = genogramRenderer;
+      loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+
     }); 
     console.debug("Am done--------------");
 
@@ -109,6 +118,10 @@ export function genoapp_init(personIdInput) {
 
  export function addPersonandExplorePersonIDToDiagram(personIdInput, depth){
    appendPersonGraphToDiagram(personIdInput, depth);
+ }
+
+ export function createGenogramVersion(){
+  loadSettings.DataProvider.createGenogramVersion( "test", "171f7f7d-a561-ee11-8df0-00224893374f", "9500001X", "{ \"ids\": [ \"f31406b8-4bf4-ed11-8849-000d3a6b17d9\" ]  }", "Added mother", null);
  }
 
  function getSettings() {

@@ -213,17 +213,17 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
 
     setTorresstraitislanderIndicators(nodeObj){
 
-        nodeObj.pathT="./images/person_status_torres_strait_islander.png";       
+        nodeObj.pathT="./hs_person_status_torres_strait_islander.png";       
     }
 
     setAboriginalIndicators(nodeObj){
 
-        nodeObj.pathA = "./images/person_status_aboriginal.png";       
+        nodeObj.pathA = "./hs_person_status_aboriginal.png";       
     }
 
     setUnknownIndicators(nodeObj){
 
-        nodeObj.pathU="./images/unknownperson.png";       
+        nodeObj.pathU="./hs_unknownperson.png";       
     }
 
 

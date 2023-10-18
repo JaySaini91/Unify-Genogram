@@ -282,6 +282,7 @@
         new go.Diagram("myDiagramDiv",
           {
             "animationManager.isEnabled": false,
+            "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
             initialAutoScale: go.Diagram.Uniform,
             "undoManager.isEnabled": true,
             maxSelectionCount: 1,
@@ -295,6 +296,10 @@
             layout:  // use a custom layout, defined above
               $(GenogramLayout, { direction: 90, layerSpacing: 30, columnSpacing: 10 })
           });
+
+          myDiagram.add(
+  $(go.Part, { location: new go.Point(0, -40) },
+    $(go.TextBlock, "A Title", { font: "bold 24pt sans-serif", stroke: "green" })));
 
       // determine the color for each attribute shape
       function attrFill(a) {
@@ -319,11 +324,11 @@
 
       // determine the geometry for each attribute shape in a male;
       // except for the slash these are all squares at each of the four corners of the overall square
-      const tlsq = go.Geometry.parse("F M1 1 l19 0 0 19 -19 0z");
+      const tlsq = go.Geometry.parse("F M1 1 l19 0 0 19 -19 0z"); // go.Geometry.parse("F M1 1 l19 0 0 19 -19 0z");
       const trsq = go.Geometry.parse("F M20 1 l19 0 0 19 -19 0z");
       const brsq = go.Geometry.parse("F M20 20 l19 0 0 19 -19 0z");
       const blsq = go.Geometry.parse("F M1 20 l19 0 0 19 -19 0z");
-      const slash = go.Geometry.parse("F M38 0 L40 0 40 2 2 40 0 40 0 38z");
+      const slash = go.Geometry.parse("F M38 0 L40 0 40 2 2 40 0 40 0 38z"); // go.Geometry.parse("F M38 0 L40 0 40 2 2 40 0 40 0 38z");
       const sword = go.Geometry.parse("M32 18.451l-16-12.42-16 12.42v-5.064l16-12.42 16 12.42zM28 18v12h-8v-8h-8v8h-8v-12l12-9z") ;
       function maleGeometry(a) {
         switch (a) {
@@ -382,7 +387,19 @@
                     margin: 2 }),
               $(go.Picture, { source: "./person_status_torres_strait_islander.png", column: 1,
                     margin: 2 }
-                    )),         
+                    ),
+                    $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), column: 2, background: "rgba(255,255,255,0.5)" },
+            new go.Binding("text", "n"))),
+            $(go.Panel, "Table",
+              $(go.Picture, { source: "./person_status_torres_strait_islander.png", column: 0,
+                    margin: 2 }),
+              $(go.Picture, { source: "./person_status_torres_strait_islandera.png", column: 1,
+                    margin: 2 }
+                    ),
+                    $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), column: 2, background: "rgba(255,255,255,0.5)" },
+            new go.Binding("text", "n"))),         
           $(go.TextBlock,
             { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
             new go.Binding("text", "n"))
@@ -398,7 +415,7 @@
             { name: "ICON" },
             $(go.Shape, "Circle",
               { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
-              $(go.Picture, {  source: "./unknownperson1.png", column: 0,width: 30, height: 30,
+              $(go.Picture, {  source: "./unknownperson.png", column: 0,width: 30, height: 30,
                     margin: 0, imageStretch: go.GraphObject.UniformToFill }),
                     new go.Binding("itemArray", "a"),       
           ),     
@@ -448,9 +465,11 @@
                   ),
                 margin: 1
               },
+             
               new go.Binding("itemArray", "a")
-            )
+            ), 
           ),
+          $(go.Shape, "MinusLine", { width: 40, height: 10, margin: 4, fill: null }),
           $(go.TextBlock,
             { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
             new go.Binding("text", "n"))
