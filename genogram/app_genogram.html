@@ -27,7 +27,7 @@
    <link rel="stylesheet" href="./src/unify.xrm.pcf.css">
 
    <script id="code">
-      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWRldjE3LmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTc1NTIyNTgsIm5iZiI6MTY5NzU1MjI1OCwiZXhwIjoxNjk3NTU2MTU4LCJhaW8iOiJFMkZnWUZqMWRDN25oTWw4N25iS1ArWFBkYzZaQUFBPSIsImFwcGlkIjoiNjNiMGRiOTUtZDFmZS00Mjg3LWE3NTQtNTQxNGE3MDM2YTdhIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6IjUzNTc4NjBjLTkzZGYtNDU4Zi1hOTA4LWUzZjMxNzY5ZDBiMyIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNTM1Nzg2MGMtOTNkZi00NThmLWE5MDgtZTNmMzE3NjlkMGIzIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiX0dlYk1KVXM3a1dNaGVUbGdBb05BQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.iAZO6rY2I30HPCRwnccX0tvwQJ8JuLXt3uXKAajGcVgU8keBnVebSh7SsG_WlJ81wXcoyGQzcTLtRWjynZPnrL9Qk8C9FQMHI-gFg2zuw5lQ05B_jzeCy5D5K7emjrjO3jTgmjh-3-41DySuNIYmSiNADyE3_9y2nBekT9iK62p9weG7_kY_afs3TzuLsehrLFoEw5-4gbfBC5AJJBhUCwQIika3whjqPkuZZJ2yyWce0urKkbGbhfBWP0yLXAKISTP-EXQ0-7F8TOK9jhIOjQdsM-X0EgNAT9zsgaavh6giFscwl-Vt49NZc2AHfOUqYUOj9LHTwEKVI6rHnXj5Fg"
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTc3MjI1ODUsIm5iZiI6MTY5NzcyMjU4NSwiZXhwIjoxNjk3NzI2NDg1LCJhaW8iOiJFMkZnWURoKzQ2SmNnSXg3aXAxZThmZlVrMTVkQUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoibExvbGxMSVpEMENuN041Wnk0c1hBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.IcpT4S64U0iTry3IaZoBvj-8lP7V6g_aLxvkMAbKy6IRDRbLxxWbX1l8cTGax9aYxQNtNfrKhfC51l2TwOrks2xBCuTwxGYPkGrBNuDUxy1PFwChqMlZalFtsR_t4cmfpmKTE6RfTB_A4XWEy1_m00mx1UZ8YL-aKzIRqny3aosjfWyDCQpmZI-7YWiz-31O2-YXUdubi_pEIw4lEt7-FRjo06zjlN7NyGq4eM3EZzHL_kJruMXiqhDe19KfYLHQth7QE95KgVgZsZnPNjq179DpBChX1LxFsQys4M6fpWmhKmsA-xqfDPyBr1k68697kXr0CUKS8EWWQC3fGGfyAg"
 
    </script>
 
@@ -171,7 +171,7 @@
                </div>
                <div class="row">
                   <div class="form-group">
-                     <label for="usr">Cultural Identity:</label>
+                     <label for="fld_cid">Contact ID:</label>
                      <input type="text" class="form-control" id="fld_cid">
                   </div>
                </div>
@@ -197,20 +197,20 @@
 
                <div class="row">
                   <div class="form-group">
-                     <label for="usr">Ethnicity:</label>
+                     <label for="fld_ethinicity">Ethnicity:</label>
                      <input type="text" class="form-control" id="fld_ethinicity">
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
-                     <label for="usr">DOB:</label>
+                     <label for="fld_dob">DOB:</label>
                      <input type="text" class="form-control" id="fld_dob">
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
-                     <label for="usr">Cultural Identity:</label>
-                     <input type="text" class="form-control" id="fld_cid">
+                     <label for="fld_cul_identity">Cultural Identity:</label>
+                     <input type="text" class="form-control" id="fld_cul_identity">
                   </div>
                </div>
 

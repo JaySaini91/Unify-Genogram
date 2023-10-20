@@ -120,8 +120,8 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
-              $(go.TextBlock, "Expand"),
-              { click: EntryPoint.expandNode })
+              $(go.TextBlock, "Show Profile"),
+              { click: EntryPoint.showProfile })
             // more ContextMenuButtons would go here
           )  // end Adornment
     }

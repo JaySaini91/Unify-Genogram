@@ -5,6 +5,7 @@ import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { initGenogram } from "./genogram/genogramhelper2.js";
 import {UnifyCRMODataProvider} from "./dataprovider/unifycrmodataprovider.service";
+import {ProfileViewHandler} from "./profile/profileviewhandler.service"
 import * as go from 'gojs';
 import * as graphlib  from "@dagrejs/graphlib";
 import * as goFigures from "./lib/Figures.js" 
@@ -118,6 +119,11 @@ export function genoapp_init(personIdInput) {
 
  export function addPersonandExplorePersonIDToDiagram(personIdInput, depth){
    appendPersonGraphToDiagram(personIdInput, depth);
+ }
+
+ export function showCRMProfile(contactId){
+   var viewHandler = new ProfileViewHandler(loadSettings);
+   viewHandler.showProfileInCRM(contactId) 
  }
 
  export function createGenogramVersion(){

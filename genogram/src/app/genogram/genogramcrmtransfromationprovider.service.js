@@ -9,9 +9,40 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
     //method to return the string
     transform(dataset){
 
+        /**
+         * Key information representation
+         * { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother" },
+         * key, the unique ID of the person
+         * pid: personID
+         * cid: CRM contactid
+         * n: Person's full name
+         * rel: relationship to the selected person.
+         * ageverified: Verified/Unverified // hs_birthdateconfidence // _hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue
+         * dob: date of birth // hs_birthdate // hs_birthdate@OData.Community.Display.V1.FormattedValue
+         * age: estimated age // hs_estimatedageyrs 
+         * cultural_roles: none
+         * address: //_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue
+         * cpo:true
+         * ypo:false
+         * casemanager: user // hs_casemanager // _hs_casemanager_value@OData.Community.Display.V1.FormattedValue
+         * alerts:true
+         * religion:hindu //hs_religion
+         * ethnicity: //hs_ethnicitytext
+         * relstartdate: // effectivestart@OData.Community.Display.V1.FormattedValue // effectivestart
+         * relenddate: // effectiveend@OData.Community.Display.V1.FormattedValue // effectiveend
+         * m: Mother's key from the array.
+         * f: Father's key from the array.
+         * s: represents that template type to be used for node visual.
+         * a: Array of indicators that can represent the various visual characteristics on the genogram.
+         * ux: Wife's ley from the array
+         * vir: Husband's key from the array
+         * 
+         */
+
         var transformedData = [
       
             /*
+             { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother" },
             key, the unique ID of the person
             n, the person's name
             s, the person's sex
@@ -22,19 +53,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
             a, an Array of the attributes or markers that the person has
             */
           
-            // { key: 'Relationship', isGroup: true, isSubGraphExpanded: true, size: "550 500", loc: "50 50" },
-            
-            // Helen Taskers's parents
-            // { key: -6, n: "John Tasker", s: "M", m: 0, f: 0, ux: -5, a: ["E", "S"], pid: "F308117A", rel:"Maternal Grand Father" },
-            // { key: -5, n: "Unknown", s: "UF", m: 0, f: 0, vir: -6, pid: "F208117A", rel:"Maternal Grand Mother" }
-            
-            // { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self", group: 'Relationship'},
-            // { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother", group: 'Relationship' },
-            // { key: 3, n: "John Connor", s: "M", m: -3, f: -4, a: ["B", "H", "K"], pid: "9308063E", rel:"Uncle", group: 'Relationship' },
-            // { key: -1, n: "Helen Tasker", s: "F", m: 0, f: 0, vir: -2, a: ["A", "S"], pid: "9308062C", rel:"Mother", group: 'Relationship' },
-            // { key: -2, n: "John Matrix", s: "M", m: -3, f: -4, ux: -1, a: ["E", "S"], pid: "9308044X", rel:"Father", group: 'Relationship' },
-            // { key: -3, n: "Sarah Connor", s: "F", m: 0, f: 0, vir: -4, a: ["A", "S"], pid: "9308118D", rel:"Grand-Mother", group: 'Relationship' },
-            // { key: -4, n: "Kyle Reese", s: "M", m: 0, f: 0, ux: -3, a: ["E", "S"], pid: "9308117A", rel:"Grand-Father", group: 'Relationship' },
+     
             
             { key: 'Carer Household', isGroup: true, isSubGraphExpanded: false },
             { key: -5, n: "SMITH, John and Jane", s: "F", m: 0, f: 0, ux: 0, a: ["E", "S"], pid: "8308117A", rel:"Carer", group: 'Carer Household', loc: "0 0"},
@@ -79,6 +98,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                 gNode.rel = "self" ;
                 gNode.key = 1 ;
                 gNode.s = "O"
+                this.setAllIndicatiors(gNode,elementData)
                 gNode.m=0;
                 gNode.f=0;
             }
@@ -191,8 +211,23 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
             case 717710000: this.setTorresstraitislanderIndicators(nodeObj); // "Torres Strait Islander"            
           }
         
+          nodeObj.culturalbackgroundText = nodeData.culturalbackgroundText;
+          nodeObj.sexText = nodeData.sexText;
+          nodeObj.cid = nodeData.contactID;
+          nodeObj.ageverified = nodeData.ageverified;
+          nodeObj.dob = nodeData.dob;
+          nodeObj.age = nodeData.age;
+          nodeObj.address = nodeData.address;
+          nodeObj.casemanager = nodeData.casemanager;
+          nodeObj.religion = nodeData.religion;
+          nodeObj.ethnicity = nodeData.ethnicity;
+          nodeObj.casemanager = nodeData.casemanager;
+          nodeObj.casemanager = nodeData.casemanager;
+
 
     }
+
+    
 
     setMaleIndicators(nodeObj){
 

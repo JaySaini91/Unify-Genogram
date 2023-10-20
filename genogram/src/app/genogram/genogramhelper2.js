@@ -682,4 +682,12 @@ function onclickOfNode(e, obj) {
   fld_rel.value = obj.part.data.rel;
   fld_name.value = obj.part.data.n;
   fld_gender.value = obj.part.data.s;
+  fld_address.value = obj.part.data.address;
+  fld_gender.value = obj.part.data.sexText;
+  fld_ethinicity.value = obj.part.data.ethnicity;
+  fld_dob.value = obj.part.data.dob;
+  fld_cul_identity.value = obj.part.data.culturalbackgroundText;
+  fld_gender.value = obj.part.data.sexText;
+  
+
 } 
