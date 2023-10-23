@@ -8,8 +8,14 @@ import {createGenogramVersion} from "./app/app"
 import {showCRMProfile} from "./app/app"
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
+
+export const GENOCONSTANTS = CONSTANTS;
 if(dataDepthInputID) dataDepthInputID.value = 1
-genoapp_init()
+//genoapp_init()
+
+export function initializeGenogram(uiSettings){
+    genoapp_init()
+}
 
 export function printGenoDiagram(){
     printDiagram();
@@ -34,7 +40,15 @@ export function saveGenogramVersion(){
     console.debug("save Genogram called");
 
     //createGenogramVersion
-    createGenogramVersion()
+    //var personId = fld_personId.value;
+    //var contactId = fld_cid.value; // load the contactID into the load settings.
+    //var imageData = fld_cid.value;
+    var comments = fld_comments.value;
+
+
+
+
+    createGenogramVersion(comments)
 
 }
 

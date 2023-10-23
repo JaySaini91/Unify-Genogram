@@ -90,12 +90,12 @@ export class DataProvider{
                 boundParameter: null,
 
                 parameterTypes: {
-                    "contactId":{
+                    "personId":{
                         "typeName": "Edm.String",
                         "structuralProperty":1
                     },
-                    "personId":{
-                        "typeName": "Edm.Guid",
+                    "contactId":{
+                        "typeName": "Edm.String",
                         "structuralProperty":1
                     },
                     "imageData":{
@@ -113,7 +113,7 @@ export class DataProvider{
 
                 },
                 operationType: 0,
-                operationName: "hs_creategenogramversion",
+                operationName: "hs_creategenogramversionapi",
             }
         }
 

@@ -24,11 +24,19 @@
       rel="stylesheet">
    <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-   <link rel="stylesheet" href="./src/unify.xrm.pcf.css">
+   <!--link rel="stylesheet" href="./src/unify.xrm.pcf.css"-->
 
    <script id="code">
-      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTc3MjI1ODUsIm5iZiI6MTY5NzcyMjU4NSwiZXhwIjoxNjk3NzI2NDg1LCJhaW8iOiJFMkZnWURoKzQ2SmNnSXg3aXAxZThmZlVrMTVkQUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoibExvbGxMSVpEMENuN041Wnk0c1hBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.IcpT4S64U0iTry3IaZoBvj-8lP7V6g_aLxvkMAbKy6IRDRbLxxWbX1l8cTGax9aYxQNtNfrKhfC51l2TwOrks2xBCuTwxGYPkGrBNuDUxy1PFwChqMlZalFtsR_t4cmfpmKTE6RfTB_A4XWEy1_m00mx1UZ8YL-aKzIRqny3aosjfWyDCQpmZI-7YWiz-31O2-YXUdubi_pEIw4lEt7-FRjo06zjlN7NyGq4eM3EZzHL_kJruMXiqhDe19KfYLHQth7QE95KgVgZsZnPNjq179DpBChX1LxFsQys4M6fpWmhKmsA-xqfDPyBr1k68697kXr0CUKS8EWWQC3fGGfyAg"
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTgwNzQ3NDAsIm5iZiI6MTY5ODA3NDc0MCwiZXhwIjoxNjk4MDc4NjQwLCJhaW8iOiJFMkZnWURpOGJNblIrbjF6THExL2VWaHc3WDNXVHdBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoidWJrYVdYekJkVVM1Qmx3VUxHY0VBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.P_J1wVO3AtQTP47VD-UR8hqqDrcbCnWiH4ZOUMEB1rSt7HntF_n_edyOOYWynJr6F4URDxaL6y3Wm7opdE-2kBy-z752CHS7RfL4zFxKfXlxhU6RAjJ58wjBKDQk0MF20hGge9X10P5WqpYuqDcJs4c9VTZUGSRWcFaEqovR2xnjdTbZ3E_Yl3dg9Q20ovpPKuMX-M5leWMK8bG2fdv1RIa3PiH5MDFEVgakMfMyCo1Xs4nQ2n9SRm_vkbuOVwIfqTfU5mHab0jmoWTGuWiDJAccfnD1O4Isdb_W_zXnzYD3U6beZTkWabkqkvFpmXsOhoYXafDN3oaHdTdXE4_hHQ"
+      document.addEventListener('DOMContentLoaded', function() {
+         //alert("all loaded");
+         var queryString = window.location.search;
+         var params = new URLSearchParams(queryString);         
 
+         var uiSettings = {urlParams: params,  "LOAD_TYPE": EntryPoint.GENOCONSTANTS.LOAD_TYPE_STAND_ALONE}
+
+         EntryPoint.initializeGenogram(uiSettings);
+      }, false);
    </script>
 
    <!--label for="fname">Person Identifier</label><br>
@@ -154,63 +162,91 @@
 
          </div>
          <div class="col-xs-1">
+            <!--dl class="row">
+               <dt class="col-xm-3">Person ID:</dt>
+               <dd class="col-xm-9">231565D</dd>
+             
+               <dt class="col-xm-3">Relationship:</dt>
+               <dd class="col-xm-9">231565D</dd>
+             
+               <dt class="col-xm-3">Contact ID:</dt>
+               <dd class="col-xm-9">231565D</dd>
+               <dt class="col-xm-3">Name:</dt>
+               <dd class="col-xm-9">231565D</dd>
+               <dt class="col-xm-3">Address:</dt>
+               <dd class="col-xm-9">231565D</dd>
+               <dt class="col-xm-3">Gender:</dt>
+               <dd class="col-xm-9">231565D</dd>
+               <dt class="col-xm-3">Ethnicity:</dt>
+               <dd class="col-xm-9 text-truncate">231565D</dd>
+               <dt class="col-xm-3">DOB:</dt>
+               <dd class="col-xm-9 text-truncate">231565Dasdasdasdasdasdasddasasdadsaddsada</dd>
+               <dt class="col-xm-3">Cultural Identity:</dt>
+              
+               <input type="text" class="form-control" id="fld_rel">
+             
+              
+             
+              
+              
+             </dl-->
             <div
                style1="padding: 20px; background-color: rgb(248, 248, 248); border: 1px solid black; width: 90%; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0);">
 
                <div class="row">
-                  <div class="form-group">
+                  <div class="form-group-sm">
                      <label for="usr">Person ID:</label>
-                     <input type="text" class="form-control" id="fld_pid">
+                     <input type="text" class="form-control" id="fld_pid" disabled>
                   </div>
                </div>
                <div class="row">
-                  <div class="form-group">
+                  <div class="form-group-sm">
                      <label for="usr">Relationship:</label>
-                     <input type="text" class="form-control" id="fld_rel">
+                     <input type="text" class="form-control" id="fld_rel" disabled>
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
                      <label for="fld_cid">Contact ID:</label>
-                     <input type="text" class="form-control" id="fld_cid">
+                     <input type="text" class="form-control" id="fld_cid" disabled>
                   </div>
                </div>
 
                <div class="row">
                   <div class="form-group">
                      <label for="usr">Name:</label>
-                     <input type="text" class="form-control" id="fld_name">
+                     <input type="text" class="form-control" id="fld_name" disabled>
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
                      <label for="usr">Address:</label>
-                     <input type="text" class="form-control" id="fld_address">
+                     <input type="text" class="form-control" id="fld_address" disabled>
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
                      <label for="usr">Gender:</label>
-                     <input type="text" class="form-control" id="fld_gender">
+                     <input type="text" class="form-control" id="fld_gender" disabled>
                   </div>
                </div>
 
                <div class="row">
                   <div class="form-group">
                      <label for="fld_ethinicity">Ethnicity:</label>
-                     <input type="text" class="form-control" id="fld_ethinicity">
+                     <input type="text" class="form-control" id="fld_ethinicity" disabled>
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
                      <label for="fld_dob">DOB:</label>
-                     <input type="text" class="form-control" id="fld_dob">
+                     <input type="text" class="form-control" id="fld_dob" disabled>
                   </div>
                </div>
                <div class="row">
                   <div class="form-group">
                      <label for="fld_cul_identity">Cultural Identity:</label>
-                     <input type="text" class="form-control" id="fld_cul_identity">
+                     <input type="text" class="form-control" id="fld_cul_identity" disabled>
                   </div>
                </div>
 

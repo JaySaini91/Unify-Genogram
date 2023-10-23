@@ -40,7 +40,8 @@ export class UnifyCRMODataProvider extends DataProvider{
         var personObj = new Object();
         var jsonResponse = JSON.parse(dataset);
         personObj.fullName = jsonResponse.value[0].fullname
-        personObj.contactID = jsonResponse.value[0].contactid
+        personObj.contactID = jsonResponse.value[0].contactid;
+        this.loadSettings.contactID = jsonResponse.value[0].contactid;
         personObj.personID = jsonResponse.value[0].hs_personid; 
         /*Add Sex* */
         personObj.sexType = jsonResponse.value[0].hs_sexassignedatbirth ;

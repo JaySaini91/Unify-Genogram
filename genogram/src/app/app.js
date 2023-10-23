@@ -3,9 +3,10 @@ import { AppAuthenticator } from "./authenticator/appauthenticator.service";
 import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.service";
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
-import { initGenogram } from "./genogram/genogramhelper2.js";
+import { getImageData, initGenogram } from "./genogram/genogramhelper2.js";
 import {UnifyCRMODataProvider} from "./dataprovider/unifycrmodataprovider.service";
-import {ProfileViewHandler} from "./profile/profileviewhandler.service"
+import {ProfileViewHandler} from "./profile/profileviewhandler.service";
+import {escapeJSON} from "./utils/util.js";
 import * as go from 'gojs';
 import * as graphlib  from "@dagrejs/graphlib";
 import * as goFigures from "./lib/Figures.js" 
@@ -67,6 +68,35 @@ export function genoapp_init(personIdInput) {
    
  }
 
+ export function genogram_init_pit(personId, graphData){
+   loadSettings = getSettings();
+   //var g = new graphlib.Graph(); // TODO: how to import this
+   var g = graphlib.json.read(JSON.parse(graphData));
+   let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
+   let authenticator = new AppAuthenticator(loadSettings);
+   loadSettings.authenticator = authenticator;
+   loadSettings.relationshipLookup = relationshipLookUp;
+   loadSettings._person_rel_read_check = new Object();
+   loadSettings.personID = personID;
+   loadSettings.graph = g;
+      //initGenogram();
+    //Load data //
+    let dataProvider = null;
+   if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
+      dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
+   loadSettings.DataProvider = dataProvider;
+   console.debug("data red from CRM");
+   initGenogram();
+   let genogramRenderer = new GenogramRenderer(loadSettings);
+   loadSettings.render = genogramRenderer;
+   genogramRenderer.render(loadSettings);
+
+   //let d3graphRederer = new D3GraphRenderer(loadSettings);
+   loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+      
+   loadSettings.graphRender.render(loadSettings);
+ }
+
  export function appendPersonGraphToDiagram(personIdInput, depth){
 
    var personID = personIdInput // Aaron Smith SIT11
@@ -126,8 +156,16 @@ export function genoapp_init(personIdInput) {
    viewHandler.showProfileInCRM(contactId) 
  }
 
- export function createGenogramVersion(){
-  loadSettings.DataProvider.createGenogramVersion( "test", "171f7f7d-a561-ee11-8df0-00224893374f", "9500001X", "{ \"ids\": [ \"f31406b8-4bf4-ed11-8849-000d3a6b17d9\" ]  }", "Added mother", null);
+ export function createGenogramVersion(comments){
+   var imageData = getImageData() ;
+   console.debug(imageData);
+   //console.d
+
+   var base64ContentOfImage = imageData.src.replace("data:image/png;base64,", "");//data:image/png;base64, 
+   //base64ContentOfImage = imageData.src.replace("data:image/jpeg;base64,", ""); 
+   //base64ContentOfImage = imageData.src.replace("data:image/gif;base64,", ""); 
+   //base64ContentOfImage = imageData.src.replace("data:image/bmp;base64,", "");
+  loadSettings.DataProvider.createGenogramVersion( loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
  }
 
  function getSettings() {

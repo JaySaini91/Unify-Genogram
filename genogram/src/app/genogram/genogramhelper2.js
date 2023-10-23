@@ -202,7 +202,15 @@ export function initGenogram() {
   myDiagram.linkTemplateMap.add("Marriage",  // for marriage relationships
     $(go.Link,
       { selectable: false, layerName: "Background" },
-      $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ })
+      $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
+      $(go.Panel, "Auto",  // this whole Panel is a link label
+      $(go.Shape, "XLine", { fill: "yellow", stroke: "gray" }, 
+                            new go.Binding("fill", "d", k => (k=== 0)? "":0), 
+                            new go.Binding("fill", "d", k => (k=== 0)? "":0),
+                            new go.Binding("strokeWidth", "d", k => (k===0)? 0:3)),
+      $(go.TextBlock, { margin: 3 },
+        new go.Binding("text", "ds"))
+    )
     ));
 
 
@@ -322,7 +330,7 @@ function setupMarriages(diagram) {
           const mlab = { s: "LinkLabel" };
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
-          const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" };
+          const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" , d:data.d , ds:data.ds };
           model.addLinkData(mdata);
         }
       }
@@ -343,7 +351,7 @@ function setupMarriages(diagram) {
           const mlab = { s: "LinkLabel" };
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
-          const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage" };
+          const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage" , d:data.d , ds:data.ds };
           model.addLinkData(mdata);
         }
       }
@@ -647,6 +655,16 @@ export function printDiagram(){
   return ;
 }
 
+export function getImageData(){
+  //alert("click called")
+  var db = myDiagram.documentBounds.copy();
+  var boundswidth = db.width;
+  var boundsheight = db.height;
+  var svg = myDiagram.makeImage({size : new go.Size(boundswidth,boundsheight)});
+ 
+  return svg ;
+}
+
 function printDiagram1() {
   console.log("print diagram called")
   var img = myDiagram.makeImageData({
@@ -678,16 +696,23 @@ function PrintContent(jpegImage) {
 
 function onclickOfNode(e, obj) { 
   //alert("Clicked on " + obj.part.data.pid);
-  fld_pid.value = obj.part.data.pid;
-  fld_rel.value = obj.part.data.rel;
-  fld_name.value = obj.part.data.n;
-  fld_gender.value = obj.part.data.s;
-  fld_address.value = obj.part.data.address;
-  fld_gender.value = obj.part.data.sexText;
-  fld_ethinicity.value = obj.part.data.ethnicity;
-  fld_dob.value = obj.part.data.dob;
-  fld_cul_identity.value = obj.part.data.culturalbackgroundText;
-  fld_gender.value = obj.part.data.sexText;
-  
+  fld_pid.value =  (obj.part.data.pid)?obj.part.data.pid:null;
+  //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else 
+  //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
+  fld_cid.value = (obj.part.data.cid)?obj.part.data.cid:null;
+  //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
+  fld_rel.value =  (obj.part.data.rel)?obj.part.data.rel:null;
+  //if(obj.part.data.n)fld_name.value = obj.part.data.n;
+  fld_name.value = (obj.part.data.n)?obj.part.data.n:null;
+  //if(obj.part.data.address) fld_address.value = obj.part.data.address;
+  fld_address.value = (obj.part.data.address)?obj.part.data.address:null;
+  //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
+  fld_gender.value = (obj.part.data.sexText)?obj.part.data.sexText: null;
+  //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
+  fld_ethinicity.value = (obj.part.data.ethnicity)? obj.part.data.ethnicity:null;
+  //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
+  fld_dob.value = (obj.part.data.dob)?obj.part.data.dob:null;
+  //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
+  fld_cul_identity.value = (obj.part.data.culturalbackgroundText)?obj.part.data.culturalbackgroundText:null;
 
 } 

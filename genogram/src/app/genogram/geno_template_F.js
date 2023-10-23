@@ -62,12 +62,13 @@ export function createTemplate_F(myDiagram, handlers) {
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "pid")),
       { click: handlers.onclickOfNode },
+      {mouseHover: handlers.onclickOfNode},
       {
         contextMenu:     // define a context menu for each node
           $("ContextMenu",  // that has one button
             $("ContextMenuButton",
               {
-                "ButtonBorder.fill": "white",
+                "ButtonBorder.fill": "rgb(92, 214, 192)",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 1 +"),
@@ -81,7 +82,7 @@ export function createTemplate_F(myDiagram, handlers) {
               { click: EntryPoint.expandNode2 }),
               $("ContextMenuButton",
               {
-                "ButtonBorder.fill": "white",
+                "ButtonBorder.fill": "rgb(92, 214, 192)",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 3 +"),
@@ -91,8 +92,8 @@ export function createTemplate_F(myDiagram, handlers) {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
-              $(go.TextBlock, "Expand"),
-              { click: EntryPoint.expandNode })
+              $(go.TextBlock, "Show Profile"),
+              { click: EntryPoint.showProfile })
             // more ContextMenuButtons would go here
           )  // end Adornment
     }

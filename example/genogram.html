@@ -561,6 +561,32 @@
           { routing: go.Link.AvoidsNodes, corner: 10,
             fromSpot: go.Spot.LeftRightSides, toSpot: go.Spot.LeftRightSides,
             selectable: false, isTreeLink: false, layerName: "Background" },
+          $(go.Shape, { strokeWidth: 5, stroke: "#5d8cc1" /* blue */ }),
+          $(go.Panel, "Auto",  // this whole Panel is a link label
+          $(go.Shape, "XLine", { fill: "yellow", stroke: "gray" }, 
+                                new go.Binding("fill", "d", k => (k=== 0)? "":0), 
+                                new go.Binding("fill", "d", k => (k=== 0)? "":0),
+                                new go.Binding("strokeWidth", "d", k => (k===0)? 0:3)),
+          $(go.TextBlock, { margin: 3 },
+            new go.Binding("text", "ds"))
+        )
+        ));
+
+        myDiagram.linkTemplateMap.add("Derived",  // for marriage relationships
+        $(go.Link,
+          // AvoidsNodes routing might be better when people have multiple marriages
+          { routing: go.Link.AvoidsNodes, corner: 10,
+            fromSpot: go.Spot.LeftRightSides, toSpot: go.Spot.LeftRightSides,
+            selectable: false, isTreeLink: false, layerName: "Background" },
+          $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ })
+        ));
+
+        myDiagram.linkTemplateMap.add("Divorced",  // for marriage relationships
+        $(go.Link,
+          // AvoidsNodes routing might be better when people have multiple marriages
+          { routing: go.Link.AvoidsNodes, corner: 10,
+            fromSpot: go.Spot.LeftRightSides, toSpot: go.Spot.LeftRightSides,
+            selectable: false, isTreeLink: false, layerName: "Background" },
           $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ })
         ));
 
@@ -569,8 +595,8 @@
       setupDiagram(myDiagram, [
         { key: 0, n: "Aaron", s: "FM", m: -10, f: -11, ux: 1, a: ["Z", "F", "K"] },
         { key: 1, n: "Alice", s: "F", m: -12, f: -13, a: ["B", "H", "K"] },
-        { key: 2, n: "Bob", s: "M", m: 1, f: 0, ux: 3, a: ["C", "H", "L"] },
-        { key: 3, n: "Barbara", s: "F", a: ["C"] },
+        { key: 2, n: "Bob", s: "M", m: 1, f: 0, ux: 3, d:0, ds:"M", a: ["C", "H", "L"] },
+        { key: 3, n: "Barbara", s: "F", a: ["C"] , d:0, ds:"M"},
         { key: 4, n: "Bill", s: "FOCUS", m: 1, f: 0, ux: 5, a: ["S"] },
         { key: 5, n: "Brooke", s: "F", a: ["B", "H", "L"] },
         { key: 6, n: "Claire", s: "F", m: 1, f: 0, a: ["C"] },
@@ -583,8 +609,8 @@
         { key: 13, n: "David", s: "M", m: 5, f: 4, a: ["B", "H"] },
         { key: 14, n: "Emma", s: "F", m: 5, f: 4, a: ["E", "G"] },
         { key: 15, n: "Evan", s: "M", m: 8, f: 9, a: ["F", "H"] },
-        { key: 16, n: "Ethan", s: "M", m: 8, f: 9, a: ["D", "K"] },
-        { key: 17, n: "Eve", s: "F", vir: 16, a: ["B", "F", "L"] },
+        { key: 16, n: "Ethan", s: "M", m: 8, f: 9, d:10, ds:"S", a: ["D", "K"] },
+        { key: 17, n: "Eve", s: "F", vir: 16, d:10, ds:"S", a: ["B", "F", "L"] },
         { key: 18, n: "Emily", s: "F", m: 8, f: 9 },
         { key: 19, n: "Fred", s: "M", m: 17, f: 16, a: ["B"] },
         { key: 20, n: "Faith", s: "F", m: 17, f: 16, a: ["L"] },
@@ -674,7 +700,8 @@
               const mlab = { s: "LinkLabel" };
               model.addNodeData(mlab);
               // add the marriage link itself, also referring to the label node
-              const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" };
+              var category_d = (data.d)? "Divorced":"Marriage";
+              const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" , d:data.d , ds:data.ds};
               model.addLinkData(mdata);
             }
           }
@@ -695,7 +722,8 @@
               const mlab = { s: "LinkLabel" };
               model.addNodeData(mlab);
               // add the marriage link itself, also referring to the label node
-              const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage" };
+              var category_d = (data.d)? "Divorced":"Marriage";
+              const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage", d:data.d , ds:data.ds };
               model.addLinkData(mdata);
             }
           }

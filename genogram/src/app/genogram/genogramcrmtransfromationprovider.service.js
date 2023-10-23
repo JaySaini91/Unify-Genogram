@@ -148,6 +148,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                         //currentNode.a = ["E"];
                         if(MotherKey !=0 ){
                             relativeNode.ux = MotherKey ; // Set mother has wife of father. Only represents biological parents not their separation status
+                            relativeNode.d=0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }  
                     if(relationshipLabel == "Mother")  {
@@ -156,7 +157,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                         //currentNode.s = "F" // Why is current node sex setup?   
                         //currentNode.a = ["A", "S"];
                         if(FatherKey !=0 ){
-                            relativeNode.ux = FatherKey ; 
+                            relativeNode.ux = FatherKey ; // Should this be vir
+                            relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }
                    // this.loadSettings.renderInput.push(currentNode);
@@ -177,7 +179,9 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
 
             if(motherNode && fatherNode){
                 motherNode.vir = fatherNode.key;
+                motherNode.d=0;  // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S               
                 fatherNode.ux = motherNode.key;
+                fatherNode.d=0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
             }
 
            
