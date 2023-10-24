@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="imageData">
+  <description default="Picture image">
+    <label description="Picture image" languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-In-imageData">
+    <label description="Create Genogram Version-In-imageData" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Image Data</name>
+  <type>10</type>
+</customapirequestparameter>

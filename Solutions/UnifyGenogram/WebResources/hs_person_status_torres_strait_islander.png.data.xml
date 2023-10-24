@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{31e913ad-f96b-ee11-9ae7-00224893374f}</WebResourceId>
+  <Name>hs_person_status_torres_strait_islander.png</Name>
+  <DisplayName>person_status_torres_strait_islander.png</DisplayName>
+  <WebResourceType>5</WebResourceType>
+  <IntroducedVersion>1.0.0.2</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/hs_person_status_torres_strait_islanderpng31E913AD-F96B-EE11-9AE7-00224893374F</FileName>
+</WebResource>

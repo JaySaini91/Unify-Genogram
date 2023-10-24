@@ -1,0 +1,93 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34024.191
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSYW.Unify.Genogram.Plugins", "CSYW.Unify.Genogram.Plugins\CSYW.Unify.Genogram.Plugins.csproj", "{8CAE89E6-ABD7-41FC-8BCE-3C5645239230}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "CSYW.Unify.Genogram.Shared", "CSYW.Unify.Genogram.Shared\CSYW.Unify.Genogram.Shared.shproj", "{3C583C21-6554-4A2E-A7C4-AC7CEC43E14E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{AD6B9C9E-F5A3-47BB-AFE4-7D767DA00F1A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Plugins", "Plugins", "{11EFC19F-624B-43DD-9A11-5E042532FE99}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "CSYW.Unify.Genogram.Entities", "CSYW.Unify.Genogram.Entities\CSYW.Unify.Genogram.Entities.shproj", "{84F7AD32-4638-42C6-95E2-61C39743924D}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "CSYW.Unify.Genogram.SharedPlugins", "CSYW.Unify.Genogram.SharedPlugins\CSYW.Unify.Genogram.SharedPlugins.shproj", "{AD493255-3DB4-4DC9-9506-D4C373CE58F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Debug", "Debug", "{090BE5FC-6227-4419-BF2E-9DA09CC68261}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSYW.Unify.Genogram.Plugins.Debug", "CSYW.Unify.Genogram.Plugins.Debug\CSYW.Unify.Genogram.Plugins.Debug.csproj", "{1419F09B-0E39-47E9-B7B0-53A2B2608B3C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".SharedSources", ".SharedSources", "{9550B318-299C-4C90-8CE2-95DF6D8051A4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{016D1B33-6F5B-407A-982E-797C4E9F2477}"
+	ProjectSection(SolutionItems) = preProject
+		.SharedSources\Common\Utils.cs = .SharedSources\Common\Utils.cs
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{4EEDAAA3-9801-4CA7-99FF-FD2E23B59FE6}"
+	ProjectSection(SolutionItems) = preProject
+		.SharedSources\Test\FakeOrganizationServiceFactory.cs = .SharedSources\Test\FakeOrganizationServiceFactory.cs
+		.SharedSources\Test\FakePluginExecutionContext.cs = .SharedSources\Test\FakePluginExecutionContext.cs
+		.SharedSources\Test\FakePluginServiceProvider.cs = .SharedSources\Test\FakePluginServiceProvider.cs
+		.SharedSources\Test\FakeTracingService.cs = .SharedSources\Test\FakeTracingService.cs
+		.SharedSources\Test\FakeWorkflowContext.cs = .SharedSources\Test\FakeWorkflowContext.cs
+		.SharedSources\Test\FakeWorkflowRuntimeContext.cs = .SharedSources\Test\FakeWorkflowRuntimeContext.cs
+		.SharedSources\Test\FakeWorkflowServiceProvider.cs = .SharedSources\Test\FakeWorkflowServiceProvider.cs
+		.SharedSources\Test\PluginConstants.cs = .SharedSources\Test\PluginConstants.cs
+		.SharedSources\Test\PluginTestBase.cs = .SharedSources\Test\PluginTestBase.cs
+		.SharedSources\Test\WorkflowTestBase.cs = .SharedSources\Test\WorkflowTestBase.cs
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Xrm", "Xrm", "{78F410C9-E6DB-4B0D-A6F1-9444B159CA3D}"
+	ProjectSection(SolutionItems) = preProject
+		.SharedSources\Xrm\CrmHelper.cs = .SharedSources\Xrm\CrmHelper.cs
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebResources", "WebResources\WebResources.csproj", "{A5D8F2D3-33B4-4E69-B804-1EF6219EF2A1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CAE89E6-ABD7-41FC-8BCE-3C5645239230}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CAE89E6-ABD7-41FC-8BCE-3C5645239230}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CAE89E6-ABD7-41FC-8BCE-3C5645239230}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CAE89E6-ABD7-41FC-8BCE-3C5645239230}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1419F09B-0E39-47E9-B7B0-53A2B2608B3C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1419F09B-0E39-47E9-B7B0-53A2B2608B3C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1419F09B-0E39-47E9-B7B0-53A2B2608B3C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1419F09B-0E39-47E9-B7B0-53A2B2608B3C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5D8F2D3-33B4-4E69-B804-1EF6219EF2A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5D8F2D3-33B4-4E69-B804-1EF6219EF2A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5D8F2D3-33B4-4E69-B804-1EF6219EF2A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5D8F2D3-33B4-4E69-B804-1EF6219EF2A1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8CAE89E6-ABD7-41FC-8BCE-3C5645239230} = {11EFC19F-624B-43DD-9A11-5E042532FE99}
+		{3C583C21-6554-4A2E-A7C4-AC7CEC43E14E} = {AD6B9C9E-F5A3-47BB-AFE4-7D767DA00F1A}
+		{84F7AD32-4638-42C6-95E2-61C39743924D} = {AD6B9C9E-F5A3-47BB-AFE4-7D767DA00F1A}
+		{AD493255-3DB4-4DC9-9506-D4C373CE58F1} = {AD6B9C9E-F5A3-47BB-AFE4-7D767DA00F1A}
+		{1419F09B-0E39-47E9-B7B0-53A2B2608B3C} = {090BE5FC-6227-4419-BF2E-9DA09CC68261}
+		{016D1B33-6F5B-407A-982E-797C4E9F2477} = {9550B318-299C-4C90-8CE2-95DF6D8051A4}
+		{4EEDAAA3-9801-4CA7-99FF-FD2E23B59FE6} = {9550B318-299C-4C90-8CE2-95DF6D8051A4}
+		{78F410C9-E6DB-4B0D-A6F1-9444B159CA3D} = {9550B318-299C-4C90-8CE2-95DF6D8051A4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BF97182A-F950-4185-8E7E-951776B267D1}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		CSYW.Unify.Genogram.Shared\CSYW.Unify.Genogram.Shared.projitems*{3c583c21-6554-4a2e-a7c4-ac7cec43e14e}*SharedItemsImports = 13
+		CSYW.Unify.Genogram.Entities\CSYW.Unify.Genogram.Entities.projitems*{84f7ad32-4638-42c6-95e2-61c39743924d}*SharedItemsImports = 13
+		CSYW.Unify.Genogram.Entities\CSYW.Unify.Genogram.Entities.projitems*{8cae89e6-abd7-41fc-8bce-3c5645239230}*SharedItemsImports = 4
+		CSYW.Unify.Genogram.SharedPlugins\CSYW.Unify.Genogram.SharedPlugins.projitems*{8cae89e6-abd7-41fc-8bce-3c5645239230}*SharedItemsImports = 4
+		CSYW.Unify.Genogram.Shared\CSYW.Unify.Genogram.Shared.projitems*{8cae89e6-abd7-41fc-8bce-3c5645239230}*SharedItemsImports = 4
+		CSYW.Unify.Genogram.SharedPlugins\CSYW.Unify.Genogram.SharedPlugins.projitems*{ad493255-3db4-4dc9-9506-d4c373ce58f1}*SharedItemsImports = 13
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PluginAssembly FullName="CSYW.Unify.Genogram.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=fde220bc19ad9da2" PluginAssemblyId="88cd4b20-b633-4f3b-8090-cc840df0ec7e" CustomizationLevel="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsolationMode>2</IsolationMode>
+  <SourceType>0</SourceType>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <FileName>/PluginAssemblies/CSYWUnifyGenogramPlugins-88CD4B20-B633-4F3B-8090-CC840DF0EC7E/CSYWUnifyGenogramPlugins.dll</FileName>
+  <PluginTypes>
+    <PluginType AssemblyQualifiedName="CSYW.Unify.Genogram.Plugins.GenogramVersion.GenogramVersionApi, CSYW.Unify.Genogram.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=fde220bc19ad9da2" PluginTypeId="0741c388-b8e0-49dc-ad26-b99595b7a978" Name="CSYW.Unify.Genogram.Plugins.GenogramVersion.GenogramVersionApi">
+      <FriendlyName>3e3ced62-3c96-422b-b1d0-62ee8e92ec3b</FriendlyName>
+    </PluginType>
+  </PluginTypes>
+</PluginAssembly>

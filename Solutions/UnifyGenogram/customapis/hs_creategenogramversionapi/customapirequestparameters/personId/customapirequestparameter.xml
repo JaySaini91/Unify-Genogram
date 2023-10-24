@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="personId">
+  <description default="Person's id, e.g. 9302906U">
+    <label description="Person's id, e.g. 9302906U" languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-In-personId">
+    <label description="Create Genogram Version-In-personId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Person Id</name>
+  <type>10</type>
+</customapirequestparameter>

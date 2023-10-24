@@ -1,0 +1,49 @@
+{
+  "name": "csyw.unify.common",
+  "version": "1.0.0",
+  "description": "Unify Common Solution front-end libraries",
+  "main": "index.js",
+  "author": "David Hsieh (chia-chang.hsieh@cyjma.qld.gov.au)",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "watch": "tsc-watch --noClear -p ./tsconfig.json",
+    "lint": "eslint . --quiet --ext .ts",
+    "doc": "jsdoc -c jsdoc.json -r -d docs",
+    "build": "tsc --build",
+    "refreshVSToken": "vsts-npm-auth -config .npmrc",
+    "postinstall": "xcopy .\\node_modules\\unify-common-library\\library\\ .\\ts\\common\\ /s /y",
+    "test": "cross-env NODE_ENV=--experimental-vm-modules node_modules/jest/bin/jest.js",
+    "coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "@types/jest": "^27.4.1",
+    "@types/jquery": "^3.5.16",
+    "@types/jquery.datatables": "^1.10.36",
+    "@types/node": "^17.0.23",
+    "@types/xrm": "^9.0.58",
+    "@typescript-eslint/eslint-plugin": "^5.48.0",
+    "@typescript-eslint/parser": "^5.30.5",
+    "better-docs": "^2.7.2",
+    "datatables.net": "^1.13.1",
+    "datatables.net-dt": "^1.13.1",
+    "eslint": "^8.26.0",
+    "eslint-config-standard": "^17.0.0",
+    "eslint-config-standard-with-typescript": "^23.0.0",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-plugin-n": "^15.3.0",
+    "eslint-plugin-promise": "^6.1.1",
+    "jest": "^27.5.1",
+    "jsdoc": "^4.0.1",
+    "taffydb": "^2.7.3",
+    "ts-jest": "^27.1.4",
+    "ts-loader": "^9.2.8",
+    "tsc-watch": "^5.0.3",
+    "typescript": "^4.8.4"
+  },
+  "dependencies": {
+    "postinstall": "^0.8.0",
+    "unify-common-library": "^1.0.54"
+  }
+}

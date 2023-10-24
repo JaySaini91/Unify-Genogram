@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Mapping>
+	<!-- https://docs.microsoft.com/en-us/previous-versions/dynamicscrm-2016/developers-guide/jj602987(v=crm.8)#use-the-map-command-argument 
+	NOTE: 'to' the field is source and 'map' field is the target. Think of it as "mapping" the target 'to' the source.
+	-->
+	<!-- Plugin Assembly mapping -->
+	<FileToFile map="PluginAssemblies\CSYWUnifyGenogramPlugins-88CD4B20-B633-4F3B-8090-CC840DF0EC7E\CSYWUnifyGenogramPlugins.dll" to="..\..\Code\Genogram\CSYW.Unify.Genogram.Plugins\bin\**\CSYW.Unify.Genogram.Plugins.dll" />
+  <!-- Workflow Assembly mapping -->
+	<!-- Web Resource mapping -->
+</Mapping>

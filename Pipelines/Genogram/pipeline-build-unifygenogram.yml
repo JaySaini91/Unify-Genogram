@@ -1,0 +1,367 @@
+# Build solution pipeline for Unify Genogram solution
+
+# Do not change parameters, please contact acanigli@communities.qld.gov.au
+#parameters:
+#- name: AppErrorLevel
+#  displayName: Platform Checker
+#  values:
+#  - CriticalIssueCount
+#  - HighIssueCount
+#  - MediumIssueCount
+#  - LowIssueCount
+#  - InformationalIssueCount
+#  default: HighIssueCount
+#- name: isChecks
+#  displayName: Run Security Checks
+#  type: boolean
+#  default: true
+
+variables:
+  solutionName: 'UnifyGenogram'
+  solutionFile: 'CSYW.Unify.Genogram.sln'
+  solutionPath: 'Solutions'
+  codePath: 'Code/Genogram'
+  dataPath: 'Data/Genogram'
+  pipelinesPath: 'Pipelines/Genogram'
+  settingsXmlFile:  'Tools/settings.xml'
+  solutionDeploymentSettingsFile:  'Tools/settings_deployment.json' 
+  solutionVersion: '2.0.0.$(Build.BuildId)'
+  buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
+  packagesDir: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages'
+  coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.9.1.0.111/content/bin/coretools'
+  unifyCommonPackagesArifactsSource: 'https://pkgs.dev.azure.com/csyw/Unify/_packaging/unify-common-packages/nuget/v3/index.json'
+  MicrosoftIdentityProviderConfig:ClientSecret: '$(microsoftIdentityProviderConfigClientSecret)'
+  MicrosoftIdentityProviderConfig:Resource: '$(microsoftIdentityProviderConfigResource)'
+
+trigger:
+- none
+
+pool:
+  vmImage: 'windows-2022'
+
+stages:
+- stage: Build
+  displayName: Build Solution
+  jobs:
+  - job: BuildSolution
+    displayName: Build Solution
+    steps:
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+            echo "Building Unify Genogram solution"
+            $xml = [xml](Get-Content "$(solutionPath)\$(solutionName)\Other\Solution.xml")
+            $solutionVersion = $xml.SelectSingleNode('ImportExportXml/SolutionManifest/Version/text()').Value
+            $solutionVersionFormatted = $solutionVersion.Replace('.', '_')
+            $buildNumber = "$(solutionName)-$solutionVersion-$(Build.BuildNumber)"
+            echo "Build $buildNumber"
+            Write-Host "##vso[task.setvariable variable=solutionVersionZip;]$solutionVersionFormatted"
+            Write-Host "##vso[build.updatebuildnumber]$buildNumber"
+
+    - task: microsoft-IsvExpTools.PowerPlatform-BuildTools.tool-installer.PowerPlatformToolInstaller@2
+      displayName: 'Power Platform Tool Installer'
+      
+
+    - task: MSCRMToolInstaller@12
+      displayName: 'INIT: Power DevOps Tool Installer'
+
+    - task: MSCRMSetVersion@12
+      displayName: 'BUILD: Set solution version'
+      inputs:
+        target: 'xml'
+        unpackedFilesFolder: '$(solutionPath)/$(solutionName)'
+        versionNumber: '$(solutionVersion)'
+        
+    - task: NuGetToolInstaller@1
+      displayName: 'NUGET: Install NuGet'
+      
+    - task: NuGetCommand@2
+      inputs:
+        command: 'restore'
+        restoreSolution: '$(System.DefaultWorkingDirectory)/$(codePath)/$(solutionFile)'
+        feedsToUse: 'select'
+        vstsFeed: 'c6edc996-72f7-40bd-978f-cd2dede55bfa/c870a0ca-4ad5-4340-a2d1-9065f96e765a'
+
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '16.x'
+      displayName: 'Install Node.js'
+
+    - task: Npm@1
+      displayName: 'npm install'
+      inputs:
+        workingDir: '$(System.DefaultWorkingDirectory)/$(codePath)/WebResources'
+        verbose: false
+        
+    - task: MSBuild@1
+      displayName: 'BUILD: plugins, test libraries, cmdlets'
+      inputs:
+        solution: '$(System.DefaultWorkingDirectory)/$(codePath)/$(solutionFile)'
+        clean: true
+        createLogFile: true
+        logFileVerbosity: diagnostic
+        configuration: release
+
+#   - task: VSTest@2
+#     displayName: 'TEST: run tests'
+#     inputs:
+#       testSelector: 'testAssemblies'
+#       testAssemblyVer2: | 
+#         **/*.Tests.dll
+#         !**\*TestAdapter.dll
+#         !**\obj\**
+#         !**\bin\**\ref\**
+#     env:
+#       MicrosoftIdentityProviderConfig:ClientSecret: $(microsoftIdentityProviderConfigClientSecret)
+#         
+#   - task: PublishBuildArtifacts@1
+#     displayName: 'PUBLISH: Test results'
+#     inputs:
+#       PathtoPublish: '$(Agent.TempDirectory)/TestResults'
+#       ArtifactName: TestResults
+#     condition: succeededOrFailed()
+#
+    - task: NuGetCommand@2
+      displayName: 'NUGET: get pipeline dependencies'
+      inputs:
+        command: restore
+        restoreSolution: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages.config'   
+        restoreDirectory: 'packages'
+
+    - task: PowerShell@2
+      displayName: 'PACKAGE SOLUTION: managed and unmanaged'
+      inputs:
+        targetType: 'filePath'
+        filePath: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/PackSolution.ps1' 
+        arguments: > # Use this to avoid newline characters in multiline string
+          -solutionName $(solutionName)
+          -ArtifactStagingDirectory $(Build.ArtifactStagingDirectory)
+          -DefaultWorkingDirectory $(System.DefaultWorkingDirectory)
+          -coreToolsPath $(coreToolsPath)
+          -usePac
+
+#    - task: ArchiveFiles@2
+#      displayName: 'Create solution specific reference data package'
+#      inputs:
+#       rootFolderOrFile: '$(dataPath)/ReferenceData'
+#       includeRootFolder: false
+#       archiveType: 'zip'
+#       archiveFile: '$(Build.ArtifactStagingDirectory)/$(solutionName)-ReferenceData.zip' 
+#       replaceExistingArchive: true
+#    
+#   # Copy all the Document Template files except the README.md. 
+#   # The README.md file helps to ensure the directory is not empty otherwises the pipeline will remove it from the working directory.
+#   - task: CopyFiles@2
+#     displayName: 'COPY: DocumentTemplates to ArtifactStagingDirectory'
+#     inputs:
+#      SourceFolder: '$(System.DefaultWorkingDirectory)/$(dataPath)/Document Templates/'
+#      Contents: |
+#        **/*
+#        !README.md
+#      TargetFolder: '$(Build.ArtifactStagingDirectory)/Document Templates/'
+#       
+#   - task: CopyFiles@2
+#     displayName: 'COPY: optionset-value-removals.xml to ArtifactStagingDirectory'
+#     inputs:
+#       SourceFolder: '$(System.DefaultWorkingDirectory)/Data/'
+#       Contents: 'optionset-value-removals.xml'
+#       TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+    - task: CopyFiles@2
+      displayName: 'COPY: deployment scripts to ArtifactStagingDirectory'
+      inputs:
+       SourceFolder: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/Scripts'
+       TargetFolder: '$(Build.ArtifactStagingDirectory)/DeploymentScripts'
+
+#   - task: PowerShell@2
+#     displayName:  'COPY: settings xml file to ArtifactStagingDirectory'
+#     inputs:
+#       targetType: inline
+#       script: Copy-Item -Path "$(System.DefaultWorkingDirectory)/$(settingsXmlFile)" -Destination "$(Build.ArtifactStagingDirectory)/DeploymentScripts/settings.xml"
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Solution Files'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'artifacts'
+
+- stage: 'ValidateSolution'
+  displayName: 'Validate Solution'
+  jobs:
+  - job: 'Validate_Solution'
+    timeoutInMinutes: 10
+    steps:
+    - download: current # Download the artifacts generated by the Build stage to $(Pipeline.Workspace)/<artifact name>. This is required when using multi-stage YAML pipelines.
+      displayName: 'DOWNLOAD ARTIFACTS: Download artifacts from Build stage'
+      artifact: 'artifacts'
+      patterns: '**/*_managed.zip' # Only need the managed solution zip file.
+    - task: NuGetCommand@2 # Pull down the latest DataverseCmdlets to get the ValidateSolution.ps1 script.
+      displayName: 'NUGET: Install DataverseCmdlets'
+      inputs:
+       command: custom
+       arguments: > # Use this to avoid newline characters in multi-line string
+          install DataverseCmdlets
+          -Source $(unifyCommonPackagesArifactsSource)
+          -OutputDirectory $(packagesDir)
+    - task: PowerShell@2 # Run the ValidateSolution powershell script on the solution zip file, e.g. UnifyXXXX_managed.zip
+      displayName: 'VALIDATE SOLUTION: Unpack and validate solution'
+      inputs:
+        targetType: 'filePath'
+        filePath: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/ValidateSolution.ps1' 
+        arguments: > # Use this to avoid newline characters in multi-line string
+          -solutionName $(solutionName)
+          -ArtifactStagingDirectory '$(Build.ArtifactStagingDirectory)'
+          -DefaultWorkingDirectory '$(System.DefaultWorkingDirectory)'
+          -coreToolsPath '$(coreToolsPath)'
+          -solutionZippedFile '$(Pipeline.Workspace)/artifacts/$(solutionName)_managed.zip'
+      enabled: true
+  dependsOn: Build
+
+## DevSecOps Non Blocking
+## version 1.0.4
+## Do not edit the stage Platform_Checker_1
+## Contact: acanigli@communities.qld.gov.au
+#- stage: Platform_Checker_1
+#  displayName: Platform Checker
+#  dependsOn: Build
+#  jobs:
+#  - job: Check_Solution
+#    displayName: Checking Dynamics Solution
+#    timeoutInMinutes: 10
+#    variables:
+#      - name: PowerCheckerFolder
+#        value: "PowerCheckerLogs"
+#
+#    steps:
+#      - checkout: none
+#        persistCredentials: true
+#        enabled: true
+#        displayName: "git checkout none"
+#
+#      - download: current
+#        artifact: artifacts
+#
+#      - task: PowerPlatformToolInstaller@2
+#        inputs:
+#          DefaultVersion: true
+#
+#      # check solution        
+#      - task: PowerPlatformChecker@2
+#        displayName: Check Solution ${{ parameters.AppErrorLevel }}
+#        inputs:
+#          authenticationType: 'PowerPlatformSPN'
+#          PowerPlatformSPN: '$(PowerPlatformSPN)'
+#          FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
+#          RuleSet: '0ad12346-e108-40b8-a956-9a8f95ea18c9'
+#          ErrorLevel: '${{ parameters.AppErrorLevel }}'
+#          FailOnPowerAppsCheckerAnalysisError: false
+#          ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
+#          SaveResults: false
+#        continueOnError: true
+#        enabled: true
+#
+#      - task: PowerShell@2
+#        displayName: Show filename PowerAppsChecker
+#        inputs:
+#          targetType: 'inline'
+#          script: |
+#            # Show name of SARIF file
+#            $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
+#            Write-Host "Solution Checker filename: $($name.name)"
+#            Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
+#          pwsh: true
+#          workingDirectory: '$(Pipeline.Workspace)'
+#        enabled: true
+#
+#  - job: Check_App
+#    displayName: Checking Dynamics App
+#    timeoutInMinutes: 10
+#    steps:
+#      - checkout: none
+#        persistCredentials: true
+#        enabled: true
+#        displayName: "git checkout none"
+#        
+#      - download: current
+#        artifact: artifacts
+#
+#      - task: PowerPlatformToolInstaller@2
+#        inputs:
+#          DefaultVersion: true
+#
+#      # check app  
+#      - task: PowerPlatformChecker@2
+#        displayName: Check App ${{ parameters.AppErrorLevel }}
+#        inputs:
+#          authenticationType: 'PowerPlatformSPN'
+#          PowerPlatformSPN: '$(PowerPlatformSPN)'
+#          FilesToAnalyze: '$(Pipeline.Workspace)\artifacts\*$(APPNAMESUFFIX).zip'
+#          RuleSet: '083a2ef5-7e0e-4754-9d88-9455142dc08b'
+#          ErrorLevel: '${{ parameters.AppErrorLevel }}'
+#          FailOnPowerAppsCheckerAnalysisError: false
+#          ArtifactDestinationName: '${{variables.PowerCheckerFolder}}'
+#          SaveResults: false
+#        continueOnError: true
+#        enabled: true
+#
+#      - task: PowerShell@2
+#        displayName: Show filename PowerAppsChecker
+#        inputs:
+#          targetType: 'inline'
+#          script: |
+#            # Show name of SARIF file
+#            $name = Get-ChildItem -Path . -Recurse -Filter "*.sarif" | Select-Object Name
+#            Write-Host "App Checker filename: $($name.name)"
+#            Write-Host "APPERRORLEVEL ${{ parameters.AppErrorLevel }}"
+#          pwsh: true
+#          workingDirectory: '$(Pipeline.Workspace)'
+#        enabled: true
+#
+## DevSecOps Non Blocking
+## version 1.0.4
+## Do not edit the stages Security_Check_1 and Security_Check_2
+## Contact: acanigli@communities.qld.gov.au
+#- stage: 'Security_Check_1'
+#  displayName: 'Check Open Source APIs'
+#  condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
+#  jobs: 
+#  - job: 'Mend_Bolt'
+#    timeoutInMinutes: 20
+#    steps:
+#    - task: WhiteSource@21
+#      inputs:
+#        cwd: '$(System.DefaultWorkingDirectory)'
+#        projectName: 'Unify'
+#      enabled: true
+#      continueOnError: true
+#  dependsOn: []
+#  
+#- stage: 'Security_Check_2'
+#  displayName: 'Check Code Quality'
+#  condition: and(succeeded(), ${{eq(parameters.isChecks, true) }})
+#  jobs: 
+#  - job: 'SonarQube'
+#    timeoutInMinutes: 20
+#    pool:
+#      name: SonarQube - self hosted
+#
+#    steps:
+#    - task: SonarQubePrepare@4
+#      inputs:
+#        SonarQube: '$(SonarQubeName)'
+#        scannerMode: 'CLI'
+#        configMode: 'manual'
+#        cliProjectKey: '$(SonarQubeKey)'
+#        projectName: '$(SonarQubeProject)'
+#        cliSources: '.'
+#      enabled: true
+#
+#    - task: SonarQubeAnalyze@4
+#      enabled: true
+#
+#    - task: SonarQubePublish@4
+#      inputs:
+#        pollingTimeoutSec: '300'
+#      enabled: true
+#      continueOnError: true

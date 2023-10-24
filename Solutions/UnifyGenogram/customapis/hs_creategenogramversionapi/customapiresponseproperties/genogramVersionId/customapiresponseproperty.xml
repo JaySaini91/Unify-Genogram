@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="genogramVersionId">
+  <description default="Id of the new Genogram Version record.">
+    <label description="Id of the new Genogram Version record." languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-Out-genogramVersionId">
+    <label description="Create Genogram Version-Out-genogramVersionId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <name>Genogram Version Id</name>
+  <type>12</type>
+</customapiresponseproperty>

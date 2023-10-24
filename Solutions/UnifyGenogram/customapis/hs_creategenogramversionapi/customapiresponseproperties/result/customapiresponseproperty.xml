@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="result">
+  <description default="Result of API call.&#xD;&#xA;A json with fields Status, Detail, Title, Type and Instance.">
+    <label description="Result of API call.&#xD;&#xA;A json with fields Status, Detail, Title, Type and Instance." languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-Out-result">
+    <label description="Create Genogram Version-Out-result" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <name>Create Genogram Version-Out-result</name>
+  <type>10</type>
+</customapiresponseproperty>

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="contactId">
+  <description default="Person's guid (contact.contactid)">
+    <label description="Person's guid (contact.contactid)" languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-In-contactId">
+    <label description="Create Genogram Version-In-contactId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Contact Id</name>
+  <type>12</type>
+</customapirequestparameter>

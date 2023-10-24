@@ -1,0 +1,19 @@
+<customapi uniquename="hs_creategenogramversionapi">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Creates a Genogram Version record.">
+    <label description="Creates a Genogram Version record." languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version">
+    <label description="Create Genogram Version" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvCreatehs_genogramversion</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Create Genogram Version</name>
+  <plugintypeid>
+    <plugintypeexportkey>0741c388-b8e0-49dc-ad26-b99595b7a978</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>
