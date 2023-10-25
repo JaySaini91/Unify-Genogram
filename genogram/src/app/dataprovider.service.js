@@ -1,4 +1,5 @@
 import { execute, retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+import * as CONSTANTS from "./utils/constants.js" ;
 
 export class DataProvider{
     constructor(loadSettings){
@@ -60,6 +61,13 @@ export class DataProvider{
 
     }
 
+    /**
+     * This is not used. Should ne removed.
+     * 
+     * @param {*} urlString 
+     * @param {*} entityLogicalName 
+     * @returns 
+     */
     async callXRMAPI( urlString, entityLogicalName){
 
     //if(!entityLogicalName)        entityLogicalName = "connections" ;
@@ -71,6 +79,68 @@ export class DataProvider{
        const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
        console.debug("Retrived successfully");
        return req.responseText;
+
+    }
+
+    /* Returns the personID from CRM
+    */
+    async getPersonID(contactID){
+        var apiResponse = ""
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/contacts(" +contactID+")?$select=hs_personid";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Get person id response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse.hs_personid;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            const req = await window.parent.Xrm.WebApi.retrieveRecord("contact");
+            console.debug("Retrived successfully using CRM authentication");
+            return req.hs_personid;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+        
+    }
+
+    /** Gets the genogram version information */
+    async getGenogramVersionInformation( genogramVersionID){
+
+        var apiResponse = ""
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/hs_genogramversions(" +genogramVersionID+")";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Genogram Version Response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            const response = await window.parent.Xrm.WebApi.retrieveRecord("hs_genogramversion");
+            console.debug("Retrived successfully using CRM authentication");
+            return response;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+
+
+    }
+
+    /**Gets the latest attached genogram for the person */
+    async getLastestGenogram(personID){
 
     }
 

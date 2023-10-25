@@ -9,6 +9,12 @@ export class UnifyCRMODataProvider extends DataProvider{
     //method to return the string
     async readData(personID){
 
+        if(!this.loadSettings.clientSettings.hasPersonId())
+        {
+          this.loadSettings.personID = await this.getPersonID(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_CONTACT_ID]);
+          console.debug("Person ID retrived as=" +  this.loadSettings.personID);
+        }
+
         var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
         var dataset = await this.callAPI(personEndpoint);

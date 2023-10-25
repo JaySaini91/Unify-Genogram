@@ -6,6 +6,7 @@ import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
 import {showCRMProfile} from "./app/app"
+import {ClientSettings} from "./app/clientsettings.service";
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
 
@@ -14,7 +15,8 @@ if(dataDepthInputID) dataDepthInputID.value = 1
 //genoapp_init()
 
 export function initializeGenogram(uiSettings){
-    genoapp_init()
+    var clientSettings = new ClientSettings(uiSettings.QUERY_STRING);
+    genoapp_init(clientSettings)
 }
 
 export function printGenoDiagram(){

@@ -15,23 +15,25 @@ import * as goFigures from "./lib/Figures.js"
 var loadSettings;
 let myDiagram;
 
-export function genoapp_init(personIdInput) {
+export function genoapp_init(clientSettings) {
     //getAccessToken(); This needs to be deleted
     //var personID = "9308043U"
+ 
+    loadSettings = getSettings(clientSettings);
     
-    var personID = "9500348H" // Aaron Smith SIT11
-    if(personIdInput != null)
-    personID = personIdInput
+   //  var personID = "9500348H" // Aaron Smith SIT11
+   //  if(personIdInput != null)
+   //  personID = personIdInput
     
-    personID = (location.hostname.indexOf("crm6.dynamics.com") > 0)?"9312169N":"9500348H";
-    loadSettings = getSettings();
+   //  personID = (location.hostname.indexOf("crm6.dynamics.com") > 0)?"9312169N":"9500348H";
+    
     var g = new graphlib.Graph(); // TODO: how to import this
     let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
     let authenticator = new AppAuthenticator(loadSettings);
     loadSettings.authenticator = authenticator;
     loadSettings.relationshipLookup = relationshipLookUp;
     loadSettings._person_rel_read_check = new Object();
-    loadSettings.personID = personID;
+    //loadSettings.personID = personID;
     loadSettings.graph = g;
     //initGenogram();
     //Load data //
@@ -168,8 +170,10 @@ export function genoapp_init(personIdInput) {
   loadSettings.DataProvider.createGenogramVersion( loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
  }
 
- function getSettings() {
+ function getSettings(clientSettings) {
     let settings = new Object();
+    settings.clientSettings = clientSettings;
+    settings.personID  = clientSettings.get(CONSTANTS.CLIENT_SETTING_PERSON_ID);
     settings.mode = CONSTANTS.SETTING_MODE_CRM;
     settings.edit = "false";
     settings.canvasContainer = myDiagramDiv;
