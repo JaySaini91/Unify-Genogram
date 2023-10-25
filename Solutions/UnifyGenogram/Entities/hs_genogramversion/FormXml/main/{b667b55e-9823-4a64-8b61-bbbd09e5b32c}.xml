@@ -72,15 +72,15 @@
                         <labels>
                           <label description="Genogram" languagecode="1033" />
                         </labels>
-                        <control id="WebResource_new_1" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
+                        <control id="WebResource_genogramFrame" classid="{9FDF5F91-88B1-47F4-AD53-C11EFC01A01D}">
                           <parameters>
-                            <Url>hs_genogram</Url>
+                            <Url>hs_genogram_preview</Url>
                             <PassParameters>true</PassParameters>
                             <Security>false</Security>
                             <Scrolling>auto</Scrolling>
                             <Border>false</Border>
                             <ShowOnMobileClient>false</ShowOnMobileClient>
-                            <WebResourceId>{20d0fc4c-c760-ee11-8def-6045bde4a8e2}</WebResourceId>
+                            <WebResourceId>{91ea5b66-3773-ee11-8179-00224893374f}</WebResourceId>
                           </parameters>
                         </control>
                         <events>
@@ -149,6 +149,17 @@
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
+      <formLibraries>
+        <Library name="hs_genogram_loader" libraryUniqueId="{beae0c50-c635-462a-b414-8adcf9575203}" />
+        <Library name="hs_genogram_version_handler" libraryUniqueId="{e4aa2532-e824-46b6-84a8-f33452fbc5df}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="onLoad" libraryName="hs_genogram_version_handler" handlerUniqueId="{ab17b2f0-91a8-492a-82fe-7154a184b100}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>
