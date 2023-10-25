@@ -1,46 +1,38 @@
-import * as CONSTANTS from "./utils/constants.js" ;
+import * as CONSTANTS from "./utils/constants.js";
 import { AppAuthenticator } from "./authenticator/appauthenticator.service";
 import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.service";
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { getImageData, initGenogram } from "./genogram/genogramhelper2.js";
-import {UnifyCRMODataProvider} from "./dataprovider/unifycrmodataprovider.service";
-import {ProfileViewHandler} from "./profile/profileviewhandler.service";
-import {escapeJSON} from "./utils/util.js";
+import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
+import { ProfileViewHandler } from "./profile/profileviewhandler.service";
+import { escapeJSON } from "./utils/util.js";
 import * as go from 'gojs';
-import * as graphlib  from "@dagrejs/graphlib";
-import * as goFigures from "./lib/Figures.js" 
+import * as graphlib from "@dagrejs/graphlib";
+import * as goFigures from "./lib/Figures.js"
+import { Preview } from "./preview/preview.service.js";
 //import * as d3 from "d3";
 
 var loadSettings;
 let myDiagram;
 
 export function genoapp_init(clientSettings) {
-    //getAccessToken(); This needs to be deleted
-    //var personID = "9308043U"
- 
-    loadSettings = getSettings(clientSettings);
-    
-   //  var personID = "9500348H" // Aaron Smith SIT11
-   //  if(personIdInput != null)
-   //  personID = personIdInput
-    
-   //  personID = (location.hostname.indexOf("crm6.dynamics.com") > 0)?"9312169N":"9500348H";
-    
-    var g = new graphlib.Graph(); // TODO: how to import this
-    let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
-    let authenticator = new AppAuthenticator(loadSettings);
-    loadSettings.authenticator = authenticator;
-    loadSettings.relationshipLookup = relationshipLookUp;
-    loadSettings._person_rel_read_check = new Object();
-    //loadSettings.personID = personID;
-    loadSettings.graph = g;
-    //initGenogram();
-    //Load data //
-    let dataProvider = null;
+   if (dataDepthInputID) dataDepthInputID.value = 1
+   loadSettings = getSettings(clientSettings);
+   var g = new graphlib.Graph(); // TODO: how to import this
+   let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
+   let authenticator = new AppAuthenticator(loadSettings);
+   loadSettings.authenticator = authenticator;
+   loadSettings.relationshipLookup = relationshipLookUp;
+   loadSettings._person_rel_read_check = new Object();
+   //loadSettings.personID = personID;
+   loadSettings.graph = g;
+   //initGenogram();
+   //Load data //
+   let dataProvider = null;
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
-      loadSettings.DataProvider = dataProvider;
+   loadSettings.DataProvider = dataProvider;
    // One of data provider.
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
       console.debug("data red from CRM");
@@ -48,29 +40,29 @@ export function genoapp_init(clientSettings) {
       let genogramRenderer = new GenogramRenderer(loadSettings);
       loadSettings.render = genogramRenderer;
       genogramRenderer.render(loadSettings);
-   
+
       //let d3graphRederer = new D3GraphRenderer(loadSettings);
       loadSettings.graphRender = new D3GraphRenderer(loadSettings);
-       
+
       loadSettings.graphRender.render(loadSettings);
-   
 
-    })
-    .catch((e)=>{
 
-      console.debug("Initializing Blank Genogram");
-      initGenogram();
-      let genogramRenderer = new GenogramRenderer(loadSettings);
-      loadSettings.render = genogramRenderer;
-      loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+   })
+      .catch((e) => {
 
-    }); 
-    console.debug("Am done--------------");
+         console.debug("Initializing Blank Genogram");
+         initGenogram();
+         let genogramRenderer = new GenogramRenderer(loadSettings);
+         loadSettings.render = genogramRenderer;
+         loadSettings.graphRender = new D3GraphRenderer(loadSettings);
 
-   
- }
+      });
+   console.debug("Am done--------------");
 
- export function genogram_init_pit(personId, graphData){
+
+}
+
+export function genogram_init_pit(personId, graphData) {
    loadSettings = getSettings();
    //var g = new graphlib.Graph(); // TODO: how to import this
    var g = graphlib.json.read(JSON.parse(graphData));
@@ -81,9 +73,9 @@ export function genoapp_init(clientSettings) {
    loadSettings._person_rel_read_check = new Object();
    loadSettings.personID = personID;
    loadSettings.graph = g;
-      //initGenogram();
-    //Load data //
-    let dataProvider = null;
+   //initGenogram();
+   //Load data //
+   let dataProvider = null;
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
    loadSettings.DataProvider = dataProvider;
@@ -95,11 +87,11 @@ export function genoapp_init(clientSettings) {
 
    //let d3graphRederer = new D3GraphRenderer(loadSettings);
    loadSettings.graphRender = new D3GraphRenderer(loadSettings);
-      
-   loadSettings.graphRender.render(loadSettings);
- }
 
- export function appendPersonGraphToDiagram(personIdInput, depth){
+   loadSettings.graphRender.render(loadSettings);
+}
+
+export function appendPersonGraphToDiagram(personIdInput, depth) {
 
    var personID = personIdInput // Aaron Smith SIT11
    loadSettings.personID = personID;
@@ -112,54 +104,102 @@ export function genoapp_init(clientSettings) {
 
       loadSettings.render.render(loadSettings);
       loadSettings.graphRender.render(loadSettings);
-   
 
-    }); 
- 
 
- }
+   });
 
- function getAccessToken() { // This needs to be deleted
 
-    var myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/x-www-form-urlencoded");
-    //myHeaders.append("Cookie", "esctx=XXX; fpc=XXX; stsservicecookie=estsfd; x-ms-gateway-slice=estsfd");
+}
 
-    var urlencoded = new URLSearchParams();
-    urlencoded.append("grant_type", "client_credentials");
-    urlencoded.append("client_id", "05ee53cb-5f96-480f-9b88-ef4397ac8571");
-    urlencoded.append("client_secret", "***");
-    urlencoded.append("resource", "https://unify-genopoc.api.crm6.dynamics.com");
+function getAccessToken() { // This needs to be deleted
 
-    var requestOptions = {
-       method: 'POST',
-       headers: myHeaders,
-       body: urlencoded,
-       redirect: 'follow'
-    };
+   var myHeaders = new Headers();
+   myHeaders.append("Content-Type", "application/x-www-form-urlencoded");
+   //myHeaders.append("Cookie", "esctx=XXX; fpc=XXX; stsservicecookie=estsfd; x-ms-gateway-slice=estsfd");
 
-    fetch("https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token", requestOptions)
-       .then(response => response.text())
-       .then(result => console.log(result))
-       .catch(error => console.log('error', error));
- }
+   var urlencoded = new URLSearchParams();
+   urlencoded.append("grant_type", "client_credentials");
+   urlencoded.append("client_id", "05ee53cb-5f96-480f-9b88-ef4397ac8571");
+   urlencoded.append("client_secret", "***");
+   urlencoded.append("resource", "https://unify-genopoc.api.crm6.dynamics.com");
 
- export function reloadDiagram() {
+   var requestOptions = {
+      method: 'POST',
+      headers: myHeaders,
+      body: urlencoded,
+      redirect: 'follow'
+   };
 
-    loadSettings.render.render(loadSettings)
- }
+   fetch("https://login.microsoftonline.com/95b907c2-752b-4850-88ad-86939ce522f0/oauth2/token", requestOptions)
+      .then(response => response.text())
+      .then(result => console.log(result))
+      .catch(error => console.log('error', error));
+}
 
- export function addPersonandExplorePersonIDToDiagram(personIdInput, depth){
+export function reloadDiagram() {
+
+   loadSettings.render.render(loadSettings)
+}
+
+export function addPersonandExplorePersonIDToDiagram(personIdInput, depth) {
    appendPersonGraphToDiagram(personIdInput, depth);
- }
+}
 
- export function showCRMProfile(contactId){
+export function showCRMProfile(contactId) {
    var viewHandler = new ProfileViewHandler(loadSettings);
-   viewHandler.showProfileInCRM(contactId) 
- }
+   viewHandler.showProfileInCRM(contactId)
+}
 
- export function createGenogramVersion(comments){
-   var imageData = getImageData() ;
+export function showGenogramVersionImageInWindow(url){
+   var previewHandler = new Preview(loadSettings);
+   previewHandler.openDiagramInWindow(url);
+}
+
+export function loadGenogramVersionImage(clientSettings) {
+
+   loadSettings = getSettings(clientSettings);
+
+   let authenticator = new AppAuthenticator(loadSettings);
+   loadSettings.authenticator = authenticator;
+
+   let dataProvider = null;
+   if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
+      dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
+   loadSettings.DataProvider = dataProvider;
+   if (clientSettings.isPreviewMode()) {
+      dataProvider.getGenogramVersionInformation(loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_SOURCE_ENTITY_ID)).then((data) => {
+         console.debug("data red from CRM");
+         var previewHandler = new Preview(loadSettings);
+         previewHandler.renderSingleImage(data);
+      })
+         .catch((e) => {
+
+            console.debug("Show error" + e.message);
+
+         });
+   }
+
+   if (clientSettings.isMultiPreviewMode()) {
+      dataProvider.getAllGenogramVersionForContact(loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_CONTACT_ID)).then((data) => {
+         console.debug("data red from CRM");
+         var previewHandler = new Preview(loadSettings);
+         previewHandler.addToCarousel(data)
+      })
+         .catch((e) => {
+
+            console.debug("Show error" + e.message);
+
+         });
+   }
+
+
+
+   console.debug("Am done--------------");
+
+}
+
+export function createGenogramVersion(comments) {
+   var imageData = getImageData();
    console.debug(imageData);
    //console.d
 
@@ -167,18 +207,18 @@ export function genoapp_init(clientSettings) {
    //base64ContentOfImage = imageData.src.replace("data:image/jpeg;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/gif;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/bmp;base64,", "");
-  loadSettings.DataProvider.createGenogramVersion( loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
- }
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+}
 
- function getSettings(clientSettings) {
-    let settings = new Object();
-    settings.clientSettings = clientSettings;
-    settings.personID  = clientSettings.get(CONSTANTS.CLIENT_SETTING_PERSON_ID);
-    settings.mode = CONSTANTS.SETTING_MODE_CRM;
-    settings.edit = "false";
-    settings.canvasContainer = myDiagramDiv;
-    settings.serviceURL = "";
-    settings.level = 1;
-    return settings
+function getSettings(clientSettings) {
+   let settings = new Object();
+   settings.clientSettings = clientSettings;
+   settings.personID = clientSettings.get(CONSTANTS.CLIENT_SETTING_PERSON_ID);
+   settings.mode = CONSTANTS.SETTING_MODE_CRM;
+   settings.edit = "false";
+   settings.canvasContainer = myDiagramDiv;
+   settings.serviceURL = "";
+   settings.level = 1;
+   return settings
 
- }
+}

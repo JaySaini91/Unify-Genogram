@@ -21,13 +21,11 @@ function iframeLoadHandler(executionContext){
      var dataValue = "cid:"+contactId+";";
      dataValue = dataValue + "ltype:"+3+";";
      dataValue = dataValue + "context:"+"Genogram_version_view"+";";
+     dataValue = dataValue + "mode:"+2+";";
       
      var urlParams = {
         "data": dataValue
-        //"person_id": src_person_id, // PersonID is not there
-        //"target_iframe":"WebResource_genogramFrame", // Name of the webresource
-        //"load_mode": 3,
-        //"source_context": "GenogramVersionView"
+      
     } 
     
     var IFrame = formContext.ui.controls.get("WebResource_genogramFrame");

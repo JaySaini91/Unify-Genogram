@@ -5,18 +5,28 @@ import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
-import {showCRMProfile} from "./app/app"
+import {showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
 
 export const GENOCONSTANTS = CONSTANTS;
-if(dataDepthInputID) dataDepthInputID.value = 1
+
 //genoapp_init()
 
 export function initializeGenogram(uiSettings){
     var clientSettings = new ClientSettings(uiSettings.QUERY_STRING);
+    if(clientSettings.isPreviewMode() || clientSettings.isMultiPreviewMode() ){
+        loadGenogramVersionImage(clientSettings)
+    } else {
     genoapp_init(clientSettings)
+    }
+}
+
+export function showDocumentInModal(url){
+    console.debug("hey" + url);
+    showGenogramVersionImageInWindow(url)
+
 }
 
 export function printGenoDiagram(){

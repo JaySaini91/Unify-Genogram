@@ -100,7 +100,7 @@ export class DataProvider{
 
         if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
         {
-            const req = await window.parent.Xrm.WebApi.retrieveRecord("contact");
+            const req = await window.parent.Xrm.WebApi.retrieveRecord("contact",contactID);
             console.debug("Retrived successfully using CRM authentication");
             return req.hs_personid;
             //return JSON.stringify({"value":req.entities});
@@ -128,9 +128,40 @@ export class DataProvider{
 
         if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
         {
-            const response = await window.parent.Xrm.WebApi.retrieveRecord("hs_genogramversion");
+            const response = await window.parent.Xrm.WebApi.retrieveRecord("hs_genogramversion",genogramVersionID);
             console.debug("Retrived successfully using CRM authentication");
             return response;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+
+
+    }
+
+     /** Gets the genogram version information */
+     async getAllGenogramVersionForContact( contactId){
+
+      
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/hs_genogramversions?$filter=(hs_person/contactid eq "+contactId+")&$select=hs_genogramversionid";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Genogram Version Response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var queryString = "?$filter=(hs_person/contactid eq "+contactId+")&$select=hs_genogramversionid";
+            console.debug ("calling with CRM authentication queryString = " + queryString );
+            const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords("hs_genogramversion", queryString);
+            return {"value":req.entities}
+           // return req.entities;
             //return JSON.stringify({"value":req.entities});
         }
 

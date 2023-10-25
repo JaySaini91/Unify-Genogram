@@ -16,6 +16,8 @@ export class ClientSettings{
         this.source_entity_type =  params.get("typename");
         this._api_base_url = params.get("_api_base_url");
         this.data =  params.get("data");
+        this.mode = 1 ;
+        
         var data_params = this.data.split(";")
         for (var param in data_params){
             var keyVal = data_params[param].split(":");
@@ -33,6 +35,9 @@ export class ClientSettings{
             if(key == "context"){
                 this.context = val;
             }
+            if(key == "mode"){
+                this.mode = val;
+            }
 
         }
     }
@@ -48,6 +53,23 @@ export class ClientSettings{
     hasPersonId(){
         if(this.person_id !=null ) return true; 
         else return false;
+    }
+
+    isPreviewMode(){
+        if(this.mode == 2 ) return true; 
+        else return false;
+    }
+
+    
+    isMultiPreviewMode(){
+        if(this.mode == 3 ) return true; 
+        else return false;
+    }
+
+    isStandAlone(){
+        if(this.load_type == CONSTANTS.LOAD_TYPE_STAND_ALONE){
+            return true
+        } else return false;
     }
 
     showActionBar(){
