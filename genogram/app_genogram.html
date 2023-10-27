@@ -9,7 +9,7 @@
 
    <style>
       .neo4jd3 {
-         height: 1000px;
+         height: 700px;
          overflow: hidden;
       }
    </style>
@@ -27,7 +27,7 @@
    <!--link rel="stylesheet" href="./src/unify.xrm.pcf.css"-->
 
    <script id="code">
-      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTgyMTQ1NTIsIm5iZiI6MTY5ODIxNDU1MiwiZXhwIjoxNjk4MjE4NDUyLCJhaW8iOiJFMkZnWUVnOFpPa3A1SHd0YnIxdHl2M0xPUk1YQWdBPSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiYkpXazRDVzlqVVdBc1RyOXd3a2NBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.OJzJgSWw_qEC77S8Q2HcB_QbqgOqzvzoGqlaMreLYIYi2RpKV0Tb1owZlpMaEy9IYgsnAtvNfe1dweioiViCWssQFDHNMrvHJ6hlVtAaCJnR4wux4yOtvK2HrzKPkzwd2vkE_SxHjPlyeTp-Bb_wRWHRmuc1FcaTImpx0BE2OyHg27_f1Qp8AqVtIErbRR1OUozNSjsrNxSJ-20NkJWKKgrmO_5wA5jrX2QN5YbEYLeJPSjhXmCLwl_SVCeDp4zcdZ9DKA_RcRuAHxLOQ0faxllrJd82tpX4atN7t0TVzn5iTo2EnQQoeIUNfCpN7UuoQrOlmiXx6sytLqMti0TNCw"
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTgyNjg1NzEsIm5iZiI6MTY5ODI2ODU3MSwiZXhwIjoxNjk4MjcyNDcxLCJhaW8iOiJFMkZnWU5EbFNXOHR6SWcwRGQxOTg4TDh5YTBMQVE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiTzdmOGZWbmJDRWV3dG80dERLQW9BQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.fcajqgRP_9qeaXP4rQQEfphV1CdMuFrNRnGG7xfBGzu1vTWhivNyhWUfJksaeY2pDsRDhMmGLwOnBtA2nJyG14MIJysmA4LZFNxjaBhfZEMYEdzISvwy1FTdZ-UQqBxN4QCv2D03cuWxOuSACNblog4sHD83WfKhUAWn5Ixf-OeFWLd4TCgFevLB--M1qqxFVhU0fwU_qvAXlksanRpO9U3RSfg2rOB8J_suaOSZ26WRoRTft6Sr7lekdAQ9IfEdV9v8FXWqURP8HIRgYKkUW1dH4kNjIvPIbDp20DVccjmFyyti1ZGnQe7D8BfCOsFC6QMek_FVVPybpv9HWslS2A"
       document.addEventListener('DOMContentLoaded', function() {
          //alert("all loaded");
          var queryString = window.location.search;
@@ -164,8 +164,7 @@
                   </div>
                </div>
                <div class="tab-pane fade" id="echomap">
-                  <h3>Menu 1</h3>
-                  <p>Some content in menu 1.</p>
+                  <p class="h1">Under construction</p>
                </div>
                <div class="tab-pane fade " id="graph">
                   <div id="neo4jd3"></div>

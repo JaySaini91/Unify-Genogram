@@ -95,6 +95,11 @@ export function appendPersonGraphToDiagram(personIdInput, depth) {
 
    var personID = personIdInput // Aaron Smith SIT11
    loadSettings.personID = personID;
+   if(loadSettings.clientSettings != null){
+      loadSettings.clientSettings.set(CONSTANTS.CLIENT_SETTING_PERSON_ID, personIdInput)
+      loadSettings.clientSettings.set(CONSTANTS.CLIENT_SETTING_CONTACT_ID, null)  
+
+   }
    loadSettings.level = depth; // ensure it is an integer less that 25
    loadSettings._person_rel_read_check = new Object();
    //loadSettings.DataProvider.
