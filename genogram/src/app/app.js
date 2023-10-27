@@ -49,12 +49,14 @@ export function genoapp_init(clientSettings) {
 
    })
       .catch((e) => {
+         console.debug("Error adding person to graph" + e.message);
 
          console.debug("Initializing Blank Genogram");
          initGenogram();
          let genogramRenderer = new GenogramRenderer(loadSettings);
          loadSettings.render = genogramRenderer;
          loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+         
 
       });
    console.debug("Am done--------------");
@@ -110,6 +112,15 @@ export function appendPersonGraphToDiagram(personIdInput, depth) {
       loadSettings.render.render(loadSettings);
       loadSettings.graphRender.render(loadSettings);
 
+
+   })
+   .catch((e) => {
+
+      console.debug("Error adding person to graph" + e.message);
+      //initGenogram();
+      //let genogramRenderer = new GenogramRenderer(loadSettings);
+      //loadSettings.render = genogramRenderer;
+      //loadSettings.graphRender = new D3GraphRenderer(loadSettings);
 
    });
 

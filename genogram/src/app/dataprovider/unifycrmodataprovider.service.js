@@ -118,13 +118,13 @@ export class UnifyCRMODataProvider extends DataProvider{
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
         this.loadSettings._person_rel_read_check[contactID] = true ; // This is to mark that the relationship for this person have already been retrived.
-        this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
+        await this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
         return null;
 
 
     }
 
-    parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
+    async parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
         var jsonResponse = JSON.parse(dataset);
         //jsonResponse.value.forEach(rel => 
         
@@ -164,7 +164,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName )
         console.log("add edge "+ fromPersonObj.personID + " "+ toPersonObj.personID)
         // Now put this object in the graphlib instance
-        this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
+        await this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
 
        }
        //);
