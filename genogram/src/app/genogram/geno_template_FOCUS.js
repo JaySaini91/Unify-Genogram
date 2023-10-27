@@ -46,11 +46,12 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       {
         locationSpot: go.Spot.Center, locationObjectName: "ICON",
         selectionObjectName: "ICON"
+        
       },
       new go.Binding("opacity", "hide", h => h ? 0 : 1),
       new go.Binding("pickable", "hide", h => !h),
       $(go.Panel,
-        { name: "ICON" },
+        { name: "ICON"},
         $(go.Shape, "BpmnTaskUser",
           { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
         $(go.Picture, {
@@ -71,7 +72,7 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
           new go.Binding("itemArray", "a")
         )
       ),
-      $(go.Panel, "Table",
+      $(go.Panel, "Table", 
         $(go.Picture, {
           column: 0,
           margin: 2
@@ -82,7 +83,7 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
         }, new go.Binding("source", "pathA")
         )),
       $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font:"Italic small-caps bold 20px Georgia, Serif" },
+        { textAlign: "center",  maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font:"Italic small-caps bold 20px Georgia, Serif" },
         new go.Binding("text", "n")),
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
@@ -90,6 +91,19 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "pid")),
+
+      $(go.Panel, "Horizontal",
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+            new go.Binding("text", "dob")),
+           
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+            new go.Binding("text", "ageverified", v => " ("+v+")"), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "red"), ),
+          ),
+      $(go.TextBlock,
+            { textAlign: "center",  editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
+            new go.Binding("text", "address")),
       { click: handlers.onclickOfNode },
       {mouseHover: handlers.onclickOfNode},
       {

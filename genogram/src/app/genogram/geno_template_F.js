@@ -61,7 +61,19 @@ export function createTemplate_F(myDiagram, handlers) {
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "pid")),
-      { click: handlers.onclickOfNode },
+        $(go.Panel, "Horizontal",
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "dob")),
+         
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "ageverified", v => " ("+v+")"), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "red"), ),
+        ),
+        $(go.TextBlock,
+          { textAlign: "center",  editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
+          new go.Binding("text", "address")),
+    { click: handlers.onclickOfNode },
       {mouseHover: handlers.onclickOfNode},
       {
         contextMenu:     // define a context menu for each node

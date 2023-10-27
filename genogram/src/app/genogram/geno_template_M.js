@@ -44,11 +44,11 @@ export function createTemplate_M(myDiagram, handlers) {
       ),
       $(go.Panel, "Table",
         $(go.Picture, {
-          column: 0,width: 20, height: 20,
+          column: 0, width: 20, height: 20,
           margin: 2
         }, new go.Binding("source", "pathT")),
         $(go.Picture, {
-          column: 1,width: 20, height: 20,
+          column: 1, width: 20, height: 20,
           margin: 2
         }, new go.Binding("source", "pathA")
         )),
@@ -61,8 +61,21 @@ export function createTemplate_M(myDiagram, handlers) {
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
         new go.Binding("text", "pid")),
+      $(go.Panel, "Horizontal",
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "dob")),
+         
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "ageverified", v => " ("+v+")"), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "red"), ),
+        ),
+         
+      $(go.TextBlock,
+        { textAlign: "center",  editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
+        new go.Binding("text", "address")),
       { click: handlers.onclickOfNode },
-      {mouseHover: handlers.onclickOfNode},
+      { mouseHover: handlers.onclickOfNode },
       {
         contextMenu:     // define a context menu for each node
           $("ContextMenu",  // that has one button
@@ -73,21 +86,21 @@ export function createTemplate_M(myDiagram, handlers) {
               },
               $(go.TextBlock, "Expand 1 +"),
               { click: EntryPoint.expandNode1 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 2 +"),
               { click: EntryPoint.expandNode2 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "rgb(92, 214, 192)",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 3 +"),
               { click: EntryPoint.expandNode3 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
@@ -96,6 +109,6 @@ export function createTemplate_M(myDiagram, handlers) {
               { click: EntryPoint.showProfile })
             // more ContextMenuButtons would go here
           )  // end Adornment
-    }
+      }
     ));
 }

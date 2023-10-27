@@ -78,6 +78,8 @@ export function initGenogram() {
         layout:  // use a custom layout, defined below
           $(GenogramLayout, { direction: 90, layerSpacing: 30, columnSpacing: 10 })
       });
+    //var forelayer = myDiagram.findLayer("Foreground");
+    //myDiagram.addLayerBefore($(go.Layer, { name: "RedactName" }), forelayer);
 
   // determine the color for each attribute shape
   function attrFill(a) {
