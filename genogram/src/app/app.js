@@ -36,7 +36,11 @@ export function genoapp_init(clientSettings) {
    // One of data provider.
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
       console.debug("data red from CRM");
-      initGenogram();
+     
+     initGenogram(loadSettings);
+     
+
+      
       let genogramRenderer = new GenogramRenderer(loadSettings);
       loadSettings.render = genogramRenderer;
       genogramRenderer.render(loadSettings);
@@ -52,7 +56,7 @@ export function genoapp_init(clientSettings) {
          console.debug("Error adding person to graph" + e.message);
 
          console.debug("Initializing Blank Genogram");
-         initGenogram();
+         initGenogram(loadSettings);
          let genogramRenderer = new GenogramRenderer(loadSettings);
          loadSettings.render = genogramRenderer;
          loadSettings.graphRender = new D3GraphRenderer(loadSettings);
@@ -162,6 +166,11 @@ export function addPersonandExplorePersonIDToDiagram(personIdInput, depth) {
 }
 
 export function showCRMProfile(contactId) {
+   var viewHandler = new ProfileViewHandler(loadSettings);
+   viewHandler.showProfileInCRM(contactId)
+}
+
+export function showPersonNetworkInGraph(contactId) {
    var viewHandler = new ProfileViewHandler(loadSettings);
    viewHandler.showProfileInCRM(contactId)
 }

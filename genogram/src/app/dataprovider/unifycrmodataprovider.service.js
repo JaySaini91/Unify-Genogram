@@ -15,7 +15,8 @@ export class UnifyCRMODataProvider extends DataProvider{
           console.debug("Person ID retrived as=" +  this.loadSettings.personID);
         }
 
-        var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        //var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        var personEndpoint = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
         var dataset = await this.callAPI(personEndpoint);
         var personObj = this.getPersonDetailsFromResponse(dataset);
@@ -113,7 +114,9 @@ export class UnifyCRMODataProvider extends DataProvider{
         }
 
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
-        var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
+        //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
+
+        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
 
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response

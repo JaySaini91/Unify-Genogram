@@ -11,6 +11,11 @@ export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
 
   setupDiagram(myDiagram, transformedDataSet, focusElement);
+  const $ = go.GraphObject.make;
+  var countString = "Node Count = " + myDiagram.model.nodeDataArray.length; 
+  myDiagram.add(
+    $(go.Part, { location: new go.Point(0, -40) },
+      $(go.TextBlock,  countString, { font: "bold 24pt sans-serif", stroke: "green" })));
 }
 
 export function refreshSetupDiagram() {
@@ -56,7 +61,12 @@ function changeColor(e, obj) {
 }
 
 
-export function initGenogram() {
+export function initGenogram(loadSettings) {
+  if(loadSettings.genogramDiagramInitialized){
+    console.debug ("Diagram already initialized");
+    retrun ;
+  }
+
 
   // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
   // For details, see https://gojs.net/latest/intro/buildingObjects.html
@@ -215,6 +225,15 @@ export function initGenogram() {
     )
     ));
 
+    // myDiagram.linkTemplateMap.add("Marriage",  // for marriage relationships
+    // $(go.Link,
+    //   { selectable: false, layerName: "Background" },
+    //   $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
+   
+    // ));
+
+    loadSettings.genogramDiagramInitialized = true ;
+    return ; // Initialization completed.
 
   // n: name, s: sex, m: mother, f: father, ux: wife, vir: husband, a: attributes/markers
   setupDiagram(myDiagram, [
@@ -267,6 +286,8 @@ export function initGenogram() {
     { key: -51, n: "Maternal Great Great", s: "M", a: ["B", "H", "S"] }
   ],
     4 /* focus on this person */);
+
+  
 }
 
 
@@ -322,7 +343,8 @@ function setupMarriages(diagram) {
       for (let j = 0; j < uxs.length; j++) {
         const wife = uxs[j];
         const wdata = model.findNodeDataForKey(wife);
-        if (key === wife || !wdata || wdata.s !== "F") {
+        //if (key === wife || !wdata || wdata.s !== "F") { // Mohan on Saturday
+        if (key === wife || !wdata ) { // Mohan on Saturday
           console.log("cannot create Marriage relationship with self or unknown person " + wife);
           continue;
         }
@@ -343,7 +365,8 @@ function setupMarriages(diagram) {
       for (let j = 0; j < virs.length; j++) {
         const husband = virs[j];
         const hdata = model.findNodeDataForKey(husband);
-        if (key === husband || !hdata || hdata.s !== "M") {
+       // if (key === husband || !hdata || hdata.s !== "M") { // Mohan on Saturday
+          if (key === husband || !hdata ) { // Mohan on Saturday
           console.log("cannot create Marriage relationship with self or unknown person " + husband);
           continue;
         }

@@ -82,8 +82,29 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
           margin: 2
         }, new go.Binding("source", "pathA")
         )),
+      $(go.Panel, "Vertical",
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "key", v => " key = "+v)),
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 10px Georgia, Serif" },
+            new go.Binding("text", "s", v => " Template = "+v)),
+         
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "m", v => " mother = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "green"), ),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+            new go.Binding("text", "f", v => " father = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "red" : "red"), ),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+              new go.Binding("text", "ux", v => " wife = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "brown" : "brown"), ),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+                new go.Binding("text", "vir", v => " husband = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "blue" : "blue"), ),
+        ),
       $(go.TextBlock,
-        { textAlign: "center",  maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font:"Italic small-caps bold 20px Georgia, Serif" },
+        { textAlign: "center",  maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font:"Italic small-caps bold 12px Georgia, Serif" },
         new go.Binding("text", "n")),
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
@@ -136,7 +157,14 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Show Profile"),
-              { click: EntryPoint.showProfile })
+              { click: EntryPoint.showProfile }),
+              $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "white",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Show Graph"),
+              { click: EntryPoint.showPersonNetwork })
             // more ContextMenuButtons would go here
           )  // end Adornment
     }

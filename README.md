@@ -25,6 +25,10 @@ orgname=unq4c8eafed5a2e4615a6fddb6c65ba4&
 OrgLCID=1033&UserLCID=1033'
 
 // For Melliio Kontos from Cross functional dev environment, with both personID and ContactID in place
+data=cid:464a015f-1068-ee11-9ae7-00224893374f;pid:9500025D;ltype:2;&id=464a015f-1068-ee11-9ae7-00224893374f;mode=1;&typename=contact&_api_base_url=https://unify-dev17.api.crm6.dynamics.com/api/data/v9.1
+
+
+// For Melliio Kontos from Cross functional dev environment, with both personID and ContactID in place
 data=cid:464a015f-1068-ee11-9ae7-00224893374f;pid:9500005P;ltype:2;&id=464a015f-1068-ee11-9ae7-00224893374f&typename=contact
 
 // For Melliio Kontos from Cross functional dev environment, with just contactId

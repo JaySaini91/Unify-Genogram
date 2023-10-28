@@ -28,5 +28,10 @@ export class D3GraphRenderer extends Renderer{
 
     }
 
+    showPerson(contactId){
+        
+
+    }
+
    
 }

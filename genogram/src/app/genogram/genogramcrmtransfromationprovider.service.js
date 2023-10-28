@@ -157,7 +157,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
                         //currentNode.s = "F" // Why is current node sex setup?   
                         //currentNode.a = ["A", "S"];
                         if(FatherKey !=0 ){
-                            relativeNode.ux = FatherKey ; // Should this be vir
+                            relativeNode.vir = FatherKey ; // Should this be vir
                             relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }

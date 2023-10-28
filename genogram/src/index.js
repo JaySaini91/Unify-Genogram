@@ -37,6 +37,8 @@ export function refreshDiagram(){
     reloadDiagram();
 }
 
+
+
 export function searchAndLoadPersonGraph(event){
     //console.debug("Person graph to be loaded" + pref-search.value());
    // alert("yey");
@@ -94,5 +96,12 @@ export function showProfile(event, nodeObj){
     var contactId  = nodeObj.part.data.cid ;
     console.debug("contact id ="+ contactId);
     showCRMProfile(contactId);
+
+}
+
+export function showPersonNetwork(event, nodeObj){
+
+    var contactId  = nodeObj.part.data.cid ;
+    console.debug("contact id to be shown in network view="+ contactId);
 
 }
