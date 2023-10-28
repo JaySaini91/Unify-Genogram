@@ -171,8 +171,8 @@ export function showCRMProfile(contactId) {
 }
 
 export function showPersonNetworkInGraph(contactId) {
-   var viewHandler = new ProfileViewHandler(loadSettings);
-   viewHandler.showProfileInCRM(contactId)
+
+   loadSettings.graphRender.showPerson(contactId)
 }
 
 export function showGenogramVersionImageInWindow(url){

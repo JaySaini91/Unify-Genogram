@@ -6,6 +6,11 @@ export class UnifyCRMODataProvider extends DataProvider{
         super(loadSettings)
         this.loadSettings = loadSettings;
     }
+
+    getGraphDataAsJSON(){
+        var graph_json = graphlib.json.write(this.loadSettings.graph);       
+       return graph_json;
+    }
     //method to return the string
     async readData(personID){
 

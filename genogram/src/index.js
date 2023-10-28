@@ -5,7 +5,7 @@ import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
-import {showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow} from "./app/app"
+import {showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
@@ -103,5 +103,6 @@ export function showPersonNetwork(event, nodeObj){
 
     var contactId  = nodeObj.part.data.cid ;
     console.debug("contact id to be shown in network view="+ contactId);
+    showPersonNetworkInGraph(contactId);
 
 }

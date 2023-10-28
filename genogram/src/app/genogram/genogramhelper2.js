@@ -11,11 +11,11 @@ export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
 
   setupDiagram(myDiagram, transformedDataSet, focusElement);
-  const $ = go.GraphObject.make;
-  var countString = "Node Count = " + myDiagram.model.nodeDataArray.length; 
-  myDiagram.add(
-    $(go.Part, { location: new go.Point(0, -40) },
-      $(go.TextBlock,  countString, { font: "bold 24pt sans-serif", stroke: "green" })));
+  // const $ = go.GraphObject.make;
+  // var countString = "Node Count = " + myDiagram.model.nodeDataArray.length; 
+  // myDiagram.add(
+  //   $(go.Part, { location: new go.Point(0, -40) },
+  //     $(go.TextBlock,  countString, { font: "bold 24pt sans-serif", stroke: "green" })));
 }
 
 export function refreshSetupDiagram() {

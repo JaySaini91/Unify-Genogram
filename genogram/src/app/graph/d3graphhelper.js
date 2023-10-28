@@ -1,19 +1,20 @@
 import * as d3 from 'd3';
 import * as Neo4jd3 from "../lib/neo4jd3/js/neo4jd3" 
-export function loadD3Graph(renderInput) {
 
-               
+//var neo4jd3 = null
+
+export function loadD3Graph(renderInput, personID, personFullName) {               
     //var neo4jData = neo4jd3;
     var neo4jData = null;
     if(renderInput)
      neo4jData = renderInput;
     console.log(JSON.stringify(renderInput))
-    var neo4jd3 = new Neo4jd3('#neo4jd3', {
+    var neo4jd3Obj = new Neo4jd3('#neo4jd3', {
        highlight: [
           {
-             class: '9500348H',
+             class: personID,
              property: 'fullName',
-             value: 'Aaron Smith'
+             value: personFullName
           }
        ],
        icons: {
@@ -88,4 +89,6 @@ export function loadD3Graph(renderInput) {
        },
        zoomFit: true
     });
+
+    return neo4jd3Obj ;
  }

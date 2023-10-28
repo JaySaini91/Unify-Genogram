@@ -46,12 +46,12 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       {
         locationSpot: go.Spot.Center, locationObjectName: "ICON",
         selectionObjectName: "ICON"
-        
+
       },
       new go.Binding("opacity", "hide", h => h ? 0 : 1),
       new go.Binding("pickable", "hide", h => !h),
       $(go.Panel,
-        { name: "ICON"},
+        { name: "ICON" },
         $(go.Shape, "BpmnTaskUser",
           { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
         $(go.Picture, {
@@ -72,7 +72,135 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
           new go.Binding("itemArray", "a")
         )
       ),
-      $(go.Panel, "Table", 
+      $(go.Panel, "Table",
+        $(go.Picture, {
+          column: 0,
+          margin: 2
+        }, new go.Binding("source", "pathT")),
+        $(go.Picture, {
+          column: 1,
+          margin: 2
+        }, new go.Binding("source", "pathA")
+        )),
+
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 15px Georgia, Serif" },
+        new go.Binding("text", "n")),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "rel")),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
+        new go.Binding("text", "pid")),
+
+      $(go.Panel, "Horizontal",
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "dob")),
+
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "ageverified", v => " (" + v + ")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
+      ),
+      $(go.TextBlock,
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },
+        new go.Binding("text", "sexText", v => "Gender: " + v)),
+    $(go.TextBlock,
+      { textAlign: "center", editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
+      new go.Binding("text", "address")),
+    $(go.TextBlock,
+      { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },
+      new go.Binding("text", "casemanager", v => "Case Manager: " + v)),
+    { click: handlers.onclickOfNode },
+    { mouseHover: handlers.onclickOfNode },
+    {
+      contextMenu:     // define a context menu for each node
+        $("ContextMenu",  // that has one button
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "rgb(92, 214, 192)",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Expand 1 +"),
+            { click: EntryPoint.expandNode1 }),
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "white",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Expand 2 +"),
+            { click: EntryPoint.expandNode2 }),
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "rgb(92, 214, 192)",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Expand 3 +"),
+            { click: EntryPoint.expandNode3 }),
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "white",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Show Profile"),
+            { click: EntryPoint.showProfile }),
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "rgb(92, 214, 192)",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Show Graph"),
+            { click: EntryPoint.showPersonNetwork }),
+          $("ContextMenuButton",
+            {
+              "ButtonBorder.fill": "white",
+              "_buttonFillOver": "skyblue"
+            },
+            $(go.TextBlock, "Redact"),
+            { click: EntryPoint.showPersonNetwork })
+          // more ContextMenuButtons would go here
+        )  // end Adornment
+    }
+  ));
+}
+
+
+
+
+export function createDebugTemplate_FOCUS(myDiagram, handlers) {
+  const $ = go.GraphObject.make;
+  myDiagram.nodeTemplateMap.add("O",  // Female
+    $(go.Node, "Vertical",
+      {
+        locationSpot: go.Spot.Center, locationObjectName: "ICON",
+        selectionObjectName: "ICON"
+
+      },
+      new go.Binding("opacity", "hide", h => h ? 0 : 1),
+      new go.Binding("pickable", "hide", h => !h),
+      $(go.Panel,
+        { name: "ICON" },
+        $(go.Shape, "BpmnTaskUser",
+          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
+        $(go.Picture, {
+          column: 0, width: 30, height: 30,
+          margin: 0, imageStretch: go.GraphObject.UniformToFill
+        }, new go.Binding("source", "pathU")),
+        $(go.Panel,
+          { // for each attribute show a Shape at a particular place in the overall square
+            itemTemplate:
+              $(go.Panel,
+                $(go.Shape,
+                  { stroke: null, strokeWidth: 0 },
+                  new go.Binding("fill", "", handlers.attrFill),
+                  new go.Binding("geometry", "", handlers.maleGeometry))
+              ),
+            margin: 1
+          },
+          new go.Binding("itemArray", "a")
+        )
+      ),
+      $(go.Panel, "Table",
         $(go.Picture, {
           column: 0,
           margin: 2
@@ -85,26 +213,26 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       $(go.Panel, "Vertical",
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
-          new go.Binding("text", "key", v => " key = "+v)),
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 10px Georgia, Serif" },
-            new go.Binding("text", "s", v => " Template = "+v)),
-         
+          new go.Binding("text", "key", v => " key = " + v)),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 10px Georgia, Serif" },
+          new go.Binding("text", "s", v => " Template = " + v)),
+
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-          new go.Binding("text", "m", v => " mother = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "green"), ),
+          new go.Binding("text", "m", v => " mother = " + v), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "green"),),
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-            new go.Binding("text", "f", v => " father = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "red" : "red"), ),
+          new go.Binding("text", "f", v => " father = " + v), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "red" : "red"),),
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-              new go.Binding("text", "ux", v => " wife = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "brown" : "brown"), ),
+          new go.Binding("text", "ux", v => " wife = " + v), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "brown" : "brown"),),
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-                new go.Binding("text", "vir", v => " husband = "+v), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "blue" : "blue"), ),
-        ),
+          new go.Binding("text", "vir", v => " husband = " + v), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "blue" : "blue"),),
+      ),
       $(go.TextBlock,
-        { textAlign: "center",  maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font:"Italic small-caps bold 12px Georgia, Serif" },
+        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
         new go.Binding("text", "n")),
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
@@ -114,19 +242,19 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
         new go.Binding("text", "pid")),
 
       $(go.Panel, "Horizontal",
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
-            new go.Binding("text", "dob")),
-           
-          $(go.TextBlock,
-            { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-            new go.Binding("text", "ageverified", v => " ("+v+")"), new go.Binding("stroke", "ageverified", h => h=="Verified" ? "green" : "red"), ),
-          ),
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "dob")),
+
+        $(go.TextBlock,
+          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
+          new go.Binding("text", "ageverified", v => " (" + v + ")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
+      ),
       $(go.TextBlock,
-            { textAlign: "center",  editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
-            new go.Binding("text", "address")),
+        { textAlign: "center", editable: true, maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 6px Georgia, Serif" },
+        new go.Binding("text", "address")),
       { click: handlers.onclickOfNode },
-      {mouseHover: handlers.onclickOfNode},
+      { mouseHover: handlers.onclickOfNode },
       {
         contextMenu:     // define a context menu for each node
           $("ContextMenu",  // that has one button
@@ -137,36 +265,43 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
               },
               $(go.TextBlock, "Expand 1 +"),
               { click: EntryPoint.expandNode1 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 2 +"),
               { click: EntryPoint.expandNode2 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "rgb(92, 214, 192)",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Expand 3 +"),
               { click: EntryPoint.expandNode3 }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
               $(go.TextBlock, "Show Profile"),
               { click: EntryPoint.showProfile }),
-              $("ContextMenuButton",
+            $("ContextMenuButton",
+              {
+                "ButtonBorder.fill": "rgb(92, 214, 192)",
+                "_buttonFillOver": "skyblue"
+              },
+              $(go.TextBlock, "Show Graph"),
+              { click: EntryPoint.showPersonNetwork }),
+            $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
-              $(go.TextBlock, "Show Graph"),
+              $(go.TextBlock, "Redact"),
               { click: EntryPoint.showPersonNetwork })
             // more ContextMenuButtons would go here
           )  // end Adornment
-    }
+      }
     ));
 }
