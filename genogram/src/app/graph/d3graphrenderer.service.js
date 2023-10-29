@@ -25,7 +25,7 @@ export class D3GraphRenderer extends Renderer{
         var transformedDataSet = transformationProvider.transform(backendDataSet); // TO DO Implementation pending
        // renderGenoDiagramData(this.loadSettings.renderInput, 1);
        var personFullName = this.loadSettings.DataProvider.getGraphDataAsJSON().nodes.find(p => { return p.v == this.loadSettings.personID }).value.fullName ;
-        this.graphObj = loadD3Graph(transformedDataSet, this.loadSettings.personID, personFullName); // This methid can be bought inline into this class
+        this.graphObj = loadD3Graph(transformedDataSet, this.loadSettings.personID, personFullName, this.loadSettings); // This methid can be bought inline into this class
 
     }
 
@@ -38,6 +38,8 @@ export class D3GraphRenderer extends Renderer{
         //this.graphObj.selectNode('9500025D');
 
     }
+
+    
 
    
 }
