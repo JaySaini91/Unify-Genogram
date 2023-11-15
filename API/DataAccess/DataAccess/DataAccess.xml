@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DataAccess</name>
+    </assembly>
+    <members>
+        <member name="M:DataAccess.Controllers.Edge.CarerHouseHoldController.GetCarerHouseHoldByFromAndTo(System.Guid,System.Guid)">
+            <summary>
+            Get Carer house hold details from GUID and To GUID
+            </summary>
+            <param name="FromGUID"></param>
+            <param name="ToGUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.CarerHouseHoldController.GetCarerHouseHoldByID(System.Guid)">
+            <summary>
+            Get Relationship details by primary key
+            </summary>
+            <param name="ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.CarerHouseHoldController.DeleteCarerHouseHold(System.Guid)">
+            <summary>
+            Delete Carer house holds between carer and house holds
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.PlacementController.GetPlacementByFromAndTo(System.Guid,System.Guid)">
+            <summary>
+            Get Placement details from GUID and To GUID
+            </summary>
+            <param name="FromGUID"></param>
+            <param name="ToGUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.PlacementController.GetPlacmentByID(System.Guid)">
+            <summary>
+            Get Placement relation by primary key
+            </summary>
+            <param name="ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.PlacementController.DeletePlacement(System.Guid)">
+            <summary>
+            Delete Carer house holds between carer and house holds
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.GetRelationshipByFromAndTo(System.Guid,System.Guid)">
+            <summary>
+            Get Relationship details from GUID and To GUID
+            </summary>
+            <param name="FromGUID"></param>
+            <param name="ToGUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.GetRelationshipByID(System.Guid)">
+            <summary>
+            Get Relationship details by primary key
+            </summary>
+            <param name="ID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Edge.RelationshipController.DeleteRelationship(System.Guid)">
+            <summary>
+            Delete Relationship between two people
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.CarerController.GetCarer(System.String)">
+            <summary>
+            Get Carer details based on carer name
+            </summary>
+            <param name="CarerName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.CarerController.GetCarerByGuid(System.Guid)">
+            <summary>
+            Get person details based on guid
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.CarerController.UpsertCarer(DataAccess.Models.Records.CarerV)">
+            <summary>
+            Upsert carer details, if doesn't exists, it just creates the carer vertex
+            </summary>
+            <param name="carerV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.CarerController.DeleteCarer(System.Guid)">
+            <summary>
+            Delete Person Vertex by providing GUID of the person
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.GetHouseHold(System.String)">
+            <summary>
+            Get Carer details based on carer name
+            </summary>
+            <param name="PersonName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.GetHouseHoldByGuid(System.Guid)">
+            <summary>
+            Get household details based on guid
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.GetHouseHoldByName(System.String)">
+            <summary>
+            Get household details based on person id
+            </summary>
+            <param name="PersonName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.UpsertHouseHold(DataAccess.Models.Records.HouseHoldV)">
+            <summary>
+            Upsert House hold details, if doesn't exists, it just creates the house hold vertex
+            </summary>
+            <param name="carerV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.DeleteHouseHold(System.Guid)">
+            <summary>
+            Delete Household Vertex by providing GUID of the household
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPersonRelationship(System.String)">
+            <summary>
+            returns a list of person vertices and relationships with other person
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPerson(System.String)">
+            <summary>
+            Get Person details based on PersonID 
+            </summary>
+            <param name="PersonID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPersonByGuid(System.Guid)">
+            <summary>
+            Get person details based on guid
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(DataAccess.Models.Records.PersonV)">
+            <summary>
+            Upsert person details, if doesn't exists, it just creates the person vertex
+            </summary>
+            <param name="personV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.DeletePerson(System.Guid)">
+            <summary>
+            Delete Person Vertex by providing GUID of the person
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.GetServiceOutlet(System.String)">
+            <summary>
+            Get Carer details based on carer name
+            </summary>
+            <param name="ServiceOutletName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.GetServiceOutletByGuid(System.Guid)">
+            <summary>
+            Get service outlet details based on guid
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.UpsertServiceOutlet(DataAccess.Models.Records.ServiceOutletV)">
+            <summary>
+            Upsert service outlet, if doesn't exists, it just creates the service outlet vertex
+            </summary>
+            <param name="serviceoutletV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.DeleteServiceOutlet(System.Guid)">
+            <summary>
+            Delete Service Outlet Vertex by providing GUID of the household
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetHierarchy(System.String)">
+            <summary>
+            Get Hierachy information of given person id 
+            </summary>
+            <param name="personid"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

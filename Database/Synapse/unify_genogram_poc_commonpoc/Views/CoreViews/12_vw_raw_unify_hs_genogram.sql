@@ -1,0 +1,18 @@
+ 
+
+
+CREATE OR ALTER  VIEW [dbo].[vw_raw_unify_hs_genogram_current] AS 
+
+	 
+		SELECT * FROM (
+        SELECT  *
+            , IsCurrent = CASE WHEN ROW_NUMBER() OVER (PARTITION BY Id ORDER BY VersionNumber DESC) = 1 THEN 1 ELSE 0 END
+          FROM [dataverse_unifygenogra_unq3c8a4c4505784396aed884af044e2].[dbo].[hs_genogram]
+		  
+        ) T
+WHERE IsCurrent = 1
+AND COALESCE(IsDelete, 'False') = 'False'
+ 
+GO
+
+
