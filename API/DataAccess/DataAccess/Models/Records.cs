@@ -35,7 +35,7 @@ namespace DataAccess.Models
             public Int64? Age { get; set; }
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [ValueInEnum(typeof(Reference.Gender), ErrorMessage = "Invalid gender value")]
+           // [ValueInEnum(typeof(Reference.Gender), ErrorMessage = "Invalid gender value")]
             public string? Gender { get; set; }
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]

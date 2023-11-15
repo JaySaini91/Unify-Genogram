@@ -85,6 +85,7 @@ namespace DataAccess.Data
                                                                                      $".property('Age','{_personV.Age}')" +
                                                                                      $".property('Gender','{_personV.Gender}')" +
                                                                                      $".property('CulturalStatus','{_personV.CulturalStatus}')" +
+                                                                                     $".property('Ethnicity','{_personV.Ethnicity}')" +
                                                                                      $".property('PrimaryAddress','{_personV.PrimaryContactAddress}')" +
                                                                                      $".property('id','{_personV.ID}')" +
                                                                                      $".property('pk','{_personV.ID}')"
@@ -100,12 +101,13 @@ namespace DataAccess.Data
 
         public async Task<ResultSet<Dictionary<string, object>>> UpdatePerson(Records.PersonV _personV)
         {
-            ResultSet<Dictionary<string, object>> response = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V().has('{personVTable}','PersonID','{_personV.PersonID}')" +
+            ResultSet<Dictionary<string, object>> response = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V().has('{personVTable}','id','{_personV.ID}')" +
                                                                                       $".property('Name','{_personV.Name}')" +
                                                                                      $".property('PersonID','{_personV.PersonID}')" +
                                                                                      $".property('Age','{_personV.Age}')" +
                                                                                      $".property('Gender','{_personV.Gender}')" +
                                                                                      $".property('CulturalStatus','{_personV.CulturalStatus}')" +
+                                                                                     $".property('Ethnicity','{_personV.Ethnicity}')" +
                                                                                      $".property('PrimaryAddress','{_personV.PrimaryContactAddress}')"
 
                                                                                      );
@@ -154,7 +156,7 @@ namespace DataAccess.Data
                                                                                     $".property('CarerType','{carerV.carer_type}')" +
                                                                                     $".property('CarerEntityType','{carerV.carer_entity_type}')" +
                                                                                     $".property('CarerEntityStatus','{carerV.carer_entity_status}')" +
-                                                                                    $".property('CulturalStatus','{carerV.care_entity_serviceoutlet}')" 
+                                                                                    $".property('CarerEntityServiceOutlet','{carerV.care_entity_serviceoutlet}')" 
                                                                                     
 
                                                                                     );
@@ -179,7 +181,7 @@ namespace DataAccess.Data
                                                                                     $".property('CarerType','{carerV.carer_type}')" +
                                                                                     $".property('CarerEntityType','{carerV.carer_entity_type}')" +
                                                                                     $".property('CarerEntityStatus','{carerV.carer_entity_status}')" +
-                                                                                    $".property('CulturalStatus','{carerV.care_entity_serviceoutlet}')"+
+                                                                                    $".property('CarerEntityServiceOutlet','{carerV.care_entity_serviceoutlet}')"+
                                                                                     $".property('id','{carerV.ID}')" +
                                                                                     $".property('pk','{carerV.ID}')"
                                                                                     );
@@ -329,9 +331,9 @@ namespace DataAccess.Data
         {
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{relationshipETable}')" +
                                                                                                                                             $".where(" +
-                                                                                                                                                $"inV().has('id','{ToGUID}')  " +
+                                                                                                                                                $"inV().has('id','{FromGUID}')  " +
                                                                                                                                                 $".and()" +
-                                                                                                                                                $".outV().has('id','{FromGUID}') )");
+                                                                                                                                                $".outV().has('id','{ToGUID}') )");
 
 
             return resultset;
@@ -350,9 +352,9 @@ namespace DataAccess.Data
         {
 
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{relationE.FromId}')" +
-                                                         $".as('source')" +
-                                                         $".V('{relationE.ToId}')" +
                                                          $".as('target')" +
+                                                         $".V('{relationE.ToId}')" +
+                                                         $".as('source')" +
                                                          $".addE('{relationshipETable}')" +
                                                          $".from('source')" +
                                                          $".to('target')" +
@@ -404,9 +406,9 @@ namespace DataAccess.Data
         {
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{carerhouseholdETable}')" +
                                                                                                                                             $".where(" +
-                                                                                                                                                $"inV().has('id','{ToGUID}')  " +
+                                                                                                                                                $"inV().has('id','{FromGUID}')  " +
                                                                                                                                                 $".and()" +
-                                                                                                                                                $".outV().has('id','{FromGUID}') )");
+                                                                                                                                                $".outV().has('id','{ToGUID}') )");
             return resultset;
         }
 
@@ -445,9 +447,9 @@ namespace DataAccess.Data
         {
 
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{carerhouseholdE.from_carer_id}')" +
-                                                         $".as('source')" +
-                                                         $".V('{carerhouseholdE.to_household_id}')" +
                                                          $".as('target')" +
+                                                         $".V('{carerhouseholdE.to_household_id}')" +
+                                                         $".as('source')" +
                                                          $".addE('{carerhouseholdETable}')" +
                                                          $".from('source')" +
                                                          $".to('target')" +
@@ -468,9 +470,9 @@ namespace DataAccess.Data
         {
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{placementETable}')" +
                                                                                                                                             $".where(" +
-                                                                                                                                                $"inV().has('id','{ToGUID}')  " +
+                                                                                                                                                $"inV().has('id','{FromGUID}')  " +
                                                                                                                                                 $".and()" +
-                                                                                                                                                $".outV().has('id','{FromGUID}') )");
+                                                                                                                                                $".outV().has('id','{ToGUID}') )");
             return resultset;
         }
 
@@ -508,13 +510,13 @@ namespace DataAccess.Data
         {
 
             ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{_placementRequest.from_person_id}')" +
-                                                         $".as('source')" +
-                                                         $".V('{_placementRequest.to_placementtype_id}')" +
                                                          $".as('target')" +
+                                                         $".V('{_placementRequest.to_placementtype_id}')" +
+                                                         $".as('source')" +
                                                          $".addE('{placementETable}')" +
                                                          $".from('source')" +
                                                          $".to('target')" +
-                                                         $".property('RelationshipToCarer','{_placementRequest.placement_type}')"
+                                                         $".property('PlacementType','{_placementRequest.placement_type}')"
 
                                                          );
 

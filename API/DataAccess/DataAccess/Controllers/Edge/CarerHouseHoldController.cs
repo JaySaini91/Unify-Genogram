@@ -58,7 +58,7 @@ namespace DataAccess.Controllers.Edge
         {
 
 
-            var response = await _genogramData.GetRelationshipByGUID(FromGUID, ToGUID);
+            var response = await _genogramData.GetCarerHouseHoldByGUID(FromGUID, ToGUID);
             var _Collection = new List<CarerHouseHoldE>();
 
 

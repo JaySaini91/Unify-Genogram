@@ -101,14 +101,14 @@ namespace DataAccess.Controllers.Vertex
         /// </summary>
         /// <param name="PersonName"></param>
         /// <returns></returns>
-        [HttpGet]
+        [HttpGet("name/{PersonName}")]
         [SwaggerOperation("GetHouseHoldByName")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, type: typeof(List<CarerV>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetHouseHoldByName([FromQuery][Required] string PersonName)
+        public async Task<IActionResult> GetHouseHoldByName([FromRoute][Required] string PersonName)
         {
             if (PersonName == null) { return BadRequest("Id is not valid"); }
 

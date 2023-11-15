@@ -59,11 +59,7 @@ builder.Services.AddSwaggerGen(c => {
     c.SwaggerDoc("v1", new OpenApiInfo 
         { Title = "Genogram API", 
           Description ="Web API to work with genogram graph database",
-          License= new OpenApiLicense
-          {
-              Name ="MIT License",
-              Url = new Uri("https://opensource.org/licenses/MIT")
-          },
+          
           Version = "v1" 
        });
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";

@@ -93,7 +93,7 @@ namespace DataAccess.Controllers.Vertex
                             var Jsontext = JsonConvert.SerializeObject(jsonObject);
                             var dataobj = JObject.Parse(Jsontext);
 
-                            if (dataobj.GetValue("label").ToString().Equals("person"))
+                            if (dataobj.GetValue("label").ToString().Equals("Person"))
                             {
                                 PersonV personObj = new PersonV();
                                 personObj = JsonConvert.DeserializeObject<PersonV>(dataobj.GetValue("properties").ToString(), new ArrayToSingleStringConverter());
@@ -109,8 +109,8 @@ namespace DataAccess.Controllers.Vertex
                                 RelationshipE relationshipObj = new RelationshipE();
                                 relationshipObj = JsonConvert.DeserializeObject<RelationshipE>(dataobj.GetValue("properties").ToString());
                                 relationshipObj.ID = (Guid)dataobj.GetValue("id");
-                                relationshipObj.FromId = (Guid)dataobj.GetValue("inV");
-                                relationshipObj.ToId = (Guid)dataobj.GetValue("outV");
+                                relationshipObj.FromId = (Guid)dataobj.GetValue("outV");
+                                relationshipObj.ToId = (Guid)dataobj.GetValue("inV");
                                 if (!relationshipstemp.ContainsKey(relationshipObj.ID.ToString()))
                                 {
                                     relationshipstemp.Add(relationshipObj.ID.ToString(), relationshipObj);
@@ -417,7 +417,7 @@ namespace DataAccess.Controllers.Vertex
 
             _person.Gender = (string?)GetPropertyValue(_properties, "Gender");
 
-            _person.PrimaryContactAddress = (string?)GetPropertyValue(_properties, "PrimaryContactAddress");
+            _person.PrimaryContactAddress = (string?)GetPropertyValue(_properties, "PrimaryAddress");
 
             _person.Ethnicity = (string?)GetPropertyValue(_properties, "Ethnicity");
 

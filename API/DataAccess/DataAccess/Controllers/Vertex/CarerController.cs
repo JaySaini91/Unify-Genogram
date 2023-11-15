@@ -114,7 +114,7 @@ namespace DataAccess.Controllers.Vertex
 
                 if (carerV == null) { return BadRequest(); }
 
-                var response = _genogramData.GetPersonByGUID(carerV.ID);
+                var response = _genogramData.GetCarerByGUID(carerV.ID);
                 var _carerCollection = new List<CarerV>();
                 var results = await response;
 
