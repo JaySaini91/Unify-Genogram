@@ -6480,9 +6480,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\Siva\\repos\\branches\\unify-products-genogram\\API\\DataAccess\\DirectAccess.Test\\DirectAccess.Test.csproj",
-      "projectName": "DirectAccess.Test",
-      "projectPath": "E:\\Siva\\repos\\branches\\unify-products-genogram\\API\\DataAccess\\DirectAccess.Test\\DirectAccess.Test.csproj",
+      "projectUniqueName": "E:\\Siva\\repos\\branches\\unify-products-genogram\\API\\DataAccess\\DirectAccess.Test\\DataAccess.Test.csproj",
+      "projectName": "DataAccess.Test",
+      "projectPath": "E:\\Siva\\repos\\branches\\unify-products-genogram\\API\\DataAccess\\DirectAccess.Test\\DataAccess.Test.csproj",
       "packagesPath": "C:\\Users\\svutukur\\.nuget\\packages\\",
       "outputPath": "E:\\Siva\\repos\\branches\\unify-products-genogram\\API\\DataAccess\\DirectAccess.Test\\obj\\",
       "projectStyle": "PackageReference",
