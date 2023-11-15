@@ -28,7 +28,7 @@
 
    <script id="code">
        // below would have expired already.
-      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWRldjE3LmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTg4MDY2NDUsIm5iZiI6MTY5ODgwNjY0NSwiZXhwIjoxNjk4ODEwNTQ1LCJhaW8iOiJFMkZnWU5qZC9mM1dYUzd1TFdlVE56MWN1TjEyTWdBPSIsImFwcGlkIjoiNjNiMGRiOTUtZDFmZS00Mjg3LWE3NTQtNTQxNGE3MDM2YTdhIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6IjUzNTc4NjBjLTkzZGYtNDU4Zi1hOTA4LWUzZjMxNzY5ZDBiMyIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNTM1Nzg2MGMtOTNkZi00NThmLWE5MDgtZTNmMzE3NjlkMGIzIiwidGVuYW50X3JlZ2lvbl9zY29wZSI6Ik9DIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoidUFkUjk0M0dwVTJKaDhCelF0NEtBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.owewaRhyl4x-75cgh0hBEvi5cMtnmSH-ypqW_fm0iYuNWODV9MB95ER--Vjzzzhvn3NCSS0Du6RJ_dDH7yFCTw2UMtJjDgvYaTx4c27mcAYatB9yg01z11bDrX3q1bq7peSPuBvpTuRtOxTvBd5O522_ph2KsPQTeXZ40YMHY_5NxeLeAqmf84bkMinaPYhGQbkJCcggmvuahvQ0MY0cPyIx64E-J5dQylpeZQbEM-BgCAoi1BPMOOU8ZGzlNlWkFoWkvgOtUFtjZuwR73T8Q3Juz8_xk4I_9Y3ewxkWNPuUsyg4Tz5KfHmoPnluhi5FVOyvjSuxfofYbevWijbGRA"
+      var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE3MDAwNTgxODksIm5iZiI6MTcwMDA1ODE4OSwiZXhwIjoxNzAwMDYyMDg5LCJhaW8iOiJFMlZnWUhpYzFLTDJkYi9iTVIwRkJmdXorNnpLQUE9PSIsImFwcGlkIjoiMDVlZTUzY2ItNWY5Ni00ODBmLTliODgtZWY0Mzk3YWM4NTcxIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwidGVuYW50X3JlZ2lvbl9zY29wZSI6Ik9DIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiVnBhOXF5WU1tVUNOTWthQWpZa0VBQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.xRzWgjw7sO0-uLLNzDmd2Ntcu8yE_Wi_I8HMcrwUP8hxGmKUv7p4-BzbI_v0uDyzXjmd0JyP79tkRQA7ZUy-o7CwIkPq9cbzwbRtFFLDgF-4qableOouLBEUvFNymLJ71WDefrkIjQu6YQbQvpOPlKHl_iaVANYefYqaebUm6TbkMoDcCw6xAEx370arorUZyVLEZbksGcH04AO-DmC2rlK4RC4nyuJGnicnkTZj34H3EqWoS3Dm6JbMgx8mALOLBexF7fD6r6nCb4fcqmkgdmr4RONVRIDevT9bybyOYOaC5uS4zdruTWPWInXH3mC3DXuBO3gHblgO_8wpq292hw"
       document.addEventListener('DOMContentLoaded', function() {
          //alert("all loaded");
          var queryString = window.location.search;
@@ -77,7 +77,7 @@
          <a class="nav-link active" data-toggle="tab" href="#genogram_tab">Genogram</a>
       </li>
       <li class="nav-item">
-         <a class="nav-link" data-toggle="tab" href="#echomap">EchoMaps</a>
+         <a class="nav-link" data-toggle="tab" href="#ecomap">EcoMaps</a>
       </li>
       <li class="nav-item">
          <a class="nav-link" data-toggle="tab" href="#graph">Graph</a>
@@ -170,7 +170,7 @@
 
                   </div>
                </div>
-               <div class="tab-pane fade" id="echomap">
+               <div class="tab-pane fade" id="ecomap">
                   <p class="h1">Under construction</p>
                </div>
                <div class="tab-pane fade " id="graph">
