@@ -6,6 +6,7 @@ import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
 import {showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
+import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
@@ -35,6 +36,14 @@ export function printGenoDiagram(){
 
 export function refreshDiagram(){
     reloadDiagram();
+}
+
+export function loadGenogramDebugWindow(){
+    app_loadGenogramDebugWindow();
+}
+
+export function applyGenogramDebugData(){
+    app_applyGenogramDebugData(fld_genogrammarkup.value)
 }
 
 

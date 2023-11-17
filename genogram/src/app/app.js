@@ -3,7 +3,8 @@ import { AppAuthenticator } from "./authenticator/appauthenticator.service";
 import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.service";
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
-import { getImageData, initGenogram } from "./genogram/genogramhelper2.js";
+import { getImageData, initGenogram } from "./genogram/genogramhelper2.js"; 
+import { _setUpDebugMarkup} from "./genogram/genogramhelper2.js"; 
 import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
 import { ProfileViewHandler } from "./profile/profileviewhandler.service";
 import { escapeJSON } from "./utils/util.js";
@@ -246,4 +247,13 @@ function getSettings(clientSettings) {
    settings.level = 1;
    return settings
 
+}
+
+export function app_loadGenogramDebugWindow(){
+
+   fld_genogrammarkup.value = JSON.stringify(loadSettings.renderInput_Original, undefined, 4);
+}
+
+export function app_applyGenogramDebugData(debugDataSet){
+   _setUpDebugMarkup(JSON.parse(debugDataSet));
 }

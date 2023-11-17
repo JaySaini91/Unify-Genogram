@@ -18,6 +18,10 @@ export function renderGenoDiagramData(transformedDataSet, focusElement){
   //     $(go.TextBlock,  countString, { font: "bold 24pt sans-serif", stroke: "green" })));
 }
 
+export function _setUpDebugMarkup(debugDataSet){
+  setupDiagram(myDiagram, debugDataSet, null);
+}
+
 export function refreshSetupDiagram() {
 
   setupDiagram(myDiagram, [

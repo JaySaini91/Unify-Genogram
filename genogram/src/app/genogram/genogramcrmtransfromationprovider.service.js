@@ -146,8 +146,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                         //currentNode.s = "M" // Why is current node set as Male. This is wrong. 
                         //currentNode.a = ["E"];
                         if (MotherKey != 0) {
-                            relativeNode.ux = MotherKey; // Set mother has wife of father. Only represents biological parents not their separation status
-                            relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
+                            //Test relativeNode.ux = MotherKey; // Set mother has wife of father. Only represents biological parents not their separation status
+                            //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }
                     if (relationshipLabel == "Mother") {
@@ -156,8 +156,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                         //currentNode.s = "F" // Why is current node sex setup?   
                         //currentNode.a = ["A", "S"];
                         if (FatherKey != 0) {
-                            relativeNode.vir = FatherKey; // Should this be vir
-                            relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
+                            //Test relativeNode.vir = FatherKey; // Should this be vir
+                            //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }
                     // this.loadSettings.renderInput.push(currentNode);
@@ -177,9 +177,14 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             }
 
             if (motherNode && fatherNode) {
+                if(!fatherNode.unknownParent){
                 motherNode.vir = fatherNode.key;
+                }
                 motherNode.d = 0;  // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S               
+                
+                if(!motherNode.unknownParent){
                 fatherNode.ux = motherNode.key;
+                }
                 fatherNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
             }
 
@@ -193,6 +198,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     setAllIndicatiors(nodeObj, nodeData) {
         if (nodeData.unknownParent) {
             this.setUnknownIndicators(nodeObj);
+            nodeObj.unknownParent = nodeData.unknownParent;
             return;
         }
 
@@ -306,7 +312,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     }
 
-    /** Check if a person has need parental relationship to be derived */
+    /** Check if a person  needs parental relationship to be derived */
     findFamily(pNode) {
 
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
@@ -321,7 +327,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             var siblingFather = null;
             var siblingMother = null;
             if (brother.length > 0) {
-                siblingLink = brother[0];
+                siblingLink = brother[0];// TODO: This is only working with first in the sibling group. It should ideally loop
             } else if (sister.length > 0) {
                 siblingLink = sister[0];
             }
