@@ -22,7 +22,7 @@ jobs:
   - task: CopyFiles@2
     displayName: 'Copy database script files'
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
+      SourceFolder: '$(System.DefaultWorkingDirectory)\'
       Contents: '*.*'
       TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'    
  
