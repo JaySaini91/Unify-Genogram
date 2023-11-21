@@ -26,6 +26,6 @@ jobs:
     displayName: 'Copy database script files'
     inputs:
       SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'    
+      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra\'    
  
  
