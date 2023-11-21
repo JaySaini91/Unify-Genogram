@@ -19,12 +19,11 @@ jobs:
      displayName: Checkout Source
      clean: true
 
-    
- 
   - task: CopyFiles@2
-    displayName: 'Copy Infra  files'
+    displayName: 'Copy database script files'
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)'
+      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
       Contents: '*.*'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'    
+ 
  
