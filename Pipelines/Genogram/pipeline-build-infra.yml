@@ -25,7 +25,7 @@ jobs:
   - task: CopyFiles@2
     displayName: 'Copy database script files'
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)\unify-products-genogram\Infra\'
+      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
       Contents: '*.*'
       TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'    
  
