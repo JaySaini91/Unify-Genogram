@@ -28,4 +28,8 @@ jobs:
       SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
       TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra\'    
  
- 
+  - task: PublishBuildArtifacts@1
+    inputs:
+     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+     ArtifactName: 'drop'
+     publishLocation: 'Container'
