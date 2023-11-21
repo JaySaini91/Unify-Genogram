@@ -24,7 +24,7 @@ jobs:
   - task: CopyFiles@2
     displayName: 'Copy Infra  files'
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra'
+      SourceFolder: '$(System.DefaultWorkingDirectory)'
       Contents: '*.*'
       TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'
  
