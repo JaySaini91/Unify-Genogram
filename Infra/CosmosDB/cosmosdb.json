@@ -1,0 +1,109 @@
+{
+    "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "name": {
+            "type": "string"
+        },
+        "location": {
+            "type": "string"
+        },
+        "locationName": {
+            "type": "string"
+        },
+        "defaultExperience": {
+            "type": "string"
+        },
+        "isZoneRedundant": {
+            "type": "string"
+        },
+        "pairedLocation": {
+            "type": "string"
+        },
+        "pairedLocationName": {
+            "type": "string"
+        },
+		"tag_app_name":{
+			"type": "string"
+		},
+		"tag_architecture_id":{
+			"type": "string"
+		},
+		"tag_classification":{
+			"type": "string"
+		},
+		"tag_cost_centre":{
+			"type": "string"
+		},
+		"tag_department":{
+			"type": "string"
+		},
+		"tag_environment":{
+			"type": "string"
+		},
+		"tag_service_owner":{
+			"type": "string"
+		},
+		
+    },
+    "variables": {},
+    "resources": [
+        {
+            "apiVersion": "2023-11-15-preview",
+            "kind": "GlobalDocumentDB",
+            "type": "Microsoft.DocumentDb/databaseAccounts",
+            "name": "[parameters('name')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "databaseAccountOfferType": "Standard",
+                "locations": [
+                    {
+                        "id": "[concat(parameters('name'), '-', parameters('location'))]",
+                        "failoverPriority": 0,
+                        "locationName": "[parameters('locationName')]"
+                    },
+                    {
+                        "id": "[concat(parameters('name'), '-', parameters('pairedLocation'))]",
+                        "failoverPriority": 1,
+                        "locationName": "[parameters('pairedLocationName')]"
+                    }
+                ],
+                "backupPolicy": {
+                    "type": "Periodic",
+                    "periodicModeProperties": {
+                        "backupIntervalInMinutes": 240,
+                        "backupRetentionIntervalInHours": 8,
+                        "backupStorageRedundancy": "Local"
+                    }
+                },
+                "isVirtualNetworkFilterEnabled": false,
+                "virtualNetworkRules": [],
+                "ipRules": [],
+                "dependsOn": [],
+                "minimalTlsVersion": "Tls12",
+                "enableMultipleWriteLocations": false,
+                "capabilities": [
+                    {
+                        "name": "EnableGremlin"
+                    }
+                ],
+                "enableFreeTier": true,
+                "capacity": {
+                    "totalThroughputLimit": 1000
+                }
+            },
+            "tags": {
+                "defaultExperience": "[parameters('defaultExperience')]",
+                "app_name": "Enterprise Integration Platform 2.0",
+                "architecture_id": "xc8nbKylT11M",
+                "classification": "sensitive",
+                "cost_centre": "1373074",
+                "department": "department",
+                "environment": "dev",
+                "service_owner": "Director, Solution Delivery, Unify Program",
+                "hidden-cosmos-mmspecial": ""
+            }
+        }
+    ],
+    "outputs": {}
+}

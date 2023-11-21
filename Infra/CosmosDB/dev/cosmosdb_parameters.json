@@ -1,0 +1,49 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "name": {
+            "value": "edpgremlincosomosdevdb"
+        },
+        "location": {
+            "value": "australiaeast"
+        },
+        "locationName": {
+            "value": "Australia East"
+        },
+        "defaultExperience": {
+            "value": "Gremlin (graph)"
+        },
+        "isZoneRedundant": {
+            "value": "false"
+        },
+        "pairedLocation": {
+            "value": "australiasoutheast"
+        },
+        "pairedLocationName": {
+            "value": "Australia Southeast"
+        },
+		"tag_app_name":{
+			"value": "Enterprise Integration Platform 2.0"
+		},
+		"tag_architecture_id":{
+			"value": "xc8nbKylT11M"
+		},
+		"tag_classification":{
+			"value": "sensitive"
+		},
+		"tag_cost_centre":{
+			"value": "1373074"
+		},
+		"tag_department":{
+			"value": "csyw"
+		},
+		"tag_environment":{
+			"value": "dev"
+		},
+		"tag_service_owner":{
+			"value": "Director, Solution Delivery, Unify Program"
+		}
+    }
+}
+   
