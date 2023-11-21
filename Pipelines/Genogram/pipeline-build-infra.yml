@@ -11,7 +11,9 @@ resources:
   repositories:
   - repository: self
     type: git
-    ref: refs/heads/master
+    ref: refs/heads/feature/103252-CosmosDB
+ 
+  
 
 jobs:
 - job: Infra
