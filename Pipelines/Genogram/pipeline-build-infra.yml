@@ -25,8 +25,7 @@ jobs:
   - task: CopyFiles@2
     displayName: 'Copy database script files'
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)\'
-      Contents: '*.*'
+      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
       TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'    
  
  
