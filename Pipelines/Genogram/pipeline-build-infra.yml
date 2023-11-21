@@ -19,6 +19,9 @@ jobs:
      displayName: Checkout Source
      clean: true
 
+  - task: CmdLine@2
+    inputs:
+      script: 'dir'
   - task: CopyFiles@2
     displayName: 'Copy database script files'
     inputs:
