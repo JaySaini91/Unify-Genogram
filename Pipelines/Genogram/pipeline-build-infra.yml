@@ -19,12 +19,17 @@ jobs:
      displayName: Checkout Source
      clean: true
 
-    
- 
-  - task: CopyFiles@2
-    displayName: 'Copy Infra  files'
+  - task: CmdLine@2
     inputs:
-      SourceFolder: '$(System.DefaultWorkingDirectory)'
-      Contents: '*.*'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra'
+      script: 'dir'
+  - task: CopyFiles@2
+    displayName: 'Copy database script files'
+    inputs:
+      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra\'    
  
+  - task: PublishBuildArtifacts@1
+    inputs:
+     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+     ArtifactName: 'drop'
+     publishLocation: 'Container'
