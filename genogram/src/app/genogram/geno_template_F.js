@@ -22,12 +22,16 @@ export function createTemplate_F(myDiagram, handlers) {
       new go.Binding("pickable", "hide", h => !h),
       $(go.Panel,
         { name: "ICON" },
+        $(go.Shape, "PlusLine",
+        { position: new go.Point(40, 0), width: 12, height: 12, strokeWidth: 1, fill: "white", stroke: "black", portId: "" }, new go.Binding("visible", "e",function(expanded) { return !expanded; })),
+
         $(go.Shape, "Circle",
         { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#a1a1a1", portId: "" }),
         $(go.Picture, {
           column: 0, width: 30, height: 30,
           margin: 0, imageStretch: go.GraphObject.UniformToFill
         }, new go.Binding("source", "pathU")),
+        
         $(go.Panel,
           { // for each attribute show a Shape at a particular place in the overall square
             itemTemplate:

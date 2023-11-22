@@ -239,6 +239,14 @@ export class DataProvider{
 
     addGraphNode(personObj){
         var graph = this.loadSettings.graph;
+        // check if node exists, incase it does then merge it.
+        if(graph.hasNode(personObj.personID)){
+            var checkNode = graph.node(personObj.personID);
+            if(checkNode.expanded){
+                personObj.expanded = checkNode.expanded;
+            }
+        }
+        
         graph.setNode(personObj.personID, personObj);
     }
 

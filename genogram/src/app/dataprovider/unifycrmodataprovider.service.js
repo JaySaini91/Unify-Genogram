@@ -135,7 +135,7 @@ export class UnifyCRMODataProvider extends DataProvider{
     async parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
         var jsonResponse = JSON.parse(dataset);
         //jsonResponse.value.forEach(rel => 
-        
+        fromPersonObj.expanded=true;
         for (var i=0; i < jsonResponse.value.length; i++)
         { // Loop  through relationships
             var rel = jsonResponse.value[i];

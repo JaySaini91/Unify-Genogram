@@ -52,6 +52,8 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       new go.Binding("pickable", "hide", h => !h),
       $(go.Panel,
         { name: "ICON" },
+        $(go.Shape, "PlusLine",
+        { width: 8, height: 8, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }, new go.Binding("visible", "e",function(expanded) { return !expanded; })),
         $(go.Shape, "BpmnTaskUser",
           { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
         $(go.Picture, {

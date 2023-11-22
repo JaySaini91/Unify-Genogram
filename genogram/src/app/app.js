@@ -108,7 +108,7 @@ export function appendPersonGraphToDiagram(personIdInput, depth) {
 
    }
    loadSettings.level = depth; // ensure it is an integer less that 25
-   loadSettings._person_rel_read_check = new Object();
+   loadSettings._person_rel_read_check = new Object(); // reseting the read array
    //loadSettings.DataProvider.
    loadSettings.DataProvider.readData(loadSettings).then(() => {
       console.debug("adding new person graph to diagram");
