@@ -1,0 +1,137 @@
+{
+    "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "AccountName": {
+            "type": "string",
+             "metadata": {
+                    "description": "CosmoDB Account Name"
+            }
+        },
+        "databaseName": {
+            "type": "string",
+             
+            "metadata": {
+                    "description": "Gremlin Database server Name"
+            }
+        },
+       "graphName": {
+            "type": "string",
+             
+            "metadata": {
+                    "description": "Graph Database Name"
+            }
+        },
+       
+        "autoscaleMaxThroughput": {
+      "type": "int",
+      "defaultValue": 2000,
+      "maxValue": 1000000,
+      "minValue": 1000,
+      "metadata": {
+        "description": "Maximum autoscale throughput for the graph"
+      }
+    },
+      
+		"tag_app_name":{
+			"type": "string"
+		},
+		"tag_architecture_id":{
+			"type": "string"
+		},
+		"tag_classification":{
+			"type": "string"
+		},
+		"tag_cost_centre":{
+			"type": "string"
+		},
+		"tag_department":{
+			"type": "string"
+		},
+		"tag_environment":{
+			"type": "string"
+		},
+		"tag_service_owner":{
+			"type": "string"
+		}
+		
+    },
+     "variables": {
+    "tags":  {
+               
+                "app_name": "[parameters('tag_app_name')]",
+                "architecture_id": "[parameters('tag_architecture_id')]",
+                "classification": "[parameters('tag_classification')]",
+                "cost_centre": "[parameters('tag_cost_centre')]",
+                "department": "[parameters('tag_department')]",
+                "environment": "[parameters('tag_environment')]",
+                "service_owner": "[parameters('tag_service_owner')]",
+                "hidden-cosmos-mmspecial": ""
+            }
+    
+  },
+    "resources": [
+        {
+          "type": "Microsoft.DocumentDB/databaseAccounts/gremlinDatabases",
+          "apiVersion": "2022-05-15",
+          "name": "[format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName'))]",
+          "properties": {
+              "resource": {
+                  "id": "[parameters('databaseName')]"
+              }
+            },
+        "dependsOn": [
+            "[resourceId('Microsoft.DocumentDB/databaseAccounts', toLower(parameters('accountName')))]"
+        ]
+            "tags": " [variables('tags')]"
+        },
+    {
+      "type": "Microsoft.DocumentDb/databaseAccounts/apis/databases/graphs",
+      "name": "[format('{0}/{1}', format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName')), parameters('graphName'))]",
+      "apiVersion": "2016-03-31",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/gremlinDatabases', split(format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName')), '/')[0], split(format('{0}/{1}', toLower(parameters('accountName')), parameters('databaseName')), '/')[1])]"
+      
+
+      ],
+      "properties": {
+        "resource": {
+          "id": "[parameters('graphName')]",
+          "partitionKey": {
+            "paths": [
+              "/pk"
+            ],
+            "kind": "hash"
+          },
+          "indexingPolicy": {
+            "indexingMode": "consistent",
+            "includedPaths": [
+              {
+                "path": "/*",
+                "indexes": [
+                  {
+                    "kind": "Hash",
+                    "dataType": "String",
+                    "precision": -1
+                  }
+                ]
+              }
+            ],
+            "excludedPaths": [
+              {
+                "path": "/\"_etag\"/?"
+              }
+            ]
+          }
+        },
+        "options": {"autoscaleSettings": {
+            "maxThroughput": "[parameters('autoscaleMaxThroughput')]"
+          }
+          }
+      }
+    }
+    ],
+    "outputs": {
+       
+    }
+}
