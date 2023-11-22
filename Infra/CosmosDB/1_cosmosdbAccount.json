@@ -13,9 +13,7 @@
         "locationName": {
             "type": "string"
         },
-        "defaultExperience": {
-            "type": "string"
-        },
+      
          
         "AccountName": {
             "type": "string",
