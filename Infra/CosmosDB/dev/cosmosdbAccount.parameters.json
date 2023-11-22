@@ -9,9 +9,7 @@
         "locationName": {
             "value": "Australia East"
         },
-        "defaultExperience": {
-            "value": "Gremlin (graph)"
-        },
+        
         "AccountName": {
             "value": "eip-dev-cosmos-ac"
         },
