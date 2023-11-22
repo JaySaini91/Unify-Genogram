@@ -17,6 +17,26 @@
         "isZoneRedundant": {
             "value": "false"
         },
+        "defaultConsistencyLevel": {
+            "value":"Session"
+            
+        },
+        "maxStalenessPrefix": {
+            "value": 100000
+            
+        },
+        "maxIntervalInSeconds": {
+            "value":300
+        },
+        "systemManagedFailover": {
+            "value": true
+        },
+        
+        "autoscaleMaxThroughput": {
+            "value":2000
+            
+        },
+        
         "pairedLocation": {
             "value": "australiasoutheast"
         },

@@ -6,7 +6,11 @@
             "type": "string"
         },
         "location": {
-            "type": "string"
+            "type": "string",
+            "defaultValue": "[resourceGroup().location]",
+            "metadata": {
+                    "description": "Location for the Cosmos DB account."
+            }
         },
         "locationName": {
             "type": "string"
@@ -14,9 +18,51 @@
         "defaultExperience": {
             "type": "string"
         },
-        "isZoneRedundant": {
-            "type": "string"
+       
+        "defaultConsistencyLevel": {
+        "type": "string",
+        "defaultValue": "Session",
+        "allowedValues": [
+            "Eventual",
+            "ConsistentPrefix",
+            "Session",
+            "BoundedStaleness",
+            "Strong"
+        ],
+        "metadata": {
+        "description": "The default consistency level of the Cosmos DB account."
+        }
+       },
+        "maxStalenessPrefix": {
+        "type": "int",
+        "defaultValue": 100000,
+        "maxValue": 2147483647,
+        "minValue": 10,
+        "metadata": {
+            "description": "Max stale requests. Required for BoundedStaleness. Valid ranges, Single Region: 10 to 2147483647. Multi Region: 100000 to 2147483647."
+        }
         },
+        "maxIntervalInSeconds": {
+        "type": "int",
+        "defaultValue": 300,
+        "maxValue": 86400,
+        "minValue": 5,
+        "metadata": {
+            "description": "Max lag time (seconds). Required for BoundedStaleness. Valid ranges, Single Region: 5 to 84600. Multi Region: 300 to 86400."
+        }
+        },
+        "systemManagedFailover": {
+        "type": "bool",
+        "defaultValue": true,
+        "metadata": {
+            "description": "Enable system managed failover for regions"
+        }
+        },
+    
+   
+        
+    
+        
         "pairedLocation": {
             "type": "string"
         },
@@ -46,7 +92,41 @@
 		}
 		
     },
-    "variables": {},
+     "variables": {
+    "consistencyPolicy": {
+      "Eventual": {
+        "defaultConsistencyLevel": "Eventual"
+      },
+      "ConsistentPrefix": {
+        "defaultConsistencyLevel": "ConsistentPrefix"
+      },
+      "Session": {
+        "defaultConsistencyLevel": "Session"
+      },
+      "BoundedStaleness": {
+        "defaultConsistencyLevel": "BoundedStaleness",
+        "maxStalenessPrefix": "[parameters('maxStalenessPrefix')]",
+        "maxIntervalInSeconds": "[parameters('maxIntervalInSeconds')]"
+      },
+      "Strong": {
+        "defaultConsistencyLevel": "Strong"
+      }
+    },
+    "locations": [
+      {
+        "id": "[concat(parameters('name'), '-', parameters('location'))]",
+        "locationName": "[parameters('locationName')]",
+        "failoverPriority": 0,
+        "isZoneRedundant": false
+      },
+      {
+        "id": "[concat(parameters('name'), '-', parameters('pairedLocation'))]",
+        "locationName": "[parameters('pairedLocationName')]",
+        "failoverPriority": 1,
+        "isZoneRedundant": false
+      }
+    ]
+  },
     "resources": [
         {
             "apiVersion": "2023-11-15-preview",
@@ -55,19 +135,16 @@
             "name": "[parameters('name')]",
             "location": "[parameters('location')]",
             "properties": {
+                "consistencyPolicy": "[variables('consistencyPolicy')[parameters('defaultConsistencyLevel')]]",
+                "locations": "[variables('locations')]",
                 "databaseAccountOfferType": "Standard",
-                "locations": [
+                "enableAutomaticFailover": "[parameters('systemManagedFailover')]",
+                 "capabilities": [
                     {
-                        "id": "[concat(parameters('name'), '-', parameters('location'))]",
-                        "failoverPriority": 0,
-                        "locationName": "[parameters('locationName')]"
-                    },
-                    {
-                        "id": "[concat(parameters('name'), '-', parameters('pairedLocation'))]",
-                        "failoverPriority": 1,
-                        "locationName": "[parameters('pairedLocationName')]"
+                        "name": "EnableGremlin"
                     }
                 ],
+                 
                 "backupPolicy": {
                     "type": "Periodic",
                     "periodicModeProperties": {
@@ -82,28 +159,26 @@
                 "dependsOn": [],
                 "minimalTlsVersion": "Tls12",
                 "enableMultipleWriteLocations": false,
-                "capabilities": [
-                    {
-                        "name": "EnableGremlin"
-                    }
-                ],
+               
                 "enableFreeTier": true,
                 "capacity": {
-                    "totalThroughputLimit": 1000
+                    "totalThroughputLimit": 2000
                 }
             },
             "tags": {
                 "defaultExperience": "[parameters('defaultExperience')]",
-                "app_name": "Enterprise Integration Platform 2.0",
-                "architecture_id": "xc8nbKylT11M",
-                "classification": "sensitive",
-                "cost_centre": "1373074",
-                "department": "department",
-                "environment": "dev",
-                "service_owner": "Director, Solution Delivery, Unify Program",
+                "app_name": "[parameters('tag_app_name')]",
+                "architecture_id": "[parameters('tag_architecture_id')]",
+                "classification": "[parameters('tag_classification')]",
+                "cost_centre": "[parameters('tag_cost_centre')]",
+                "department": "[parameters('tag_department')]",
+                "environment": "[parameters('tag_environment')]",
+                "service_owner": "[parameters('tag_service_owner')]",
                 "hidden-cosmos-mmspecial": ""
             }
         }
     ],
-    "outputs": {}
+    "outputs": {
+       
+    }
 }
