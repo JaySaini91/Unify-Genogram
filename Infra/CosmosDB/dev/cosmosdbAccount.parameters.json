@@ -14,6 +14,20 @@
         "defaultExperience": {
             "value": "Gremlin (graph)"
         },
+        "AccountName": {
+            "value": "eip-dev-cosmos-ac"
+        },
+        "databaseName": {
+            "value":"eip-dev-gremlincosmos-db"
+        },
+       "graphName": {
+           "value":"Genogram_dev11"
+        },
+       
+        "autoscaleMaxThroughput": {
+            "value":2000
+        },
+       
        
         "defaultConsistencyLevel": {
             "value":"Session"
