@@ -103,35 +103,16 @@
             ],
             "kind": "hash"
           },
-          "indexingPolicy": {
-            "indexingMode": "consistent",
-            "includedPaths": [
-              {
-                "path": "/*",
-                "indexes": [
-                  {
-                    "kind": "Hash",
-                    "dataType": "String",
-                    "precision": -1
-                  }
-                ]
-              }
-            ],
-            "excludedPaths": [
-              {
-                "path": "/\"_etag\"/?"
-              }
-            ]
-          }
-        },
+         
+         
         "options": {"autoscaleSettings": {
             "maxThroughput": "[parameters('autoscaleMaxThroughput')]"
           }
           }
       }
+     
     }
-    ],
-    "outputs": {
-       
-    }
+	}
+	]
+   
 }
