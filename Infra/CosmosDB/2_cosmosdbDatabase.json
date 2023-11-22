@@ -82,7 +82,7 @@
             },
         "dependsOn": [
             "[resourceId('Microsoft.DocumentDB/databaseAccounts', toLower(parameters('accountName')))]"
-        ]
+        ],
             "tags": "[variables('tags')]"
         },
     {
