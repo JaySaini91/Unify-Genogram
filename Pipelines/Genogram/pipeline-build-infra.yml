@@ -1,0 +1,35 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+
+jobs:
+- job: Infra
+  displayName: Infra
+  pool:
+    vmImage: windows-latest
+  steps:
+  -  checkout: git://Unify/unify-products-genogram@feature/103252-CosmosDb
+     displayName: Checkout Source
+     clean: true
+
+  - task: CmdLine@2
+    inputs:
+      script: 'dir'
+  - task: CopyFiles@2
+    displayName: 'Copy database script files'
+    inputs:
+      SourceFolder: '$(System.DefaultWorkingDirectory)\Infra\'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)\$(Build.BuildNumber)\Infra\'    
+ 
+  - task: PublishBuildArtifacts@1
+    inputs:
+     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+     ArtifactName: 'drop'
+     publishLocation: 'Container'

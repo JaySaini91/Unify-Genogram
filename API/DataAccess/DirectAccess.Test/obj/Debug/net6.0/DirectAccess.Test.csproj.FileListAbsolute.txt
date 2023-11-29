@@ -1,6 +1,0 @@
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\bin\Debug\net6.0\CoverletSourceRootsMapping_DirectAccess.Test
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\obj\Debug\net6.0\DirectAccess.Test.csproj.AssemblyReference.cache
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\obj\Debug\net6.0\DirectAccess.Test.GeneratedMSBuildEditorConfig.editorconfig
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\obj\Debug\net6.0\DirectAccess.Test.AssemblyInfoInputs.cache
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\obj\Debug\net6.0\DirectAccess.Test.AssemblyInfo.cs
-E:\Siva\repos\branches\unify-products-genogram\API\DataAccess\DirectAccess.Test\obj\Debug\net6.0\DirectAccess.Test.csproj.CoreCompileInputs.cache
