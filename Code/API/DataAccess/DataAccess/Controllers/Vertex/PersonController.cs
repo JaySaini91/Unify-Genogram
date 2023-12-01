@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
 using DataAccess.Data;
 using DataAccess.Miscellaneous;
 using System.Net.Mime;
@@ -18,8 +18,11 @@ using System.Text;
 using Gremlin.Net.Process.Traversal;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
-using Gremlin.Net.Structure;
+
 using DataAccess.Miscellaneous.Validations;
+using DataAccess.Miscellaneous.Interfaces;
+using ExRam.Gremlinq.Core;
+using ExRam.Gremlinq.Core.GraphElements;
 
 namespace DataAccess.Controllers.Vertex
 {
@@ -30,9 +33,11 @@ namespace DataAccess.Controllers.Vertex
     public class PersonController : ControllerBase
     {
         private readonly IGenogramDataStore _genogramData;
-        public PersonController(IGenogramDataStore genogramData)
+        private readonly IMapper _mapper;
+        public PersonController(IGenogramDataStore genogramData, IMapper mapper)
         {
             _genogramData = genogramData;
+            _mapper = mapper;
         }
         /// <summary>
         /// returns a list of person vertices and relationships with other person
@@ -45,92 +50,64 @@ namespace DataAccess.Controllers.Vertex
         public async Task<ActionResult<dynamic>> GetPersonRelationship([FromRoute][Required] string personid)
         {
             // ResultSet<dynamic> persons = await _genogramData.GetHierarchy("9308043U");
-            ResultSet<dynamic> persons = await _genogramData.GetHierarchy(personid);
+            object[] persons = await _genogramData.GetHierarchy(personid);
             Dictionary<string, object> Output = new Dictionary<string, object>();
             List<string> RelationshipLabels = new List<string>();
             List<object> RelationshipObjects = new List<object>();
 
-            Dictionary<string, PersonV> Persons = new Dictionary<string, PersonV>();
-            Dictionary<string, RelationshipE> relationshipstemp = new Dictionary<string, RelationshipE>();
+            Dictionary<string, Person> Persons = new Dictionary<string, Person>();
+            Dictionary<string, RelatesTo> relationshipstemp = new Dictionary<string, RelatesTo>();
             Dictionary<string, RelationshipTemp> relationships = new Dictionary<string, RelationshipTemp>();
             List<Node> nodes = new List<Node>();
-            List<Records.Edge> edges = new List<Records.Edge>();
+            List<RelationshipEdge> edges = new List<RelationshipEdge>();
 
-            var RelationshipCollections = persons.TakeLast(1);
-            foreach (Dictionary<string, object> relation in RelationshipCollections.ToArray().First())
+            var Collections = persons.TakeLast(1).ToArray();
+            IEnumerable<object> RelationCollection;
+            foreach (var rel in Collections.TakeLast(1))
             {
-
-                var labels = relation.Keys.ToList();
-                var values = relation.Values.ToList();
-
-                List<List<dynamic>> labelCollection;
-                List<dynamic> valueCollection;
-                for (int i = 0; i < labels.Count; i++)
+                RelationCollection = (IEnumerable<object>)rel;
+                foreach (ExRam.Gremlinq.Core.GraphElements.Path relation in RelationCollection)
                 {
-                    if (labels[i].Equals("labels"))
+
+                    var labels = relation.Labels.ToList();
+                    var values = relation.Objects;
+                    for (int i = 1; i < labels.Count; i++)
                     {
-                        var jsonObjects = ((IEnumerable<object>)values[i]).Cast<object>().ToList();
-
-                        foreach (var jsonObject in jsonObjects)
-                        {
-                            var labelValues = ((IEnumerable<object>)jsonObject).Cast<object>().ToList();
-                            foreach (var labelValue in labelValues)
-                            {
-                                RelationshipLabels.Add(labelValue.ToString());
-                            }
-                        }
-
-
-
+                        RelationshipLabels.Add(labels[i][0].ToString());
                     }
-                    else if (labels[i].Equals("objects"))
+                    Guid sourceID = default;
+                    Guid targetID = default;
+                    for (int i = 1; i < values.Length; i++)
                     {
-                        var jsonObjects = ((IEnumerable<object>)values[i]).Cast<object>().ToList();
+                        
 
-
-                        foreach (var jsonObject in jsonObjects)
+                        if (values[i].GetType().ToString().Equals("DataAccess.Models.Person"))
                         {
-                            var Jsontext = JsonConvert.SerializeObject(jsonObject);
-                            var dataobj = JObject.Parse(Jsontext);
-
-                            if (dataobj.GetValue("label").ToString().Equals("Person"))
+                            var personObj = (Person)values[i];
+                            if (!Persons.ContainsKey(personObj.ID.ToString()))
                             {
-                                PersonV personObj = new PersonV();
-                                personObj = JsonConvert.DeserializeObject<PersonV>(dataobj.GetValue("properties").ToString(), new ArrayToSingleStringConverter());
-                                personObj.ID = (Guid)dataobj.GetValue("id");
-                                if (!Persons.ContainsKey(personObj.ID.ToString()))
-                                {
-                                    Persons.Add(personObj.ID.ToString(), personObj);
-                                }
-
+                                Persons.Add(personObj.ID.ToString(), personObj);
                             }
-                            else if (dataobj.GetValue("label").ToString().Equals("RelatesTo"))
-                            {
-                                RelationshipE relationshipObj = new RelationshipE();
-                                relationshipObj = JsonConvert.DeserializeObject<RelationshipE>(dataobj.GetValue("properties").ToString());
-                                relationshipObj.ID = (Guid)dataobj.GetValue("id");
-                                relationshipObj.FromId = (Guid)dataobj.GetValue("outV");
-                                relationshipObj.ToId = (Guid)dataobj.GetValue("inV");
-                                if (!relationshipstemp.ContainsKey(relationshipObj.ID.ToString()))
-                                {
-                                    relationshipstemp.Add(relationshipObj.ID.ToString(), relationshipObj);
-                                }
 
-                            }
-                            //var labelValues = ((Dictionary<string,object>)jsonObject).Values.ToList();
-                            //foreach (var labelValue in labelValues)
-                            //{
-                            //    RelationshipObjects.Add(labelValue.ToString());
-                            //}
+
                         }
+                        else if (values[i].GetType().ToString().Equals("DataAccess.Models.RelatesTo"))
+                        {
+                            var relationshipObj = (RelatesTo)values[i];
+                            relationshipObj.FromId = ((Person)values[i-1]).ID;
+                            relationshipObj.ToId = ((Person)values[i + 1]).ID;
 
+                            if (!relationshipstemp.ContainsKey(relationshipObj.ID.ToString()))
+                                {
+                                   relationshipstemp.Add(relationshipObj.ID.ToString(), relationshipObj);
+                                }
+                        }
                     }
-
-
                 }
-
             }
 
+
+          
 
 
             foreach (var rel in relationshipstemp.Values)
@@ -140,8 +117,8 @@ namespace DataAccess.Controllers.Vertex
                 var rtemp = new RelationshipTemp();
                 rtemp.FromId = personFrom.PersonID;
                 rtemp.ToId = personTo.PersonID;
-                rtemp.RelationshipType  = rel.RelationshipType;
-                rtemp.EcoMapLevel  = rel.EcoMapLevel;
+                rtemp.RelationshipType = rel.RelationshipType;
+                rtemp.EcoMapLevel = rel.EcoMapLevel;
                 relationships.Add(rel.ID.ToString(), rtemp);
 
             }
@@ -162,7 +139,7 @@ namespace DataAccess.Controllers.Vertex
             }
             foreach (var _edge in relationships.Values)
             {
-                Records.Edge edgeRel = new Records.Edge();
+                RelationshipEdge edgeRel = new RelationshipEdge();
                 edgeRel.FromID = _edge.FromId.ToString();
                 edgeRel.ToID = _edge.ToId.ToString();
                 edgeRel.RelationName = _edge.RelationshipType;
@@ -174,9 +151,13 @@ namespace DataAccess.Controllers.Vertex
             Output.Add("edges", edges);
 
 
+            //return Ok(persons);
             return Ok(Output);
 
         }
+        /// <summary>
+
+
         /// <summary>
         /// Get Person details based on PersonID 
         /// </summary>
@@ -185,20 +166,20 @@ namespace DataAccess.Controllers.Vertex
         [HttpGet("{PersonID}")]
         [SwaggerOperation("GetPersonByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<PersonV>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<Person>), description: "Success")]
         public async Task<IActionResult> GetPerson(string PersonID)
         {
             if (PersonID == null) { return BadRequest("Person Id is not valid"); }
 
             var response = await _genogramData.GetPersonById(PersonID);
-            var _personCollection = new List<PersonV>();
+            var _personCollection = new List<Person>();
 
 
             foreach (var result in response)
             {
-                Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                PersonV person = GetPersonObj(result, _properties);
-                _personCollection.Add(person);
+               // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+               // PersonV person = _mapper.GetPersonObj(result, _properties);
+                _personCollection.Add(result);
 
             }
             return Ok(_personCollection);
@@ -213,7 +194,7 @@ namespace DataAccess.Controllers.Vertex
         [HttpGet]
         [SwaggerOperation("GetPersonByGuid")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<PersonV>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<Person>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -222,14 +203,13 @@ namespace DataAccess.Controllers.Vertex
             if (GUID == null) { return BadRequest("Id is not valid"); }
 
             var response = await _genogramData.GetPersonByGUID(GUID);
-            var _personCollection = new List<PersonV>();
+            var _personCollection = new List<Person>();
 
-
-            foreach (var result in response)
+            if(response != null)
             {
-                Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                PersonV person = GetPersonObj(result, _properties);
-                _personCollection.Add(person);
+               // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                //Person person = _mapper.GetPersonObj(result, _properties);
+                _personCollection.Add(response);
 
             }
             return Ok(_personCollection);
@@ -248,7 +228,7 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpsertPerson([FromBody] PersonV personV)
+        public async Task<IActionResult> UpsertPerson([FromBody] Person personV)
         {
             try
             {
@@ -256,14 +236,14 @@ namespace DataAccess.Controllers.Vertex
                 if (personV == null) { return BadRequest(); }
 
                 var response = _genogramData.GetPersonByGUID(personV.ID);
-                var _personCollection = new List<PersonV>();
+                var _personCollection = new List<Person>();
                 var results = await response;
 
-                foreach (var result in results)
+                if (results!=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+                    //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                    //Person person = _mapper.GetPersonObj(result, _properties);
+                    _personCollection.Add(results);
 
                 }
 
@@ -274,11 +254,11 @@ namespace DataAccess.Controllers.Vertex
                 {
                     var updateResponse = await _genogramData.UpdatePerson(personV);
                     _personCollection.Clear();
-                    foreach (var result in updateResponse)
+                    if (updateResponse !=null)
                     {
-                        Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        PersonV person = GetPersonObj(result, _properties);
-                        _personCollection.Add(person);
+                        //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                        //Person person = _mapper.GetPersonObj(result, _properties);
+                        _personCollection.Add(updateResponse);
 
                     }
                     if (_personCollection.Count() == 1)
@@ -298,11 +278,11 @@ namespace DataAccess.Controllers.Vertex
                 {
                    var createResponse= await _genogramData.CreatePerson(personV);
                     _personCollection.Clear();
-                    foreach (var result in createResponse)
+                    if(createResponse != null)
                     {
-                        Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        PersonV person = GetPersonObj(result, _properties);
-                        _personCollection.Add(person);
+                        //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                       //Person person = _mapper.GetPersonObj(result, _properties);
+                        _personCollection.Add(null);
 
                     }
                     if (_personCollection.Count() == 1)
@@ -346,14 +326,14 @@ namespace DataAccess.Controllers.Vertex
 
 
                 var response = _genogramData.GetPersonByGUID(GUID);
-                var _personCollection = new List<PersonV>();
+                var _personCollection = new List<Person>();
                 var results = await response;
 
-                foreach (var result in results)
+                if (results !=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+                    //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                    //Person person = _mapper.GetPersonObj(result, _properties);
+                    _personCollection.Add(results);
 
                 }
 
@@ -366,7 +346,7 @@ namespace DataAccess.Controllers.Vertex
                     var _response = _genogramData.GetPersonByGUID(_personCollection.First().ID);
                     var _results = await _response;
 
-                    foreach (var _result in _results)
+                    if ( _results!= null)
                     {
                         return StatusCode(StatusCodes.Status400BadRequest, "Person couldn't be deleted as there was internal problem");
 
@@ -386,46 +366,7 @@ namespace DataAccess.Controllers.Vertex
             }
 
         }
-        #region "Helper Methods"
-        private static object? GetPropertyValue(Dictionary<string, object> _properties, string PropertyName)
-        {
-            object _dic = _properties.FirstOrDefault(x => x.Key.Equals(value: PropertyName)).Value;
-            if (_dic != null)
-            {
-                return ((Dictionary<string, object>)(_dic as IEnumerable<object>).Last()).GetValueOrDefault("value");
-            }
-            else { return null; }
-
-        }
-        public static PersonV GetPersonObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
-        {
-            PersonV _person = new PersonV();
-            Int64 _age = 0;
-            Guid _id;
-
-
-
-
-             Guid.TryParse(result.Where(x => x.Key.Equals("id" )).Select(selector: x => x.Value).ToList().First().ToString(),out _id);
-            _person.ID=_id;
-
-            _person.Name = (string)GetPropertyValue(_properties, "Name");
-             Int64.TryParse(GetPropertyValue(_properties, "Age").ToString(),out _age );
-            _person.Age = _age;
-
-           _person.CulturalStatus = (string?)GetPropertyValue(_properties, "CulturalStatus");
-
-            _person.Gender = (string?)GetPropertyValue(_properties, "Gender");
-
-            _person.PrimaryContactAddress = (string?)GetPropertyValue(_properties, "PrimaryAddress");
-
-            _person.Ethnicity = (string?)GetPropertyValue(_properties, "Ethnicity");
-
-            _person.PersonID = (string)GetPropertyValue(_properties, "PersonID");
-
-            return _person;
-        }
-        #endregion
+        
 
     }
 }

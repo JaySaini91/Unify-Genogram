@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
 using DataAccess.Data;
 using DataAccess.Miscellaneous;
 using System.Net.Mime;
@@ -22,6 +22,7 @@ using Gremlin.Net.Structure;
 using DataAccess.Miscellaneous.Validations;
 using DataAccess.Controllers.Vertex;
 using System.Numerics;
+using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
@@ -30,9 +31,11 @@ namespace DataAccess.Controllers.Edge
     public class RelationshipController : ControllerBase
     {
         private readonly IGenogramDataStore _genogramData;
-        public RelationshipController(IGenogramDataStore genogramData)
+        private readonly IMapper _mapper;
+        public RelationshipController(IGenogramDataStore genogramData,IMapper mapper)
         {
             _genogramData = genogramData;
+            _mapper = mapper;
         }
         /// <summary>
         /// Get Relationship details from GUID and To GUID
@@ -43,7 +46,7 @@ namespace DataAccess.Controllers.Edge
         [HttpGet]
         [SwaggerOperation("GetRelationshipByFromAndTo")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelationshipE>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -59,13 +62,13 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByGUID(FromGUID, ToGUID);
-            var _relationshipCollection = new List<RelationshipE>();
+            var _relationshipCollection = new List<RelatesTo>();
 
 
             foreach (var result in response)
             {
                 Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                RelationshipE _relation = GetRelationshipObj(result, _properties);
+                RelatesTo _relation = GetRelationshipObj(result, _properties);
                 _relationshipCollection.Add(_relation);
 
             }
@@ -81,7 +84,7 @@ namespace DataAccess.Controllers.Edge
         [HttpGet("{ID}")]
         [SwaggerOperation("GetRelationshipByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelationshipE>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -93,13 +96,13 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByID(ID);
-            var _relationshipCollection = new List<RelationshipE>();
+            var _relationshipCollection = new List<RelatesTo>();
 
 
             foreach (var result in response)
             {
                 Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                RelationshipE _relation = GetRelationshipObj(result, _properties);
+                RelatesTo _relation = GetRelationshipObj(result, _properties);
                 _relationshipCollection.Add(_relation);
 
             }
@@ -125,19 +128,19 @@ namespace DataAccess.Controllers.Edge
 
                 var fromResponse = await _genogramData.GetPersonByGUID(relationship.FromId);
                 var toResponse = await _genogramData.GetPersonByGUID(relationship.ToId);
-                var _personCollection = new List<PersonV>();
+                var _personCollection = new List<Person>();
                 
-                foreach (var result in fromResponse)
+                if ( fromResponse!=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = PersonController.GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+                    //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                    //Person person = _mapper.GetPersonObj(result, _properties);
+                    _personCollection.Add(fromResponse);
                 }
-                foreach (var result in toResponse)
+                if (toResponse!=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = PersonController.GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+                   // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                    //Person person = _mapper.GetPersonObj(result, _properties);
+                    _personCollection.Add(toResponse);
                 }
                 if(_personCollection.Count != 2) {
 
@@ -147,13 +150,13 @@ namespace DataAccess.Controllers.Edge
 
                 var response = _genogramData.GetRelationshipByGUID(relationship.FromId, relationship.ToId);
 
-                var _relationshipCollection = new List<RelationshipE>();
+                var _relationshipCollection = new List<RelatesTo>();
                 var results = await response;
 
                 foreach (var result in results)
                 {
                     Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    RelationshipE relation = GetRelationshipObj(result, _properties);
+                    RelatesTo relation = GetRelationshipObj(result, _properties);
                     _relationshipCollection.Add(relation);
 
 
@@ -174,7 +177,7 @@ namespace DataAccess.Controllers.Edge
                     foreach (var result in updateResponse)
                     {
                         Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        RelationshipE relation = GetRelationshipObj(result, _properties);
+                        RelatesTo relation = GetRelationshipObj(result, _properties);
 
                         _relationshipCollection.Add(relation);
                         
@@ -195,7 +198,7 @@ namespace DataAccess.Controllers.Edge
                     foreach (var result in createResponse)
                     {
                         Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        RelationshipE relation = GetRelationshipObj(result, _properties);
+                        RelatesTo relation = GetRelationshipObj(result, _properties);
                         
                         _relationshipCollection.Add(relation);
                         
@@ -247,13 +250,13 @@ namespace DataAccess.Controllers.Edge
 
 
                 var response = _genogramData.GetRelationshipByID(ID);
-                var _relationshipCollection = new List<RelationshipE>();
+                var _relationshipCollection = new List<RelatesTo>();
                 var results = await response;
 
                 foreach (var result in results)
                 {
                     Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    RelationshipE person = GetRelationshipObj(result, _properties);
+                    RelatesTo person = GetRelationshipObj(result, _properties);
                     _relationshipCollection.Add(person);
 
                 }
@@ -265,7 +268,7 @@ namespace DataAccess.Controllers.Edge
                 {
                     var response1 =await _genogramData.DeleteRelation(_relationshipCollection.First().ID);
                     var _response = _genogramData.GetRelationshipByID(_relationshipCollection.First().ID);
-                    var _personCollection = new List<PersonV>();
+                    var _personCollection = new List<Person>();
                     var _results = await _response;
                     
                     foreach (var _result in _results)
@@ -301,9 +304,9 @@ namespace DataAccess.Controllers.Edge
             else { return null; }
 
         }
-        private static RelationshipE GetRelationshipObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
+        private static RelatesTo GetRelationshipObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
         {
-            RelationshipE _relation = new RelationshipE();
+            RelatesTo _relation = new RelatesTo();
 
             Int64 _ecoMap = 0;
             Guid _id;

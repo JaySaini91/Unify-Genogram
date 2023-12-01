@@ -20,8 +20,9 @@ using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
 using Gremlin.Net.Structure;
 using DataAccess.Miscellaneous.Validations;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
 using DataAccess.Controllers.Vertex;
+using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
@@ -30,9 +31,11 @@ namespace DataAccess.Controllers.Edge
     public class PlacementController : ControllerBase
     {
         private readonly IGenogramDataStore _genogramData;
-        public PlacementController(IGenogramDataStore genogramData)
+        private readonly IMapper _mapper;
+        public PlacementController(IGenogramDataStore genogramData,IMapper mapper)
         {
             _genogramData = genogramData;
+            _mapper = mapper;
         }
         /// <summary>
         /// Get Placement details from GUID and To GUID
@@ -138,11 +141,11 @@ namespace DataAccess.Controllers.Edge
                 
                 
                 
-                foreach (var result in fromResponse)
+                if (fromResponse!=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = PersonController.GetPersonObj(result, _properties);
-                    _Collection.Add(person);
+                    //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                   // Person person = _mapper.GetPersonObj(result, _properties);
+                    _Collection.Add(fromResponse);
                 }
                 foreach (var result in toResponse)
                 {

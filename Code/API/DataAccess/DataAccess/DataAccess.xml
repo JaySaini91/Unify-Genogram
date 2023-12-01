@@ -84,7 +84,7 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.CarerController.UpsertCarer(DataAccess.Models.Records.CarerV)">
+        <member name="M:DataAccess.Controllers.Vertex.CarerController.UpsertCarer(DataAccess.Models.CarerV)">
             <summary>
             Upsert carer details, if doesn't exists, it just creates the carer vertex
             </summary>
@@ -119,7 +119,7 @@
             <param name="PersonName"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.UpsertHouseHold(DataAccess.Models.Records.HouseHoldV)">
+        <member name="M:DataAccess.Controllers.Vertex.HouseHoldController.UpsertHouseHold(DataAccess.Models.HouseHoldV)">
             <summary>
             Upsert House hold details, if doesn't exists, it just creates the house hold vertex
             </summary>
@@ -139,13 +139,7 @@
             </summary>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPerson(System.String)">
-            <summary>
-            Get Person details based on PersonID 
-            </summary>
-            <param name="PersonID"></param>
-            <returns></returns>
-        </member>
+        <!-- Badly formed XML comment ignored for member "M:DataAccess.Controllers.Vertex.PersonController.GetPerson(System.String)" -->
         <member name="M:DataAccess.Controllers.Vertex.PersonController.GetPersonByGuid(System.Guid)">
             <summary>
             Get person details based on guid
@@ -153,7 +147,7 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(DataAccess.Models.Records.PersonV)">
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(DataAccess.Models.Person)">
             <summary>
             Upsert person details, if doesn't exists, it just creates the person vertex
             </summary>
@@ -181,7 +175,7 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.UpsertServiceOutlet(DataAccess.Models.Records.ServiceOutletV)">
+        <member name="M:DataAccess.Controllers.Vertex.ServiceOutletController.UpsertServiceOutlet(DataAccess.Models.ServiceOutletV)">
             <summary>
             Upsert service outlet, if doesn't exists, it just creates the service outlet vertex
             </summary>
@@ -199,7 +193,42 @@
             <summary>
             Get Hierachy information of given person id 
             </summary>
-            <param name="personid"></param>
+            <param name="_personId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetPersonById(System.String)">
+            <summary>
+            Get by person id
+            </summary>
+            <param name="_personId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetPersonByGUID(System.Guid)">
+            <summary>
+            Get Person by GUID
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.CreatePerson(DataAccess.Models.Person)">
+            <summary>
+            Create Person 
+            </summary>
+            <param name="_personV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.UpdatePerson(DataAccess.Models.Person)">
+            <summary>
+            
+            </summary>
+            <param name="_personV"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.DeletePerson(System.Guid)">
+            <summary>
+            Delete Person
+            </summary>
+            <param name="guid"></param>
             <returns></returns>
         </member>
     </members>

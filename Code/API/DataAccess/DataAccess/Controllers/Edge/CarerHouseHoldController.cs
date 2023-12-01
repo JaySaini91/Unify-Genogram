@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
 using DataAccess.Data;
 using DataAccess.Miscellaneous;
 using System.Net.Mime;
@@ -81,7 +81,7 @@ namespace DataAccess.Controllers.Edge
         [HttpGet("{ID}")]
         [SwaggerOperation("GetCarerHouseHoldByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelationshipE>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
