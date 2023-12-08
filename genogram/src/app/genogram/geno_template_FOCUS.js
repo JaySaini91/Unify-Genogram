@@ -159,7 +159,7 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
               "_buttonFillOver": "skyblue"
             },
             $(go.TextBlock, "Redact"),
-            { click: EntryPoint.showPersonNetwork })
+            { click:  EntryPoint.redactNode })
           // more ContextMenuButtons would go here
         )  // end Adornment
     }

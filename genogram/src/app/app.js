@@ -3,7 +3,7 @@ import { AppAuthenticator } from "./authenticator/appauthenticator.service";
 import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.service";
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
-import { getImageData, initGenogram } from "./genogram/genogramhelper2.js"; 
+import { getImageData, initGenogram, myDiagram } from "./genogram/genogramhelper2.js"; 
 import { _setUpDebugMarkup} from "./genogram/genogramhelper2.js"; 
 import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
 import { ProfileViewHandler } from "./profile/profileviewhandler.service";
@@ -15,7 +15,7 @@ import { Preview } from "./preview/preview.service.js";
 //import * as d3 from "d3";
 
 var loadSettings;
-let myDiagram;
+//let myDiagram;
 
 export function genoapp_init(clientSettings) {
    if (dataDepthInputID) dataDepthInputID.value = 1
@@ -256,4 +256,25 @@ export function app_loadGenogramDebugWindow(){
 
 export function app_applyGenogramDebugData(debugDataSet){
    _setUpDebugMarkup(JSON.parse(debugDataSet));
+}
+
+export function app_redactNode(nodeObj){
+
+   console.debug("redact called");
+
+   var model = myDiagram.model;
+   var data = model.findNodeDataForKey(nodeObj.part.data.key);
+   if (data) {
+      model.startTransaction("modified property");
+      model.set(data, "n", "######");
+      model.set(data, "dob", "");
+      model.set(data, "ageverified", "");
+      
+      // ... maybe modify other properties and/or other data objects
+      model.commitTransaction("modified property");
+   }
+   else{
+      console.debug("could not find node")
+   }
+
 }
