@@ -2,8 +2,8 @@ import tokenpublisherconfig
 
 def writeTokenToFile(newToken):
     print('test')
-    fileName = tokenpublisherconfig.PROPERTIES['DEV']['FILE_PATH']
-    toFileName = tokenpublisherconfig.PROPERTIES['DEV']['TO_FILE_PATH']
+    fileName = tokenpublisherconfig.PROPERTIES['DEV_WIN']['FILE_PATH']
+    toFileName = tokenpublisherconfig.PROPERTIES['DEV_WIN']['TO_FILE_PATH']
     with open(fileName, 'r') as file:
         data = file.read()
         startString = '/*TS*/';

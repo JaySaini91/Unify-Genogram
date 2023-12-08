@@ -275,14 +275,14 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     setMaleIndicators(nodeObj) {
 
-        nodeObj.a.push("F");
-        // nodeObj.a.push("H");
+       // nodeObj.a.push("F");
+        
     }
 
     setFemaleMaleIndicators(nodeObj) {
 
-        nodeObj.a.push("B");
-        //nodeObj.a.push("H");
+       // nodeObj.a.push("B");
+        
     }
 
     setDeathIndicators(nodeObj) {
