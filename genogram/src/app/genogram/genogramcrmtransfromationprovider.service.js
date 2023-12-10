@@ -266,6 +266,9 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         nodeObj.casemanager = nodeData.casemanager;
         nodeObj.religion = nodeData.religion;
         nodeObj.ethnicity = nodeData.ethnicity;
+        nodeObj.redacted = (nodeData.redacted)?true:false;
+        nodeObj.redacted_name = (nodeData.redacted)?nodeData.redacted_name:nodeData.fullName;
+        nodeObj.redacted_dob = (nodeData.redacted)?nodeData.redacted_dob:nodeData.dob;
 
 
 

@@ -254,7 +254,7 @@ export class DataProvider{
 
             if(checkNode.redacted){
                 personObj.redacted = checkNode.redacted; // retain the redacted flag and the data in genogram
-                personObj.redated_fullName = personObj.fullName;
+                personObj.redacted_name = personObj.fullName;
                 personObj.redacted_dob = personObj.dob;
                 personObj.fullName = this.loadSettings.RedactHandler.generateRedactionString(personObj.fullName);
                 personObj.dob = this.loadSettings.RedactHandler.generateRedactionString(personObj.dob);

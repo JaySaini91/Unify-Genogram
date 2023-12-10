@@ -125,13 +125,17 @@ export function createTemplate_M(myDiagram, handlers) {
               },
               $(go.TextBlock, "Show Graph"),
               { click: EntryPoint.showPersonNetwork }),
+
               $("ContextMenuButton",
               {
                 "ButtonBorder.fill": "white",
                 "_buttonFillOver": "skyblue"
               },
-              $(go.TextBlock, "Redact"),
-              { click: EntryPoint.redactNode })
+              $(go.TextBlock, new go.Binding("text", "redacted", h => (h) ? "Undo Redact" : "Redact")),
+              { click: EntryPoint.redactNode },  ),
+
+              
+              
             // more ContextMenuButtons would go here
           )  // end Adornment
       }

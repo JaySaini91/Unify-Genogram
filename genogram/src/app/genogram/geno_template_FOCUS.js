@@ -158,7 +158,7 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
               "ButtonBorder.fill": "white",
               "_buttonFillOver": "skyblue"
             },
-            $(go.TextBlock, "Redact"),
+            $(go.TextBlock, new go.Binding("text", "redacted", h => (h) ? "Undo Redact" : "Redact")),
             { click:  EntryPoint.redactNode })
           // more ContextMenuButtons would go here
         )  // end Adornment
