@@ -12,6 +12,7 @@ import * as go from 'gojs';
 import * as graphlib from "@dagrejs/graphlib";
 import * as goFigures from "./lib/Figures.js"
 import { Preview } from "./preview/preview.service.js";
+import {GenogramRedactHandler} from "./actions/geno_redacthandler.service.js"
 //import * as d3 from "d3";
 
 var loadSettings;
@@ -34,6 +35,7 @@ export function genoapp_init(clientSettings) {
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
    loadSettings.DataProvider = dataProvider;
+   loadSettings.RedactHandler = new GenogramRedactHandler(loadSettings);
    // One of data provider.
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
       console.debug("data red from CRM");
@@ -69,6 +71,7 @@ export function genoapp_init(clientSettings) {
 
 }
 
+/** Is this used. This should be deleted */
 export function genogram_init_pit(personId, graphData) {
    loadSettings = getSettings();
    //var g = new graphlib.Graph(); // TODO: how to import this
@@ -260,21 +263,8 @@ export function app_applyGenogramDebugData(debugDataSet){
 
 export function app_redactNode(nodeObj){
 
-   console.debug("redact called");
-
-   var model = myDiagram.model;
-   var data = model.findNodeDataForKey(nodeObj.part.data.key);
-   if (data) {
-      model.startTransaction("modified property");
-      model.set(data, "n", "######");
-      model.set(data, "dob", "");
-      model.set(data, "ageverified", "");
-      
-      // ... maybe modify other properties and/or other data objects
-      model.commitTransaction("modified property");
-   }
-   else{
-      console.debug("could not find node")
-   }
+   //var redactHandler = new GenogramRedactHandler(loadSettings);
+   loadSettings.RedactHandler.redactNodeOnCanvas(nodeObj)
+   return ;
 
 }

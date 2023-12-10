@@ -223,6 +223,10 @@ export class DataProvider{
         window.parent.Xrm.WebApi.online.execute(requestObject).then(function (response) {
             if (response.ok) {
                 console.log("Status: %s %s", response.status, response.statusText);
+                $('.saveGenogramStatusMsg').html('<span style="color:green;">Genogram version saved successfully.</p>');
+
+                //$('#idSaveGenogram').modal('hide');
+                // show success notification and close the window.
                 // The WinOpportunityRequest does not return any response body content. So we
                 // need not access the response.json() property.
         
@@ -230,6 +234,8 @@ export class DataProvider{
             }
         })
         .catch(function(error) {
+            $('.saveGenogramStatusMsg').html('<span style="color:green;">Error saving genogram version</p>');
+
             console.log(error.message);
             // handle error conditions
         });
@@ -244,6 +250,14 @@ export class DataProvider{
             var checkNode = graph.node(personObj.personID);
             if(checkNode.expanded){
                 personObj.expanded = checkNode.expanded;
+            }
+
+            if(checkNode.redacted){
+                personObj.redacted = checkNode.redacted; // retain the redacted flag and the data in genogram
+                personObj.redated_fullName = personObj.fullName;
+                personObj.redacted_dob = personObj.dob;
+                personObj.fullName = this.loadSettings.RedactHandler.generateRedactionString(personObj.fullName);
+                personObj.dob = this.loadSettings.RedactHandler.generateRedactionString(personObj.dob);
             }
         }
         
