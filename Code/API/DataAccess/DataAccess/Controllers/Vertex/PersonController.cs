@@ -167,7 +167,7 @@ namespace DataAccess.Controllers.Vertex
         [SwaggerOperation("GetPersonByID")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<Person>), description: "Success")]
-        public async Task<IActionResult> GetPerson(string PersonID)
+        public async Task<ActionResult<IEnumerable<Person>>> GetPerson(string PersonID)
         {
             if (PersonID == null) { return BadRequest("Person Id is not valid"); }
 
@@ -198,7 +198,7 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
+        public async Task<ActionResult<IEnumerable<Person?>>> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
         {
             if (GUID == null) { return BadRequest("Id is not valid"); }
 
@@ -228,22 +228,22 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpsertPerson([FromBody] Person personV)
+        public async Task<ActionResult<IEnumerable<Person>>> UpsertPerson([FromBody] Person personV)
         {
             try
             {
 
                 if (personV == null) { return BadRequest(); }
 
-                var response = _genogramData.GetPersonByGUID(personV.ID);
+                var response =  await _genogramData.GetPersonByGUID(personV.ID);
                 var _personCollection = new List<Person>();
-                var results = await response;
+                 
 
-                if (results!=null)
+                if (response != null)
                 {
                     //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
                     //Person person = _mapper.GetPersonObj(result, _properties);
-                    _personCollection.Add(results);
+                    _personCollection.Add(response);
 
                 }
 
@@ -278,16 +278,13 @@ namespace DataAccess.Controllers.Vertex
                 {
                    var createResponse= await _genogramData.CreatePerson(personV);
                     _personCollection.Clear();
-                    if(createResponse != null)
+                    
+                    if (createResponse != null )
                     {
-                        //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                       //Person person = _mapper.GetPersonObj(result, _properties);
-                        _personCollection.Add(null);
-
-                    }
-                    if (_personCollection.Count() == 1)
-                    {
-                        return Ok(_personCollection);
+                        if (createResponse.Count() == 1)
+                            return Ok(createResponse);
+                        else
+                            return StatusCode(StatusCodes.Status400BadRequest, "Duplicate ");
                     }
                     else
                     {
@@ -316,7 +313,7 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> DeletePerson([FromRoute]
+        public async Task<ActionResult> DeletePerson([FromRoute]
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
         {
@@ -325,15 +322,15 @@ namespace DataAccess.Controllers.Vertex
 
 
 
-                var response = _genogramData.GetPersonByGUID(GUID);
+                var response = await _genogramData.GetPersonByGUID(GUID);
                 var _personCollection = new List<Person>();
-                var results = await response;
+                
 
-                if (results !=null)
+                if (response != null)
                 {
                     //Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
                     //Person person = _mapper.GetPersonObj(result, _properties);
-                    _personCollection.Add(results);
+                    _personCollection.Add(response);
 
                 }
 
@@ -348,15 +345,15 @@ namespace DataAccess.Controllers.Vertex
 
                     if ( _results!= null)
                     {
-                        return StatusCode(StatusCodes.Status400BadRequest, "Person couldn't be deleted as there was internal problem");
+                        return  BadRequest("Person couldn't be deleted as there was internal problem");
 
                     }
-                    return StatusCode(StatusCodes.Status200OK, "Person deleted");
+                    return Ok( "Person deleted");
                 }
                 else
                 {
 
-                    return StatusCode(StatusCodes.Status400BadRequest, "Person doesn't exists");
+                    return BadRequest("Person doesn't exists");
                 }
 
             }

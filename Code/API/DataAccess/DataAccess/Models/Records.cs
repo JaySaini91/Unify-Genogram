@@ -174,35 +174,35 @@ namespace DataAccess.Models
             public string placement_type { get; set; }
         }
 
-        #endregion
+    #endregion
 
-        #region "Message Request"
-        public class RelationshipRequest
-        {
+    #region "Message Request"
+    //public class RelationshipRequest
+    //{
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            [Required]
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
+    //    [Required]
 
-            public Guid FromId { get; set; }
+    //    public Guid FromId { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            [Required]
-            public Guid ToId { get; set; }
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
+    //    [Required]
+    //    public Guid ToId { get; set; }
 
-            [Required]
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public string RelationshipType { get; set; }
-
-             
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public Int64? EcoMapLevel { get; set; }
+    //    [Required]
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    public string RelationshipType { get; set; }
 
 
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    public Int64? EcoMapLevel { get; set; }
 
-        }
-        public class CarerHouseHoldRequest
+
+
+    //}
+    public class CarerHouseHoldRequest
         {
  
 

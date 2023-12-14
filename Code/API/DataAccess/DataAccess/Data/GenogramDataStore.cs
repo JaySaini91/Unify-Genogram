@@ -1,17 +1,13 @@
 ﻿using DataAccess.Models;
 using Gremlin.Net.Driver;
-using Gremlin.Net.Process.Traversal;
-using Gremlin.Net.Structure;
-using Newtonsoft.Json.Linq;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json;
+
 using System.Collections.Immutable;
 using System.Linq;
 using System.Runtime.InteropServices;
 using DataAccess.Models;
 using System;
 using ExRam.Gremlinq.Core;
+using System.Security.Cryptography;
 
 
 namespace DataAccess.Data
@@ -98,7 +94,7 @@ namespace DataAccess.Data
         /// </summary>
         /// <param name="_personId"></param>
         /// <returns></returns>
-        public async Task<Person[]> GetPersonById(string _personId)
+        public async Task<IEnumerable<Person>> GetPersonById(string _personId)
         {
 
             //ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V().has('{personVTable}','PersonID','{PersonID}')");
@@ -116,7 +112,7 @@ namespace DataAccess.Data
         /// <summary>
         /// Get Person by GUID
         /// </summary>
-        /// <param name="GUID"></param>
+        /// <param name="_GUID"></param>
         /// <returns></returns>
         public async Task<Person?> GetPersonByGUID(Guid _GUID)
         {
@@ -132,16 +128,16 @@ namespace DataAccess.Data
         /// <summary>
         /// Create Person 
         /// </summary>
-        /// <param name="_personV"></param>
+        /// <param name="_person"></param>
         /// <returns></returns>
-        public async Task<Person[]> CreatePerson(Person _person)
+        public async Task<IEnumerable<Person>> CreatePerson(Person _person)
         {
 
 
 
 
-            Person[] result = await _g.V()
-                               .AddV<Person>(_person);
+            Person[] result = await _g.AddV(_person);
+            
                 //.Property("Name", _person.Name)
                 //.Property("PersonID", _person.PersonID)
                 //.Property("Age", _person.Age)
@@ -166,7 +162,7 @@ namespace DataAccess.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="_personV"></param>
+        /// <param name="_person"></param>
         /// <returns></returns>
         public async Task<Person?> UpdatePerson(Person _person)
         {
@@ -199,11 +195,11 @@ namespace DataAccess.Data
         /// </summary>
         /// <param name="guid"></param>
         /// <returns></returns>
-        public async Task<object> DeletePerson(Guid guid)
+        public async Task<IEnumerable<object>> DeletePerson(Guid guid)
         {
            
 
-            object result = await _g.V()
+            IEnumerable<object> result = await _g.V()
                         .OfType<Person>()
                         .Where(x => x.ID.Equals(guid))
                         .Drop();
@@ -216,30 +212,6 @@ namespace DataAccess.Data
 
 
 
-        Task<ResultSet<Dictionary<string, object>>> IGenogramDataStore.GetRelationshipByGUID(Guid FromGUID, Guid ToGUID)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultSet<Dictionary<string, object>>> IGenogramDataStore.GetRelationshipByID(Guid ID)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultSet<Dictionary<string, object>>> IGenogramDataStore.UpdateRelation(RelatesTo relationE)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultSet<int>> IGenogramDataStore.DeleteRelation(Guid relationid)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultSet<Dictionary<string, object>>> IGenogramDataStore.CreateRelation(RelationshipRequest relationE)
-        {
-            throw new NotImplementedException();
-        }
 
         Task<ResultSet<Dictionary<string, object>>> IGenogramDataStore.GetCarerByName(string CarerName)
         {
@@ -366,8 +338,233 @@ namespace DataAccess.Data
             throw new NotImplementedException();
         }
 
-      
+
         #endregion
+
+
+        #region "RelationshipE"
+
+        public async Task<RelatesTo?> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID)
+        {
+            //ResultSet<Dictionary<string, object>> resultset = 
+            //await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript:
+            //$"g.E().hasLabel('{relationshipETable}')" +
+            //$".where(" +
+            //$"inV().has('id','{FromGUID}')  " +
+            //$".and()" +
+            //$".outV().has('id','{ToGUID}') )");
+
+            RelatesTo? result = (RelatesTo?)await _g.V(ToGUID)
+                                        .OutE()
+                                        .Where(__ => __
+                                            .InV<Person>()
+                                            .Where(__ => __.ID.Equals(FromGUID))
+
+                                           )
+                                        .SingleOrDefaultAsync();
+            if (result != null)
+            {
+                Person? personFrom = await _g.E<RelatesTo>()
+                               .Where(y => y.ID.Equals(result.ID)).InV<Person>().SingleOrDefaultAsync();
+                Person? personTo = await _g.E<RelatesTo>()
+                              .Where(y => y.ID.Equals(result.ID)).OutV<Person>().SingleOrDefaultAsync();
+                if (personFrom != null && personTo != null)
+                {
+                    result.FromId = personFrom.ID;
+                    result.ToId = personTo.ID;
+
+                }
+
+
+            }
+
+
+
+            return result;
+
+
+           
+        }
+
+        public async Task<RelatesTo?> GetRelationshipByID(Guid _id)
+        {
+           
+
+
+            RelatesTo? result = await _g.E()
+                               .OfType<RelatesTo>()
+                               .Where(x => x.ID.Equals(_id))
+                              .FirstOrDefaultAsync<RelatesTo>();
+            if (result != null)
+            {
+               Person? personFrom = await _g.E<RelatesTo>()
+                              .Where(y => y.ID.Equals(_id)).InV<Person>().SingleOrDefaultAsync();
+                Person? personTo = await _g.E<RelatesTo>()
+                              .Where(y => y.ID.Equals(_id)).OutV<Person>().SingleOrDefaultAsync();
+                if (personFrom != null && personTo != null)
+                {
+                    result.FromId = personFrom.ID;
+                    result.ToId = personTo.ID;
+
+                }
+                
+
+            }
+
+            return result;
+        }
+
+        public async Task<RelatesTo?> CreateRelation(RelatesTo relationE)
+        {
+
+
+
+
+            RelatesTo? result =  await _g.V<Person>(relationE.ToId)
+                            .AddE<RelatesTo>(relationE)
+                               .To(__ => __.V<Person>(relationE.FromId))
+                            .Property("RelationshipType", relationE.RelationshipType)
+                            .Property("EcoMapLevel", relationE.EcoMapLevel)
+                            .Property("FromId",relationE.FromId)
+                            .Property("ToId",relationE.ToId)
+                            
+                            .FirstAsync();
+
+            if (result != null)
+            {
+                Person? personFrom = await _g.E<RelatesTo>()
+                               .Where(y => y.ID.Equals(result.ID)).InV<Person>().SingleOrDefaultAsync();
+                Person? personTo = await _g.E<RelatesTo>()
+                              .Where(y => y.ID.Equals(result.ID)).OutV<Person>().SingleOrDefaultAsync();
+                if (personFrom != null && personTo != null)
+                {
+                    result.FromId = personFrom.ID;
+                    result.ToId = personTo.ID;
+
+                }
+
+
+            }
+
+            return result;
+
+
+
+        }
+
+        public async Task<RelatesTo?> UpdateRelation(RelatesTo relationE)
+        {
+             
+
+            RelatesTo? result = await _g.E<RelatesTo>()
+                            .Where(y => y.ID.Equals(relationE.ID))
+                             .Property("RelationshipType", relationE.RelationshipType)
+                            .Property("EcoMapLevel", relationE.EcoMapLevel)
+                           
+                            .FirstAsync();
+            if (result != null)
+            {
+                Person? personFrom = await _g.E<RelatesTo>()
+                               .Where(y => y.ID.Equals(result.ID)).InV<Person>().SingleOrDefaultAsync();
+                Person? personTo = await _g.E<RelatesTo>()
+                              .Where(y => y.ID.Equals(result.ID)).OutV<Person>().SingleOrDefaultAsync();
+                if (personFrom != null && personTo != null)
+                {
+                    result.FromId = personFrom.ID;
+                    result.ToId = personTo.ID;
+
+                }
+
+
+            }
+
+            return result;
+
+             
+
+        }
+
+
+        public async Task<IEnumerable<object>> DeleteRelation(Guid guid)
+        {
+            
+
+            var response = await _g.E(guid).Drop();
+
+            return response;
+
+        }
+
+
+
+
+
+        #endregion
+
+        //#region "CarerHouseHoldE"
+
+        //public async Task<ResultSet<Dictionary<string, object>>> GetCarerHouseHoldByGUID(Guid FromGUID, Guid ToGUID)
+        //{
+        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{carerhouseholdETable}')" +
+        //                                                                                                                                    $".where(" +
+        //                                                                                                                                        $"inV().has('id','{FromGUID}')  " +
+        //                                                                                                                                        $".and()" +
+        //                                                                                                                                        $".outV().has('id','{ToGUID}') )");
+        //    return resultset;
+        //}
+
+        //public async Task<ResultSet<Dictionary<string, object>>> GetCarerHouseHoldByID(Guid ID)
+        //{
+        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{ID}')");
+
+
+
+        //    return resultset;
+        //}
+
+        //public async Task<ResultSet<Dictionary<string, object>>> UpdateCarerHouseHold(CarerHouseHoldE _carehouseholdE)
+        //{
+
+        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{_carehouseholdE.ID}')" +
+        //                                                     $".property('RelationshipToCarer','{_carehouseholdE.relationship_to_carer}')");
+
+
+
+
+
+        //    return resultset;
+        //}
+
+        //public async Task<ResultSet<int>> DeleteCarerHouseHold(Guid guid)
+        //{
+        //    ResultSet<int> response = await gremlinClient.SubmitAsync<int>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{guid}').drop()");
+
+
+
+        //    return response;
+        //}
+
+        //public async Task<ResultSet<Dictionary<string, object>>> CreateCarerHouseHold(CarerHouseHoldRequest carerhouseholdE)
+        //{
+
+        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{carerhouseholdE.from_carer_id}')" +
+        //                                                 $".as('target')" +
+        //                                                 $".V('{carerhouseholdE.to_household_id}')" +
+        //                                                 $".as('source')" +
+        //                                                 $".addE('{carerhouseholdETable}')" +
+        //                                                 $".from('source')" +
+        //                                                 $".to('target')" +
+        //                                                 $".property('RelationshipToCarer','{carerhouseholdE.relationship_to_carer}')"
+
+        //                                                 );
+
+
+
+        //    return resultset;
+        //}
+
+        //#endregion
+
 
         //#region "CarerV"
 
@@ -564,144 +761,6 @@ namespace DataAccess.Data
         //}
         //#endregion
 
-        //#region "RelationshipE"
-
-        //public async Task<ResultSet<Dictionary<string, object>>> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID)
-        //{
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{relationshipETable}')" +
-        //                                                                                                                                    $".where(" +
-        //                                                                                                                                        $"inV().has('id','{FromGUID}')  " +
-        //                                                                                                                                        $".and()" +
-        //                                                                                                                                        $".outV().has('id','{ToGUID}') )");
-
-
-        //    return resultset;
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> GetRelationshipByID(Guid ID)
-        //{
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{relationshipETable}','id','{ID}')");
-
-
-
-        //    return resultset;
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> CreateRelation(RelationshipRequest relationE)
-        //{
-
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{relationE.FromId}')" +
-        //                                                 $".as('target')" +
-        //                                                 $".V('{relationE.ToId}')" +
-        //                                                 $".as('source')" +
-        //                                                 $".addE('{relationshipETable}')" +
-        //                                                 $".from('source')" +
-        //                                                 $".to('target')" +
-        //                                                 $".property('RelationshipType','{relationE.RelationshipType}')" +
-        //                                                 $".property('EcoMapLevel',{relationE.EcoMapLevel})"
-        //                                                 );
-
-
-
-        //    return resultset;
-
-
-
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> UpdateRelation(RelationshipE relationE)
-        //{
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{relationshipETable}','id','{relationE.ID}')" +
-        //                                                     $".property('RelationshipType','{relationE.RelationshipType}')" +
-        //                                                     $".property('EcoMapLevel',{relationE.EcoMapLevel})");
-
-
-
-
-        //    return resultset;
-
-        //}
-
-
-        //public async Task<ResultSet<int>> DeleteRelation(Guid guid)
-        //{
-        //    ResultSet<int> response = await gremlinClient.SubmitAsync<int>(requestScript: $"g.E().has('{relationshipETable}','id','{guid}').drop()");
-
-
-
-        //    return response;
-
-        //}
-
-
-
-
-
-        //#endregion
-
-        //#region "CarerHouseHoldE"
-
-        //public async Task<ResultSet<Dictionary<string, object>>> GetCarerHouseHoldByGUID(Guid FromGUID, Guid ToGUID)
-        //{
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().hasLabel('{carerhouseholdETable}')" +
-        //                                                                                                                                    $".where(" +
-        //                                                                                                                                        $"inV().has('id','{FromGUID}')  " +
-        //                                                                                                                                        $".and()" +
-        //                                                                                                                                        $".outV().has('id','{ToGUID}') )");
-        //    return resultset;
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> GetCarerHouseHoldByID(Guid ID)
-        //{
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{ID}')");
-
-
-
-        //    return resultset;
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> UpdateCarerHouseHold(CarerHouseHoldE _carehouseholdE)
-        //{
-
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{_carehouseholdE.ID}')" +
-        //                                                     $".property('RelationshipToCarer','{_carehouseholdE.relationship_to_carer}')" );
-
-
-
-
-
-        //    return resultset;
-        //}
-
-        //public async Task<ResultSet<int>> DeleteCarerHouseHold(Guid guid)
-        //{
-        //    ResultSet<int> response = await gremlinClient.SubmitAsync<int>(requestScript: $"g.E().has('{carerhouseholdETable}','id','{guid}').drop()");
-
-
-
-        //    return response;
-        //}
-
-        //public async Task<ResultSet<Dictionary<string, object>>> CreateCarerHouseHold(CarerHouseHoldRequest carerhouseholdE)
-        //{
-
-        //    ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V('{carerhouseholdE.from_carer_id}')" +
-        //                                                 $".as('target')" +
-        //                                                 $".V('{carerhouseholdE.to_household_id}')" +
-        //                                                 $".as('source')" +
-        //                                                 $".addE('{carerhouseholdETable}')" +
-        //                                                 $".from('source')" +
-        //                                                 $".to('target')" +
-        //                                                 $".property('RelationshipToCarer','{carerhouseholdE.relationship_to_carer}')" 
-
-        //                                                 );
-
-
-
-        //    return resultset;
-        //}
-
-        //#endregion
 
         //#region "PlacementE"
 
