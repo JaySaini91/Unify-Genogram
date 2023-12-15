@@ -11,11 +11,10 @@ using Newtonsoft.Json.Linq;
 using Xunit;
 using FluentAssertions;
 using FakeItEasy;
- 
- 
- 
-using DataAccess.Test;
-using DataAccess.Test.Miscellaneous;
+using DataAccess.IntegrationTest;
+using DataAccess.IntegrationTest.Miscellaneous;
+
+
 
 // Set the orderer
 
@@ -24,10 +23,10 @@ using DataAccess.Test.Miscellaneous;
 
 namespace DirectAccess.IntegrationTest
 {
-    
-// Need to turn off test parallelization so we can validate the run order
-     
-    [TestCaseOrderer("DataAccess.Test.Miscellaneous.PriorityOrderer", "DataAccess.Test")]
+
+    // Need to turn off test parallelization so we can validate the run order
+    [Trait("Category","IntegrationTests")] 
+    [TestCaseOrderer("DataAccess.IntegrationTest.Miscellaneous.PriorityOrderer", "DataAccess.IntegrationTest")]
     public class RelationshipDataStoreTest:IClassFixture<TestFixtures> 
     {
   
@@ -205,7 +204,7 @@ namespace DirectAccess.IntegrationTest
             }
             else
             {
-                Assert.Fail();
+                Assert.Fail("There is no relation");
             }
 
             //act

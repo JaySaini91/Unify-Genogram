@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Xunit.Abstractions;
 using Xunit.Sdk;
 
-namespace DataAccess.Test.Miscellaneous
+namespace DataAccess.IntegrationTest.Miscellaneous
 {
     public class PriorityOrderer : ITestCaseOrderer
     {

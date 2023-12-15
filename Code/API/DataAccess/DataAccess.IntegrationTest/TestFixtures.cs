@@ -1,20 +1,10 @@
-﻿using DataAccess.Controllers;
+﻿ 
 using DataAccess.Data;
-using Moq;
-using Microsoft.AspNetCore.Mvc;
+ 
 using DataAccess.Models;
-using Microsoft.VisualBasic;
-using System.Collections.ObjectModel;
-using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Gremlin.Net.Driver;
-using FluentAssertions;
+ 
 using FakeItEasy;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using NSubstitute;
-using DataAccess.Controllers.Vertex;
+ 
 using DataAccess.Miscellaneous.Interfaces;
 using ExRam.Gremlinq.Core.AspNet;
 using ExRam.Gremlinq.Providers.Core;
@@ -22,13 +12,11 @@ using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
-using ExRam.Gremlinq.Core.Models;
+ 
 using Microsoft.AspNetCore.Builder;
-using NSubstitute.ReturnsExtensions;
-using Castle.DynamicProxy.Generators;
-using DataAccess.Test;
+ 
 
-namespace DataAccess.Test
+namespace DataAccess.IntegrationTest
 {
     public class TestFixtures : IDisposable
     {
