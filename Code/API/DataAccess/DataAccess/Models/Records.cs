@@ -3,7 +3,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using DataAccess.Miscellaneous;
 using DataAccess.Miscellaneous.Validations;
-using Gremlin.Net.Process.Traversal;
+using ExRam.Gremlinq.Core.GraphElements;
+using ExRam.Gremlinq.Core;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using JsonConverter = Newtonsoft.Json.JsonConverter;
@@ -11,17 +12,13 @@ using JsonConverterAttribute = Newtonsoft.Json.JsonConverterAttribute;
 
 namespace DataAccess.Models
 {
-    public class Records
-    {
-        #region "Nodes"
-        public record PersonV
+
+    #region "Nodes"
+ 
+        public class Person : Vertex
         {
-            private int _age;
-            private Guid _id;
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-          
-            public Guid ID { get; set; }
+           
+            
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             public string PersonID { get; set; }
@@ -44,18 +41,16 @@ namespace DataAccess.Models
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             public string? Ethnicity { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter)),
-            JsonProperty("PrimaryAddress")]
-            public string? PrimaryContactAddress { get; set; }
+            [JsonConverter(typeof(ArrayToSingleStringConverter))]
+            [JsonProperty("PrimaryAddress")]
+            
+            public string? PrimaryAddress { get; set; }
         }
 
 
-        public record CarerV
+        public class CarerV:Vertex
         {
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-
-            public Guid ID { get; set; }
+            
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [Required]
@@ -70,13 +65,9 @@ namespace DataAccess.Models
             public string care_entity_serviceoutlet { get; set; }
 
         }
-        public record HouseHoldV
+        public class HouseHoldV:Vertex
         {
-
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            
-            public Guid ID { get; set; }
+ 
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
@@ -98,11 +89,9 @@ namespace DataAccess.Models
 
         }
 
-        public record ServiceOutletV
+        public class ServiceOutletV:Vertex
         {
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            public Guid ID { get; set; }
+           
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             public string service_outlet { get; set; }
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
@@ -119,20 +108,20 @@ namespace DataAccess.Models
         #endregion
 
         #region "Edges"
-        public record RelationshipE
+        public class RelatesTo: Edge
         {
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            public Guid ID { get; set; }
+            
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
+            
             [Required]
             public Guid FromId { get; set; }
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
             [Required]
+            
             public Guid ToId { get; set; }
 
             [Required]
@@ -148,13 +137,9 @@ namespace DataAccess.Models
 
         }
 
-        public record CarerHouseHoldE
+        public class CarerHouseHoldE: Edge
         {
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-
-            public Guid ID { get; set; }
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
@@ -169,13 +154,10 @@ namespace DataAccess.Models
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             public string relationship_to_carer { get; set; }
         }
-        public record PlacementE
+        public class PlacementE:Edge
         {
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-
-            public Guid ID { get; set; }
+            
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
@@ -192,35 +174,35 @@ namespace DataAccess.Models
             public string placement_type { get; set; }
         }
 
-        #endregion
+    #endregion
 
-        #region "Message Request"
-        public record RelationshipRequest
-        {
+    #region "Message Request"
+    //public class RelationshipRequest
+    //{
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            [Required]
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
+    //    [Required]
 
-            public Guid FromId { get; set; }
+    //    public Guid FromId { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
-            [Required]
-            public Guid ToId { get; set; }
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")]
+    //    [Required]
+    //    public Guid ToId { get; set; }
 
-            [Required]
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public string RelationshipType { get; set; }
-
-             
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public Int64? EcoMapLevel { get; set; }
+    //    [Required]
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    public string RelationshipType { get; set; }
 
 
+    //    [JsonConverter(typeof(ArrayToSingleStringConverter))]
+    //    public Int64? EcoMapLevel { get; set; }
 
-        }
-        public record CarerHouseHoldRequest
+
+
+    //}
+    public class CarerHouseHoldRequest
         {
  
 
@@ -240,7 +222,7 @@ namespace DataAccess.Models
 
 
         }
-        public record PlacementRequest
+        public class PlacementRequest
         {
              
 
@@ -263,7 +245,7 @@ namespace DataAccess.Models
 
         #region "Frontend"
 
-        public record NodeProperty
+        public class NodeProperty
         {
             public string fullName { get; set; }
 
@@ -275,14 +257,14 @@ namespace DataAccess.Models
             public string PersonID { get; set; }
 
         }
-        public record Node
+        public class Node
         {
             [JsonProperty("v")]
             public string PersonID { get; set; }
             [JsonProperty("value")]
             public NodeProperty prop { get; set; }
         }
-        public record Edge
+        public class RelationshipEdge
         {
             [JsonProperty("v")]
             public string FromID { get; set; }
@@ -295,7 +277,7 @@ namespace DataAccess.Models
         #endregion
 
         #region "Misc"
-        public record RelationshipTemp
+        public class RelationshipTemp
         {
             public String ID { get; set; }
 
@@ -314,7 +296,9 @@ namespace DataAccess.Models
 
 
         }
+
+   
         #endregion
 
     }
-}
+

@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
 using DataAccess.Data;
 using DataAccess.Miscellaneous;
 using System.Net.Mime;
@@ -22,6 +22,7 @@ using Gremlin.Net.Structure;
 using DataAccess.Miscellaneous.Validations;
 using DataAccess.Controllers.Vertex;
 using System.Numerics;
+using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
@@ -30,9 +31,11 @@ namespace DataAccess.Controllers.Edge
     public class RelationshipController : ControllerBase
     {
         private readonly IGenogramDataStore _genogramData;
-        public RelationshipController(IGenogramDataStore genogramData)
+        private readonly IMapper _mapper;
+        public RelationshipController(IGenogramDataStore genogramData, IMapper mapper)
         {
             _genogramData = genogramData;
+            _mapper = mapper;
         }
         /// <summary>
         /// Get Relationship details from GUID and To GUID
@@ -43,11 +46,11 @@ namespace DataAccess.Controllers.Edge
         [HttpGet]
         [SwaggerOperation("GetRelationshipByFromAndTo")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelationshipE>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetRelationshipByFromAndTo([FromQuery]
+        public async Task<ActionResult<IEnumerable<RelatesTo>>> GetRelationshipByFromAndTo([FromQuery]
                                                          [Required]
                                                          [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid GUID for From GUID")]
                                                           Guid FromGUID,
@@ -59,14 +62,13 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByGUID(FromGUID, ToGUID);
-            var _relationshipCollection = new List<RelationshipE>();
+            var _relationshipCollection = new List<RelatesTo>();
 
 
-            foreach (var result in response)
+            if (response != null) 
             {
-                Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                RelationshipE _relation = GetRelationshipObj(result, _properties);
-                _relationshipCollection.Add(_relation);
+                
+                _relationshipCollection.Add(response);
 
             }
             return Ok(_relationshipCollection);
@@ -81,11 +83,11 @@ namespace DataAccess.Controllers.Edge
         [HttpGet("{ID}")]
         [SwaggerOperation("GetRelationshipByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelationshipE>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetRelationshipByID([FromRoute]
+        public async Task<ActionResult<IEnumerable<RelatesTo>>> GetRelationshipByID([FromRoute]
                                                          [Required]
                                                          [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid ID")]
                                                           Guid ID)
@@ -93,14 +95,13 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByID(ID);
-            var _relationshipCollection = new List<RelationshipE>();
+            var _relationshipCollection = new List<RelatesTo>();
 
 
-            foreach (var result in response)
+            if (response != null)
             {
-                Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                RelationshipE _relation = GetRelationshipObj(result, _properties);
-                _relationshipCollection.Add(_relation);
+                
+                _relationshipCollection.Add(response);
 
             }
             return Ok(_relationshipCollection);
@@ -112,7 +113,7 @@ namespace DataAccess.Controllers.Edge
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpsertRelationship([FromBody] RelationshipRequest relationship)
+        public async Task<ActionResult<IEnumerable<RelatesTo>>> UpsertRelationship([FromBody] RelatesTo relationship)
         {
             try
             {
@@ -125,36 +126,34 @@ namespace DataAccess.Controllers.Edge
 
                 var fromResponse = await _genogramData.GetPersonByGUID(relationship.FromId);
                 var toResponse = await _genogramData.GetPersonByGUID(relationship.ToId);
-                var _personCollection = new List<PersonV>();
-                
-                foreach (var result in fromResponse)
+                var _personCollection = new List<Person>();
+
+                if (fromResponse != null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = PersonController.GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+
+                    _personCollection.Add(fromResponse);
                 }
-                foreach (var result in toResponse)
+                if (toResponse != null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    PersonV person = PersonController.GetPersonObj(result, _properties);
-                    _personCollection.Add(person);
+
+                    _personCollection.Add(toResponse);
                 }
-                if(_personCollection.Count != 2) {
+                if (_personCollection.Count != 2)
+                {
 
                     return StatusCode(StatusCodes.Status404NotFound, "Either FromID or ToID is not found in the database.");
 
                 }
 
-                var response = _genogramData.GetRelationshipByGUID(relationship.FromId, relationship.ToId);
+                var response = await _genogramData.GetRelationshipByGUID(relationship.FromId, relationship.ToId);
 
-                var _relationshipCollection = new List<RelationshipE>();
-                var results = await response;
+                var _relationshipCollection = new List<RelatesTo>();
 
-                foreach (var result in results)
+
+                if (response != null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    RelationshipE relation = GetRelationshipObj(result, _properties);
-                    _relationshipCollection.Add(relation);
+
+                    _relationshipCollection.Add(response);
 
 
                 }
@@ -171,52 +170,52 @@ namespace DataAccess.Controllers.Edge
 
                     var updateResponse = await _genogramData.UpdateRelation(_relation);
                     _relationshipCollection.Clear();
-                    foreach (var result in updateResponse)
-                    {
-                        Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        RelationshipE relation = GetRelationshipObj(result, _properties);
 
-                        _relationshipCollection.Add(relation);
-                        
+                    if (updateResponse != null)
+                    
+                        {
+
+                            _relationshipCollection.Add(updateResponse);
+
+
+                        }
+                        if (_relationshipCollection.Count() == 1)
+                        {
+                            return Ok(_relationshipCollection);
+                        }
+
+                        return BadRequest("Relationship couldn't be created");
+
+                  }
+                    else if (_relationshipCollection.Count() == 0)
+                    {
+                        var createResponse = await _genogramData.CreateRelation(relationship);
+                        _relationshipCollection.Clear();
+                        if (createResponse != null)
+                        {
+
+
+                            _relationshipCollection.Add(createResponse);
+
+
+
+                        }
+                        if (_relationshipCollection.Count() == 1)
+                        {
+                            return Ok(_relationshipCollection);
+                        }
+
+                        return BadRequest("Relationship couldn't be created");
+
+
 
                     }
-                    if (_relationshipCollection.Count() == 1)
+                    else
                     {
-                        return Ok(_relationshipCollection);
+                        return BadRequest("Relationship cannot be created as there are duplicate relationship");
                     }
-                    
-                    return StatusCode(StatusCodes.Status400BadRequest, "Relationship couldn't be created");
 
-                }
-                else if (_relationshipCollection.Count() == 0)
-                {
-                   var createResponse = await _genogramData.CreateRelation(relationship);
-                    _relationshipCollection.Clear();
-                    foreach (var result in createResponse)
-                    {
-                        Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                        RelationshipE relation = GetRelationshipObj(result, _properties);
-                        
-                        _relationshipCollection.Add(relation);
-                        
-
-
-                    }
-                    if (_relationshipCollection.Count() == 1)
-                    {
-                        return Ok(_relationshipCollection);
-                    }
-                    
-                     return StatusCode(StatusCodes.Status400BadRequest, "Relationship couldn't be created");
-                    
-
-                    
-                }
-                else
-                {
-                    return StatusCode(StatusCodes.Status400BadRequest, "Relationship cannot be created as there are duplicate relationship");
-                }
-
+                
             }
             catch (Exception ex)
             {
@@ -232,12 +231,12 @@ namespace DataAccess.Controllers.Edge
         /// Delete Relationship between two people
         /// </summary>
         /// <param name="GUID"></param>
-        /// <returns></returns>
+        /// <returns></returns> 
         [HttpDelete("{ID}")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> DeleteRelationship([FromRoute]
+        public async Task<ActionResult> DeleteRelationship([FromRoute]
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid ID)
         {
@@ -246,15 +245,14 @@ namespace DataAccess.Controllers.Edge
 
 
 
-                var response = _genogramData.GetRelationshipByID(ID);
-                var _relationshipCollection = new List<RelationshipE>();
-                var results = await response;
+                var response = await _genogramData.GetRelationshipByID(ID);
+                var _relationshipCollection = new List<RelatesTo>();
+                
 
-                foreach (var result in results)
+                if(response!=null)
                 {
-                    Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
-                    RelationshipE person = GetRelationshipObj(result, _properties);
-                    _relationshipCollection.Add(person);
+                   
+                    _relationshipCollection.Add(response);
 
                 }
 
@@ -263,22 +261,22 @@ namespace DataAccess.Controllers.Edge
 
                 if (_relationshipCollection.Count() == 1)
                 {
-                    var response1 =await _genogramData.DeleteRelation(_relationshipCollection.First().ID);
-                    var _response = _genogramData.GetRelationshipByID(_relationshipCollection.First().ID);
-                    var _personCollection = new List<PersonV>();
-                    var _results = await _response;
+                    var response1 = await _genogramData.DeleteRelation(_relationshipCollection.First().ID);
+                    var _response = await _genogramData.GetRelationshipByID(_relationshipCollection.First().ID);
+                    var _personCollection = new List<Person>();
                     
-                    foreach (var _result in _results)
+
+                    if(_response!=null)
                     {
-                        return StatusCode(StatusCodes.Status400BadRequest, "Relationship couldn't be deleted as there was internal problem");
+                        return BadRequest("Relationship couldn't be deleted as there was internal problem");
 
                     }
-                    return StatusCode(StatusCodes.Status200OK, "Relationship deleted");
+                    return Ok("Relationship deleted");
                 }
                 else
                 {
 
-                    return StatusCode(StatusCodes.Status400BadRequest, "Relationship doesn't exists");
+                    return BadRequest("Relationship doesn't exists");
                 }
 
             }
@@ -289,48 +287,48 @@ namespace DataAccess.Controllers.Edge
 
         }
 
-        #region "Helper Methods"
-        private static object? GetPropertyValue(Dictionary<string, object> _properties, string PropertyName)
-        {
-            object _element = _properties.FirstOrDefault(x => x.Key.Equals(value: PropertyName)).Value;
-            if (_element != null)
-            {
-                //return ((Dictionary<string, object>)(_element as IEnumerable<object>).Last()).GetValueOrDefault("value");
-                return _element;
-            }
-            else { return null; }
+        //#region "Helper Methods"
+        //private static object? GetPropertyValue(Dictionary<string, object> _properties, string PropertyName)
+        //{
+        //    object _element = _properties.FirstOrDefault(x => x.Key.Equals(value: PropertyName)).Value;
+        //    if (_element != null)
+        //    {
+        //        //return ((Dictionary<string, object>)(_element as IEnumerable<object>).Last()).GetValueOrDefault("value");
+        //        return _element;
+        //    }
+        //    else { return null; }
 
-        }
-        private static RelationshipE GetRelationshipObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
-        {
-            RelationshipE _relation = new RelationshipE();
+        //}
+        //private static RelatesTo GetRelationshipObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
+        //{
+        //    RelatesTo _relation = new RelatesTo();
 
-            Int64 _ecoMap = 0;
-            Guid _id;
-            Guid _fromId;
-            Guid _toId;
-
-
+        //    Int64 _ecoMap = 0;
+        //    Guid _id;
+        //    Guid _fromId;
+        //    Guid _toId;
 
 
-            Guid.TryParse((string?)result.Where(x => x.Key.Equals("id")).Select(selector: x => x.Value).ToList().First(), out _id);
-            _relation.ID = _id;
-
-            Guid.TryParse((string?)result.Where(x => x.Key.Equals("inV")).Select(selector: x => x.Value).ToList().First(), out _fromId);
-            _relation.FromId = _fromId;
-
-            Guid.TryParse((string?)result.Where(x => x.Key.Equals("outV")).Select(selector: x => x.Value).ToList().First(), out _toId);
-            _relation.ToId = _toId;
-                        
-            _relation.RelationshipType = (string?)GetPropertyValue(_properties, "RelationshipType");
-            
-            
-            Int64.TryParse(GetPropertyValue(_properties, "EcoMapLevel").ToString(),out _ecoMap);
-            _relation.EcoMapLevel = _ecoMap;
 
 
-            return _relation;
-        }
-        #endregion
+        //    Guid.TryParse((string?)result.Where(x => x.Key.Equals("id")).Select(selector: x => x.Value).ToList().First(), out _id);
+        //    _relation.ID = _id;
+
+        //    Guid.TryParse((string?)result.Where(x => x.Key.Equals("inV")).Select(selector: x => x.Value).ToList().First(), out _fromId);
+        //    _relation.FromId = _fromId;
+
+        //    Guid.TryParse((string?)result.Where(x => x.Key.Equals("outV")).Select(selector: x => x.Value).ToList().First(), out _toId);
+        //    _relation.ToId = _toId;
+
+        //    _relation.RelationshipType = (string?)GetPropertyValue(_properties, "RelationshipType");
+
+
+        //    Int64.TryParse(GetPropertyValue(_properties, "EcoMapLevel").ToString(), out _ecoMap);
+        //    _relation.EcoMapLevel = _ecoMap;
+
+
+        //    return _relation;
+        //}
+        //#endregion
     }
 }

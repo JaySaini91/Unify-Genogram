@@ -1,133 +1,193 @@
-using DataAccess.Controllers;
-using DataAccess.Data;
-using Moq;
-using Microsoft.AspNetCore.Mvc;
-using static DataAccess.Models.Records;
-using Microsoft.VisualBasic;
-using System.Collections.ObjectModel;
-using System.Collections.Generic;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Gremlin.Net.Driver;
-using FluentAssertions;
-using FakeItEasy;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using NSubstitute;
 using DataAccess.Controllers.Vertex;
+using DataAccess.Data;
+using DataAccess.Miscellaneous.Interfaces;
+using DataAccess.Models;
+using FakeItEasy;
+using FluentAssertions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 
-namespace DirectAccess.Test
+
+namespace DirectAccess.ControllerTests
 {
     public class PersonControllerTest
     {
+
         private readonly IGenogramDataStore _genogramDataStore;
+        private readonly IMapper _mapper;
+        private readonly PersonController _personController;
 
         public PersonControllerTest()
         {
+
             _genogramDataStore = A.Fake<IGenogramDataStore>();
+
+            _mapper = A.Fake<IMapper>();
+           _personController = new PersonController(_genogramDataStore, _mapper);
+
         }
-      
+
         [Fact]
-        public void PersonController_GetPerson_ReturnPerson()
+        public async Task PersonController_GetPerson_ReturnPerson()
         {
             //Arrange
-            string _personID = "12542S";
-            var persons = A.Fake<ICollection<PersonV>>();
-            var _properties = A.Fake<Dictionary<string, object>>();
-            var _resultDict = A.Fake<Dictionary<string, object>>();
-            var person = A.Fake<PersonV>();
-            var _personController = new PersonController(_genogramDataStore);
-            person = (PersonV)A.CallTo(() => PersonController.GetPersonObj(_resultDict, _properties)).Returns<PersonV>(person); ;
+            string _personID = "123456";
+            var persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+
+            var person = A.Fake<Person>();
+
+            A.CallTo(() => _genogramDataStore.GetPersonById(_personID)).Returns(Task.FromResult(persons));
+          
+
             //Act
-            
-            var result = _personController.GetPerson(_personID);
+
+            var actionResult = await _personController.GetPerson(_personID);
 
             //Assert
-            result.Should().NotBeNull();
-            
-            result.Should().BeOfType(typeof(Task<IActionResult>));
+            var result = actionResult.Result as OkObjectResult;
+            IEnumerable<Person>? returnPersons = null;
+            if (result != null)
+            {
+                returnPersons = result.Value as IEnumerable<Person>;
+            }
+           
+
+            result.Should().BeOfType<OkObjectResult>();
+            returnPersons.Should().NotBeNull();
+
+
         }
 
-  //      [Fact]
-  //      public async Task Get_Person_Test_Format()
-  //      {
-  //          //arrange
-  //          var personid = "9303842D";
-  //          var jsonResponse = @""" {
-  //  ""id"": ""1151F627-620A-ED11-82E6-000D3A6B3060"",
-  //  ""label"": ""person"",
-  //  ""type"": ""vertex"",
-  //  ""properties"": {
-  //    ""Name"": [
-  //      {
-  //        ""id"": ""f2d47c8e-aaa3-44bf-a7ad-bebe3e67e9d1"",
-  //        ""value"": ""Grace Nelson""
-  //      }
-  //    ],
-  //    ""PersonID"": [
-  //      {
-  //        ""id"": ""164b5e9b-dff5-435f-a4ab-efe83cc3b7d2"",
-  //        ""value"": ""9303842D""
-  //      }
-  //    ],
-  //    ""Age"": [
-  //      {
-  //        ""id"": ""2721884d-7680-4403-a156-d187f15577ac"",
-  //        ""value"": ""68""
-  //      }
-  //    ],
-  //    ""Gender"": [
-  //      {
-  //        ""id"": ""a665f787-d47f-43e4-8959-4f1983d5f913"",
-  //        ""value"": ""Female""
-  //      }
-  //    ],
-  //    ""CulturalStatus"": [
-  //      {
-  //        ""id"": ""4469e574-f986-4c9f-9b52-9eaf1536d21d"",
-  //        ""value"": ""Not specified""
-  //      }
-  //    ],
-  //    ""PrimaryAddress"": [
-  //      {
-  //        ""id"": ""97d534b4-efb3-4428-833f-b53813df6c96"",
-  //        ""value"": """"
-  //      }
-  //    ],
-  //    ""pk"": [
-  //      {
-  //        ""id"": ""1151F627-620A-ED11-82E6-000D3A6B3060|pk"",
-  //        ""value"": ""9303842D""
-  //      }
-  //    ]
-  //  }
-  //}""";
+        
+        [Fact]
+        public async void GetPerson_byGUID_ReturnPerson()
+        {
+            //Arrange
+            Guid _personGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
+            IEnumerable<Person?> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
 
-  //          //IEnumerable<KeyValuePair<string,object>> _collection = new Collection<KeyValuePair<string,object>>();
-  //          //KeyValuePair<string, object> _attribute = new KeyValuePair<string, object>("id", "1151F627-620A-ED11-82E6-000D3A6B3060");
-  //          //KeyValuePair<string, object> _attribute1 = new KeyValuePair<string, object>("label", "person");
-  //          //IEnumerable<KeyValuePair<string, object>> _properties = new Collection<KeyValuePair<string, object>>();
-  //          // KeyValuePair<string, object> _attribute1 = new KeyValuePair<string, object>("label", "person");
+            var person = A.Fake<Person>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(person));
 
-  //          ResultSet<dynamic> _collection = JsonConvert.DeserializeObject<ResultSet<dynamic>>(jsonResponse);
+           
+            var actionResult = await _personController.GetPersonByGuid(_personGUID);
+
+            //Assert
+            var result = actionResult.Result as OkObjectResult;
+            IEnumerable<Person>? returnPersons = null;
+            if (result != null)
+            {
+                returnPersons = result.Value as IEnumerable<Person>;
+            }
 
 
-  //          var mockGenogramService = new Mock<IGenogramDataStore>();
-  //          mockGenogramService.Setup(service => service.GetPersonById(personid))
-  //                              .ReturnsAsync<Task<ResultSet<dynamic>>>(_collection);
+            result.Should().BeOfType<OkObjectResult>();
+            returnPersons.Should().NotBeNull();
+        }
+        [Fact]
+        public async void UpsertPerson_ExistingPerson_Update()
+        {
+            //Arrange
+            Guid _personGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
+            IEnumerable<Person?> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+
+            var _person = A.Fake<Person>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(_person));
+            A.CallTo(()=> _genogramDataStore.UpdatePerson(_person)).Returns(Task.FromResult<Person?>(_person));
+
+
+            //act
             
-  //          var controller = new PersonController(mockGenogramService.Object);
 
-  //          // Act
+            var actionResult = await _personController.UpsertPerson(_person);
 
-  //          var actionResult = await controller.GetPerson(personid);
 
-  //          // Assert
 
-  //          var okResult = Assert.IsType<OkObjectResult>(actionResult);
-  //          var _personCollection = Assert.IsType<List<PersonV>>(okResult.Value);
-  //          Assert.Equal(personid, _personCollection.First<PersonV>().ID);
+            //assert
 
-        //}
+            var result = actionResult.Result as OkObjectResult;
+            IEnumerable<Person>? returnPersons = null;
+            if (result != null)
+            {
+                returnPersons = result.Value as IEnumerable<Person>;
+            }
+
+
+            result.Should().BeOfType<OkObjectResult>();
+            returnPersons.Should().NotBeNull();
+
+        }
+        [Fact]
+        public async void UpsertPerson_NonExistance_CreatePerson()
+        {
+            //arrange
+            Guid _personGUID = new Guid();
+            IEnumerable<Person> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+           
+            var _person = A.Fake<Person>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(null));
+            A.CallTo(() => _genogramDataStore.CreatePerson(_person)).Returns(Task.FromResult(persons));
+
+            //act
+           
+            var actionResult = await _personController.UpsertPerson(_person);
+
+            var result = actionResult.Result as OkObjectResult;
+            IEnumerable<Person>? returnPersons = null;
+            if (result != null)
+            {
+                returnPersons = result.Value as IEnumerable<Person>;
+            }
+            //Assert
+
+            result.Should().BeOfType<OkObjectResult>();
+            returnPersons.Should().NotBeNull();
+                   
+            A.CallTo(() => _genogramDataStore.UpdatePerson(_person)).MustNotHaveHappened();
+             
+
+
+        }
+        [Fact]
+        public async Task DeletePerson_ExistingId_RemovesPerson()
+        {
+            // Arrange: Set up a fake response from GetPersonByGUID
+            var existingGuid = Guid.NewGuid();
+            var existingPerson = new Person { ID = existingGuid };
+            var deleteResult = A.CollectionOfDummy<IEnumerable<object>>(0);
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(existingGuid)).ReturnsNextFromSequence(existingPerson,null);
+
+            // Arrange: Set up a fake response from DeletePerson
+            A.CallTo(() => _genogramDataStore.DeletePerson(existingPerson.ID)).Returns<IEnumerable<object>>(deleteResult);
+
+            // Act: Call the DeletePerson method
+            var result = await _personController.DeletePerson(existingGuid);
+
+            // Assert: Verify that DeletePersonAsync was called with the correct ID
+            A.CallTo(() => _genogramDataStore.DeletePerson(existingPerson.ID)).MustHaveHappenedOnceExactly();
+
+            // Assert: Check the result
+            Assert.IsType<OkObjectResult>(result);
+            Assert.Equal("Person deleted", (result as OkObjectResult)?.Value);
+        }
+        [Fact]
+        public async Task DeletePerson_NonExistingId_ReturnsBadRequest()
+        {
+            // Arrange: Set up a fake response from GetPersonByGUID
+            var nonExistingGuid = Guid.NewGuid();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(nonExistingGuid)).Returns(Task.FromResult<Person?>(null));
+
+            // Act: Call the DeletePerson method
+            var result = await _personController.DeletePerson(nonExistingGuid);
+
+            // Assert: Verify that DeletePersonAsync was not called
+            A.CallTo(() => _genogramDataStore.DeletePerson(A<Guid>._)).MustNotHaveHappened();
+
+            // Assert: Check the result
+            Assert.IsType<BadRequestObjectResult>(result);
+            Assert.Equal("Person doesn't exists", (result as BadRequestObjectResult)?.Value);
+        }
+
     }
+
 }

@@ -1,31 +1,32 @@
 ﻿using Gremlin.Net.Driver;
 using Microsoft.AspNetCore.Mvc;
-using static DataAccess.Models.Records;
+using DataAccess.Models;
+
 
 namespace DataAccess.Data
 {
     public interface IGenogramDataStore
     {
-        public Task<ResultSet<dynamic>> GetHierarchy(string personid);
-        public Task<ResultSet<Dictionary<string,object>>>GetPersonById(string personid);
+        public Task<dynamic> GetHierarchy(string personid);
+        public Task<IEnumerable<Person>>GetPersonById(string personid);
 
-        public Task<ResultSet<Dictionary<string, object>>> GetPersonByGUID(Guid GUID);
+        public Task<Person?> GetPersonByGUID(Guid GUID);
 
-        public Task<ResultSet<Dictionary<string, object>>> UpdatePerson(PersonV personV);
+        public Task<Person?> UpdatePerson(Person personV);
 
-        public Task<ResultSet<int>> DeletePerson(Guid personid);
+        public Task<IEnumerable<object>>DeletePerson(Guid personid);
 
-        public Task<ResultSet<Dictionary<string, object>>> CreatePerson(PersonV personV);
+        public Task<IEnumerable<Person>> CreatePerson(Person personV);
 
 
-        public Task<ResultSet<Dictionary<string, object>>> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID);
+        public Task<RelatesTo?> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID);
 
-        public Task<ResultSet<Dictionary<string, object>>> GetRelationshipByID(Guid ID);
-        public Task<ResultSet<Dictionary<string, object>>> UpdateRelation(RelationshipE relationE);
+        public Task<RelatesTo?> GetRelationshipByID(Guid ID);
+        public Task<RelatesTo?> UpdateRelation(RelatesTo relationE);
 
-        public Task<ResultSet<int>> DeleteRelation(Guid relationid);
+        public Task<IEnumerable<object>> DeleteRelation(Guid relationid);
 
-        public Task<ResultSet<Dictionary<string, object>>> CreateRelation(RelationshipRequest relationE);
+        public Task<RelatesTo?>  CreateRelation(RelatesTo relationE);
 
 
 
