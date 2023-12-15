@@ -13,7 +13,7 @@ using ExRam.Gremlinq.Providers.CosmosDb;
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
 var Host = configuration["CosmosDbSettings:Host"];
-var PrimaryKey = Environment.GetEnvironmentVariable("Genogram_Password",EnvironmentVariableTarget.Machine);
+var PrimaryKey = configuration["CosmosDbSettings:PrimaryKey"];
 var Database = configuration["CosmosDbSettings:DatabaseName"];
 var Container = configuration["CosmosDbSettings:ContainerName"];
 
