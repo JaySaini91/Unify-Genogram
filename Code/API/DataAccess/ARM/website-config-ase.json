@@ -1,0 +1,112 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "website-name": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "app-insights-name": {
+      "type": "string"
+    },
+    "app-insights-resource-group-name": {
+      "type": "string"
+    },
+    "Oauth2Client__AadTenantId": {
+      "type": "string"
+    },
+    "Oauth2Client__ClientId": {
+      "type": "string"
+    },
+    "Oauth2Client__ClientSecret": {
+      "type": "string"
+    },
+    "Oauth2Client__Scope": {
+      "type": "string"
+    },
+    "UnifyCustomAPI__BaseAddress": {
+      "type": "string"
+    },
+    "UnifyCustomAPI__OcpApimSubscriptionKey": {
+      "type": "string"
+    }
+  },
+  "variables": {
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2022-09-01",
+      "name": "[parameters('website-name')]",
+      "location": "Australia East",
+      "kind": "app",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "enabled": true,
+        "siteConfig": {
+          "appSettings": [
+            {
+              "name": "APPINSIGHTS_INSTRUMENTATIONKEY",
+              "value": "[reference(resourceId(parameters('app-insights-resource-group-name'),'microsoft.insights/components/', parameters('app-insights-name')), '2018-05-01-preview').InstrumentationKey]"
+            },
+            {
+              "name": "ASPNETCORE_ENVIRONMENT",
+              "value": "[parameters('environment')]"
+            },
+            {
+              "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
+              "value": "[reference(resourceId(parameters('app-insights-resource-group-name'),'microsoft.insights/components/', parameters('app-insights-name')), '2018-05-01-preview').ConnectionString]"
+            },
+            {
+              "name": "ApplicationInsightsAgent_EXTENSION_VERSION",
+              "value": "~2"
+            },
+            {
+              "name": "Oauth2Client__AadTenantId",
+              "value": "[parameters('Oauth2Client__AadTenantId')]"
+            },
+            {
+              "name": "Oauth2Client__ClientId",
+              "value": "[parameters('Oauth2Client__ClientId')]"
+            },
+            {
+              "name": "Oauth2Client__ClientSecret",
+              "value": "[parameters('Oauth2Client__ClientSecret')]"
+            },
+            {
+              "name": "Oauth2Client__Scope",
+              "value": "[parameters('Oauth2Client__Scope')]"
+            },
+            {
+              "name": "UnifyCustomAPI__BaseAddress",
+              "value": "[parameters('UnifyCustomAPI__BaseAddress')]"
+            },
+            {
+              "name": "UnifyCustomAPI__OcpApimSubscriptionKey",
+              "value": "[parameters('UnifyCustomAPI__OcpApimSubscriptionKey')]"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(parameters('website-name'), '/web')]",
+      "location": "Australia East",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('website-name'))]"
+      ],
+      "properties": {
+        "publishingUsername": "[concat('$',parameters('website-name'))]",
+        "alwaysOn": true,
+        "requestTracingEnabled": true,
+        "detailedErrorLoggingEnabled": true
+      }
+    }
+  ]
+}
