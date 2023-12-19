@@ -14,24 +14,19 @@
     "app-insights-resource-group-name": {
       "type": "string"
     },
-    "Oauth2Client__AadTenantId": {
+    "CosmosDb_Host": {
       "type": "string"
     },
-    "Oauth2Client__ClientId": {
+    "CosmosDB_Database": {
       "type": "string"
     },
-    "Oauth2Client__ClientSecret": {
+    "CosmosDB_ContainerName": {
       "type": "string"
     },
-    "Oauth2Client__Scope": {
-      "type": "string"
-    },
-    "UnifyCustomAPI__BaseAddress": {
-      "type": "string"
-    },
-    "UnifyCustomAPI__OcpApimSubscriptionKey": {
+    "CosmosDB_PrimaryKey": {
       "type": "string"
     }
+   
   },
   "variables": {
   },
@@ -66,28 +61,28 @@
               "value": "~2"
             },
             {
-              "name": "Oauth2Client__AadTenantId",
-              "value": "[parameters('Oauth2Client__AadTenantId')]"
+              "name": "Host",
+              "value": "[parameters('CosmosDb_Host')]"
             },
             {
-              "name": "Oauth2Client__ClientId",
-              "value": "[parameters('Oauth2Client__ClientId')]"
+              "name": "DatabaseName",
+              "value": "[parameters('CosmosDB_Database')]"
             },
             {
-              "name": "Oauth2Client__ClientSecret",
-              "value": "[parameters('Oauth2Client__ClientSecret')]"
+              "name": "ContainerName",
+              "value": "[parameters('CosmosDB_ContainerName')]"
             },
             {
-              "name": "Oauth2Client__Scope",
-              "value": "[parameters('Oauth2Client__Scope')]"
+              "name": "PrimaryKey",
+              "value": "[parameters('CosmosDB_PrimaryKey')]"
             },
             {
-              "name": "UnifyCustomAPI__BaseAddress",
-              "value": "[parameters('UnifyCustomAPI__BaseAddress')]"
+              "name": "Port",
+              "value": 443
             },
             {
-              "name": "UnifyCustomAPI__OcpApimSubscriptionKey",
-              "value": "[parameters('UnifyCustomAPI__OcpApimSubscriptionKey')]"
+              "name": "EnableSSL",
+              "value": true
             }
           ]
         }
