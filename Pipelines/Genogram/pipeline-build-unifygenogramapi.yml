@@ -1,0 +1,76 @@
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+    - feature/*
+  paths:
+    include:
+    - Code/API/DataAccess/DataAccess
+
+variables:
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/develop
+jobs:
+- job: Job_1
+  displayName: Agent job 1
+  pool:
+    vmImage: windows-latest
+  steps:
+  - checkout: self
+  - task: UseDotNet@2
+    displayName: Install .NET 7 SDK
+    inputs:
+      version: 7.x
+  - task: NuGetToolInstaller@1
+    displayName: Use NuGet 6.7.0
+    inputs:
+      versionSpec: 6.7.0
+# Load
+  - task: NuGetCommand@2
+    displayName: NuGet restore Genogram.WebApi
+    inputs:
+      solution: Code/API/DataAccess/DataAccess/DataAccess.csproj
+  - task: NuGetCommand@2
+    displayName: NuGet restore Genogram Tests
+    inputs:
+      solution: Code/API/DataAccess/DataAccess.UnitTest/DataAccess.UnitTest.csproj
+
+# Build
+  - task: MSBuild@1
+    displayName: Build WebAPI project Genogram.WebApi 
+    inputs:
+      solution: Code/API/DataAccess/DataAccess/DataAccess.csproj
+      platform: $(BuildPlatform)
+      configuration: $(BuildConfiguration)
+      msbuildArguments: /p:OutputPath="$(Build.BinariesDirectory)\$(BuildConfiguration)/" /p:OutDir="$(Build.BinariesDirectory)\$(BuildConfiguration)\\"  /p:ReferencesLogFolder="$(Agent.BuildDirectory)" /p:CustomAfterMicrosoftCommonTargets="$(Agent.BuildDirectory)\Microsoft.Common.GDBUILD_ResolveReferences.targets" /p:GenerateProjectSpecificOutputFolder=true /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(Build.BinariesDirectory)\$(BuildConfiguration)/" /p:SkipInvalidConfigurations=true
+  - task: MSBuild@1
+    displayName: Build Test project Genogram.Tests
+    inputs:
+      solution: Code/API/DataAccess/DataAccess.UnitTest/DataAccess.UnitTest.csproj
+      platform: $(BuildPlatform)
+      configuration: $(BuildConfiguration)
+      msbuildArguments: /p:OutputPath="$(Build.BinariesDirectory)\$(BuildConfiguration)/" /p:OutDir="$(Build.BinariesDirectory)\$(BuildConfiguration)\\"  /p:ReferencesLogFolder="$(Agent.BuildDirectory)" /p:CustomAfterMicrosoftCommonTargets="$(Agent.BuildDirectory)\Microsoft.Common.GDBUILD_ResolveReferences.targets" /p:GenerateProjectSpecificOutputFolder=true /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(Build.BinariesDirectory)\$(BuildConfiguration)/" /p:SkipInvalidConfigurations=true
+
+# Test
+  - task: DotNetCoreCLI@2
+    displayName: 'Unit Tests Genogram API Tests - $(buildConfiguration)'
+    inputs:
+      command: 'test'
+      arguments: '--framework net7.0 --os windows --arch x64 --no-build --configuration $(buildConfiguration) --output $(Build.BinariesDirectory)\$(BuildConfiguration)\CSYW.UNIFY.ProductIntegration.Consumer.DCOIS.Tests'
+      publishTestResults: true
+      projects: '**/DataAccess.Test/*.UnitTest.csproj'
+# Publish      
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact (WebAPI): drop'
+    inputs:
+      PathtoPublish: $(Build.BinariesDirectory)\$(BuildConfiguration)
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact (Configuration): drop'
+    inputs:
+      PathtoPublish: Code/API/DataAccess/ARM
