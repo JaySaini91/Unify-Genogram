@@ -5,7 +5,7 @@ trigger:
     - feature/*
   paths:
     include:
-    - Pipelines/API/UnifyDCOIS
+    - Code/API/GenogramAPI
  
 variables:
   BuildPlatform: 'Any CPU'
@@ -32,5 +32,5 @@ jobs:
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifact: APIM'
     inputs:
-      PathtoPublish: Pipelines/API/UnifyDCOIS
+      PathtoPublish: Code/API/GenogramAPI
       ArtifactName: apimdrop
