@@ -12,9 +12,7 @@
         </validate-jwt>
         <cors>
             <allowed-origins>
-            <!--
-                <origin>__WebApiURL__</origin>
-            -->
+            
                 <origin>https://api-sb.portal.csyw.qld.gov.au</origin>
                 <origin>https://api-test.portal.csyw.qld.gov.au</origin>
                 <origin>https://api.portal.csyw.qld.gov.au</origin>
@@ -29,6 +27,7 @@
             </allowed-methods>
             <allowed-headers>
                 <header>ApplicationName</header>
+                <header>Origin</header>
                 <header>Origin</header>
                 <header>Content-Type</header>
                 <header>Accept</header>
