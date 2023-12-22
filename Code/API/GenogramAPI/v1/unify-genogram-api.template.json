@@ -269,7 +269,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
          
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/delete-api-genogram-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -361,7 +361,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-guid-guid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -395,7 +395,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-hierarchy-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -451,7 +451,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
         
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -549,7 +549,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-relationship-fromguid-fromguid-toguid-toguid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -638,7 +638,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
         
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -662,7 +662,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-error')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
@@ -802,7 +802,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
        
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-person')]",
@@ -1008,7 +1008,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
         
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-relationship')]",
@@ -1214,7 +1214,7 @@
                         "headers": []
                     }
                 ]
-            }
+            },
         
        
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-relationship')]",
