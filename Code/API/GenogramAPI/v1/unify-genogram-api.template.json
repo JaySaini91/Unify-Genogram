@@ -270,7 +270,7 @@
             }
         ]
     },
-    "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/genogram-api/delete-api-genogram-relationship-id')]",
+    "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-relationship-id')]",
     "type": "Microsoft.ApiManagement/service/apis/operations",
     "apiVersion": "2019-01-01",
     "dependsOn": [
@@ -363,7 +363,7 @@
                 ]
             },
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-guid-guid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-guid-guid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -397,7 +397,7 @@
                 ]
             },
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-hierarchy-personid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-hierarchy-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -453,7 +453,7 @@
                 ]
             },
         
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-person-personid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -551,7 +551,7 @@
                 ]
             },
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-relationship-fromguid-fromguid-toguid-toguid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-fromguid-fromguid-toguid-toguid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -640,7 +640,7 @@
                 ]
             },
         
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-api-genogram-relationship-id')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -664,7 +664,7 @@
                 ]
             },
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/get-error')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-error')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -805,7 +805,7 @@
             },
        
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-person')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-person')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -1011,7 +1011,7 @@
             },
         
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-relationship')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-relationship')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
@@ -1217,7 +1217,7 @@
             },
         
        
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/post-api-genogram-relationship')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-relationship')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
       "dependsOn": [
