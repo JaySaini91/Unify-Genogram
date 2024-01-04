@@ -204,81 +204,81 @@
       ]
     },
     {
-	    "properties": {
-                "displayName": "Delete Relationship between two people",
-                "method": "DELETE",
-                "urlTemplate": "/api/Genogram/Relationship/{ID}",
-                "templateParameters": [
+    "properties": {
+        "displayName": "Delete Relationship between two people",
+        "method": "DELETE",
+        "urlTemplate": "/api/Genogram/Relationship/{ID}",
+        "templateParameters": [
+            {
+                "name": "ID",
+                "description": "Format - uuid.",
+                "type": "string",
+                "required": true,
+                "values": [],
+                "schemaId": "6583cfc25ddd1717000c6918",
+                "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
+            }
+        ],
+        "description": "Delete Relationship between two people",
+        "responses": [
+            {
+                "statusCode": 200,
+                "description": "Success",
+                "representations": [],
+                "headers": []
+            },
+            {
+                "statusCode": 201,
+                "description": "Created",
+                "representations": [],
+                "headers": []
+            },
+            {
+                "statusCode": 400,
+                "description": "Bad Request",
+                "representations": [
                     {
-                        "name": "ID",
-                        "description": "Format - uuid.",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
+                        "contentType": "text/plain",
+                        "examples": {
+                            "default": {}
+                        },
                         "schemaId": "6583cfc25ddd1717000c6918",
-                        "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
+                        "typeName": "ProblemDetails"
+                    },
+                    {
+                        "contentType": "application/json",
+                        "examples": {
+                            "default": {
+                                "value": {}
+                            }
+                        },
+                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "typeName": "ProblemDetails"
+                    },
+                    {
+                        "contentType": "text/json",
+                        "examples": {
+                            "default": {
+                                "value": {}
+                            }
+                        },
+                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "typeName": "ProblemDetails"
                     }
                 ],
-                "description": "Delete Relationship between two people",
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 201,
-                        "description": "Created",
-                        "representations": [],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "text/plain",
-                                "examples": {
-                                    "default": {}
-                                },
-                                "schemaId": "6583cfc25ddd1717000c6918",
-                                "typeName": "ProblemDetails"
-                            },
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaId": "6583cfc25ddd1717000c6918",
-                                "typeName": "ProblemDetails"
-                            },
-                            {
-                                "contentType": "text/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaId": "6583cfc25ddd1717000c6918",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
-            },
-         
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram-api/delete-api-genogram-relationship-id')]",
-      "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2019-01-01",
-      "dependsOn": [
+                "headers": []
+            }
+        ]
+    },
+    "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/genogram-api/delete-api-genogram-relationship-id')]",
+    "type": "Microsoft.ApiManagement/service/apis/operations",
+    "apiVersion": "2019-01-01",
+    "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
-      ]
-    },
+    ]
+},
+
 	{
 	     "properties": {
                 "displayName": "Get person details based on guid",
