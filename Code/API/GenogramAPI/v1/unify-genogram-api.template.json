@@ -64,7 +64,7 @@
         "subscriptionRequired": true,
         "displayName": "[concat('Unify Genogram Services - ', parameters('environment'))]",
         "serviceUrl": "[parameters('backendApiUrl')]",
-        "path": "[concat(parameters('environment'),'/dcois')]",
+        "path": "[concat(parameters('environment'),'/genogram')]",
         "protocols": [
           "https"
         ],
