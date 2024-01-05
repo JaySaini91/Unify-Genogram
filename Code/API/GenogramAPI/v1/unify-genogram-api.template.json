@@ -430,23 +430,7 @@
                         "representations": [
                             {
                                 "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "personID": "string",
-                                                "name": "string",
-                                                "age": 0,
-                                                "gender": "string",
-                                                "culturalStatus": "string",
-                                                "ethnicity": "string",
-                                                "PrimaryAddress": "string",
-                                                "id": "string",
-                                                "pk": "string"
-                                            }
-                                        ]
-                                    }
-                                },
+                               
                                 "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramPerson-PersonID-Get200ApplicationJsonResponse"
                             }
