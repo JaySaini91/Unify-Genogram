@@ -217,9 +217,7 @@
             "description": "Format - uuid.",
             "type": "string",
             "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
+            "values": []
           }
         ],
         "description": "Delete Relationship between two people",
@@ -286,16 +284,13 @@
       "properties": {
         "displayName": "Get person details based on guid",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Person?GUID={GUID}",
-        "templateParameters": [
+        "urlTemplate": "/api/Genogram/Person",
+        "queryParameters": [
           {
             "name": "GUID",
             "description": "Format - uuid.",
             "type": "string",
-            "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramPersonGetRequest"
+            "required": true
           }
         ],
         "description": "Get person details based on guid",
@@ -324,7 +319,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramPersonGet200ApplicationJsonResponse"
+                "typeName": "Person"
               }
             ],
             "headers": []
@@ -384,9 +379,7 @@
             "name": "personid",
             "type": "string",
             "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramPersonHierarchy-personid-GetRequest"
+            "values": []
           }
         ],
         "description": "returns a list of person vertices and relationships with other person",
@@ -418,9 +411,7 @@
             "name": "PersonID",
             "type": "string",
             "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramPerson-PersonID-GetRequest"
+            "values": []
           }
         ],
         "responses": [
@@ -459,18 +450,14 @@
             "description": "Format - uuid.",
             "type": "string",
             "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramRelationshipGetRequest"
+            "values": []
           },
           {
             "name": "ToGUID",
             "description": "Format - uuid.",
             "type": "string",
             "required": true,
-            "values": [],
-            "schemaId": "[variables('schemaId')]",
-            "typeName": "ApiGenogramRelationshipGetRequest-1"
+            "values": []
           }
         ],
         "description": "Get Relationship details from GUID and To GUID",
@@ -496,7 +483,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipGet200ApplicationJsonResponse"
+                "typeName": "RelatesTo"
               }
             ],
             "headers": []
@@ -557,9 +544,7 @@
             "description": "Format - uuid.",
             "type": "string",
             "required": true,
-            "values": [],
-
-            "typeName": "ApiGenogramRelationship-ID-GetRequest"
+            "values": []
           }
         ],
         "description": "Get Relationship details by primary key",
@@ -585,7 +570,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationship-ID-Get200ApplicationJsonResponse"
+                "typeName": "RelatesTo"
               }
             ],
             "headers": []
@@ -737,7 +722,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramPersonPost200ApplicationJsonResponse"
+                "typeName": "Person"
               }
             ],
             "headers": []
@@ -766,7 +751,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramPersonPost201ApplicationJsonResponse"
+                "typeName": "Person"
               }
             ],
             "headers": []
@@ -882,7 +867,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost200ApplicationJsonResponse"
+                "typeName": "RelatesTo"
               },
               {
                 "contentType": "text/json",
@@ -901,7 +886,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost200TextJsonResponse"
+                "typeName": "RelatesTo"
               }
             ],
             "headers": []
@@ -916,7 +901,7 @@
                   "default": {}
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost201TextPlainResponse"
+                "typeName": "RelatesTo"
               },
               {
                 "contentType": "application/json",
@@ -935,7 +920,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost201ApplicationJsonResponse"
+                "typeName": "RelatesTo"
               },
               {
                 "contentType": "text/json",
@@ -954,7 +939,7 @@
                   }
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost201TextJsonResponse"
+                "typeName": "RelatesTo"
               }
             ],
             "headers": []
@@ -1012,7 +997,7 @@
         "format": "rawxml-link"
       },
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
-      "type": "Microsoft.ApiManagement/service/apis/operations/policies",
+      "type": "Microsoft.ApiManagement/service/apis/policies",
       "apiVersion": "2019-01-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
