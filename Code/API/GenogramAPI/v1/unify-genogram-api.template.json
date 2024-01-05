@@ -26,7 +26,8 @@
     "versionName": "v1",
     "versionSetName": "unify-genogram-versionSetName",
     "apiName": "[concat('unify-genogram-', parameters('environment'), '-',variables('versionName'))]",
-    "schemaId": "[concat(variables('apiName'), 'schema-', variables('versionName'))]"
+    "schemaId": "[concat(variables('apiName'), '-schema-', variables('versionName'))]"
+	
   },
   "resources": [
     {
@@ -196,8 +197,9 @@
   }
 		}
       },
+	 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/', variables('schemaId'))]",
-      "type": "Microsoft.ApiManagement/service/apis/schemas",
+	  "type": "Microsoft.ApiManagement/service/apis/schemas",
       "apiVersion": "2019-01-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
@@ -216,7 +218,7 @@
                 "type": "string",
                 "required": true,
                 "values": [],
-                "schemaid":"[variables('schemaId')]",
+                
                 "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
             }
         ],
@@ -292,7 +294,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaid":"[variables('schemaId')]",
+                        
                         "typeName": "ApiGenogramPersonGetRequest"
                     }
                 ],
@@ -383,7 +385,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaid":"[variables('schemaId')]",
+                        
                         "typeName": "ApiGenogramPersonHierarchy-personid-GetRequest"
                     }
                 ],
@@ -417,7 +419,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaid":"[variables('schemaId')]",
+                        
                         "typeName": "ApiGenogramPerson-PersonID-GetRequest"
                     }
                 ],
@@ -474,7 +476,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaid":"[variables('schemaId')]",
+                        
                         "typeName": "ApiGenogramRelationshipGetRequest"
                     },
                     {
@@ -572,7 +574,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaid":"[variables('schemaId')]",
+                        
                         "typeName": "ApiGenogramRelationship-ID-GetRequest"
                     }
                 ],
