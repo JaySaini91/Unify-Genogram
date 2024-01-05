@@ -27,7 +27,7 @@
     "versionSetName": "unify-genogram-versionSetName",
     "apiName": "[concat('unify-genogram-', parameters('environment'), '-',variables('versionName'))]",
     "schemaId": "[concat(variables('apiName'), '-schema-', variables('versionName'))]"
-	
+
   },
   "resources": [
     {
@@ -78,294 +78,294 @@
       "dependsOn": []
     },
     {
-		
+
       "properties": {
         "contentType": "application/vnd.oai.openapi.components+json",
         "document": {
           "components": {
-    "schemas": {
-      "Person": {
-        "required": [
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "personID": {
-            "type": "string",
-            "nullable": true
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "age": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
-          },
-          "gender": {
-            "type": "string",
-            "nullable": true
-          },
-          "culturalStatus": {
-            "type": "string",
-            "nullable": true
-          },
-          "ethnicity": {
-            "type": "string",
-            "nullable": true
-          },
-          "PrimaryAddress": {
-            "type": "string",
-            "nullable": true
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "pk": {
-            "type": "string",
-            "nullable": true
+            "schemas": {
+              "Person": {
+                "required": [
+                  "name"
+                ],
+                "type": "object",
+                "properties": {
+                  "personID": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "name": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "age": {
+                    "type": "integer",
+                    "format": "int64",
+                    "nullable": true
+                  },
+                  "gender": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "culturalStatus": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "ethnicity": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "PrimaryAddress": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "pk": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ProblemDetails": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "nullable": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "instance": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "RelatesTo": {
+                "required": [
+                  "fromId",
+                  "relationshipType",
+                  "toId"
+                ],
+                "type": "object",
+                "properties": {
+                  "fromId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "toId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "relationshipType": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "ecoMapLevel": {
+                    "type": "integer",
+                    "format": "int64",
+                    "nullable": true
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "label": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
           }
-        },
-        "additionalProperties": false
+        }
       },
-      "ProblemDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "nullable": true
-          },
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "status": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "detail": {
-            "type": "string",
-            "nullable": true
-          },
-          "instance": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": { }
-      },
-      "RelatesTo": {
-        "required": [
-          "fromId",
-          "relationshipType",
-          "toId"
-        ],
-        "type": "object",
-        "properties": {
-          "fromId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "toId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "relationshipType": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "ecoMapLevel": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "label": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      }
-    }
-  }
-		}
-      },
-	 
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/', variables('schemaId'))]",
-	  "type": "Microsoft.ApiManagement/service/apis/schemas",
+      "type": "Microsoft.ApiManagement/service/apis/schemas",
       "apiVersion": "2019-01-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
-		"[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
       ]
     },
     {
-    "properties": {
+      "properties": {
         "displayName": "Delete Relationship between two people",
         "method": "DELETE",
         "urlTemplate": "/api/Genogram/Relationship/{ID}",
         "templateParameters": [
-            {
-                "name": "ID",
-                "description": "Format - uuid.",
-                "type": "string",
-                "required": true,
-                "values": [],
-                
-                "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
-            }
+          {
+            "name": "ID",
+            "description": "Format - uuid.",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
+          }
         ],
         "description": "Delete Relationship between two people",
         "responses": [
-            {
-                "statusCode": 200,
-                "description": "Success",
-                "representations": [],
-                "headers": []
-            },
-            {
-                "statusCode": 201,
-                "description": "Created",
-                "representations": [],
-                "headers": []
-            },
-            {
-                "statusCode": 400,
-                "description": "Bad Request",
-                "representations": [
-                    {
-                        "contentType": "text/plain",
-                        "examples": {
-                            "default": {}
-                        },
-                        "schemaid":"[variables('schemaId')]",
-                        "typeName": "ProblemDetails"
-                    },
-                    {
-                        "contentType": "application/json",
-                        "examples": {
-                            "default": {
-                                "value": {}
-                            }
-                        },
-                        "schemaid":"[variables('schemaId')]",
-                        "typeName": "ProblemDetails"
-                    },
-                    {
-                        "contentType": "text/json",
-                        "examples": {
-                            "default": {
-                                "value": {}
-                            }
-                        },
-                        "schemaid":"[variables('schemaId')]",
-                        "typeName": "ProblemDetails"
-                    }
-                ],
-                "headers": []
-            }
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 201,
+            "description": "Created",
+            "representations": [],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "text/plain",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "text/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
         ]
-    },
-    "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-relationship-id')]",
-    "type": "Microsoft.ApiManagement/service/apis/operations",
-    "apiVersion": "2019-01-01",
-    "dependsOn": [
+      },
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-relationship-id')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2019-01-01",
+      "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
-    ]
-},
+      ]
+    },
 
-	{
-	     "properties": {
-                "displayName": "Get person details based on guid",
-                "method": "GET",
-                "urlTemplate": "/api/Genogram/Person?GUID={GUID}",
-                "templateParameters": [
-                    {
-                        "name": "GUID",
-                        "description": "Format - uuid.",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        
-                        "typeName": "ApiGenogramPersonGetRequest"
-                    }
-                ],
-                "description": "Get person details based on guid",
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "personID": "string",
-                                                "name": "string",
-                                                "age": 0,
-                                                "gender": "string",
-                                                "culturalStatus": "string",
-                                                "ethnicity": "string",
-                                                "PrimaryAddress": "string",
-                                                "id": "string",
-                                                "pk": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramPersonGet200ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 404,
-                        "description": "Not Found",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
-            },
-       
+    {
+      "properties": {
+        "displayName": "Get person details based on guid",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Person?GUID={GUID}",
+        "templateParameters": [
+          {
+            "name": "GUID",
+            "description": "Format - uuid.",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramPersonGetRequest"
+          }
+        ],
+        "description": "Get person details based on guid",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "personID": "string",
+                        "name": "string",
+                        "age": 0,
+                        "gender": "string",
+                        "culturalStatus": "string",
+                        "ethnicity": "string",
+                        "PrimaryAddress": "string",
+                        "id": "string",
+                        "pk": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramPersonGet200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-guid-guid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -374,32 +374,32 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-	     "properties": {
-                "displayName": "returns a list of person vertices and relationships with other person",
-                "method": "GET",
-                "urlTemplate": "/api/Genogram/Person/Hierarchy/{personid}",
-                "templateParameters": [
-                    {
-                        "name": "personid",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        
-                        "typeName": "ApiGenogramPersonHierarchy-personid-GetRequest"
-                    }
-                ],
-                "description": "returns a list of person vertices and relationships with other person",
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [],
-                        "headers": []
-                    }
-                ]
-            },
-       
+    {
+      "properties": {
+        "displayName": "returns a list of person vertices and relationships with other person",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Person/Hierarchy/{personid}",
+        "templateParameters": [
+          {
+            "name": "personid",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramPersonHierarchy-personid-GetRequest"
+          }
+        ],
+        "description": "returns a list of person vertices and relationships with other person",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-hierarchy-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -408,38 +408,38 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-	        "properties": {
-                "displayName": "/api/Genogram/Person/{PersonID} - GET",
-                "method": "GET",
-                "urlTemplate": "/api/Genogram/Person/{PersonID}",
-                "templateParameters": [
-                    {
-                        "name": "PersonID",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        
-                        "typeName": "ApiGenogramPerson-PersonID-GetRequest"
-                    }
-                ],
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                               
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramPerson-PersonID-Get200ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
-            },
-        
+    {
+      "properties": {
+        "displayName": "/api/Genogram/Person/{PersonID} - GET",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Person/{PersonID}",
+        "templateParameters": [
+          {
+            "name": "PersonID",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramPerson-PersonID-GetRequest"
+          }
+        ],
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramPerson-PersonID-Get200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -448,96 +448,96 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-		"properties": {
-                "displayName": "Get Relationship details from GUID and To GUID",
-                "method": "GET",
-                "urlTemplate": "/api/Genogram/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
-                "templateParameters": [
-                    {
-                        "name": "FromGUID",
-                        "description": "Format - uuid.",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        
-                        "typeName": "ApiGenogramRelationshipGetRequest"
-                    },
-                    {
-                        "name": "ToGUID",
-                        "description": "Format - uuid.",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        "schemaid":"[variables('schemaId')]",
-                        "typeName": "ApiGenogramRelationshipGetRequest-1"
-                    }
-                ],
-                "description": "Get Relationship details from GUID and To GUID",
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipGet200ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 404,
-                        "description": "Not Found",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
-            },
-       
+    {
+      "properties": {
+        "displayName": "Get Relationship details from GUID and To GUID",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
+        "templateParameters": [
+          {
+            "name": "FromGUID",
+            "description": "Format - uuid.",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramRelationshipGetRequest"
+          },
+          {
+            "name": "ToGUID",
+            "description": "Format - uuid.",
+            "type": "string",
+            "required": true,
+            "values": [],
+            "schemaId": "[variables('schemaId')]",
+            "typeName": "ApiGenogramRelationshipGetRequest-1"
+          }
+        ],
+        "description": "Get Relationship details from GUID and To GUID",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipGet200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-fromguid-fromguid-toguid-toguid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -546,87 +546,87 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-		"properties": {
-                "displayName": "Get Relationship details by primary key",
-                "method": "GET",
-                "urlTemplate": "/api/Genogram/Relationship/{ID}",
-                "templateParameters": [
-                    {
-                        "name": "ID",
-                        "description": "Format - uuid.",
-                        "type": "string",
-                        "required": true,
-                        "values": [],
-                        
-                        "typeName": "ApiGenogramRelationship-ID-GetRequest"
-                    }
-                ],
-                "description": "Get Relationship details by primary key",
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationship-ID-Get200ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 404,
-                        "description": "Not Found",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
-            },
-        
+    {
+      "properties": {
+        "displayName": "Get Relationship details by primary key",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Relationship/{ID}",
+        "templateParameters": [
+          {
+            "name": "ID",
+            "description": "Format - uuid.",
+            "type": "string",
+            "required": true,
+            "values": [],
+
+            "typeName": "ApiGenogramRelationship-ID-GetRequest"
+          }
+        ],
+        "description": "Get Relationship details by primary key",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationship-ID-Get200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -635,22 +635,22 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-		"properties": {
-                "displayName": "/error - GET",
-                "method": "GET",
-                "urlTemplate": "/error",
-                "templateParameters": [],
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [],
-                        "headers": []
-                    }
-                ]
-            },
-       
+    {
+      "properties": {
+        "displayName": "/error - GET",
+        "method": "GET",
+        "urlTemplate": "/error",
+        "templateParameters": [],
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [],
+            "headers": []
+          }
+        ]
+      },
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-error')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -659,139 +659,139 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-	 "properties": {
-                "displayName": "Upsert person details, if doesn't exists, it just creates the person vertex",
-                "method": "POST",
-                "urlTemplate": "/api/Genogram/Person",
-                "templateParameters": [],
-                "description": "Upsert person details, if doesn't exists, it just creates the person vertex",
-                "request": {
-                    "queryParameters": [],
-                    "headers": [],
-                    "representations": [
-                        {
-                            "contentType": "application/json-patch+json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "Person"
-                        },
-                        {
-                            "contentType": "application/json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "Person"
-                        },
-                        {
-                            "contentType": "text/json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "Person"
-                        },
-                        {
-                            "contentType": "application/*+json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "Person"
-                        }
-                    ]
-                },
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "personID": "string",
-                                                "name": "string",
-                                                "age": 0,
-                                                "gender": "string",
-                                                "culturalStatus": "string",
-                                                "ethnicity": "string",
-                                                "PrimaryAddress": "string",
-                                                "id": "string",
-                                                "pk": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramPersonPost200ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 201,
-                        "description": "Created",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "personID": "string",
-                                                "name": "string",
-                                                "age": 0,
-                                                "gender": "string",
-                                                "culturalStatus": "string",
-                                                "ethnicity": "string",
-                                                "PrimaryAddress": "string",
-                                                "id": "string",
-                                                "pk": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramPersonPost201ApplicationJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
+    {
+      "properties": {
+        "displayName": "Upsert person details, if doesn't exists, it just creates the person vertex",
+        "method": "POST",
+        "urlTemplate": "/api/Genogram/Person",
+        "templateParameters": [],
+        "description": "Upsert person details, if doesn't exists, it just creates the person vertex",
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": [
+            {
+              "contentType": "application/json-patch+json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "Person"
             },
-       
-       
+            {
+              "contentType": "application/json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "Person"
+            },
+            {
+              "contentType": "text/json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "Person"
+            },
+            {
+              "contentType": "application/*+json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "Person"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "personID": "string",
+                        "name": "string",
+                        "age": 0,
+                        "gender": "string",
+                        "culturalStatus": "string",
+                        "ethnicity": "string",
+                        "PrimaryAddress": "string",
+                        "id": "string",
+                        "pk": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramPersonPost200ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 201,
+            "description": "Created",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "personID": "string",
+                        "name": "string",
+                        "age": 0,
+                        "gender": "string",
+                        "culturalStatus": "string",
+                        "ethnicity": "string",
+                        "PrimaryAddress": "string",
+                        "id": "string",
+                        "pk": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramPersonPost201ApplicationJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-person')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -800,204 +800,204 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	{
-	 "properties": {
-                "displayName": "/api/Genogram/Relationship - POST",
-                "method": "POST",
-                "urlTemplate": "/api/Genogram/Relationship",
-                "templateParameters": [],
-                "request": {
-                    "queryParameters": [],
-                    "headers": [],
-                    "representations": [
-                        {
-                            "contentType": "application/json-patch+json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "RelatesTo"
-                        },
-                        {
-                            "contentType": "application/json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "RelatesTo"
-                        },
-                        {
-                            "contentType": "text/json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "RelatesTo"
-                        },
-                        {
-                            "contentType": "application/*+json",
-                            "examples": {
-                                "default": {
-                                    "value": {}
-                                }
-                            },
-                            "schemaid":"[variables('schemaId')]",
-                            "typeName": "RelatesTo"
-                        }
-                    ]
-                },
-                "responses": [
-                    {
-                        "statusCode": 200,
-                        "description": "Success",
-                        "representations": [
-                            {
-                                "contentType": "text/plain",
-                                "examples": {
-                                    "default": {}
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost200TextPlainResponse"
-                            },
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost200ApplicationJsonResponse"
-                            },
-                            {
-                                "contentType": "text/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost200TextJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 201,
-                        "description": "Created",
-                        "representations": [
-                            {
-                                "contentType": "text/plain",
-                                "examples": {
-                                    "default": {}
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost201TextPlainResponse"
-                            },
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost201ApplicationJsonResponse"
-                            },
-                            {
-                                "contentType": "text/json",
-                                "examples": {
-                                    "default": {
-                                        "value": [
-                                            {
-                                                "fromId": "string",
-                                                "toId": "string",
-                                                "relationshipType": "string",
-                                                "ecoMapLevel": 0,
-                                                "id": "string",
-                                                "label": "string"
-                                            }
-                                        ]
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ApiGenogramRelationshipPost201TextJsonResponse"
-                            }
-                        ],
-                        "headers": []
-                    },
-                    {
-                        "statusCode": 400,
-                        "description": "Bad Request",
-                        "representations": [
-                            {
-                                "contentType": "text/plain",
-                                "examples": {
-                                    "default": {}
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            },
-                            {
-                                "contentType": "application/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            },
-                            {
-                                "contentType": "text/json",
-                                "examples": {
-                                    "default": {
-                                        "value": {}
-                                    }
-                                },
-                                "schemaid":"[variables('schemaId')]",
-                                "typeName": "ProblemDetails"
-                            }
-                        ],
-                        "headers": []
-                    }
-                ]
+    {
+      "properties": {
+        "displayName": "/api/Genogram/Relationship - POST",
+        "method": "POST",
+        "urlTemplate": "/api/Genogram/Relationship",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [],
+          "representations": [
+            {
+              "contentType": "application/json-patch+json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "RelatesTo"
             },
-        
-       
+            {
+              "contentType": "application/json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "RelatesTo"
+            },
+            {
+              "contentType": "text/json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "RelatesTo"
+            },
+            {
+              "contentType": "application/*+json",
+              "examples": {
+                "default": {
+                  "value": {}
+                }
+              },
+              "schemaId": "[variables('schemaId')]",
+              "typeName": "RelatesTo"
+            }
+          ]
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "text/plain",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost200TextPlainResponse"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost200ApplicationJsonResponse"
+              },
+              {
+                "contentType": "text/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost200TextJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 201,
+            "description": "Created",
+            "representations": [
+              {
+                "contentType": "text/plain",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost201TextPlainResponse"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost201ApplicationJsonResponse"
+              },
+              {
+                "contentType": "text/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "fromId": "string",
+                        "toId": "string",
+                        "relationshipType": "string",
+                        "ecoMapLevel": 0,
+                        "id": "string",
+                        "label": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ApiGenogramRelationshipPost201TextJsonResponse"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "text/plain",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "text/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-relationship')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2019-01-01",
@@ -1006,20 +1006,17 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
-	
     {
       "properties": {
         "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/', 'Genogram-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",
         "format": "rawxml-link"
       },
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/genogram/policy')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
       "type": "Microsoft.ApiManagement/service/apis/operations/policies",
       "apiVersion": "2019-01-01",
       "dependsOn": [
-	  
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
-     
-        ]
+      ]
     }
   ]
 }
