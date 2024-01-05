@@ -216,7 +216,7 @@
                 "type": "string",
                 "required": true,
                 "values": [],
-                "schemaId": "6583cfc25ddd1717000c6918",
+                "schemaid":"[variables('schemaId')]",
                 "typeName": "ApiGenogramRelationship-ID-DeleteRequest"
             }
         ],
@@ -243,7 +243,7 @@
                         "examples": {
                             "default": {}
                         },
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ProblemDetails"
                     },
                     {
@@ -253,7 +253,7 @@
                                 "value": {}
                             }
                         },
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ProblemDetails"
                     },
                     {
@@ -263,7 +263,7 @@
                                 "value": {}
                             }
                         },
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ProblemDetails"
                     }
                 ],
@@ -292,7 +292,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramPersonGetRequest"
                     }
                 ],
@@ -321,7 +321,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramPersonGet200ApplicationJsonResponse"
                             }
                         ],
@@ -338,7 +338,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -355,7 +355,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -383,7 +383,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramPersonHierarchy-personid-GetRequest"
                     }
                 ],
@@ -417,7 +417,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramPerson-PersonID-GetRequest"
                     }
                 ],
@@ -445,7 +445,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramPerson-PersonID-Get200ApplicationJsonResponse"
                             }
                         ],
@@ -474,7 +474,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramRelationshipGetRequest"
                     },
                     {
@@ -483,7 +483,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramRelationshipGetRequest-1"
                     }
                 ],
@@ -509,7 +509,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipGet200ApplicationJsonResponse"
                             }
                         ],
@@ -526,7 +526,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -543,7 +543,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -572,7 +572,7 @@
                         "type": "string",
                         "required": true,
                         "values": [],
-                        "schemaId": "6583cfc25ddd1717000c6918",
+                        "schemaid":"[variables('schemaId')]",
                         "typeName": "ApiGenogramRelationship-ID-GetRequest"
                     }
                 ],
@@ -598,7 +598,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationship-ID-Get200ApplicationJsonResponse"
                             }
                         ],
@@ -615,7 +615,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -632,7 +632,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -691,7 +691,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "Person"
                         },
                         {
@@ -701,7 +701,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "Person"
                         },
                         {
@@ -711,7 +711,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "Person"
                         },
                         {
@@ -721,7 +721,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "Person"
                         }
                     ]
@@ -750,7 +750,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramPersonPost200ApplicationJsonResponse"
                             }
                         ],
@@ -779,7 +779,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramPersonPost201ApplicationJsonResponse"
                             }
                         ],
@@ -796,7 +796,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
@@ -831,7 +831,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "RelatesTo"
                         },
                         {
@@ -841,7 +841,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "RelatesTo"
                         },
                         {
@@ -851,7 +851,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "RelatesTo"
                         },
                         {
@@ -861,7 +861,7 @@
                                     "value": {}
                                 }
                             },
-                            "schemaId": "6583cfc25ddd1717000c6918",
+                            "schemaid":"[variables('schemaId')]",
                             "typeName": "RelatesTo"
                         }
                     ]
@@ -876,7 +876,7 @@
                                 "examples": {
                                     "default": {}
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost200TextPlainResponse"
                             },
                             {
@@ -895,7 +895,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost200ApplicationJsonResponse"
                             },
                             {
@@ -914,7 +914,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost200TextJsonResponse"
                             }
                         ],
@@ -929,7 +929,7 @@
                                 "examples": {
                                     "default": {}
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost201TextPlainResponse"
                             },
                             {
@@ -948,7 +948,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost201ApplicationJsonResponse"
                             },
                             {
@@ -967,7 +967,7 @@
                                         ]
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ApiGenogramRelationshipPost201TextJsonResponse"
                             }
                         ],
@@ -982,7 +982,7 @@
                                 "examples": {
                                     "default": {}
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             },
                             {
@@ -992,7 +992,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             },
                             {
@@ -1002,7 +1002,7 @@
                                         "value": {}
                                     }
                                 },
-                                "schemaId": "6583cfc25ddd1717000c6918",
+                                "schemaid":"[variables('schemaId')]",
                                 "typeName": "ProblemDetails"
                             }
                         ],
