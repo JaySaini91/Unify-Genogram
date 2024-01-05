@@ -1,0 +1,28 @@
+.form-inline .form-group{
+    padding-right:20px;
+}
+
+label{
+    font-weight: 300;
+}
+
+
+.form-control{
+    border-radius: 1px !important;
+}
+
+#legend-panel{
+    position: absolute;
+    z-index: 999;
+    border:1px solid #ddd;
+    border-radius: 4px;
+    width: 300px;
+    height: auto;
+    left: 31px;
+    top: 75px;
+    padding: 10px;
+    background-color: #fff;
+    box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
+    -moz-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
+}

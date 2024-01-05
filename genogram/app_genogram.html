@@ -25,6 +25,7 @@
    <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
    <link rel="stylesheet" href="./src/unify.xrm.pcf.css">
+   <link rel="stylesheet" href="./src/style.css">
 
    <script id="code">
       var AUTH_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSIsImtpZCI6IjlHbW55RlBraGMzaE91UjIybXZTdmduTG83WSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LWRldjE3LmFwaS5jcm02LmR5bmFtaWNzLmNvbSIsImlzcyI6Imh0dHBzOi8vc3RzLndpbmRvd3MubmV0Lzk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMC8iLCJpYXQiOjE2OTc1NTIyNTgsIm5iZiI6MTY5NzU1MjI1OCwiZXhwIjoxNjk3NTU2MTU4LCJhaW8iOiJFMkZnWUZqMWRDN25oTWw4N25iS1ArWFBkYzZaQUFBPSIsImFwcGlkIjoiNjNiMGRiOTUtZDFmZS00Mjg3LWE3NTQtNTQxNGE3MDM2YTdhIiwiYXBwaWRhY3IiOiIxIiwiaWRwIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsIm9pZCI6IjUzNTc4NjBjLTkzZGYtNDU4Zi1hOTA4LWUzZjMxNzY5ZDBiMyIsInJoIjoiMC5BV2NBd2dlNWxTdDFVRWlJcllhVG5PVWk4QWNBQUFBQUFBQUF3QUFBQUFBQUFBQm5BQUEuIiwic3ViIjoiNTM1Nzg2MGMtOTNkZi00NThmLWE5MDgtZTNmMzE3NjlkMGIzIiwidGlkIjoiOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwIiwidXRpIjoiX0dlYk1KVXM3a1dNaGVUbGdBb05BQSIsInZlciI6IjEuMCIsInhtc19jYWUiOiIxIn0.iAZO6rY2I30HPCRwnccX0tvwQJ8JuLXt3uXKAajGcVgU8keBnVebSh7SsG_WlJ81wXcoyGQzcTLtRWjynZPnrL9Qk8C9FQMHI-gFg2zuw5lQ05B_jzeCy5D5K7emjrjO3jTgmjh-3-41DySuNIYmSiNADyE3_9y2nBekT9iK62p9weG7_kY_afs3TzuLsehrLFoEw5-4gbfBC5AJJBhUCwQIika3whjqPkuZZJ2yyWce0urKkbGbhfBWP0yLXAKISTP-EXQ0-7F8TOK9jhIOjQdsM-X0EgNAT9zsgaavh6giFscwl-Vt49NZc2AHfOUqYUOj9LHTwEKVI6rHnXj5Fg"
@@ -54,9 +55,15 @@
       <div class="row">
          <input type="checkbox" checked data-toggle="toggle" data-on="Live" data-off="Analytics" data-onstyle="success"
             data-offstyle="warning">
+         
          <div class="col-xs-offset 1 col-xs-11 col-sm-offset-2 col-sm-8 col-md-offset-3 col-md-6">
             <div class="btn-toolbar" role="toolbar">
                <div class="btn-group btn-group-justified" role="group">
+                  <div class="btn-group" role="group">
+                     <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#legend-panel">
+                        <span class="glyphicon glyphicon-cog"></span> Legend
+                     </button>
+                  </div>
                   <div class="btn-group" role="group">
                      <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#filter-panel">
                         <span class="glyphicon glyphicon-cog"></span> Search
@@ -115,6 +122,26 @@
 
       </div>
       <div class="row" style="margin-right:0px">
+         <div id="legend-panel">
+            <form class="form-inline">
+
+               <div class="form-group">
+                  <label class="filter-col" style="margin-right:0;" for="inputPersonID">Person
+                     Reference:</label>
+                  <input type="text" class="form-control input-sm" id="inputPersonID">
+               </div>
+               <div class="form-group">
+                  <label class="filter-col" style="margin-right:0;" for="dataDepthInputID">
+                     Depth:</label>
+                  <input type="text" class="form-control input-sm" id="dataDepthInputID">
+               </div>
+               <div class="form-group">
+                  <button type="button" class="btn btn-default filter-col" onclick="EntryPoint.searchAndLoadPersonGraph(event)">
+                     <span class="glyphicon glyphicon-record"></span> Search And add to Genogram
+                  </button>
+               </div>
+            </form>
+         </div>
          <div class="col-xs-11">
             <div class="tab-content" id="myTabContent">
                <div class="tab-pane fade in active" id="genogram_tab">
