@@ -239,7 +239,7 @@
             "description": "Bad Request",
             "representations": [
               {
-                "contentType": "text/plain",
+                "contentType": "application/json",
                 "examples": {
                   "default": {}
                 },
@@ -257,7 +257,7 @@
                 "typeName": "ProblemDetails"
               },
               {
-                "contentType": "text/json",
+                "contentType": "application/json",
                 "examples": {
                   "default": {
                     "value": {}
@@ -423,7 +423,7 @@
                 "contentType": "application/json",
 
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramPerson-PersonID-Get200ApplicationJsonResponse"
+                "typeName": "Person"
               }
             ],
             "headers": []
@@ -676,7 +676,7 @@
               "typeName": "Person"
             },
             {
-              "contentType": "text/json",
+              "contentType": "application/json",
               "examples": {
                 "default": {
                   "value": {}
@@ -816,7 +816,7 @@
               "typeName": "RelatesTo"
             },
             {
-              "contentType": "text/json",
+              "contentType": "application/json",
               "examples": {
                 "default": {
                   "value": {}
@@ -843,12 +843,12 @@
             "description": "Success",
             "representations": [
               {
-                "contentType": "text/plain",
+                "contentType": "application/json",
                 "examples": {
                   "default": {}
                 },
                 "schemaId": "[variables('schemaId')]",
-                "typeName": "ApiGenogramRelationshipPost200TextPlainResponse"
+                "typeName": "RelatesTo"
               },
               {
                 "contentType": "application/json",
@@ -870,7 +870,7 @@
                 "typeName": "RelatesTo"
               },
               {
-                "contentType": "text/json",
+                "contentType": "application/json",
                 "examples": {
                   "default": {
                     "value": [
@@ -896,7 +896,7 @@
             "description": "Created",
             "representations": [
               {
-                "contentType": "text/plain",
+                "contentType": "application/json",
                 "examples": {
                   "default": {}
                 },
@@ -923,7 +923,7 @@
                 "typeName": "RelatesTo"
               },
               {
-                "contentType": "text/json",
+                "contentType": "application/json",
                 "examples": {
                   "default": {
                     "value": [
@@ -949,7 +949,7 @@
             "description": "Bad Request",
             "representations": [
               {
-                "contentType": "text/plain",
+                "contentType": "application/json",
                 "examples": {
                   "default": {}
                 },
@@ -967,7 +967,7 @@
                 "typeName": "ProblemDetails"
               },
               {
-                "contentType": "text/json",
+                "contentType": "application/json",
                 "examples": {
                   "default": {
                     "value": {}
