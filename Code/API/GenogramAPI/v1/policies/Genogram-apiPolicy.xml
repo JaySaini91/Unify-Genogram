@@ -24,6 +24,7 @@
                 <method>POST</method>
                 <method>FETCH</method>
                 <method>PATCH</method>
+				<method>DELETE</method>
             </allowed-methods>
             <allowed-headers>
                 <header>ApplicationName</header>
