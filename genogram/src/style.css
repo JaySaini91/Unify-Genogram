@@ -19,7 +19,7 @@ label{
     width: 300px;
     height: auto;
     left: 31px;
-    top: 75px;
+    margin-top: 3px;
     padding: 10px;
     background-color: #fff;
     box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
