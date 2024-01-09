@@ -1,0 +1,36 @@
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+    - feature/*
+  paths:
+    include:
+    - Code/API/GenogramAPI
+ 
+variables:
+  BuildPlatform: 'Any CPU'
+  BuildConfiguration: 'Release'
+  Build.Clean: 'All'
+  dotNetFramework: 'net6.0'
+  dotNetVersion: '6.x'
+  targetRuntime: 'win10-x64'
+
+name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/develop
+jobs:
+- job: Job_1
+  displayName: Agent job 1
+  pool: 
+    vmImage: windows-latest
+  steps:
+  - checkout: self
+    clean: true
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact: APIM'
+    inputs:
+      PathtoPublish: Code/API/GenogramAPI
+      ArtifactName: apimdrop
