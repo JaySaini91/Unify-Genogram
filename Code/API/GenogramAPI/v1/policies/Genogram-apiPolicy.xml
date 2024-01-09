@@ -40,69 +40,28 @@
         </cors>
         <rate-limit-by-key calls="120" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
         <choose>
-            <when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("CorrelationId"))|| context.Request.Headers.GetValueOrDefault("CorrelationId") == "undefined")">
-                <return-response>
-                    <set-status code="400" reason="CorrelationId header not supplied" />
-                </return-response>
-            </when>
+            
             <when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization"))|| context.Request.Headers.GetValueOrDefault("Authorization") == "undefined")">
                 <return-response>
                     <set-status code="400" reason="Authorization header not supplied" />
                 </return-response>
             </when>
         </choose>
-        <set-variable name="message-id" value="@(context.Request.Headers.GetValueOrDefault("CorrelationId"))" />
+        
         <set-variable name="request-date-timestamp" value="@(DateTime.UtcNow)" />
         <set-variable name="api-request-url-queryString" value="@(context.Request.Url.QueryString)" />
         <set-variable name="api-request-path" value="@(context.Request.Url.Path)" />
         <set-variable name="api-request-method" value="@(context.Request.Method)" />
         <set-variable name="api-request-body" value="@(context.Request.Body?.As<string>(true))" />
         <!-- Execute policies for POST requests; transform payload -->
-        <choose>
-            <when condition="@(context.Request.Method.Equals("POST", StringComparison.OrdinalIgnoreCase))">
-                <set-variable name="requestBodyStringifiedJson" value="@(JsonConvert.SerializeObject(context.Request.Body.As<string>()))" />
-                <set-body template="liquid">
-                {
-                    "request":{{ context.Variables["requestBodyStringifiedJson"] }}
-                }
-                </set-body>
-            </when>
-        </choose>
+       
     </inbound>
     <backend>
         <base />
     </backend>
     <outbound>
         <base />
-        <!-- apim-sit-logger is set in release variable-->
-        <set-variable name="respBody" value="@(context.Response.Body.As<string>(preserveContent: true))" />
-
-        <choose>
-            <!-- when positive result & controlled errors , transform payload -->
-            <when condition="@(context.Response.StatusCode >= 200 && context.Response.StatusCode <= 299)">
-                <set-variable name="bodyJson" value="@(JObject.Parse(context.Response.Body.As<string>()))" />
-                <set-variable name="responseJson" value="@(((JObject) context.Variables["bodyJson"])["response"])" />
-                <set-variable name="actualStatus" value="@{
-                    JObject bodyJson = (JObject)context.Variables["bodyJson"];
-                    String responseStr = (String) bodyJson["response"];
-
-                    if (responseStr!=null) {
-                        JObject responseJson = JObject.Parse(responseStr);
-                        return (int)responseJson["status"];
-                    } else {
-                        return 204;
-                    }
-                }" />
-                <set-body template="liquid">
-                    {{ context.Variables["responseJson"] }}
-                </set-body>
-                <set-status code="@((int)context.Variables["actualStatus"])" />
-            </when>
-            <!-- other exceptions -->
-            <otherwise>
-                <set-status code="@(context.Response.StatusCode)" reason="@(context.Response.StatusReason)" />
-            </otherwise>
-        </choose>
+    
     </outbound>
     <on-error>
       <choose>
