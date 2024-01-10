@@ -123,53 +123,54 @@
 
       </div>
       <div class="row" style="margin-right:0px">
-         <div id="legend-panel">
-            <div class="legend-group" id="legend-items">
+         <div id="legend-panel" class="collapse legend-panel">
+            <div class="legend-group" id="legend_items">
                <div class="list-group">
                   <a href="#" class="list-group-item active">
-                    <h4 class="list-group-item-heading">Person Legend</h4>
-                    <p class="list-group-item-text">...</p>
+                    <h4 class="list-group-item-heading">Legend</h4>
                   </a>
                 </div>
-               <div class="list-group">
-                  <a href="#" class="list-group-item active">
-                  
-                    <p class="list-group-item-text">Male</p>
-                  </a>
-                </div>
-                <div class="list-group">
-                  <a href="#" class="list-group-item active" id>
-                  
-                    <p class="list-group-item-text">Female</p>
-                  </a>
-                </div>
-                <div class="list-group">
-                  <a href="#" class="list-group-item active">
-                  
-                    <p class="list-group-item-text">Deceased</p>
-                  </a>
-                </div>
-                
-   
             </div>
-            <!-- <form class="form-inline">
-
-               <div class="form-group">
-                  <label class="filter-col" style="margin-right:0;" for="inputGender">Person
-                     Gender:</label>
-                  <input type="text" class="form-control input-sm" id="inputGender">
-               </div>
-               <div class="form-group">
-                  <label class="filter-col" style="margin-right:0;" for="inputDeceased">
-                     Deceased:</label>
-                  <input type="checkbox" class="form-control input-sm" id="inputDeceased">
-               </div>
-               <div class="form-group">
-                  <button type="button" class="btn btn-default filter-col" onclick="EntryPoint.searchAndLoadPersonGraph(event)">
-                     <span class="glyphicon glyphicon-record"></span> Search And add to Genogram
-                  </button>
-               </div>
-            </form> -->
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="box"></span>Male</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="box-deceased"></span>Deceased-Male</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="circle"></span>Female</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="circle-deceased"></span>Deceased-Female</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="box-empty"></span>Male - No Genetical info</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="circle-empty"></span>Female - No Genetical info</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="circle-empty-deceased"></span>Female - Deceased - No Genetical info</p>
+               </a>
+            </div>
+            <div class='list-group'>
+               <a href='#' class='list-group-item active' id>
+                  <p class='list-group-item-text'><span class="box-empty-deceased"></span>Male - Deceased - No Genetical info</p>
+               </a>
+            </div>
          </div>
          <div class="col-xs-11">
             <div class="tab-content" id="myTabContent">

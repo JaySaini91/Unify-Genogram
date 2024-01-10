@@ -17,7 +17,8 @@ label{
     border:1px solid #ddd;
     border-radius: 4px;
     width: 300px;
-    height: auto;
+    max-height: 600px;
+    overflow-y: auto;
     left: 31px;
     margin-top: 3px;
     padding: 10px;
@@ -25,4 +26,83 @@ label{
     box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
     -webkit-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
     -moz-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
+}
+
+.nav.nav-tabs{
+    padding-left:15px;
+}
+
+span.box ,span.box-deceased,span.box-empty,span.box-empty-deceased{
+    height: 20px;
+    width: 20px;
+    display: block;
+    float: left;
+    background-color: #fff;
+    margin-right: 10px;
+    border: 2px solid #919191;
+}
+
+span.circle,span.circle-deceased,span.circle-empty,span.circle-empty-deceased{
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    display: block;
+    float: left;
+    background-color: #fff;
+    margin-right: 10px;
+    border: 2px solid #919191;
+}
+
+span.box-deceased:after,span.box-empty-deceased:after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 2px;
+    background-color: #d4071c;
+    border-radius: 2px;
+    top: 20px;
+    left: 12px;
+    box-shadow: 0 0 2px 0 #ccc;
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+}
+span.circle-deceased:after,span.circle-empty-deceased:after{
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 2px;
+    background-color: #d4071c;
+    border-radius: 2px;
+    top: 21px;
+    left: 15px;
+    box-shadow: 0 0 2px 0 #ccc;
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+}
+
+span.circle-deceased:before, span.circle:before{
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #91a4c2;
+    /* border-radius: 2px; */
+    top: 12px;
+    border-top-left-radius: 24px;
+    overflow: hidden;
+    left: 17px;
+    box-shadow: 0 0 2px 0 #ccc;
+}
+
+span.box-deceased:before,span.box:before {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background-color: #91a4c2;
+    /* border-radius: 2px; */
+    top: 19px;
+    left: 17px;
 }
