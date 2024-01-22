@@ -11,14 +11,17 @@ label{
     border-radius: 1px !important;
 }
 
+.icon-font{
+    margin-right: 5px;
+}
+
 #legend-panel{
     position: absolute;
     z-index: 999;
     border:1px solid #ddd;
     border-radius: 4px;
-    width: 300px;
-    max-height: 600px;
-    overflow-y: auto;
+    width: auto;
+    height: auto;
     left: 31px;
     margin-top: 3px;
     padding: 10px;
@@ -26,6 +29,19 @@ label{
     box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
     -webkit-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
     -moz-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
+}
+.legend-list{
+    columns: 2;
+    -webkit-columns: 2;
+    -moz-columns: 2;
+    
+    list-style: none;
+    overflow-y: hidden;
+    
+}
+
+#legend_items{
+    width:100%;
 }
 
 .nav.nav-tabs{
@@ -36,6 +52,7 @@ span.box ,span.box-deceased,span.box-empty,span.box-empty-deceased{
     height: 20px;
     width: 20px;
     display: block;
+    margin-top:-3px;
     float: left;
     background-color: #fff;
     margin-right: 10px;
@@ -43,10 +60,11 @@ span.box ,span.box-deceased,span.box-empty,span.box-empty-deceased{
 }
 
 span.circle,span.circle-deceased,span.circle-empty,span.circle-empty-deceased{
-    height: 24px;
-    width: 24px;
+    height: 20px;
+    width: 20px;
     border-radius: 50%;
     display: block;
+    margin-top:-3px;
     float: left;
     background-color: #fff;
     margin-right: 10px;
@@ -58,6 +76,7 @@ span.box-deceased:after,span.box-empty-deceased:after {
     position: absolute;
     width: 25px;
     height: 2px;
+    margin-top:-3px;
     background-color: #d4071c;
     border-radius: 2px;
     top: 20px;
@@ -72,10 +91,11 @@ span.circle-deceased:after,span.circle-empty-deceased:after{
     position: absolute;
     width: 25px;
     height: 2px;
+    margin-top:-3px;
     background-color: #d4071c;
     border-radius: 2px;
-    top: 21px;
-    left: 15px;
+    top: 19px;
+    left: 13px;
     box-shadow: 0 0 2px 0 #ccc;
     -webkit-transform: rotate(-45deg);
     -moz-transform: rotate(-45deg);
@@ -87,12 +107,13 @@ span.circle-deceased:before, span.circle:before{
     position: absolute;
     width: 10px;
     height: 10px;
+    margin-top:-3px;
     background-color: #91a4c2;
     /* border-radius: 2px; */
-    top: 12px;
+    top: 19px;
+    left: 13px;
     border-top-left-radius: 24px;
     overflow: hidden;
-    left: 17px;
     box-shadow: 0 0 2px 0 #ccc;
 }
 
@@ -101,8 +122,44 @@ span.box-deceased:before,span.box:before {
     position: absolute;
     width: 9px;
     height: 9px;
+    margin-top:-3px;
     background-color: #91a4c2;
     /* border-radius: 2px; */
     top: 19px;
     left: 17px;
+}
+
+.list-group-item-text{
+    font-size: 12px;
+    color: #0b0e0f !important;
+    text-wrap:nowrap;
+}
+
+
+.list-group{
+    display: grid;
+    margin-bottom: 5px !important;
+    border-radius: 4px;
+}
+
+
+.list-group-item{
+    z-index: 2;
+    color: #fff;
+    border-radius: 0px !important;
+    background-color: #fff !important;
+    border-color: #337ab7 !important;
+}
+
+.search{
+    margin-bottom: 22px;
+}
+
+.table-bordered>thead>tr>td, .table-bordered>thead>tr>th{
+    border-bottom: 0px !important;
+}
+
+.table-bordered {
+    /* border: 1px solid #ddd; */
+    border-top: 1px solid #ddd !important;
 }

@@ -1,216 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width" />
 
-<head>
-   <meta charset="utf-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-   <meta name="description" content="">
-   <meta name="viewport" content="width=device-width">
-
-   <style>
+    <style>
       .neo4jd3 {
-         height: 1000px;
-         overflow: hidden;
+        height: 1000px;
+        overflow: hidden;
       }
-   </style>
-</head>
+    </style>
+  </head>
 
-<body>
-   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-   <script src="https://use.fontawesome.com/ae8d15b2f5.js"></script>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-   <link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/css/bootstrap4-toggle.min.css"
-      rel="stylesheet">
-   <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-   <link rel="stylesheet" href="./src/unify.xrm.pcf.css">
-   <link rel="stylesheet" href="./src/style.css">
+  <body>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://use.fontawesome.com/ae8d15b2f5.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/css/bootstrap4-toggle.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.0/js/bootstrap4-toggle.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="./src/unify.xrm.pcf.css" />
+    <link rel="stylesheet" href="./src/style.css" />
 
-   <script id="code">
-      var AUTH_TOKEN = "MAAAAGt3_oyaoRHuvjIAIkiTIa_7EGCeizRNnVkjNjIA5Hih7BFgHL1Ea_N0o-feNlRNHR-LCAAAAAAABADFWGuPo8gV7d5uze7MJKtIK-2XaJWRMooiJdDFG0YZbbDx29jGxi--IB4FFBiKpzH-DfkF-bXB3TPZ7GilJOPOpGQjBMU591bde7iXu5ubm2_nNUq6GEcIylUZ3N7c3vyhvXxnVe5b8DQE4nJ8Ojgfzz6O25v3QVmmxbuHh6IsyBbMxXVBJrB8kDhbAoJDEwJH2wQrcoAQRcslRF5iJAdyNO2Bh9ubO1QU12Jcb4NVvqIEwLIUzwn0Hy9wLVpd12TNkDj3H2gAqIedOl05AYyt36OkhD7Mr-ZNbO__wgtP6RMvDdgvyHtvOU55C74Y37sPRMUjakHGyMlxgb2SdHD84BwsFBcPVhv3SQzLALtFDj2Yw8SBxV1au9cH1ssLuFmiGD4tN5AEwH8x9184ZmAVwffHPkucGtOQz8GUxiE9IYag51_v3ftPlvcUHwpspY8e1cXFKe6h_SEXJiUqm48LXlR5YsXw5RAmLswLnFxvyY-fZ4mPjjC52HK_bKxnMOMFSi3XzV9TDEXSLE1KJHM96KsD9lFiBm1Q_P12TnaRVs_0fbPX3dhAVGSEs2Cqa9x-q5X7eA_UFTgZsVar22W4D4NQpUersRJR-zCqZ7TaTHWHUuNROVN8Su0Cdj7oR1Pdp-e6yu3pNaWG41jtYM-JOWxsucjYjeU9LZX2blNZu2Vq7NTK2Z6iaeweXcQF7krBsvb-_fWO3l924tvLTrx5xtD4NEh_rgGfRgS2Q-iUT1c9BPO3gONpS_A8wvUYi2CllsD2WIqgPBdQrmOLDmM_wx7jJM1hbBbIBSuCIjiCpgiaY3nA8BQlEAxPcxLgBIolGBEAiWYYjiEoUQIi_QwLn1bI_Q0FANMmCs1wHMvydO963K_ygAekvHXk2ofcYVVS6x4a5XtLT-ZrJMqO_HHU_zzrJHLfJ6_n_lWB_KRNm6K0SvgaJVGC6yQp6-iZoe-juEDXYyqfJ2CXjPkpWP80bcTZIujssBoe2c5ZO_gTdtXtWnBjds6UrHf2EzvWxyKDn0H9vythYiWlmUMf4XY1HJzCr-bd64G5_ypjn6xA7tv_BP16425vfpcnwaM8_bU1J64SVCJYkNnBJX18JK3qeg7p84KhSpP_vW13VYm-h-GUtx1M-YBObHEJtztcy9ozgB9hfkeRz7BN9zVyi7e2IHmtWrsEAz2JYHlRIkSKZQiBtymJhSLHAel6rq9PcWE6Frylrsf65oIVpw560Qp-u9FfrFZ8dKLlvWf4L8j66G5doPKeEr8g7d2JK3_LdZhkeSo1IUQinCkO028AN_Ekwehd0rydFSH338_6HrcGkE4ek5dav8RRm5RNCn-hsW7bgdZdt0nMvPzbN5_3YpR9uSPLvcuFGPe9Qbk_HZf5LEeau5iMDEL2lXZB17K0EDOv6xfHYQ63lnRMG43H-mAvITwslvKYszv9ujT1RDmdeICtUW8eLyDf6UGWGef16dQ13L3rzDKkLlqHwzApok3TUQh5QhlCl9vtBZ7ytSY786u8kYZVVg54Kj7S_rHHMIYKGvrA76Bkbyac0DRYU00-qkNO0WCnToys0YxmLPDT2J6FfiBMznK1F1nZHphndX4kZvJSq-KNruyV4aEcKet8qKmBakaVP5BovmKMQTfSaJxjMVxFi51sjF16yPR9_XzqmuMBtzMyYC4CBdQTJVn2bXu2PJ2W4vDY0TC3iDp4cF5pPk0zLpKsMWtui6Bgq3I6wTqrbnqd0BCV0rBSYS12-H1Wb5aqSM_DaaAYizxzwnA7YiYnyTSstegv-3BQAX485vJFP1OxuMunean1YFYscYzDFI1m47nMSxkx2wGGJbxRxgBr3lXOHNwGBztj544D1ofi7AkNNdCqqFSEyTq1jPIgrDtcGm9qXSh3tbtxIuyvu00Dt7LkcrqtxWIcZ3U07PG7OCbqzWrIjnm52qQ-43BWut1wWirP-oKhxHjh7szguHarhcqvDo25mEyIUJXHWe45urMps00AcluW-DMqJkEmLCI-dc6A6Z_UmOhlQ-juOF6gcS_3MmiPt4TQUy22ZIx5r5iv9-xWXARn7J21qTfO3CUfQKG3mBpyV0uO57E-HYgjXVaU1S4f68ttPVwcTuftyEQ-7UeUOERZVAThAds5uyvZRbfd9MVsI_Qbj19zKZqBzI8tl-nGKy-eTxpUlCpBVcJ2rUduvx7WvXQOE2kqrqaKqvQ8ZTAMxpQ8DQfSOgy8gSyZ505v3lmOBk1Hm6uzxchjl_kar-jMrKLz9GhNzjRg1brxpg59hB49KYYcOzkUKwbU26Vte4LYOJDo02dibxNi3xCJzRYb3Z2AeM1c4nXY0c3-LpVDtum5Mti4oFQCYz3uj42OQxhwrOYROoA837scVPpWBEUj0p7U4dUHdfDzDx-jGJbnhZ_fO_zCvcu4HF-0_5dkDl2Utz2M_FEj2yrAawgXHinhIlM82eJYbU1VPJZTsdWql1Wkpx8LWJYo8dum69C8L_MK_posYFG0td3qUui-bd-VbbsDRYJheLHthGiLsF0REJbDW5IAPYun7O_IVqedaPX03Kift_XpXz4a8tjH_lTNtTwogU9fYtpiBScP-KKg9MMjxAfq12Ta9oHtTreqevMNCU9p61zxgx5Uf34DuDfjtlek24x6A6h3QHjHMW8Gqv41iYqigu4P_Rz9yyz657P-AVDaAeH-FAAA"
+    <script id="code">
+      var AUTH_TOKEN =
+        "MAAAAGt3_oyaoRHuvjIAIkiTIa_7EGCeizRNnVkjNjIA5Hih7BFgHL1Ea_N0o-feNlRNHR-LCAAAAAAABADFWGuPo8gV7d5uze7MJKtIK-2XaJWRMooiJdDFG0YZbbDx29jGxi--IB4FFBiKpzH-DfkF-bXB3TPZ7GilJOPOpGQjBMU591bde7iXu5ubm2_nNUq6GEcIylUZ3N7c3vyhvXxnVe5b8DQE4nJ8Ojgfzz6O25v3QVmmxbuHh6IsyBbMxXVBJrB8kDhbAoJDEwJH2wQrcoAQRcslRF5iJAdyNO2Bh9ubO1QU12Jcb4NVvqIEwLIUzwn0Hy9wLVpd12TNkDj3H2gAqIedOl05AYyt36OkhD7Mr-ZNbO__wgtP6RMvDdgvyHtvOU55C74Y37sPRMUjakHGyMlxgb2SdHD84BwsFBcPVhv3SQzLALtFDj2Yw8SBxV1au9cH1ssLuFmiGD4tN5AEwH8x9184ZmAVwffHPkucGtOQz8GUxiE9IYag51_v3ftPlvcUHwpspY8e1cXFKe6h_SEXJiUqm48LXlR5YsXw5RAmLswLnFxvyY-fZ4mPjjC52HK_bKxnMOMFSi3XzV9TDEXSLE1KJHM96KsD9lFiBm1Q_P12TnaRVs_0fbPX3dhAVGSEs2Cqa9x-q5X7eA_UFTgZsVar22W4D4NQpUersRJR-zCqZ7TaTHWHUuNROVN8Su0Cdj7oR1Pdp-e6yu3pNaWG41jtYM-JOWxsucjYjeU9LZX2blNZu2Vq7NTK2Z6iaeweXcQF7krBsvb-_fWO3l924tvLTrx5xtD4NEh_rgGfRgS2Q-iUT1c9BPO3gONpS_A8wvUYi2CllsD2WIqgPBdQrmOLDmM_wx7jJM1hbBbIBSuCIjiCpgiaY3nA8BQlEAxPcxLgBIolGBEAiWYYjiEoUQIi_QwLn1bI_Q0FANMmCs1wHMvydO963K_ygAekvHXk2ofcYVVS6x4a5XtLT-ZrJMqO_HHU_zzrJHLfJ6_n_lWB_KRNm6K0SvgaJVGC6yQp6-iZoe-juEDXYyqfJ2CXjPkpWP80bcTZIujssBoe2c5ZO_gTdtXtWnBjds6UrHf2EzvWxyKDn0H9vythYiWlmUMf4XY1HJzCr-bd64G5_ypjn6xA7tv_BP16425vfpcnwaM8_bU1J64SVCJYkNnBJX18JK3qeg7p84KhSpP_vW13VYm-h-GUtx1M-YBObHEJtztcy9ozgB9hfkeRz7BN9zVyi7e2IHmtWrsEAz2JYHlRIkSKZQiBtymJhSLHAel6rq9PcWE6Frylrsf65oIVpw560Qp-u9FfrFZ8dKLlvWf4L8j66G5doPKeEr8g7d2JK3_LdZhkeSo1IUQinCkO028AN_Ekwehd0rydFSH338_6HrcGkE4ek5dav8RRm5RNCn-hsW7bgdZdt0nMvPzbN5_3YpR9uSPLvcuFGPe9Qbk_HZf5LEeau5iMDEL2lXZB17K0EDOv6xfHYQ63lnRMG43H-mAvITwslvKYszv9ujT1RDmdeICtUW8eLyDf6UGWGef16dQ13L3rzDKkLlqHwzApok3TUQh5QhlCl9vtBZ7ytSY786u8kYZVVg54Kj7S_rHHMIYKGvrA76Bkbyac0DRYU00-qkNO0WCnToys0YxmLPDT2J6FfiBMznK1F1nZHphndX4kZvJSq-KNruyV4aEcKet8qKmBakaVP5BovmKMQTfSaJxjMVxFi51sjF16yPR9_XzqmuMBtzMyYC4CBdQTJVn2bXu2PJ2W4vDY0TC3iDp4cF5pPk0zLpKsMWtui6Bgq3I6wTqrbnqd0BCV0rBSYS12-H1Wb5aqSM_DaaAYizxzwnA7YiYnyTSstegv-3BQAX485vJFP1OxuMunean1YFYscYzDFI1m47nMSxkx2wGGJbxRxgBr3lXOHNwGBztj544D1ofi7AkNNdCqqFSEyTq1jPIgrDtcGm9qXSh3tbtxIuyvu00Dt7LkcrqtxWIcZ3U07PG7OCbqzWrIjnm52qQ-43BWut1wWirP-oKhxHjh7szguHarhcqvDo25mEyIUJXHWe45urMps00AcluW-DMqJkEmLCI-dc6A6Z_UmOhlQ-juOF6gcS_3MmiPt4TQUy22ZIx5r5iv9-xWXARn7J21qTfO3CUfQKG3mBpyV0uO57E-HYgjXVaU1S4f68ttPVwcTuftyEQ-7UeUOERZVAThAds5uyvZRbfd9MVsI_Qbj19zKZqBzI8tl-nGKy-eTxpUlCpBVcJ2rUduvx7WvXQOE2kqrqaKqvQ8ZTAMxpQ8DQfSOgy8gSyZ505v3lmOBk1Hm6uzxchjl_kar-jMrKLz9GhNzjRg1brxpg59hB49KYYcOzkUKwbU26Vte4LYOJDo02dibxNi3xCJzRYb3Z2AeM1c4nXY0c3-LpVDtum5Mti4oFQCYz3uj42OQxhwrOYROoA837scVPpWBEUj0p7U4dUHdfDzDx-jGJbnhZ_fO_zCvcu4HF-0_5dkDl2Utz2M_FEj2yrAawgXHinhIlM82eJYbU1VPJZTsdWql1Wkpx8LWJYo8dum69C8L_MK_posYFG0td3qUui-bd-VbbsDRYJheLHthGiLsF0REJbDW5IAPYun7O_IVqedaPX03Kift_XpXz4a8tjH_lTNtTwogU9fYtpiBScP-KKg9MMjxAfq12Ta9oHtTreqevMNCU9p61zxgx5Uf34DuDfjtlek24x6A6h3QHjHMW8Gqv41iYqigu4P_Rz9yyz657P-AVDaAeH-FAAA";
+    </script>
 
-   </script>
-
-   <!--label for="fname">Person Identifier</label><br>
+    <!--label for="fname">Person Identifier</label><br>
    <input type="text" id="personid" name="person_identifier"-->
-   <!--div class="progress">
+    <!--div class="progress">
       <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%;">
         60%
       </div>
     </div-->
 
-   <ul class="nav nav-tabs">
+    <ul class="nav nav-tabs">
       <li class="nav-item">
-         <a class="nav-link active" data-toggle="tab" href="#genogram_tab">Genogram</a>
+        <a class="nav-link active" data-toggle="tab" href="#genogram_tab"
+          >Genogram</a
+        >
       </li>
       <li class="nav-item">
-         <a class="nav-link" data-toggle="tab" href="#echomap">EchoMaps</a>
+        <a class="nav-link" data-toggle="tab" href="#echomap">EchoMaps</a>
       </li>
       <li class="nav-item">
-         <a class="nav-link" data-toggle="tab" href="#graph">Graph</a>
+        <a class="nav-link" data-toggle="tab" href="#graph">Graph</a>
       </li>
-   </ul>
-   <div class="container-fluid mr-2">
+    </ul>
+    <div class="container-fluid mr-2">
       <div class="row">
-         <input type="checkbox" checked data-toggle="toggle" data-on="Live" data-off="Analytics" data-onstyle="success"
-            data-offstyle="warning">
-         
-         <div class="col-xs-offset 1 col-xs-11 col-sm-offset-2 col-sm-8 col-md-offset-3 col-md-6">
-            <div class="btn-toolbar" role="toolbar">
-               <div class="btn-group btn-group-justified" role="group">
-                  <div class="btn-group" role="group">
-                     <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#legend-panel">
-                        <span class="glyphicon glyphicon-th-list"></span> Legend
-                     </button>
-                  </div>
-                  <div class="btn-group" role="group">
-                     <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#filter-panel">
-                        <span class="glyphicon glyphicon-cog"></span> Search
-                     </button>
-                  </div>
-                  <div class="btn-group" role="group">
-                     <button id="list" class="btn btn-primary" data-original-title="Refreshr"
-                        onclick="EntryPoint.refreshDiagram()"><i class="fa fa-refresh fa-lg"
-                           aria-hidden="true"></i></button>
-                  </div>
-                  <div class="btn-group" role="group">
-                     <button id="new" onclick="EntryPoint.printGenoDiagram()" class="btn btn-primary"
-                        data-original-title="New"><i class="fa fa-print fa-lg" aria-hidden="true"></i></button>
-                  </div>
-                  <div class="btn-group" role="group">
-                     <button id="filter" class="btn btn-primary" data-original-title="Filter" data-toggle="modal"
-                        data-target="#idFilterModal"><i class="fa fa-filter fa-lg" aria-hidden="true"></i></button>
-                  </div>
-                  <div class="btn-group" role="group">
-                     <button id="save" class="btn btn-warning" data-original-title="Save" data-toggle="modal"
-                        data-target="#idSaveGenogram"><i class="fa fa-save fa-lg" aria-hidden="true"></i></button>
-                  </div>
-               </div>
+        <input
+          type="checkbox"
+          checked
+          data-toggle="toggle"
+          data-on="Live"
+          data-off="Analytics"
+          data-onstyle="success"
+          data-offstyle="warning"
+        />
 
+        <div
+          class="col-xs-offset 1 col-xs-11 col-sm-offset-2 col-sm-8 col-md-offset-3 col-md-6"
+        >
+          <div class="btn-toolbar" role="toolbar">
+            <div class="btn-group btn-group-justified" role="group">
+              <div class="btn-group" role="group">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-toggle="collapse"
+                  data-target="#legend-panel"
+                >
+                  <span class="glyphicon glyphicon-th-list"></span> Legend
+                </button>
+              </div>
+              <div class="btn-group" role="group">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-toggle="collapse"
+                  data-target="#filter-panel"
+                >
+                  <span class="glyphicon glyphicon-cog"></span> Search
+                </button>
+              </div>
+              <div class="btn-group" role="group">
+                <button
+                  id="list"
+                  class="btn btn-primary"
+                  data-original-title="Refreshr"
+                  onclick="EntryPoint.refreshDiagram()"
+                >
+                  <i class="fa fa-refresh fa-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="btn-group" role="group">
+                <button
+                  id="new"
+                  onclick="EntryPoint.printGenoDiagram()"
+                  class="btn btn-primary"
+                  data-original-title="New"
+                >
+                  <i class="fa fa-print fa-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="btn-group" role="group">
+                <button
+                  id="filter"
+                  class="btn btn-primary"
+                  data-original-title="Filter"
+                  data-toggle="modal"
+                  data-target="#idFilterModal"
+                >
+                  <i class="fa fa-filter fa-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="btn-group" role="group">
+                <button
+                  id="save"
+                  class="btn btn-warning"
+                  data-original-title="Save"
+                  data-toggle="modal"
+                  data-target="#idSaveGenogram"
+                >
+                  <i class="fa fa-save fa-lg" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
-
-         </div>
+          </div>
+        </div>
       </div>
       <div class="row">
-         <div class="col-4">
-            <div id="filter-panel" class="col-4 collapse filter-panel">
-               <div class="panel panel-default">
-                  <div class="panel-body">
-                     <form class="form-inline">
-
-                        <div class="form-group">
-                           <label class="filter-col" style="margin-right:0;" for="inputPersonID">Person
-                              Reference:</label>
-                           <input type="text" class="form-control input-sm" id="inputPersonID">
-                        </div>
-                        <div class="form-group">
-                           <label class="filter-col" style="margin-right:0;" for="dataDepthInputID">
-                              Depth:</label>
-                           <input type="text" class="form-control input-sm" id="dataDepthInputID">
-                        </div>
-                        <div class="form-group">
-                           <button type="button" class="btn btn-default filter-col"
-                              onclick="EntryPoint.searchAndLoadPersonGraph(event)">
-                              <span class="glyphicon glyphicon-record"></span> Search And add to Genogram
-                           </button>
-                        </div>
-                     </form>
+        <div class="col-4">
+          <div id="filter-panel" class="col-4 collapse filter-panel">
+            <div class="panel panel-default">
+              <div class="panel-body">
+                <form class="form-inline">
+                  <div class="form-group">
+                    <label
+                      class="filter-col"
+                      style="margin-right: 0"
+                      for="inputPersonID"
+                      >Person Reference:</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control input-sm"
+                      id="inputPersonID"
+                    />
                   </div>
-               </div>
+                  <div class="form-group">
+                    <label
+                      class="filter-col"
+                      style="margin-right: 0"
+                      for="dataDepthInputID"
+                    >
+                      Depth:</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control input-sm"
+                      id="dataDepthInputID"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <button
+                      type="button"
+                      class="btn btn-default filter-col"
+                      onclick="EntryPoint.searchAndLoadPersonGraph(event)"
+                    >
+                      <span class="glyphicon glyphicon-record"></span> Search
+                      And add to Genogram
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
-         </div>
-
+          </div>
+        </div>
       </div>
-      <div class="row" style="margin-right:0px">
-         <div id="legend-panel" class="collapse legend-panel">
-            <div class="header-title full-width"><p class="text-center">Legend - Gender</p></div>
-            <ul class="legend-list">
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-mars"></i></span>Male</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-venus"></i></span>Female</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-mars-stroke"></i></span>Gender Fluid</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-neuter"></i></span>Non Binary</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-person-half-dress"></i></span>Intersex</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-genderless"></i></span>Gender Non-Confirming Male</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-circle"></i></span>Gender Non-Confirming Female</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-solid fa-circle-question"></i></span>Gender Unknown</p>
-                  </a>
-               </li>
-            </ul>
-            <div class="header-title full-width"><p class="text-center">Legend - Medical</p></div>
-            <ul class="legend-list">
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Mental illness - Male</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Mental illness - Female</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Alcohol abuse - Male</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Alcohol abuse - Female</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Drug abuse - Male</p>
-                  </a>
-               </li>
-               <li class='list-group'>
-                  <a href='#' class='list-group-item active' id>
-                     <p class='list-group-item-text'><span class="icon-font"><i class="fa-regular fa-square"></i></span> Drug abuse - Female</p>
-                  </a>
-               </li>
-            </ul>
-         </div>
-        
+      <div class="row" style="margin-right: 0px">
+        <div id="legend-panel" class="collapse legend-panel">
+          <div class="header-title full-width">
+            <p class="text-center">Legend - Gender</p>
+          </div>
+          <ul class="legend-list">
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"><i class="fa-solid fa-mars"></i></span
+                  >Male
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-venus"></i></span
+                  >Female
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-mars-stroke"></i></span
+                  >Gender Fluid
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-neuter"></i></span
+                  >Non Binary
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-person-half-dress"></i></span
+                  >Intersex
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-genderless"></i></span
+                  >Gender Non-Confirming Male
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-circle"></i></span
+                  >Gender Non-Confirming Female
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-solid fa-circle-question"></i></span
+                  >Gender Unknown
+                </p>
+              </a>
+            </li>
+          </ul>
+          <div class="header-title full-width">
+            <p class="text-center">Legend - Medical</p>
+          </div>
+          <ul class="legend-list">
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Mental illness - Male
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Mental illness - Female
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Alcohol abuse - Male
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Alcohol abuse - Female
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Drug abuse - Male
+                </p>
+              </a>
+            </li>
+            <li class="list-group">
+              <a href="#" class="list-group-item active" id>
+                <p class="list-group-item-text">
+                  <span class="icon-font"
+                    ><i class="fa-regular fa-square"></i
+                  ></span>
+                  Drug abuse - Female
+                </p>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-
-         <div class="col-xs-11">
-            <div class="tab-content" id="myTabContent">
-               <div class="tab-pane fade in active" id="genogram_tab">
-
-                  <div class="container-fluid">
-                     <!--div id="myDiagramDiv1"
+        <div class="col-xs-11">
+          <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade in active" id="genogram_tab">
+              <div class="container-fluid">
+                <!--div id="myDiagramDiv1"
                         style="background-color1: rgb(248, 248, 248); border1: 1px solid black; width: 100%; height: 600px; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0);">
                         <canvas tabindex="0" width="1581" height="897"
                            style="position: absolute; top: 0px; left: 0px; z-index: 2; user-select: none; touch-action: none; width: 1054px; height: 598px;">This
@@ -218,182 +356,442 @@
                     
                      </div-->
 
-                     <div id="myDiagramDiv"
-                        style="background-color: rgb(248, 248, 248); border: 1px solid black; width: 100%; height: 700px; position: relative; -webkit-tap-highlight-color1: rgba(255, 255, 255, 0);">
-                        <canvas tabindex="0" width="1581" height="897"
-                           style="position: absolute; top: 0px; left: 0px; z-index: 2; user-select: none; touch-action: none; width: 1054px; height: 598px;">This
-                           text is displayed if your browser does not support the Canvas HTML element.</canvas>
-                        <!--div style="position: absolute; overflow: auto; width: 1054px; height: 598px; z-index: 1;">
+                <div
+                  id="myDiagramDiv"
+                  style="
+                    background-color: rgb(248, 248, 248);
+                    border: 1px solid black;
+                    width: 100%;
+                    height: 700px;
+                    position: relative;
+                    -webkit-tap-highlight-color1: rgba(255, 255, 255, 0);
+                  "
+                >
+                  <canvas
+                    tabindex="0"
+                    width="1581"
+                    height="897"
+                    style="
+                      position: absolute;
+                      top: 0px;
+                      left: 0px;
+                      z-index: 2;
+                      user-select: none;
+                      touch-action: none;
+                      width: 1054px;
+                      height: 598px;
+                    "
+                    >This text is displayed if your browser does not support the
+                    Canvas HTML element.</canvas
+                  >
+                  <!--div style="position: absolute; overflow: auto; width: 1054px; height: 598px; z-index: 1;">
                            <div style="position: absolute; width: 1px; height: 1px;"></div>
                         </div-->
-                     </div>
-
-                  </div>
-               </div>
-               <div class="tab-pane fade" id="echomap">
-                  <h3>Menu 1</h3>
-                  <p>Some content in menu 1.</p>
-               </div>
-               <div class="tab-pane fade " id="graph">
-                  <div id="neo4jd3"></div>
-                  <!--script src="./src/app/lib/neo4jd3/js/d3.min.js"></script-->
-                  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.6.0/d3.js"></script>
-               </div>
-
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="echomap">
+              <h3>Menu 1</h3>
+              <p>Some content in menu 1.</p>
+            </div>
+            <div class="tab-pane fade" id="graph">
+              <div id="neo4jd3"></div>
+              <!--script src="./src/app/lib/neo4jd3/js/d3.min.js"></script-->
+              <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.6.0/d3.js"></script>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-1">
+          <div
+            style1="padding: 20px; background-color: rgb(248, 248, 248); border: 1px solid black; width: 90%; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0);"
+          >
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Person ID:</label>
+                <input type="text" class="form-control" id="fld_pid" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Relationship:</label>
+                <input type="text" class="form-control" id="fld_rel" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Cultural Identity:</label>
+                <input type="text" class="form-control" id="fld_cid" />
+              </div>
             </div>
 
-         </div>
-         <div class="col-xs-1">
-            <div
-               style1="padding: 20px; background-color: rgb(248, 248, 248); border: 1px solid black; width: 90%; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0);">
-
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Person ID:</label>
-                     <input type="text" class="form-control" id="fld_pid">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Relationship:</label>
-                     <input type="text" class="form-control" id="fld_rel">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Cultural Identity:</label>
-                     <input type="text" class="form-control" id="fld_cid">
-                  </div>
-               </div>
-
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Name:</label>
-                     <input type="text" class="form-control" id="fld_name">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Address:</label>
-                     <input type="text" class="form-control" id="fld_address">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Gender:</label>
-                     <input type="text" class="form-control" id="fld_gender">
-                  </div>
-               </div>
-
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Ethnicity:</label>
-                     <input type="text" class="form-control" id="fld_ethinicity">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">DOB:</label>
-                     <input type="text" class="form-control" id="fld_dob">
-                  </div>
-               </div>
-               <div class="row">
-                  <div class="form-group">
-                     <label for="usr">Cultural Identity:</label>
-                     <input type="text" class="form-control" id="fld_cid">
-                  </div>
-               </div>
-
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Name:</label>
+                <input type="text" class="form-control" id="fld_name" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Address:</label>
+                <input type="text" class="form-control" id="fld_address" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Gender:</label>
+                <input type="text" class="form-control" id="fld_gender" />
+              </div>
             </div>
 
-         </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Ethnicity:</label>
+                <input type="text" class="form-control" id="fld_ethinicity" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">DOB:</label>
+                <input type="text" class="form-control" id="fld_dob" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Cultural Identity:</label>
+                <input type="text" class="form-control" id="fld_cid" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-   </div>
+    </div>
 
-   <div class="modal fade" tabindex="-1" id="idSaveGenogram" role="dialog">
+    <div class="modal fade" tabindex="-1" id="idSaveGenogram" role="dialog">
       <div class="modal-dialog">
-         <div class="modal-content">
-            <div class="modal-header">
-               <h5 class="modal-title">Save Genogram Version</h5>
-               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
-               </button>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Save Genogram Version</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              A version of the current view of the Genogram will be added to the
+              person profile. To preview the
+              <a href="javascript:EntryPoint.printGenoDiagram()">click here</a>
+            </p>
+            <div style="margin: 0 auto">
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_personId">Person ID:</label>
+                  <input type="text" class="form-control" id="fld_personId" />
+                </div>
+              </div>
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_comments">Comments</label>
+                  <input type="text" class="form-control" id="fld_comments" />
+                </div>
+              </div>
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_genogram_version">Version Number</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="fld_genogram_version"
+                  />
+                </div>
+              </div>
             </div>
-            <div class="modal-body">
-               <p>A version of the current view of the Genogram will be added to the person profile. To preview the <a
-                     href="javascript:EntryPoint.printGenoDiagram()">click here</a></p>
-               <div style="margin:0 auto;">
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_personId">Person ID:</label>
-                        <input type="text" class="form-control" id="fld_personId">
-                     </div>
-                  </div>
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_comments">Comments</label>
-                        <input type="text" class="form-control" id="fld_comments">
-                     </div>
-                  </div>
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_genogram_version">Version Number</label>
-                        <input type="text" class="form-control" id="fld_genogram_version">
-                     </div>
-                  </div>
-               </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="EntryPoint.saveGenogramVersion()"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter modal -->
+    <div class="modal fade" tabindex="-1" id="idFilterModal" role="dialog">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Filter Genogram</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div style="margin: 0 auto">
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_personId">Person ID:</label>
+                  <input type="text" class="form-control" id="fld_personId" />
+                </div>
+              </div>
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_comments">First Name</label>
+                  <input type="text" class="form-control" id="fld_comments" />
+                </div>
+              </div>
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_genogram_version">Last Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="fld_genogram_version"
+                  />
+                </div>
+              </div>
             </div>
             <div class="modal-footer">
-               <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-               <button type="button" class="btn btn-primary" onclick="EntryPoint.saveGenogramVersion()">Save</button>
-            </div>
-         </div>
-      </div>
-   </div>
-
-   <!-- Filter modal -->
-   <div class="modal fade" tabindex="-1" id="idFilterModal" role="dialog">
-      <div class="modal-dialog">
-         <div class="modal-content">
-            <div class="modal-header">
-               <h5 class="modal-title">Filter Genogram</h5>
-               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                  <span aria-hidden="true">&times;</span>
+               <button
+                 type="button"
+                 class="btn btn-primary"
+                 onclick="EntryPoint.saveGenogramVersion()"
+               >
+                 Search
                </button>
-            </div>
-            <div class="modal-body">
-             
-               <div style="margin:0 auto;">
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_personId">Person ID:</label>
-                        <input type="text" class="form-control" id="fld_personId">
-                     </div>
+             </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="bootstrap-table bootstrap5">
+                  <div class="fixed-table-toolbar">
+                    <div class="float-right search btn-group">
+                      <input
+                        class="form-control search-input"
+                        type="search"
+                        aria-label="Search"
+                        placeholder="Search"
+                        autocomplete="off"
+                      />
+                    </div>
                   </div>
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_comments">First Name</label>
-                        <input type="text" class="form-control" id="fld_comments">
-                     </div>
+
+                  <div
+                    class="fixed-table-container fixed-height"
+                    style="height: auto; padding-bottom: 49.6667px"
+                  >
+                    <div class="fixed-table-header" style="margin-right: 17px">
+                      <table
+                        class="table table-bordered table-hover"
+                        style="width: auto"
+                      >
+                      
+                      </table>
+                    </div>
+                    <div class="fixed-table-body">
+                      <div
+                        class="fixed-table-loading table table-bordered table-hover fixed-table-border"
+                        style="top: 49.6667px; width: 100%"
+                      >
+                      
+                      </div>
+                      <table
+                        id="table"
+                        data-toggle="bootstrap-table"
+                        data-height="260"
+                        data-ajax="ajaxRequest"
+                        data-search="true"
+                        data-side-pagination="server"
+                        data-pagination="true"
+                        class="table table-bordered table-hover"
+                        style="margin-top: -48.6667px"
+                      >
+                        <thead>
+                          <tr>
+                            <th data-field="id">
+                              <div class="th-inner">Person ID</div>
+                              <div class="fht-cell"></div>
+                            </th>
+                            <th data-field="name">
+                              <div class="th-inner">First Name</div>
+                              <div class="fht-cell"></div>
+                            </th>
+                            <th data-field="price">
+                              <div class="th-inner">Last Name</div>
+                              <div class="fht-cell"></div>
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr data-index="0">
+                            <td>0</td>
+                            <td>Item 0</td>
+                            <td>$0</td>
+                          </tr>
+                          <tr data-index="1">
+                            <td>1</td>
+                            <td>Item 1</td>
+                            <td>$1</td>
+                          </tr>
+                          <tr data-index="2">
+                            <td>2</td>
+                            <td>Item 2</td>
+                            <td>$2</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div
+                        class="fixed-table-border"
+                        style="width: 1227.33px; height: 0px"
+                      ></div>
+                    </div>
+                    <div class="fixed-table-footer" style="display: none"></div>
                   </div>
-                  <div class="row" style="margin:0 auto;">
-                     <div class="form-group">
-                        <label for="fld_genogram_version">Last Name</label>
-                        <input type="text" class="form-control" id="fld_genogram_version">
-                     </div>
+                  <div class="fixed-table-pagination" style="">
+                    <div class="float-left pagination-detail">
+                      <span class="pagination-info">
+                        Showing 1 to 10 of 800 rows
+                      </span>
+                      <div class="page-list">
+                        <div class="btn-group dropdown dropup">
+                          <button
+                            class="btn btn-secondary dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                          >
+                            <span class="page-size"> 10 </span>
+                            <span class="caret"></span>
+                          </button>
+                          <div class="dropdown-menu">
+                            <a class="dropdown-item active" href="#">10</a
+                            ><a class="dropdown-item" href="#">25</a
+                            ><a class="dropdown-item" href="#">50</a
+                            ><a class="dropdown-item" href="#">100</a>
+                          </div>
+                        </div>
+                        rows per page
+                      </div>
+                    </div>
+                    <div class="float-right pagination">
+                      <ul class="pagination">
+                        <li class="page-item page-pre">
+                          <a
+                            class="page-link"
+                            aria-label="previous page"
+                            href="javascript:void(0)"
+                            >‹</a
+                          >
+                        </li>
+                        <li class="page-item active">
+                          <a
+                            class="page-link"
+                            aria-label="to page 1"
+                            href="javascript:void(0)"
+                            >1</a
+                          >
+                        </li>
+                        <li class="page-item">
+                          <a
+                            class="page-link"
+                            aria-label="to page 2"
+                            href="javascript:void(0)"
+                            >2</a
+                          >
+                        </li>
+                        <li class="page-item">
+                          <a
+                            class="page-link"
+                            aria-label="to page 3"
+                            href="javascript:void(0)"
+                            >3</a
+                          >
+                        </li>
+                        <li class="page-item">
+                          <a
+                            class="page-link"
+                            aria-label="to page 4"
+                            href="javascript:void(0)"
+                            >4</a
+                          >
+                        </li>
+                        <li class="page-item">
+                          <a
+                            class="page-link"
+                            aria-label="to page 5"
+                            href="javascript:void(0)"
+                            >5</a
+                          >
+                        </li>
+                        <li class="page-item page-last-separator disabled">
+                          <a
+                            class="page-link"
+                            aria-label=""
+                            href="javascript:void(0)"
+                            >...</a
+                          >
+                        </li>
+                        <li class="page-item">
+                          <a
+                            class="page-link"
+                            aria-label="to page 80"
+                            href="javascript:void(0)"
+                            >80</a
+                          >
+                        </li>
+                        <li class="page-item page-next">
+                          <a
+                            class="page-link"
+                            aria-label="next page"
+                            href="javascript:void(0)"
+                            >›</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
                   </div>
-               </div>
+                </div>
+              </div>
             </div>
-            <div class="modal-footer">
-               <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-               <button type="button" class="btn btn-primary" onclick="EntryPoint.saveGenogramVersion()">Filter</button>
-            </div>
-         </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="EntryPoint.saveGenogramVersion()"
+            >
+              Filter
+            </button>
+          </div>
+        </div>
       </div>
-   </div>
-
-</body>
-<script src="./dist/main.js"></script>
-<script src="/WebResources/hs_genogram_main.js"></script>
-
+    </div>
+  </body>
+  <script src="./dist/main.js"></script>
+  <script src="/WebResources/hs_genogram_main.js"></script>
 </html>
