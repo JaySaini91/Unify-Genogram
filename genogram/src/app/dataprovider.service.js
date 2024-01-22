@@ -225,7 +225,7 @@ export class DataProvider{
                 console.log("Status: %s %s", response.status, response.statusText);
                 $('.saveGenogramStatusMsg').html('<span style="color:green;">Genogram version saved successfully.</p>');
 
-                //$('#idSaveGenogram').modal('hide');
+                $('#idSaveGenogram').modal('hide');
                 // show success notification and close the window.
                 // The WinOpportunityRequest does not return any response body content. So we
                 // need not access the response.json() property.

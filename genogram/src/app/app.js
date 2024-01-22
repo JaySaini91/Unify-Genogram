@@ -11,8 +11,11 @@ import { escapeJSON } from "./utils/util.js";
 import * as go from 'gojs';
 import * as graphlib from "@dagrejs/graphlib";
 import * as goFigures from "./lib/Figures.js"
+//import * as goRadialLayout from "./lib/RadialLayout.js"
 import { Preview } from "./preview/preview.service.js";
 import {GenogramRedactHandler} from "./actions/geno_redacthandler.service.js"
+import { initEcomap } from "./ecomaps/ecomaphelper.js";
+
 //import * as d3 from "d3";
 
 var loadSettings;
@@ -29,6 +32,8 @@ export function genoapp_init(clientSettings) {
    loadSettings._person_rel_read_check = new Object();
    //loadSettings.personID = personID;
    loadSettings.graph = g;
+   initEcomap();
+  // return ;
    //initGenogram();
    //Load data //
    let dataProvider = null;
@@ -37,12 +42,12 @@ export function genoapp_init(clientSettings) {
    loadSettings.DataProvider = dataProvider;
    loadSettings.RedactHandler = new GenogramRedactHandler(loadSettings);
    // One of data provider.
+  
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
       console.debug("data red from CRM");
      
      initGenogram(loadSettings);
      
-
       
       let genogramRenderer = new GenogramRenderer(loadSettings);
       loadSettings.render = genogramRenderer;
@@ -247,7 +252,7 @@ function getSettings(clientSettings) {
    settings.edit = "false";
    settings.canvasContainer = myDiagramDiv;
    settings.serviceURL = "";
-   settings.level = 1;
+   settings.level = 2;
    return settings
 
 }
