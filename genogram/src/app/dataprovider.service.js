@@ -1,4 +1,5 @@
 import { execute, retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+import * as CONSTANTS from "./utils/constants.js" ;
 
 export class DataProvider{
     constructor(loadSettings){
@@ -60,6 +61,13 @@ export class DataProvider{
 
     }
 
+    /**
+     * This is not used. Should ne removed.
+     * 
+     * @param {*} urlString 
+     * @param {*} entityLogicalName 
+     * @returns 
+     */
     async callXRMAPI( urlString, entityLogicalName){
 
     //if(!entityLogicalName)        entityLogicalName = "connections" ;
@@ -71,6 +79,99 @@ export class DataProvider{
        const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords(entityLogicalName, queryString);
        console.debug("Retrived successfully");
        return req.responseText;
+
+    }
+
+    /* Returns the personID from CRM
+    */
+    async getPersonID(contactID){
+        var apiResponse = ""
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/contacts(" +contactID+")?$select=hs_personid";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Get person id response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse.hs_personid;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            const req = await window.parent.Xrm.WebApi.retrieveRecord("contact",contactID);
+            console.debug("Retrived successfully using CRM authentication");
+            return req.hs_personid;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+        
+    }
+
+    /** Gets the genogram version information */
+    async getGenogramVersionInformation( genogramVersionID){
+
+        var apiResponse = ""
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/hs_genogramversions(" +genogramVersionID+")";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Genogram Version Response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            const response = await window.parent.Xrm.WebApi.retrieveRecord("hs_genogramversion",genogramVersionID);
+            console.debug("Retrived successfully using CRM authentication");
+            return response;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+
+
+    }
+
+     /** Gets the genogram version information */
+     async getAllGenogramVersionForContact( contactId){
+
+      
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var apiUrl = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL) + "/hs_genogramversions?$filter=(hs_person/contactid eq "+contactId+")&$select=hs_genogramversionid";
+            var response = await this.callAPI(apiUrl);
+            console.debug("Genogram Version Response ="+ response);
+           // apiResponse = response.responseText;
+            var jsonResponse = JSON.parse(response);
+      
+            return jsonResponse;
+        }
+
+        if(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] != CONSTANTS.LOAD_TYPE_STAND_ALONE)
+        {
+            var queryString = "?$filter=(hs_person/contactid eq "+contactId+")&$select=hs_genogramversionid";
+            console.debug ("calling with CRM authentication queryString = " + queryString );
+            const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords("hs_genogramversion", queryString);
+            return {"value":req.entities}
+           // return req.entities;
+            //return JSON.stringify({"value":req.entities});
+        }
+
+        return null ;
+
+
+    }
+
+    /**Gets the latest attached genogram for the person */
+    async getLastestGenogram(personID){
 
     }
 
@@ -90,12 +191,12 @@ export class DataProvider{
                 boundParameter: null,
 
                 parameterTypes: {
-                    "contactId":{
+                    "personId":{
                         "typeName": "Edm.String",
                         "structuralProperty":1
                     },
-                    "personId":{
-                        "typeName": "Edm.Guid",
+                    "contactId":{
+                        "typeName": "Edm.String",
                         "structuralProperty":1
                     },
                     "imageData":{
@@ -113,7 +214,7 @@ export class DataProvider{
 
                 },
                 operationType: 0,
-                operationName: "hs_creategenogramversion",
+                operationName: "hs_creategenogramversionapi",
             }
         }
 
@@ -122,6 +223,10 @@ export class DataProvider{
         window.parent.Xrm.WebApi.online.execute(requestObject).then(function (response) {
             if (response.ok) {
                 console.log("Status: %s %s", response.status, response.statusText);
+                $('.saveGenogramStatusMsg').html('<span style="color:green;">Genogram version saved successfully.</p>');
+
+                $('#idSaveGenogram').modal('hide');
+                // show success notification and close the window.
                 // The WinOpportunityRequest does not return any response body content. So we
                 // need not access the response.json() property.
         
@@ -129,6 +234,8 @@ export class DataProvider{
             }
         })
         .catch(function(error) {
+            $('.saveGenogramStatusMsg').html('<span style="color:green;">Error saving genogram version</p>');
+
             console.log(error.message);
             // handle error conditions
         });
@@ -138,6 +245,22 @@ export class DataProvider{
 
     addGraphNode(personObj){
         var graph = this.loadSettings.graph;
+        // check if node exists, incase it does then merge it.
+        if(graph.hasNode(personObj.personID)){
+            var checkNode = graph.node(personObj.personID);
+            if(checkNode.expanded){
+                personObj.expanded = checkNode.expanded;
+            }
+
+            if(checkNode.redacted){
+                personObj.redacted = checkNode.redacted; // retain the redacted flag and the data in genogram
+                personObj.redacted_name = personObj.fullName;
+                personObj.redacted_dob = personObj.dob;
+                personObj.fullName = this.loadSettings.RedactHandler.generateRedactionString(personObj.fullName);
+                personObj.dob = this.loadSettings.RedactHandler.generateRedactionString(personObj.dob);
+            }
+        }
+        
         graph.setNode(personObj.personID, personObj);
     }
 

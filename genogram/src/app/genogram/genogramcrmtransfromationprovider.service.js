@@ -1,17 +1,48 @@
-import * as CONSTANTS from "../utils/constants.js" ;
+import * as CONSTANTS from "../utils/constants.js";
 import { TransformationProvider } from "../transformationprovider.service.js"
-import * as graphlib  from "@dagrejs/graphlib";
-export class GenogramCRMTransformationProvider extends TransformationProvider{
-    constructor(loadSettings){
+import * as graphlib from "@dagrejs/graphlib";
+export class GenogramCRMTransformationProvider extends TransformationProvider {
+    constructor(loadSettings) {
         super(loadSettings);
         this.loadSettings = loadSettings;
     }
     //method to return the string
-    transform(dataset){
+    transform(dataset) {
+
+        /**
+         * Key information representation
+         * { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother" },
+         * key, the unique ID of the person
+         * pid: personID
+         * cid: CRM contactid
+         * n: Person's full name
+         * rel: relationship to the selected person.
+         * ageverified: Verified/Unverified // hs_birthdateconfidence // _hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue
+         * dob: date of birth // hs_birthdate // hs_birthdate@OData.Community.Display.V1.FormattedValue
+         * age: estimated age // hs_estimatedageyrs 
+         * cultural_roles: none
+         * address: //_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue
+         * cpo:true
+         * ypo:false
+         * casemanager: user // hs_casemanager // _hs_casemanager_value@OData.Community.Display.V1.FormattedValue
+         * alerts:true
+         * religion:hindu //hs_religion
+         * ethnicity: //hs_ethnicitytext
+         * relstartdate: // effectivestart@OData.Community.Display.V1.FormattedValue // effectivestart
+         * relenddate: // effectiveend@OData.Community.Display.V1.FormattedValue // effectiveend
+         * m: Mother's key from the array.
+         * f: Father's key from the array.
+         * s: represents that template type to be used for node visual.
+         * a: Array of indicators that can represent the various visual characteristics on the genogram.
+         * ux: Wife's ley from the array
+         * vir: Husband's key from the array
+         * 
+         */
 
         var transformedData = [
-      
+
             /*
+             { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother" },
             key, the unique ID of the person
             n, the person's name
             s, the person's sex
@@ -21,79 +52,72 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
             vir, the person's husband
             a, an Array of the attributes or markers that the person has
             */
-          
-            // { key: 'Relationship', isGroup: true, isSubGraphExpanded: true, size: "550 500", loc: "50 50" },
-            
-            // Helen Taskers's parents
-            // { key: -6, n: "John Tasker", s: "M", m: 0, f: 0, ux: -5, a: ["E", "S"], pid: "F308117A", rel:"Maternal Grand Father" },
-            // { key: -5, n: "Unknown", s: "UF", m: 0, f: 0, vir: -6, pid: "F208117A", rel:"Maternal Grand Mother" }
-            
-            // { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self", group: 'Relationship'},
-            // { key: 2, n: "Vincent Benedict", s: "M", m: -1, f: -2, a: ["B", "H", "K"], pid: "9308063E", rel:"Brother", group: 'Relationship' },
-            // { key: 3, n: "John Connor", s: "M", m: -3, f: -4, a: ["B", "H", "K"], pid: "9308063E", rel:"Uncle", group: 'Relationship' },
-            // { key: -1, n: "Helen Tasker", s: "F", m: 0, f: 0, vir: -2, a: ["A", "S"], pid: "9308062C", rel:"Mother", group: 'Relationship' },
-            // { key: -2, n: "John Matrix", s: "M", m: -3, f: -4, ux: -1, a: ["E", "S"], pid: "9308044X", rel:"Father", group: 'Relationship' },
-            // { key: -3, n: "Sarah Connor", s: "F", m: 0, f: 0, vir: -4, a: ["A", "S"], pid: "9308118D", rel:"Grand-Mother", group: 'Relationship' },
-            // { key: -4, n: "Kyle Reese", s: "M", m: 0, f: 0, ux: -3, a: ["E", "S"], pid: "9308117A", rel:"Grand-Father", group: 'Relationship' },
-            
-            { key: 'Carer Household', isGroup: true, isSubGraphExpanded: false },
-            { key: -5, n: "SMITH, John and Jane", s: "F", m: 0, f: 0, ux: 0, a: ["E", "S"], pid: "8308117A", rel:"Carer", group: 'Carer Household', loc: "0 0"},
-            { key: -9, n: "Jennifer Matrix", c: -5, s: "PF", a: ["C", "F", "K"], pid: "9308043U", rel:"Self", group: 'Carer Household', loc: "10 20" },
-            { key: -6, n: "Bob Smith", s: "M", c: -5, a: ["E", "S"], pid: "7308117A", rel:"Carer's Son", group: 'Carer Household', loc: "10 40" }, 
-            { key: -7, n: "Dennis Menance", s: "M", c: -5,  a: ["A", "S"], pid: "5308117A", rel:"Subject Child", group:'Carer Household', loc: "10 60" },
-            { key: -8, n: "Roger Rabbit", s: "M", c: -5,  a: ["A", "S"], pid: "4308117A", rel:"Subject Child", group: 'Carer Household', loc: "10 80" },
-            
-          
-          ]
-          transformedData= []
 
-          this.loadSettings.renderInput =  transformedData;
+
+
+            { key: 'Carer Household', isGroup: true, isSubGraphExpanded: false },
+            { key: -5, n: "SMITH, John and Jane", s: "F", m: 0, f: 0, ux: 0, a: ["E", "S"], pid: "8308117A", rel: "Carer", group: 'Carer Household', loc: "0 0" },
+            { key: -9, n: "Jennifer Matrix", c: -5, s: "PF", a: ["C", "F", "K"], pid: "9308043U", rel: "Self", group: 'Carer Household', loc: "10 20" },
+            { key: -6, n: "Bob Smith", s: "M", c: -5, a: ["E", "S"], pid: "7308117A", rel: "Carer's Son", group: 'Carer Household', loc: "10 40" },
+            { key: -7, n: "Dennis Menance", s: "M", c: -5, a: ["A", "S"], pid: "5308117A", rel: "Subject Child", group: 'Carer Household', loc: "10 60" },
+            { key: -8, n: "Roger Rabbit", s: "M", c: -5, a: ["A", "S"], pid: "4308117A", rel: "Subject Child", group: 'Carer Household', loc: "10 80" },
+
+
+        ]
+        transformedData = []
+
+        this.loadSettings.renderInput = transformedData;
 
         var g = this.loadSettings.graph;
         var allNodes = g.nodes();
-        let k=1;
+        let k = 1;
         let otherIndex = 2
-       // this.loadSettings.renderInput.push({ key: k, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" })
-       // Handle Single Parents first as it updates the nodes
-       allNodes.forEach(element => {
-        this.findSingleFathers(element);
-        this.findSingleMothers(element);
-       })
-       allNodes = g.nodes();
+        // this.loadSettings.renderInput.push({ key: k, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" })
+        // Handle Single Parents first as it updates the nodes
+        allNodes.forEach(element => {
+            this.findSingleFathers(element);
+            this.findSingleMothers(element);
+        })
+
+        allNodes.forEach(element => {
+            this.findFamily(element);
+        })
+        allNodes = g.nodes();
         allNodes.forEach(element => {
             console.log(element);
             console.log(g.node(element))
-           
+
             var elementData = g.node(element)
-            var gNode = {n:elementData.fullName,pid: elementData.personID, a: []};
+            var gNode = { n: elementData.fullName, pid: elementData.personID, a: [], e:elementData.expanded };
             //this.isParentNotRecordedAtSource(element); // Debugging this statement
             //this.hasRelationship(element,CONSTANTS.REL_FATHER);
-         
-            this.findFamily(element);
-            if(!this.hasBiologicalRelationship(element)) {
-             console.debug(element + "has no biological relationship");
+
+            //this.findFamily(element);
+            if (!this.hasBiologicalRelationship(element)) {
+                console.debug(element + "has no biological relationship");
                 return; // Exist if this person has no biological relationships in the system. This will placed in a separate group.
             }
-            if(element == this.loadSettings.personID){
+            if (element == this.loadSettings.personID) {
                 //gNode = { key: 1, n: "Jennifer Matrix", s: "PF", m: -1, f: -2, a: ["C", "F", "K"], pid: "9308043U", rel:"Self" }
-                gNode.rel = "self" ;
-                gNode.key = 1 ;
+                gNode.rel = "self";
+                gNode.key = 1;
                 gNode.s = "O"
-                gNode.m=0;
-                gNode.f=0;
+                this.setAllIndicatiors(gNode, elementData)
+                gNode.m = 0;
+                gNode.f = 0;
             }
-            else{
+            else {
                 gNode.key = otherIndex;
-                if(otherIndex == 13){
+                if (otherIndex == 13) {
                     console.debug("--------------------Problem-------------------");
                 }
-                otherIndex ++ ;
+                otherIndex++;
                 gNode.rel = elementData.relationshipName;
                 //gNode.s = "M";
                 gNode.s = this.getSex(elementData.sexText);
-                this.setAllIndicatiors(gNode,elementData)
-                gNode.m=0;
-                gNode.f=0;
+                this.setAllIndicatiors(gNode, elementData)
+                gNode.m = 0;
+                gNode.f = 0;
             }
             //let genogramNode = { key: k, n: elementData.fullName, s: "PF", m: 0, f: 0, a: ["C", "F", "K"], pid: elementData.personID, group: 'Relationship'};
             this.loadSettings.renderInput.push(gNode)
@@ -105,204 +129,261 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
         allNodes.forEach(element => {
             var elementData = g.node(element)
             var currentNode = this.loadSettings.renderInput.find(id => id.pid == element);
-            if(currentNode == null) return;
+            if (currentNode == null) return;
             var currentNodeKey = currentNode.key;
             var outEdges = g.outEdges(element);
-            var FatherKey = 0 ;
+            var FatherKey = 0;
             var MotherKey = 0;
-            outEdges.forEach(rel =>{
+            outEdges.forEach(rel => {
                 var relationshipLabel = g.edge(rel);
-                if(relationshipLabel == "Father" ||  relationshipLabel == "Mother")
-                {
-                    var relativePersonID = rel.w; 
-                    var relativeNode =   this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
-                    if(relativeNode == null) {
-                        console.debug("Unexpected: Biological relationship should have return relationhip - "+ relativePersonID)
+                if (relationshipLabel == "Father" || relationshipLabel == "Mother") {
+                    var relativePersonID = rel.w;
+                    var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
+                    if (relativeNode == null) {
+                        console.debug("Unexpected: Biological relationship should have return relationhip - " + relativePersonID)
                         return;
                     }
-                    var relativeNodeKey = relativeNode.key; 
-                    if(relationshipLabel == "Father")  {
+                    var relativeNodeKey = relativeNode.key;
+                    if (relationshipLabel == "Father") {
                         currentNode.f = relativeNodeKey;
                         FatherKey = relativeNodeKey;
                         //currentNode.s = "M" // Why is current node set as Male. This is wrong. 
                         //currentNode.a = ["E"];
-                        if(MotherKey !=0 ){
-                            relativeNode.ux = MotherKey ; // Set mother has wife of father. Only represents biological parents not their separation status
+                        if (MotherKey != 0) {
+                            //Test relativeNode.ux = MotherKey; // Set mother has wife of father. Only represents biological parents not their separation status
+                            //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
-                    }  
-                    if(relationshipLabel == "Mother")  {
+                    }
+                    if (relationshipLabel == "Mother") {
                         currentNode.m = relativeNodeKey;
                         MotherKey = relativeNodeKey;
                         //currentNode.s = "F" // Why is current node sex setup?   
                         //currentNode.a = ["A", "S"];
-                        if(FatherKey !=0 ){
-                            relativeNode.ux = FatherKey ; 
+                        if (FatherKey != 0) {
+                            //Test relativeNode.vir = FatherKey; // Should this be vir
+                            //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }
-                   // this.loadSettings.renderInput.push(currentNode);
+                    // this.loadSettings.renderInput.push(currentNode);
                 }
 
-             
+
             })
 
             // Set parents
             var motherNode, fatherNode;
-            if(MotherKey !=0 ){
+            if (MotherKey != 0) {
                 motherNode = this.loadSettings.renderInput.find(id => id.key == MotherKey);
             }
 
-            if(FatherKey !=0 ){
+            if (FatherKey != 0) {
                 fatherNode = this.loadSettings.renderInput.find(id => id.key == FatherKey);
             }
 
-            if(motherNode && fatherNode){
-                motherNode.vir = fatherNode.key;
-                fatherNode.ux = motherNode.key;
+            if (motherNode && fatherNode) {
+                // if(!fatherNode.unknownParent){
+                // motherNode.vir = fatherNode.key;
+                // }
+                this.addHusbandConnection(motherNode, fatherNode.key)
+                motherNode.d = 0;  // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S               
+                
+                // if(!motherNode.unknownParent){
+                // fatherNode.ux = motherNode.key;
+                // }
+                this.addWifeConnection(fatherNode,motherNode.key);
+                fatherNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
             }
 
-           
+
         });
         console.debug(this.loadSettings.renderInput);
         console.debug(JSON.stringify(this.loadSettings.renderInput));
         return null;
     }
 
-    setAllIndicatiors(nodeObj, nodeData){
-        if(nodeData.unknownParent){
+    addWifeConnection(husbandNode, wifeKey){
+     
+        if(husbandNode.ux == null){
+            husbandNode.ux = [];
+
+         }
+         else if(typeof husbandNode.ux === "number"){
+            husbandNode.ux = [husbandNode.ux];
+         }
+
+         if( ! husbandNode.ux.includes(wifeKey)){
+            husbandNode.ux.push(wifeKey);
+         }
+    }
+
+    addHusbandConnection(wifeNode, husbandKey){
+     
+        if(wifeNode.vir == null){
+            wifeNode.vir = [];
+
+         }
+         else if(typeof wifeNode.vir === "number"){
+            wifeNode.vir = [wifeNode.vir];
+         }
+
+         if( ! wifeNode.vir.includes(husbandKey)){
+            wifeNode.vir.push(husbandKey);
+         }
+    }
+
+    setAllIndicatiors(nodeObj, nodeData) {
+        if (nodeData.unknownParent) {
             this.setUnknownIndicators(nodeObj);
-            return ;
+            nodeObj.unknownParent = nodeData.unknownParent;
+            return;
         }
 
-        if(nodeData.passed){
+        if (nodeData.passed) {
             this.setDeathIndicators(nodeObj);
         }
-   
+
         //("M" == this.getSex(nodeData.sexText))?this.setMaleIndicators(nodeObj):this.setFemaleMaleIndicators(nodeObj);
 
-        switch(this.getSex(nodeData.sexText)){
+        switch (this.getSex(nodeData.sexText)) {
             case "M": this.setMaleIndicators(nodeObj); break;
-            case "F":  this.setFemaleMaleIndicators(nodeObj); break;       
+            case "F": this.setFemaleMaleIndicators(nodeObj); break;
             //case "NB": Then what?     
         }
 
         switch (nodeData.culturalbackground) {
-            case 717710001: this.setTorresstraitislanderIndicators(nodeObj);this.setAboriginalIndicators(nodeObj) ; // "Both Aboriginal and Torres Strait Islander"
+            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); // "Both Aboriginal and Torres Strait Islander"
             case 717710004: this.setAboriginalIndicators(nodeObj); // Aboriginal
             case 717710000: this.setTorresstraitislanderIndicators(nodeObj); // "Torres Strait Islander"            
-          }
+        }
+
+        nodeObj.culturalbackgroundText = nodeData.culturalbackgroundText;
+        nodeObj.sexText = nodeData.sexText;
+        nodeObj.cid = nodeData.contactID;
+        nodeObj.ageverified = nodeData.ageverified;
+        nodeObj.dob = nodeData.dob;
+        nodeObj.age = nodeData.age;
+        nodeObj.address = nodeData.address;
+        nodeObj.casemanager = nodeData.casemanager;
+        nodeObj.religion = nodeData.religion;
+        nodeObj.ethnicity = nodeData.ethnicity;
+        nodeObj.redacted = (nodeData.redacted)?true:false;
+        nodeObj.redacted_name = (nodeData.redacted)?nodeData.redacted_name:nodeData.fullName;
+        nodeObj.redacted_dob = (nodeData.redacted)?nodeData.redacted_dob:nodeData.dob;
+
+
+
+    }
+
+
+
+    setMaleIndicators(nodeObj) {
+
+       // nodeObj.a.push("F");
         
-
     }
 
-    setMaleIndicators(nodeObj){
+    setFemaleMaleIndicators(nodeObj) {
 
-        nodeObj.a.push("F");
-       // nodeObj.a.push("H");
+       // nodeObj.a.push("B");
+        
     }
 
-    setFemaleMaleIndicators(nodeObj){
+    setDeathIndicators(nodeObj) {
 
-        nodeObj.a.push("B");
-        //nodeObj.a.push("H");
+        nodeObj.a.push("S");
     }
 
-    setDeathIndicators(nodeObj){
+    setTorresstraitislanderIndicators(nodeObj) {
 
-        nodeObj.a.push("S");       
+        nodeObj.pathT = "./hs_person_status_torres_strait_islander.png";
     }
 
-    setTorresstraitislanderIndicators(nodeObj){
+    setAboriginalIndicators(nodeObj) {
 
-        nodeObj.pathT="./hs_person_status_torres_strait_islander.png";       
+        nodeObj.pathA = "./hs_person_status_aboriginal.png";
     }
 
-    setAboriginalIndicators(nodeObj){
+    setUnknownIndicators(nodeObj) {
 
-        nodeObj.pathA = "./hs_person_status_aboriginal.png";       
-    }
-
-    setUnknownIndicators(nodeObj){
-
-        nodeObj.pathU="./hs_unknownperson.png";       
+        nodeObj.pathU = "./hs_unknownperson.png";
     }
 
 
 
 
-    findSingleFathers(pNode){
+    findSingleFathers(pNode) {
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
         var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
         var gender = "Male";
-        if((father.length > 0 && mother.length <= 0)){
-            var parentName = "Unknown"+"Parent"+pNode;
-            var parentPersonID = Math.random()+"";
-          //  personObj.fullName = jsonResponse.value[0].fullname
-          //  personObj.contactID = jsonResponse.value[0].contactid
-          //  personObj.personID = jsonResponse.value[0].hs_personid; 
-         // "sexType": 717710002,
-          //"sexText": "Male",
-            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Female", "unknownParent":true} ;
+        if ((father.length > 0 && mother.length <= 0)) {
+            var parentName = "Unknown" + "Parent" + pNode;
+            var parentPersonID = Math.random() + "";
+            //  personObj.fullName = jsonResponse.value[0].fullname
+            //  personObj.contactID = jsonResponse.value[0].contactid
+            //  personObj.personID = jsonResponse.value[0].hs_personid; 
+            // "sexType": 717710002,
+            //"sexText": "Male",
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded":true };
             this.loadSettings.DataProvider.addGraphNode(newParent);
-            this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},newParent,CONSTANTS.REL_MOTHER );
-            this.loadSettings.DataProvider.addGraphEdge(newParent,{'personID':pNode},CONSTANTS.REL_SON );
+            this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_MOTHER);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
         }
 
     }
 
-    findSingleMothers(pNode){
+    findSingleMothers(pNode) {
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
         var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
         var gender = "Male";
-        if((father.length <= 0 && mother.length > 0)){
-            var parentName = "Unknown"+"Parent"+pNode;
-            var parentPersonID = Math.random()+"";
-          //  personObj.fullName = jsonResponse.value[0].fullname
-          //  personObj.contactID = jsonResponse.value[0].contactid
-          //  personObj.personID = jsonResponse.value[0].hs_personid; 
-         // "sexType": 717710002,
-          //"sexText": "Male",
-            var newParent = {'fullName':parentName,'contactID':"na",'personID':parentPersonID, 'sexType':717710001, 'sexText':"Male", "unknownParent":true} ;
+        if ((father.length <= 0 && mother.length > 0)) {
+            var parentName = "Unknown" + "Parent" + pNode;
+            var parentPersonID = Math.random() + "";
+            //  personObj.fullName = jsonResponse.value[0].fullname
+            //  personObj.contactID = jsonResponse.value[0].contactid
+            //  personObj.personID = jsonResponse.value[0].hs_personid; 
+            // "sexType": 717710002,
+            //"sexText": "Male",
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded":true };
             this.loadSettings.DataProvider.addGraphNode(newParent);
-            this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},newParent,CONSTANTS.REL_FATHER );
-            this.loadSettings.DataProvider.addGraphEdge(newParent,{'personID':pNode},CONSTANTS.REL_SON );
+            this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_FATHER);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
         }
 
     }
 
-    /** Check if a person has need parental relationship to be derived */
-    findFamily(pNode){
+    /** Check if a person  needs parental relationship to be derived */
+    findFamily(pNode) {
 
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
         var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
         var brother = this.hasRelationship(pNode, CONSTANTS.REL_BROTHER);
         var sister = this.hasRelationship(pNode, CONSTANTS.REL_SISTER);
-        var gender = "Male";
-        var siblingLink = null ;
-        if((father.length <= 0 && mother.length <= 0) && (brother.length >0 || sister.length > 0))
-        {
+        //var gender = "Male";
+        var siblingLink = null;
+        if ((father.length <= 0 && mother.length <= 0) && (brother.length > 0 || sister.length > 0)) {
             /** Has no parents on record */
-            var siblingLink = null ;
+            var siblingLink = null;
             var siblingFather = null;
-            var siblingMother = null ;
-            if(brother.length >0 ){
-                siblingLink = brother[0];
-            } else if(sister.length >0 ){
+            var siblingMother = null;
+            if (brother.length > 0) {
+                siblingLink = brother[0];// TODO: This is only working with first in the sibling group. It should ideally loop
+            } else if (sister.length > 0) {
                 siblingLink = sister[0];
             }
 
             //siblingFather = this.hasRelationship(pNode, CONSTANTS.REL_FATHER); // Should this be looking for siblink Link
             siblingFather = this.hasRelationship(siblingLink.w, CONSTANTS.REL_FATHER); // Should this be looking for siblink Link
             siblingMother = this.hasRelationship(siblingLink.w, CONSTANTS.REL_MOTHER);
-            if(siblingMother.length > 0 && siblingFather.length > 0 ){
-                console.debug("pNode =" + pNode +"Father ="+siblingFather.w);
-                this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},{'personID':siblingFather[0].w}, CONSTANTS.REL_FATHER )
-                this.loadSettings.DataProvider.addGraphEdge({'personID':siblingFather[0].w},{'personID':pNode},  CONSTANTS.REL_SON)
-                
+            if (siblingMother.length > 0 && siblingFather.length > 0) {
+                console.debug("pNode =" + pNode + "Father =" + siblingFather.w);
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingFather[0].w }, CONSTANTS.REL_FATHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingFather[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
+
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingFather, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingFather,pNode, CONSTANTS.REL_FATHER )
-                console.debug("pNode =" + pNode +"Father ="+siblingMother.w);
-                this.loadSettings.DataProvider.addGraphEdge({'personID':pNode},{'personID':siblingMother[0].w}, CONSTANTS.REL_MOTHER )
-                this.loadSettings.DataProvider.addGraphEdge({'personID':siblingMother[0].w},{'personID':pNode},  CONSTANTS.REL_SON )
+                console.debug("pNode =" + pNode + "Father =" + siblingMother.w);
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingMother[0].w }, CONSTANTS.REL_MOTHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingMother[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
 
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingMother, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingMother,pNode, CONSTANTS.REL_MOTHER )
@@ -312,40 +393,54 @@ export class GenogramCRMTransformationProvider extends TransformationProvider{
 
     }
 
-    hasBiologicalRelationship(pNode){
+    hasBiologicalRelationship(pNode) {
 
-        return (this.hasRelationship(pNode,CONSTANTS.REL_FATHER).length> 0 || 
-        this.hasRelationship(pNode,CONSTANTS.REL_MOTHER).length> 0 ||
-        this.hasRelationship(pNode,CONSTANTS.REL_BROTHER).length> 0 ||
-        this.hasRelationship(pNode,CONSTANTS.REL_SISTER).length> 0 || 
-        this.hasRelationship(pNode,CONSTANTS.REL_SON).length> 0 ||
-        this.hasRelationship(pNode,CONSTANTS.REL_DAUGHTER).length> 0);
+        // return (this.hasRelationship(pNode, CONSTANTS.REL_FATHER).length > 0 ||
+        //     this.hasRelationship(pNode, CONSTANTS.REL_MOTHER).length > 0 ||
+        //     this.hasRelationship(pNode, CONSTANTS.REL_BROTHER).length > 0 ||
+        //     this.hasRelationship(pNode, CONSTANTS.REL_SISTER).length > 0 ||
+        //     this.hasRelationship(pNode, CONSTANTS.REL_SON).length > 0 ||
+        //     this.hasRelationship(pNode, CONSTANTS.REL_DAUGHTER).length > 0);
+
+        return (this.hasRelationshipAnyway(pNode, CONSTANTS.REL_FATHER).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_MOTHER).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_BROTHER).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SISTER).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SON).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_DAUGHTER).length > 0);
 
     }
 
+
+
+    /**Does this person has no listed parent? */
+    hasRelationship(pNode, relationshipName) {
+        var g = this.loadSettings.graph;
+   
+        console.debug("Has  >> " + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).length + " " + relationshipName);
+        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName) ;
    
 
-        /**Does this person has no listed parent? */
-    hasRelationship(pNode,relationshipName) {
+    }
+
+      /**Does this person has no listed parent? */
+      hasRelationshipAnyway(pNode, relationshipName) {
         var g = this.loadSettings.graph;
-        // var myEdges = g.outEdges(pNode);
-        // if(myEdges == null) return true;
-        console.debug ("Has " + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).length +" " + relationshipName);
-        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName) ;
-       // var relNodes = g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName);
-      //  if(relNodes.length > 0)
-        //    console.debug ("Has" + relationshipName);
-    
-       // return false;
+   
+        //console.debug("Has << >>" + [g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName),g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)].length + " " + relationshipName);
+        console.debug("Has << >>" + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)).length + " " + relationshipName);
+        
+        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName));
+ 
 
     }
 
     /*Determine gender code for genogram*/
 
-    getSex(sexText){
-  
+    getSex(sexText) {
 
-        switch(sexText){
+
+        switch (sexText) {
             case "Male": return "M";
             case "Female": return "F";
             case "Non-binary": return "NB";

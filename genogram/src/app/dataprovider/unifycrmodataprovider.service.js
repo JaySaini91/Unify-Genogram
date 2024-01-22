@@ -6,10 +6,22 @@ export class UnifyCRMODataProvider extends DataProvider{
         super(loadSettings)
         this.loadSettings = loadSettings;
     }
+
+    getGraphDataAsJSON(){
+        var graph_json = graphlib.json.write(this.loadSettings.graph);       
+       return graph_json;
+    }
     //method to return the string
     async readData(personID){
 
-        var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        if(!this.loadSettings.clientSettings.hasPersonId())
+        {
+          this.loadSettings.personID = await this.getPersonID(this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_CONTACT_ID]);
+          console.debug("Person ID retrived as=" +  this.loadSettings.personID);
+        }
+
+        //var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        var personEndpoint = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
 
         var dataset = await this.callAPI(personEndpoint);
         var personObj = this.getPersonDetailsFromResponse(dataset);
@@ -40,7 +52,8 @@ export class UnifyCRMODataProvider extends DataProvider{
         var personObj = new Object();
         var jsonResponse = JSON.parse(dataset);
         personObj.fullName = jsonResponse.value[0].fullname
-        personObj.contactID = jsonResponse.value[0].contactid
+        personObj.contactID = jsonResponse.value[0].contactid;
+        this.loadSettings.contactID = jsonResponse.value[0].contactid;
         personObj.personID = jsonResponse.value[0].hs_personid; 
         /*Add Sex* */
         personObj.sexType = jsonResponse.value[0].hs_sexassignedatbirth ;
@@ -49,6 +62,14 @@ export class UnifyCRMODataProvider extends DataProvider{
         personObj.passed = jsonResponse.value[0].hs_personpassed ; // true false
         personObj.culturalbackground = jsonResponse.value[0].hs_culturalbackground ; // 717710001 / 717710000 / 717710004 / 717710005
         personObj.culturalbackgroundText = jsonResponse.value[0]["hs_culturalbackground@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.ageverified = jsonResponse.value[0]["_hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.dob = jsonResponse.value[0]["hs_birthdate@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.age = jsonResponse.value[0]["hs_estimatedageyrs"] ;
+        personObj.address = jsonResponse.value[0]["_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.casemanager = jsonResponse.value[0]["_hs_casemanager_value@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.religion = jsonResponse.value[0]["hs_religion"] ;
+        personObj.ethnicity = jsonResponse.value[0]["hs_ethnicitytext"] ;
+  
         
         if(personObj.personID) personObj.personID = personObj.personID.trim();
         return personObj;
@@ -98,21 +119,23 @@ export class UnifyCRMODataProvider extends DataProvider{
         }
 
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
-        var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
+        //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
+
+        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
 
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
         this.loadSettings._person_rel_read_check[contactID] = true ; // This is to mark that the relationship for this person have already been retrived.
-        this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
+        await this.parsePersonRelationshipsResponse(personObj, dataset, currentLevel);
         return null;
 
 
     }
 
-    parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
+    async parsePersonRelationshipsResponse(fromPersonObj, dataset, currentLevel){
         var jsonResponse = JSON.parse(dataset);
         //jsonResponse.value.forEach(rel => 
-        
+        fromPersonObj.expanded=true;
         for (var i=0; i < jsonResponse.value.length; i++)
         { // Loop  through relationships
             var rel = jsonResponse.value[i];
@@ -135,6 +158,13 @@ export class UnifyCRMODataProvider extends DataProvider{
 
         toPersonObj.culturalbackground = rel.record2id_contact.hs_culturalbackground ; // 717710001 / 717710000 / 717710004 / 717710005
         toPersonObj.culturalbackgroundText = rel.record2id_contact["hs_culturalbackground@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.ageverified =  rel.record2id_contact["_hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.dob =  rel.record2id_contact["hs_birthdate@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.age =  rel.record2id_contact["hs_estimatedageyrs"] ;
+        toPersonObj.address =  rel.record2id_contact["_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.casemanager =  rel.record2id_contact["_hs_casemanager_value@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.religion =  rel.record2id_contact["hs_religion"] ;
+        toPersonObj.ethnicity =  rel.record2id_contact["hs_ethnicitytext"] ;
         
         if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
         this.addGraphNode(toPersonObj);
@@ -142,7 +172,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName )
         console.log("add edge "+ fromPersonObj.personID + " "+ toPersonObj.personID)
         // Now put this object in the graphlib instance
-        this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
+        await this.getPersonRelationships(toPersonObj, currentLevel+1) // Recursion trigger
 
        }
        //);

@@ -11,6 +11,15 @@ export let myDiagram = null ;
 export function renderGenoDiagramData(transformedDataSet, focusElement){
 
   setupDiagram(myDiagram, transformedDataSet, focusElement);
+  // const $ = go.GraphObject.make;
+  // var countString = "Node Count = " + myDiagram.model.nodeDataArray.length; 
+  // myDiagram.add(
+  //   $(go.Part, { location: new go.Point(0, -40) },
+  //     $(go.TextBlock,  countString, { font: "bold 24pt sans-serif", stroke: "green" })));
+}
+
+export function _setUpDebugMarkup(debugDataSet){
+  setupDiagram(myDiagram, debugDataSet, null);
 }
 
 export function refreshSetupDiagram() {
@@ -56,7 +65,12 @@ function changeColor(e, obj) {
 }
 
 
-export function initGenogram() {
+export function initGenogram(loadSettings) {
+  if(loadSettings.genogramDiagramInitialized){
+    console.debug ("Diagram already initialized");
+    retrun ;
+  }
+
 
   // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
   // For details, see https://gojs.net/latest/intro/buildingObjects.html
@@ -78,6 +92,8 @@ export function initGenogram() {
         layout:  // use a custom layout, defined below
           $(GenogramLayout, { direction: 90, layerSpacing: 30, columnSpacing: 10 })
       });
+    //var forelayer = myDiagram.findLayer("Foreground");
+    //myDiagram.addLayerBefore($(go.Layer, { name: "RedactName" }), forelayer);
 
   // determine the color for each attribute shape
   function attrFill(a) {
@@ -202,9 +218,26 @@ export function initGenogram() {
   myDiagram.linkTemplateMap.add("Marriage",  // for marriage relationships
     $(go.Link,
       { selectable: false, layerName: "Background" },
-      $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ })
+      $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
+      $(go.Panel, "Auto",  // this whole Panel is a link label
+      $(go.Shape, "XLine", { fill: "yellow", stroke: "gray" }, 
+                            new go.Binding("fill", "d", k => (k=== 0)? "":0), 
+                            new go.Binding("fill", "d", k => (k=== 0)? "":0),
+                            new go.Binding("strokeWidth", "d", k => (k===0)? 0:3)),
+      $(go.TextBlock, { margin: 3 },
+        new go.Binding("text", "ds"))
+    )
     ));
 
+    // myDiagram.linkTemplateMap.add("Marriage",  // for marriage relationships
+    // $(go.Link,
+    //   { selectable: false, layerName: "Background" },
+    //   $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
+   
+    // ));
+
+    loadSettings.genogramDiagramInitialized = true ;
+    return ; // Initialization completed.
 
   // n: name, s: sex, m: mother, f: father, ux: wife, vir: husband, a: attributes/markers
   setupDiagram(myDiagram, [
@@ -257,6 +290,8 @@ export function initGenogram() {
     { key: -51, n: "Maternal Great Great", s: "M", a: ["B", "H", "S"] }
   ],
     4 /* focus on this person */);
+
+  
 }
 
 
@@ -312,7 +347,8 @@ function setupMarriages(diagram) {
       for (let j = 0; j < uxs.length; j++) {
         const wife = uxs[j];
         const wdata = model.findNodeDataForKey(wife);
-        if (key === wife || !wdata || wdata.s !== "F") {
+        //if (key === wife || !wdata || wdata.s !== "F") { // Mohan on Saturday
+        if (key === wife || !wdata ) { // Mohan on Saturday
           console.log("cannot create Marriage relationship with self or unknown person " + wife);
           continue;
         }
@@ -322,7 +358,7 @@ function setupMarriages(diagram) {
           const mlab = { s: "LinkLabel" };
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
-          const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" };
+          const mdata = { from: key, to: wife, labelKeys: [mlab.key], category: "Marriage" , d:data.d , ds:data.ds };
           model.addLinkData(mdata);
         }
       }
@@ -333,7 +369,8 @@ function setupMarriages(diagram) {
       for (let j = 0; j < virs.length; j++) {
         const husband = virs[j];
         const hdata = model.findNodeDataForKey(husband);
-        if (key === husband || !hdata || hdata.s !== "M") {
+       // if (key === husband || !hdata || hdata.s !== "M") { // Mohan on Saturday
+          if (key === husband || !hdata ) { // Mohan on Saturday
           console.log("cannot create Marriage relationship with self or unknown person " + husband);
           continue;
         }
@@ -343,7 +380,7 @@ function setupMarriages(diagram) {
           const mlab = { s: "LinkLabel" };
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
-          const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage" };
+          const mdata = { from: key, to: husband, labelKeys: [mlab.key], category: "Marriage" , d:data.d , ds:data.ds };
           model.addLinkData(mdata);
         }
       }
@@ -647,6 +684,16 @@ export function printDiagram(){
   return ;
 }
 
+export function getImageData(){
+  //alert("click called")
+  var db = myDiagram.documentBounds.copy();
+  var boundswidth = db.width;
+  var boundsheight = db.height;
+  var svg = myDiagram.makeImage({size : new go.Size(boundswidth,boundsheight)});
+ 
+  return svg ;
+}
+
 function printDiagram1() {
   console.log("print diagram called")
   var img = myDiagram.makeImageData({
@@ -678,8 +725,23 @@ function PrintContent(jpegImage) {
 
 function onclickOfNode(e, obj) { 
   //alert("Clicked on " + obj.part.data.pid);
-  fld_pid.value = obj.part.data.pid;
-  fld_rel.value = obj.part.data.rel;
-  fld_name.value = obj.part.data.n;
-  fld_gender.value = obj.part.data.s;
+  fld_pid.value =  (obj.part.data.pid)?obj.part.data.pid:null;
+  //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else 
+  //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
+  fld_cid.value = (obj.part.data.cid)?obj.part.data.cid:null;
+  //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
+  fld_rel.value =  (obj.part.data.rel)?obj.part.data.rel:null;
+  //if(obj.part.data.n)fld_name.value = obj.part.data.n;
+  fld_name.value = (obj.part.data.n)?obj.part.data.n:null;
+  //if(obj.part.data.address) fld_address.value = obj.part.data.address;
+  fld_address.value = (obj.part.data.address)?obj.part.data.address:null;
+  //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
+  fld_gender.value = (obj.part.data.sexText)?obj.part.data.sexText: null;
+  //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
+  fld_ethinicity.value = (obj.part.data.ethnicity)? obj.part.data.ethnicity:null;
+  //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
+  fld_dob.value = (obj.part.data.dob)?obj.part.data.dob:null;
+  //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
+  fld_cul_identity.value = (obj.part.data.culturalbackgroundText)?obj.part.data.culturalbackgroundText:null;
+
 } 

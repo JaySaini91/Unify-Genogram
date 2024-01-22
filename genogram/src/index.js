@@ -5,10 +5,30 @@ import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
+import {app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
+import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
+import {ClientSettings} from "./app/clientsettings.service";
 
 //alert("Hellow from webpack!" + CONSTANTS.REL_FATHER)
-if(dataDepthInputID) dataDepthInputID.value = 1
-genoapp_init()
+
+export const GENOCONSTANTS = CONSTANTS;
+
+//genoapp_init()
+
+export function initializeGenogram(uiSettings){
+    var clientSettings = new ClientSettings(uiSettings.QUERY_STRING);
+    if(clientSettings.isPreviewMode() || clientSettings.isMultiPreviewMode() ){
+        loadGenogramVersionImage(clientSettings)
+    } else {
+    genoapp_init(clientSettings)
+    }
+}
+
+export function showDocumentInModal(url){
+    console.debug("hey" + url);
+    showGenogramVersionImageInWindow(url)
+
+}
 
 export function printGenoDiagram(){
     printDiagram();
@@ -17,6 +37,16 @@ export function printGenoDiagram(){
 export function refreshDiagram(){
     reloadDiagram();
 }
+
+export function loadGenogramDebugWindow(){
+    app_loadGenogramDebugWindow();
+}
+
+export function applyGenogramDebugData(){
+    app_applyGenogramDebugData(fld_genogrammarkup.value)
+}
+
+
 
 export function searchAndLoadPersonGraph(event){
     //console.debug("Person graph to be loaded" + pref-search.value());
@@ -33,7 +63,15 @@ export function saveGenogramVersion(){
     console.debug("save Genogram called");
 
     //createGenogramVersion
-    createGenogramVersion()
+    //var personId = fld_personId.value;
+    //var contactId = fld_cid.value; // load the contactID into the load settings.
+    //var imageData = fld_cid.value;
+    var comments = fld_comments.value;
+
+
+
+
+    createGenogramVersion(comments)
 
 }
 
@@ -60,5 +98,26 @@ export function expandNode2(event, nodeObj){
 export function expandNode3(event, nodeObj){
     var personId = nodeObj.part.data.pid ;
     addPersonandExplorePersonIDToDiagram(personId, 3);
+    
+}
+
+export function showProfile(event, nodeObj){
+    var contactId  = nodeObj.part.data.cid ;
+    console.debug("contact id ="+ contactId);
+    showCRMProfile(contactId);
+
+}
+
+export function showPersonNetwork(event, nodeObj){
+
+    var contactId  = nodeObj.part.data.cid ;
+    console.debug("contact id to be shown in network view="+ contactId);
+    showPersonNetworkInGraph(contactId);
+
+}
+
+export function redactNode(event, nodeObj){
+    var personId = nodeObj.part.data.pid ;
+    app_redactNode(nodeObj);
     
 }

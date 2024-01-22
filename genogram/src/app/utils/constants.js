@@ -7,3 +7,16 @@ export var REL_DAUGHTER =  "Daughter"
 export var REL_BROTHER = "Brother"
 export var REL_SISTER = "Sister"
 export var REL_COUSIN = "Cousin"
+export var LOAD_TYPE_UNIFY_NAVIGATION = 1
+export var LOAD_TYPE_UNIFY_PERSON_PROFILE = 2
+export var LOAD_TYPE_UNIFY_GENOGRAM_VERSION = 3
+export var LOAD_TYPE_UNIFY_CASE_PROFILE = 4
+export var LOAD_TYPE_STAND_ALONE = 5
+export var CLIENT_SETTING_CONTACT_ID = "contact_id";
+export var CLIENT_SETTING_PERSON_ID = "person_id";
+export var CLIENT_SETTING_LOAD_TYPE = "load_type";
+export var CLIENT_SETTING_CONTEXT = "context";
+export var CLIENT_SETTING_SOURCE_ENTITY_ID = "source_entity_id";
+export var CLIENT_SETTING_SOURCE_ENTITY_TYPE = "source_entity_type";
+export var CLIENT_SETTING_API_BASE_URL = "_api_base_url";
+
