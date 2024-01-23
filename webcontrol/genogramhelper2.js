@@ -790,9 +790,9 @@ function PrintContent(jpegImage) {
 }
 
 function onclickOfNode(e, obj) { 
-  //alert("Clicked on " + obj.part.data.pid);
   fld_pid.value = obj.part.data.pid;
   fld_rel.value = obj.part.data.rel;
   fld_name.value = obj.part.data.n;
   fld_gender.value = obj.part.data.s;
+  console.log(obj);
 } 

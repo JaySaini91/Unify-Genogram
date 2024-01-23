@@ -677,9 +677,44 @@ function PrintContent(jpegImage) {
 }
 
 function onclickOfNode(e, obj) { 
-  //alert("Clicked on " + obj.part.data.pid);
   fld_pid.value = obj.part.data.pid;
   fld_rel.value = obj.part.data.rel;
   fld_name.value = obj.part.data.n;
   fld_gender.value = obj.part.data.s;
-} 
+}
+
+
+
+function appendChildrenLegend(){
+  console.log(myDiagram.model.Tc);
+  let i = 0;
+  let element = document.getElementById("legend_items");
+  while (i < myDiagram.model.Tc.length) {
+    let gender = '';
+    //if(myDiagram.model.Tc[i].s == "LinkLabel"){continue;}
+    switch(myDiagram.model.Tc[i].s){
+      case "F":{
+        gender = "Female";
+        break;
+      }
+      case "M":{
+        gender = "Male";
+        break;
+      }
+      default:
+        gender = myDiagram.model.Tc[i].s;
+        break;
+    }
+    console.log(myDiagram.model.Tc[i]);
+    element.append(stringToHTML("<div class='list-group'><a href='#' class='list-group-item active' id><p class='list-group-item-text'>"+myDiagram.model.Tc[i].n+" - "+gender+"</p></a></div>"));
+    i++;
+  }
+ 
+  
+}
+
+function stringToHTML(str) {
+  var parser = new DOMParser();
+  var doc = parser.parseFromString(str, 'text/html');
+  return doc.body;
+}
