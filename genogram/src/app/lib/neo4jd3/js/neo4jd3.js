@@ -967,6 +967,15 @@ function Neo4jD3(_selector, _options) {
 //        smoothTransform(svgTranslate, svgScale);
     }
 
+    function selectNode(selector){
+        //alert ("hey");
+
+        console.debug("Select graphnode called");
+        container = d3.select(selector);
+        container.attr('class', 'neo4jd3')
+                 .html('');
+    }
+
     init(_selector, _options);
 
     return {
@@ -976,7 +985,8 @@ function Neo4jD3(_selector, _options) {
         size: size,
         updateWithD3Data: updateWithD3Data,
         updateWithNeo4jData: updateWithNeo4jData,
-        version: version
+        version: version,
+        selectNode:selectNode
     };
 }
 

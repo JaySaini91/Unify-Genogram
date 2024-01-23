@@ -22,6 +22,7 @@ export class GenogramRenderer extends Renderer{
         
         let transformationProvider = new GenogramCRMTransformationProvider(loadSettings);
         var transformedDataSet = transformationProvider.transform(null); // This transforms the associated graph.
+        this.loadSettings.renderInput_Original = JSON.parse(JSON.stringify(this.loadSettings.renderInput));
         renderGenoDiagramData(this.loadSettings.renderInput, 1);
 
     }
