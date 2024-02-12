@@ -15,13 +15,14 @@ label{
     margin-right: 5px;
 }
 
-#legend-panel{
+#legend-panel {
     position: absolute;
     z-index: 999;
-    border:1px solid #ddd;
+    /*border:1px solid #ddd;*/
     border-radius: 4px;
     width: auto;
-    height: auto;
+    height: 400px;
+    overflow-y: scroll;
     left: 31px;
     margin-top: 3px;
     padding: 10px;
@@ -31,9 +32,9 @@ label{
     -moz-box-shadow: 2px 5px 5px -4px rgba(0,0,0,0.75);
 }
 .legend-list{
-    columns: 2;
-    -webkit-columns: 2;
-    -moz-columns: 2;
+    columns: 1;
+    -webkit-columns: 1;
+    -moz-columns: 1;
     
     list-style: none;
     overflow-y: hidden;
@@ -148,7 +149,13 @@ span.box-deceased:before,span.box:before {
     color: #fff;
     border-radius: 0px !important;
     background-color: #fff !important;
-    border-color: #337ab7 !important;
+    /*border-color: #337ab7 !important;*/
+    border: solid 0px !important;
+    padding: 0 !important;
+}
+
+.fonts-bold{
+    font-weight: 600;
 }
 
 .search{
