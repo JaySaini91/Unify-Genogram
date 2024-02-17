@@ -127,15 +127,15 @@ function generateGraph() {
 
 
     var names = [
-        "Jennifer Matrix", " ", "Vincent Benedict (Brother)", "John Matrix (Father)", "Helen Tasker (Mother)", "John Cornor (Uncle)",
+        "Jennifer Matrix", " ", "Vincent Benedict (Brother)", "John Matrix (Father)", " ","Helen Tasker (Mother)", "John Cornor (Uncle)",
         "John Tasker(Maternal Grandfather)", , "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
 
     ];
 
     var nodeDataArray = [];
     for (var i = 0; i < names.length; i++) {
-        //nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
-        nodeDataArray.push({ key: i, text: names[i], color: '#247145' });
+        nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
+        //nodeDataArray.push({ key: i, text: names[i], color: '#247145' });
     }
 
     var linkDataArray = [];
