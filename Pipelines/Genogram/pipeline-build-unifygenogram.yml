@@ -204,9 +204,12 @@ stages:
           install DataverseCmdlets
           -Source $(unifyCommonPackagesArifactsSource)
           -OutputDirectory $(packagesDir)
-    - script: |
-        dir "$(packagesDir)"
-      displayName: 'RENAME & EXTRACT: Rename and extract CoreTools package'
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          # Write your PowerShell commands here.
+          Get-ChildItem -Path "$(packagesDir)"
     - task: PowerShell@2
       displayName: 'VALIDATE SOLUTION: Unpack and validate solution'
       inputs:
