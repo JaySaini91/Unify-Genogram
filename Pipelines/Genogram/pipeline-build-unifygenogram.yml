@@ -206,7 +206,7 @@ stages:
           -OutputDirectory $(packagesDir)
     - script: |
         # Rename the .nupkg file to .zip
-        mv "$(packagesDir)\Microsoft.CrmSdk.CoreTools.9.1.0.111.nupkg" "$(packagesDir)\Microsoft.CrmSdk.CoreTools.9.1.0.111.zip"
+        ren "$(packagesDir)\Microsoft.CrmSdk.CoreTools.9.1.0.111.nupkg" Microsoft.CrmSdk.CoreTools.9.1.0.111.zip
         # Extract the contents of the zip file
         Expand-Archive -Path "$(packagesDir)\Microsoft.CrmSdk.CoreTools.9.1.0.111.zip" -DestinationPath "$(packagesDir)\Microsoft.CrmSdk.CoreTools.9.1.0.111"
       displayName: 'RENAME & EXTRACT: Rename and extract CoreTools package'
