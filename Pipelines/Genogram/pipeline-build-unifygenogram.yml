@@ -28,7 +28,7 @@ variables:
   solutionVersion: '2.0.0.$(Build.BuildId)'
   buildNumber: '$(solutionName)-$(solutionVersion)-$(Build.BuildNumber)'
   packagesDir: '$(System.DefaultWorkingDirectory)/$(pipelinesPath)/packages'
-  coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.9.1.0.111/content/bin/coretools'
+  coreToolsPath: '$(packagesDir)/Microsoft.CrmSdk.CoreTools.9.1.0.159/content/bin/coretools'
   unifyCommonPackagesArifactsSource: 'https://pkgs.dev.azure.com/csyw/Unify/_packaging/unify-common-packages/nuget/v3/index.json'
   MicrosoftIdentityProviderConfig:ClientSecret: '$(microsoftIdentityProviderConfigClientSecret)'
   MicrosoftIdentityProviderConfig:Resource: '$(microsoftIdentityProviderConfigResource)'
@@ -204,12 +204,6 @@ stages:
           install DataverseCmdlets
           -Source $(unifyCommonPackagesArifactsSource)
           -OutputDirectory $(packagesDir)
-    - task: PowerShell@2
-      inputs:
-        targetType: 'inline'
-        script: |
-          # Write your PowerShell commands here.
-          Get-ChildItem -Path "$(packagesDir)"
     - task: PowerShell@2
       displayName: 'VALIDATE SOLUTION: Unpack and validate solution'
       inputs:
