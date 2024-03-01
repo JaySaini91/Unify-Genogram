@@ -205,7 +205,7 @@ stages:
           -Source $(unifyCommonPackagesArifactsSource)
           -OutputDirectory $(packagesDir)
     - script: |
-        Get-ChildItem -Path "$(packagesDir)"
+        dir "$(packagesDir)"
       displayName: 'RENAME & EXTRACT: Rename and extract CoreTools package'
     - task: PowerShell@2
       displayName: 'VALIDATE SOLUTION: Unpack and validate solution'
