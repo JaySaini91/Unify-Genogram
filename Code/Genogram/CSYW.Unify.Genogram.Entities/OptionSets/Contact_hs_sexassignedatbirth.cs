@@ -15,47 +15,35 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Brotherboy", 5, "#0000ff")]
-		Brotherboy = 717710005,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Female", 2, "#0000ff")]
 		Female = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Gender Fluid", 9, "#0000ff")]
-		GenderFluid = 717710009,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Gender-Non-confirming", 8, "#0000ff")]
-		GenderNonconfirming = 717710008,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Intersex", 4, "#0000ff")]
+		[OptionSetMetadataAttribute("Intersex", 3, "#0000ff")]
 		Intersex = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Male", 3, "#0000ff")]
+		[OptionSetMetadataAttribute("Male", 1, "#0000ff")]
 		Male = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Non-binary", 7, "#0000ff")]
-		Nonbinary = 717710007,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Not Answered (default)", 1, "#0000ff")]
+		[OptionSetMetadataAttribute("Not Answered (default)", 0, "#0000ff")]
 		NotAnswered_default = 717710000,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 10, "#0000ff")]
-		Other = 717710010,
+		[OptionSetMetadataAttribute("Not yet asked", 6, "#0000ff")]
+		Notyetasked = 717710006,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Sistergirl", 6, "#0000ff")]
-		Sistergirl = 717710006,
+		[OptionSetMetadataAttribute("Prefer not to say", 5, "#0000ff")]
+		Prefernottosay = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Unknown", 0, "#0000ff")]
+		[OptionSetMetadataAttribute("Purposely left blank", 7, "#0000ff")]
+		Purposelyleftblank = 717710007,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Unknown", 4, "#0000ff")]
 		Unknown = 717710004,
 	}
 }

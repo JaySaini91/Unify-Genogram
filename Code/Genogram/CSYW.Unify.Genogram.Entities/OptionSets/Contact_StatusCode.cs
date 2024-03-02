@@ -15,23 +15,27 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Active", 0, "#0000ff")]
+		[OptionSetMetadataAttribute("Active", 3, "#0000ff")]
 		Active = 1,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Deceased", 4, "#0000ff")]
+		[OptionSetMetadataAttribute("Deceased", 2, "#0000ff")]
 		Deceased = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Inactive", 3, "#0000ff")]
+		[OptionSetMetadataAttribute("Inactive", 5, "#0000ff")]
 		Inactive = 2,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("In Detention 🚫", 1, "#0000ff")]
+		[OptionSetMetadataAttribute("In Detention 🚫", 0, "#0000ff")]
 		InDetention = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Missing 👣", 2, "#0000ff")]
+		[OptionSetMetadataAttribute("Missing 👣", 1, "#0000ff")]
 		Missing = 717710000,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Temporary Bulk Create", 4, "#0000ff")]
+		TemporaryBulkCreate = 717710010,
 	}
 }

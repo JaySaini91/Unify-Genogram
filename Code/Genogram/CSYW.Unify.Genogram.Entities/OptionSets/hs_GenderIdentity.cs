@@ -15,35 +15,47 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Brotherboy", 4, "#0000ff")]
+		[OptionSetMetadataAttribute("Agender", 0)]
+		Agender = 717710008,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Brotherboy", 1, "#0000ff")]
 		Brotherboy = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Female / Girl / Woman", 0, "#0000ff")]
+		[OptionSetMetadataAttribute("Female / Girl / Woman", 2, "#0000ff")]
 		FemaleGirlWoman = 717710000,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Gender non-conforming", 3, "#0000ff")]
+		[OptionSetMetadataAttribute("Gender non-conforming", 4, "#0000ff")]
 		Gendernonconforming = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Male / Boy / Man", 1, "#0000ff")]
+		[OptionSetMetadataAttribute("Genderqueer", 3)]
+		Genderqueer = 717710009,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Male / Boy / Man", 5, "#0000ff")]
 		MaleBoyMan = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Non-binary", 2, "#0000ff")]
+		[OptionSetMetadataAttribute("Non-binary", 6, "#0000ff")]
 		Nonbinary = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 6, "#0000ff")]
-		Other = 717710006,
+		[OptionSetMetadataAttribute("Not listed", 10)]
+		Notlisted = 717710012,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Sistergirl", 5, "#0000ff")]
+		[OptionSetMetadataAttribute("Not yet asked", 8)]
+		Notyetasked = 717710010,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Prefer not to say", 9)]
+		Prefernottosay = 717710011,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Sistergirl", 7, "#0000ff")]
 		Sistergirl = 717710005,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Unknown", 7, "#0000ff")]
-		Unknown = 717710007,
 	}
 }

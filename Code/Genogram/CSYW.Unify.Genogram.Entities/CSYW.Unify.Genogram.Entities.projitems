@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
@@ -68,12 +68,23 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_Category.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_carearrangement_hs_ReferralReason.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CaseStatus.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_childrelatedcost_hs_CostApprovedAsPartOfCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CommonOptionsPhoneEmailBoth.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_CommonOptionsReminderFrequency.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_commonyesnooptions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_courtappearance_hs_ReasonifnoBailApplication.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_courtordertype_hs_EndReasons.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_cscourtchildprotectionorderreferral_hs_isthereallegedharmandorallegedriskofharm.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_cscourtchildprotectionorderreferral_hs_Whoofthefollowingdotheconcernsrelateto.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Childprotectivefactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Childriskfactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Environmentprotectivefactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Environmentriskfactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Familyprotectivefactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Familyriskfactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_harmandabusefactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Parentprotectivefactors.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_assessmentandoutcome_hs_Parentriskfactors.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csia_useofpowers_hs_SectionType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csoi_psna_hs_PriorityNeeds.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_csoi_psna_hs_PriorityNeedsSecondary.cs" />
@@ -94,6 +105,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_language_hs_LanguageUse.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_legislationhelp_hs_MainHeadings.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_LevelofEducationEngagement.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_locationtype_hs_Category.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_lookingforwork.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_notifier_hs_TypeofAbuseInportal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_panelinformationrequest_hs_PurposeforDisclosure.cs" />
@@ -119,16 +131,20 @@
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_screeningcriteria_hs_UnbornChild.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_SexualOrientation.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_spavailability_hs_Selectdays.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_speedwelltable_hs_AssessmentType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_speedwelltable_hs_VerticalCheckboxes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_State.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_crimneeds.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_Days.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_supportplan_hs_LinktoOrder.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesno.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesnoonly.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yesreviewrequired.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsattendances_hs_Status.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Coremodulesthatapplytothisreferral.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_discretionarymodulesthatapplytothisreferr.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yjtsreferral_hs_Domainsthatapplytothisreferral.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yj_lodgementprovision_hs_ProvidedToCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yj_oathofservice_hs_OathOfServiceRequiredForCode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yj_referral_hs_natureofknowninvolvementinvehiclerelatedo.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)OptionSets\hs_yj_referral_hs_Natureofvehiclerelatedoffending.cs" />

@@ -19,8 +19,8 @@ namespace CSYW.Unify.Genogram.Entities
 		PlacementbreakdownChild = 3,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("New into Care", 1, "#0000ff")]
-		NewintoCare = 1,
+		[OptionSetMetadataAttribute("New into care", 1, "#0000ff")]
+		Newintocare = 1,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("New Primary Placement", 2, "#0000ff")]
@@ -31,16 +31,16 @@ namespace CSYW.Unify.Genogram.Entities
 		Placementbreakdown = 4,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Carer request for short break - once off", 4, "#0000ff")]
-		Carerrequestforshortbreakonceoff = 5,
+		[OptionSetMetadataAttribute("Carer request for short break", 4, "#0000ff")]
+		Carerrequestforshortbreak = 5,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Carer request for short break - regular", 5, "#0000ff")]
 		Carerrequestforshortbreakregular = 6,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Carer unwell", 6, "#0000ff")]
-		Carerunwell = 7,
+		[OptionSetMetadataAttribute("Carer unwell or caring for others", 6, "#0000ff")]
+		Carerunwellorcaringforothers = 7,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Carer caring for others", 7, "#0000ff")]
@@ -55,11 +55,43 @@ namespace CSYW.Unify.Genogram.Entities
 		Siblingcontact = 10,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Exit Detention", 10, "#0000ff")]
-		ExitDetention = 11,
+		[OptionSetMetadataAttribute("Exit detention or bail address required", 10, "#0000ff")]
+		Exitdetentionorbailaddressrequired = 11,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Short break due to SOC", 11, "#0000ff")]
-		ShortbreakduetoSOC = 12,
+		[OptionSetMetadataAttribute("Standards of care", 11, "#0000ff")]
+		Standardsofcare = 12,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Move from IPS", 12, "#0000ff")]
+		MovefromIPS = 13,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Placement breakdown - foster carer", 13, "#0000ff")]
+		Placementbreakdownfostercarer = 14,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Placement breakdown - kin carer", 14, "#0000ff")]
+		Placementbreakdownkincarer = 15,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Placement breakdown - OSD residential", 15, "#0000ff")]
+		PlacementbreakdownOSDresidential = 16,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Transition to independent living", 16, "#0000ff")]
+		Transitiontoindependentliving = 17,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Interstate or inter region transfer", 17, "#0000ff")]
+		Interstateorinterregiontransfer = 18,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Post self-placing", 18, "#0000ff")]
+		Postselfplacing = 19,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Hospital release", 19, "#0000ff")]
+		Hospitalrelease = 20,
 	}
 }

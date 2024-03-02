@@ -15,43 +15,39 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("None", 0)]
-		None = 717710000,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Alcohol", 1)]
+		[OptionSetMetadataAttribute("Alcohol", 0)]
 		Alcohol = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Amphetamines", 2)]
+		[OptionSetMetadataAttribute("Amphetamines", 1)]
 		Amphetamines = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Benzodiazepine", 3)]
+		[OptionSetMetadataAttribute("Benzodiazepine", 2)]
 		Benzodiazepine = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Cannabis", 4)]
+		[OptionSetMetadataAttribute("Cannabis", 3)]
 		Cannabis = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Cocaine", 5)]
+		[OptionSetMetadataAttribute("Cocaine", 4)]
 		Cocaine = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Opiate", 6)]
+		[OptionSetMetadataAttribute("Opiate", 5)]
 		Opiate = 717710006,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Over the counter medication", 7)]
+		[OptionSetMetadataAttribute("Over the counter medication", 6)]
 		Overthecountermedication = 717710007,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Prescription medication", 8)]
+		[OptionSetMetadataAttribute("Prescription medication", 7)]
 		Prescriptionmedication = 717710008,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 9)]
+		[OptionSetMetadataAttribute("Other", 8)]
 		Other = 717710009,
 	}
 }

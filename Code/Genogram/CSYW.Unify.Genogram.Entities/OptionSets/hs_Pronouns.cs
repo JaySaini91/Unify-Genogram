@@ -15,27 +15,47 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Chooses Not to Identify", 5, "#0000ff")]
-		ChoosesNottoIdentify = 717710005,
+		[OptionSetMetadataAttribute("He", 0, "#0000ff")]
+		He = 717710000,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("He / Him", 0, "#0000ff")]
-		HeHim = 717710000,
+		[OptionSetMetadataAttribute("Her", 1, "#0000ff")]
+		Her = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 4, "#0000ff")]
-		Other = 717710004,
+		[OptionSetMetadataAttribute("Him", 2, "#0000ff")]
+		Him = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("She / Her", 1, "#0000ff")]
-		SheHer = 717710001,
+		[OptionSetMetadataAttribute("Not listed", 10, "#0000ff")]
+		Notlisted = 717710010,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("They / Them", 2, "#0000ff")]
-		TheyThem = 717710002,
+		[OptionSetMetadataAttribute("Not yet asked", 8, "#0000ff")]
+		Notyetasked = 717710008,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Ze / Xe", 3, "#0000ff")]
-		ZeXe = 717710003,
+		[OptionSetMetadataAttribute("Prefer not to say", 9, "#0000ff")]
+		Prefernottosay = 717710009,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("She", 3, "#0000ff")]
+		She = 717710003,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Them", 4, "#0000ff")]
+		Them = 717710004,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("They", 5, "#0000ff")]
+		They = 717710005,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Xe", 7, "#0000ff")]
+		Xe = 717710007,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Ze", 6, "#0000ff")]
+		Ze = 717710006,
 	}
 }
