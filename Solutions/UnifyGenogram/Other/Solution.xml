@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.23101.214" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ImportExportXml version="9.2.24021.170" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <SolutionManifest>
     <UniqueName>UnifyGenogram</UniqueName>
     <LocalizedNames>
       <LocalizedName description="Unify Genogram" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.2</Version>
+    <Version>1.0.0.10</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>humanservices</UniqueName>
       <LocalizedNames>
-        <LocalizedName description="Human Servcies" languagecode="1033" />
+        <LocalizedName description="Human Services" languagecode="1033" />
       </LocalizedNames>
       <Descriptions>
         <Description description="" languagecode="1033" />
@@ -82,10 +82,19 @@
     <RootComponents>
       <RootComponent type="1" schemaName="contact" behavior="1" />
       <RootComponent type="1" schemaName="hs_genogramversion" behavior="0" />
+      <RootComponent type="20" id="{5c537bbf-7d8e-ee11-be36-00224893374f}" behavior="0" />
+      <RootComponent type="431" schemaName="hs_genogramversion hs_picture" behavior="0" />
+      <RootComponent type="432" schemaName="hs_genogramversion" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram" behavior="0" />
+      <RootComponent type="61" schemaName="hs_genogram_contact_handler" behavior="0" />
+      <RootComponent type="61" schemaName="hs_genogram_intake_handler" behavior="0" />
+      <RootComponent type="61" schemaName="hs_genogram_loader" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram_main.js" behavior="0" />
+      <RootComponent type="61" schemaName="hs_genogram_preview" behavior="0" />
+      <RootComponent type="61" schemaName="hs_genogram_version_handler" behavior="0" />
       <RootComponent type="61" schemaName="hs_person_status_aboriginal.png" behavior="0" />
       <RootComponent type="61" schemaName="hs_person_status_torres_strait_islander.png" behavior="0" />
+      <RootComponent type="61" schemaName="hs_style.css" behavior="0" />
       <RootComponent type="61" schemaName="hs_unknownperson.png" behavior="0" />
       <RootComponent type="62" schemaName="hs_UnifyGenogram" behavior="0" />
       <RootComponent type="80" schemaName="hs_UnifyGenogram" behavior="0" />
