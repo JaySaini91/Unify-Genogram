@@ -6,19 +6,6 @@
   <FieldSecurityProfiles />
   <Templates />
   <RelationshipRoles />
-  <EntityImageConfigs>
-    <EntityImageConfig>
-      <parententitylogicalname>hs_genogramversion</parententitylogicalname>
-      <primaryimageattribute>hs_picture</primaryimageattribute>
-    </EntityImageConfig>
-  </EntityImageConfigs>
-  <AttributeImageConfigs>
-    <AttributeImageConfig>
-      <attributelogicalname>hs_picture</attributelogicalname>
-      <parententitylogicalname>hs_genogramversion</parententitylogicalname>
-      <canstorefullimage>1</canstorefullimage>
-    </AttributeImageConfig>
-  </AttributeImageConfigs>
   <EntityMaps />
   <EntityRelationships />
   <OrganizationSettings>

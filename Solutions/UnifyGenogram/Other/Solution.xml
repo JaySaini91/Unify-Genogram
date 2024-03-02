@@ -80,8 +80,6 @@
       </Addresses>
     </Publisher>
     <RootComponents>
-      <RootComponent type="1" schemaName="contact" behavior="1" />
-      <RootComponent type="1" schemaName="hs_genogramversion" behavior="0" />
       <RootComponent type="431" schemaName="hs_genogramversion hs_picture" behavior="0" />
       <RootComponent type="432" schemaName="hs_genogramversion" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram" behavior="0" />
