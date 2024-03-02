@@ -15,31 +15,27 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("None", 0)]
-		None = 717710000,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Amphetamines", 1)]
+		[OptionSetMetadataAttribute("Amphetamines", 0)]
 		Amphetamines = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Benzodiazepine", 2)]
+		[OptionSetMetadataAttribute("Benzodiazepine", 1)]
 		Benzodiazepine = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Cannabis", 3)]
+		[OptionSetMetadataAttribute("Cannabis", 2)]
 		Cannabis = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Opiate", 4)]
+		[OptionSetMetadataAttribute("Opiate", 3)]
 		Opiate = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Prescription medication", 5)]
+		[OptionSetMetadataAttribute("Prescription medication", 4)]
 		Prescriptionmedication = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 6)]
+		[OptionSetMetadataAttribute("Other", 5)]
 		Other = 717710006,
 	}
 }

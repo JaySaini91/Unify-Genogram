@@ -219,6 +219,8 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_activedataqualityreviewflag = "hs_activedataqualityreviewflag";
 			public const string hs_activepersonriskalertflag = "hs_activepersonriskalertflag";
 			public const string hs_ActualIncident = "hs_actualincident";
+			public const string hs_additionaldisabilityinformation = "hs_additionaldisabilityinformation";
+			public const string hs_additionalrelationshipinformation = "hs_additionalrelationshipinformation";
 			public const string hs_adoptioncomments = "hs_adoptioncomments";
 			public const string hs_adoptionstatus = "hs_adoptionstatus";
 			public const string hs_Affiliation = "hs_affiliation";
@@ -242,8 +244,10 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_averageengagementlevels = "hs_averageengagementlevels";
 			public const string hs_birthcountry = "hs_birthcountry";
 			public const string hs_Birthdate = "hs_birthdate";
+			public const string hs_birthdateadj = "hs_birthdateadj";
 			public const string hs_BirthDateConfidence = "hs_birthdateconfidence";
 			public const string hs_birthhospital = "hs_birthhospital";
+			public const string hs_BirthName = "hs_birthname";
 			public const string hs_businessphoneguardian = "hs_businessphoneguardian";
 			public const string hs_BusinessPhoneLastModified = "hs_businessphonelastmodified";
 			public const string hs_BusinessUser = "hs_businessuser";
@@ -251,7 +255,11 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_cardexpirydate = "hs_cardexpirydate";
 			public const string hs_cardnumber = "hs_cardnumber";
 			public const string hs_cardstatus = "hs_cardstatus";
+			public const string hs_CareEnvironment = "hs_careenvironment";
 			public const string hs_CarerEntityName = "hs_carerentityname";
+			public const string hs_CarerOrganizationLocation = "hs_carerorganizationlocation";
+			public const string hs_CarerOrganizationName = "hs_carerorganizationname";
+			public const string hs_CarerTypes = "hs_carertypes";
 			public const string hs_CaseManager = "hs_casemanager";
 			public const string hs_casemanagerlocation = "hs_casemanagerlocation";
 			public const string hs_CaseStatus = "hs_casestatus";
@@ -262,10 +270,14 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_causeofpassing = "hs_causeofpassing";
 			public const string hs_causeofpassingdetails = "hs_causeofpassingdetails";
 			public const string hs_center = "hs_center";
-			public const string hs_child_and_family_info_placeholder = "hs_child_and_family_info_placeholder";
+			public const string hs_ChildAddress = "hs_childaddress";
+			public const string hs_ChildEmail = "hs_childemail";
+			public const string hs_ChildPhone = "hs_childphone";
 			public const string hs_ChildProtectionOrder = "hs_childprotectionorder";
 			public const string hs_ChildSafetyServiceCentre = "hs_childsafetyservicecentre";
 			public const string hs_Community = "hs_community";
+			public const string hs_confirmeddisability = "hs_confirmeddisability";
+			public const string hs_connectioncomments = "hs_connectioncomments";
 			public const string hs_contactconsiderations = "hs_contactconsiderations";
 			public const string hs_ContactDetails = "hs_contactdetails";
 			public const string hs_contactoffice = "hs_contactoffice";
@@ -282,24 +294,15 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_culturalavoidancerelationships = "hs_culturalavoidancerelationships";
 			public const string hs_CulturalBackground = "hs_culturalbackground";
 			public const string hs_culturalbackgrounddescription = "hs_culturalbackgrounddescription";
-			public const string hs_culturalbackgroundenddate = "hs_culturalbackgroundenddate";
 			public const string hs_culturalbackgroundnominated = "hs_culturalbackgroundnominated";
-			public const string hs_culturalbackgroundstartdate = "hs_culturalbackgroundstartdate";
-			public const string hs_culturalcommitmenttitle = "hs_culturalcommitmenttitle";
 			public const string hs_CulturalEndDate = "hs_culturalenddate";
 			public const string hs_CulturalIdentification = "hs_culturalidentification";
 			public const string hs_culturalidentitychangereason = "hs_culturalidentitychangereason";
 			public const string hs_culturalmeaning = "hs_culturalmeaning";
 			public const string hs_CulturalName = "hs_culturalname";
-			public const string hs_culturalnameconsideration = "hs_culturalnameconsideration";
-			public const string hs_culturalnameenddate = "hs_culturalnameenddate";
-			public const string hs_culturalnamestartdate = "hs_culturalnamestartdate";
 			public const string hs_culturalpersonaldiscovery = "hs_culturalpersonaldiscovery";
-			public const string hs_CulturalPracticesPlaceHolder = "hs_culturalpracticesplaceholder";
 			public const string hs_culturalprimarysupport = "hs_culturalprimarysupport";
 			public const string hs_CulturalStartDate = "hs_culturalstartdate";
-			public const string hs_culturalstrength = "hs_culturalstrength";
-			public const string hs_culturaltotem = "hs_culturaltotem";
 			public const string hs_cultureotherinformation = "hs_cultureotherinformation";
 			public const string hs_CurrentActiveSCANCase = "hs_currentactivescancase";
 			public const string hs_CurrentCareArrangementEndDate = "hs_currentcarearrangementenddate";
@@ -333,11 +336,10 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_custodylocationtxt = "hs_custodylocationtxt";
 			public const string hs_cuurenttraumadate = "hs_cuurenttraumadate";
 			public const string hs_date = "hs_date";
-			public const string hs_Datelastattendedgp = "hs_datelastattendedgp";
-			public const string hs_datelastattendedgpdentist = "hs_datelastattendedgpdentist";
 			public const string hs_Dateofbirth = "hs_dateofbirth";
 			public const string hs_dateofbirthstatus = "hs_dateofbirthstatus";
 			public const string hs_dateofdeath = "hs_dateofdeath";
+			public const string hs_dateofdeathadj = "hs_dateofdeathadj";
 			public const string hs_dateofdeathmapped = "hs_dateofdeathmapped";
 			public const string hs_dateofdeathstatus = "hs_dateofdeathstatus";
 			public const string hs_dateoflastattendance = "hs_dateoflastattendance";
@@ -364,12 +366,9 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_donotpostalmailreason = "hs_donotpostalmailreason";
 			public const string hs_donotsms = "hs_donotsms";
 			public const string hs_donotsmsreason = "hs_donotsmsreason";
-			public const string hs_DriverLicense = "hs_driverlicense";
-			public const string hs_ecomaps_placeholder = "hs_ecomaps_placeholder";
 			public const string hs_educationcomments = "hs_educationcomments";
 			public const string hs_eligibleforchildhealthpassport = "hs_eligibleforchildhealthpassport";
 			public const string hs_eligibleforesp = "hs_eligibleforesp";
-			public const string hs_eligibleforndisplan = "hs_eligibleforndisplan";
 			public const string hs_emailaddress1type = "hs_emailaddress1type";
 			public const string hs_employmentcomments = "hs_employmentcomments";
 			public const string hs_EnvironmentDescription = "hs_environmentdescription";
@@ -387,7 +386,7 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_fullnamecalculated = "hs_fullnamecalculated";
 			public const string hs_genderidentities = "hs_genderidentities";
 			public const string hs_genderidentityinformation = "hs_genderidentityinformation";
-			public const string hs_genogram_section_placeholder = "hs_genogram_section_placeholder";
+			public const string hs_genderref = "hs_genderref";
 			public const string hs_guardianname = "hs_guardianname";
 			public const string hs_guardianphonenumber = "hs_guardianphonenumber";
 			public const string hs_guardianreceivereminder = "hs_guardianreceivereminder";
@@ -400,8 +399,6 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_icmspersonurl = "hs_icmspersonurl";
 			public const string hs_icmsstatus = "hs_icmsstatus";
 			public const string hs_icmsstatusmessage = "hs_icmsstatusmessage";
-			public const string hs_iconaboriginal = "hs_iconaboriginal";
-			public const string hs_icontorresstraitislander = "hs_icontorresstraitislander";
 			public const string hs_IndigenousStatus = "hs_indigenousstatus";
 			public const string hs_informationdisclosure = "hs_informationdisclosure";
 			public const string hs_InformationPrivacyDeedCompleted = "hs_informationprivacydeedcompleted";
@@ -410,27 +407,31 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_informationsource = "hs_informationsource";
 			public const string hs_interpreterrequired = "hs_interpreterrequired";
 			public const string hs_involvementinsmart = "hs_involvementinsmart";
+			public const string hs_isadopted = "hs_isadopted";
 			public const string hs_iscurrentia = "hs_iscurrentia";
 			public const string hs_isdateofbirthestimated = "hs_isdateofbirthestimated";
 			public const string hs_Isdateofbirthknown = "hs_isdateofbirthknown";
 			public const string hs_IsDuplicatePerson = "hs_isduplicateperson";
+			public const string hs_iseligibleforndisplan = "hs_iseligibleforndisplan";
+			public const string hs_Isthechildinacarearrangement = "hs_isthechildinacarearrangement";
 			public const string hs_isthedateofbirthestimated = "hs_isthedateofbirthestimated";
 			public const string hs_knownallergies = "hs_knownallergies";
 			public const string hs_languagecomments = "hs_languagecomments";
-			public const string hs_LastICMSSyncAttemptDate = "hs_lasticmssyncattemptdate";
 			public const string hs_LastReferral = "hs_lastreferral";
 			public const string hs_lastsuccessfulsynctime = "hs_lastsuccessfulsynctime";
 			public const string hs_lastsyncdate = "hs_lastsyncdate";
 			public const string hs_LegalName = "hs_legalname";
-			public const string hs_levelofeducationengagement = "hs_levelofeducationengagement";
 			public const string hs_lookingforwork = "hs_lookingforwork";
 			public const string hs_masterpersonid = "hs_masterpersonid";
+			public const string hs_medicarenum = "hs_medicarenum";
 			public const string hs_medicarenumber = "hs_medicarenumber";
 			public const string hs_MobilePhoneLastModified = "hs_mobilephonelastmodified";
 			public const string hs_myhealthrecordrestrictions = "hs_myhealthrecordrestrictions";
 			public const string hs_nametype = "hs_nametype";
 			public const string hs_nametyperef = "hs_nametyperef";
 			public const string hs_NDISNumber = "hs_ndisnumber";
+			public const string hs_ndisplancoordinator = "hs_ndisplancoordinator";
+			public const string hs_ndisplanmanager = "hs_ndisplanmanager";
 			public const string hs_neonatalscoredetails = "hs_neonatalscoredetails";
 			public const string hs_nextcscourttype = "hs_nextcscourttype";
 			public const string hs_NextYJCourtDate = "hs_nextyjcourtdate";
@@ -447,12 +448,20 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_organisation = "hs_organisation";
 			public const string hs_otheradditionallanguagesspoken = "hs_otheradditionallanguagesspoken";
 			public const string hs_othercauseofpassing = "hs_othercauseofpassing";
+			public const string hs_othercommunityconnections = "hs_othercommunityconnections";
 			public const string hs_othercountryofbirth = "hs_othercountryofbirth";
+			public const string hs_othercountryoforiginfather = "hs_othercountryoforiginfather";
+			public const string hs_othercountryoforiginmother = "hs_othercountryoforiginmother";
+			public const string hs_otherculturalconnections = "hs_otherculturalconnections";
+			public const string hs_otherculturalconnectionsfather = "hs_otherculturalconnectionsfather";
+			public const string hs_otherculturalconnectionsmother = "hs_otherculturalconnectionsmother";
 			public const string hs_othergenderidentity = "hs_othergenderidentity";
+			public const string hs_otherlangaugeconnections = "hs_otherlangaugeconnections";
 			public const string hs_OtherNames = "hs_othernames";
 			public const string hs_otherprimarylanguage = "hs_otherprimarylanguage";
 			public const string hs_otherreferencenumbers = "hs_otherreferencenumbers";
 			public const string hs_otherreligion = "hs_otherreligion";
+			public const string hs_otherreligiontxt = "hs_otherreligiontxt";
 			public const string hs_othersecondarylanguage = "hs_othersecondarylanguage";
 			public const string hs_othersexualorientation = "hs_othersexualorientation";
 			public const string hs_otherstate = "hs_otherstate";
@@ -461,20 +470,20 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_partyid = "hs_partyid";
 			public const string hs_partyIdstring = "hs_partyidstring";
 			public const string hs_personage = "hs_personage";
-			public const string hs_personalertsummary = "hs_personalertsummary";
 			public const string hs_PersonCategory = "hs_personcategory";
 			public const string hs_PersonID = "hs_personid";
 			public const string hs_personpassed = "hs_personpassed";
 			public const string hs_personstatusdisplaypcfplaceholder = "hs_personstatusdisplaypcfplaceholder";
 			public const string hs_persontype = "hs_persontype";
+			public const string hs_photoidentification = "hs_photoidentification";
+			public const string hs_photoidentification_Timestamp = "hs_photoidentification_timestamp";
+			public const string hs_photoidentification_URL = "hs_photoidentification_url";
+			public const string hs_photoidentificationId = "hs_photoidentificationid";
 			public const string hs_position = "hs_position";
-			public const string hs_practitionertelephone = "hs_practitionertelephone";
-			public const string hs_PractitionerType = "hs_practitionertype";
+			public const string hs_practicalengagementconsiderations = "hs_practicalengagementconsiderations";
 			public const string hs_preferred = "hs_preferred";
 			public const string hs_preferredcontactmethodother = "hs_preferredcontactmethodother";
 			public const string hs_preferredgender = "hs_preferredgender";
-			public const string hs_preferredpractitioner = "hs_preferredpractitioner";
-			public const string hs_preferredpractitioneraddress = "hs_preferredpractitioneraddress";
 			public const string hs_preferredserviceprovider = "hs_preferredserviceprovider";
 			public const string hs_PrimaryAddress = "hs_primaryaddress";
 			public const string hs_primarycarer = "hs_primarycarer";
@@ -482,7 +491,6 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_primarycountryofresidency = "hs_primarycountryofresidency";
 			public const string hs_PrimaryEmailLastModified = "hs_primaryemaillastmodified";
 			public const string hs_PrimaryLanguage = "hs_primarylanguage";
-			public const string hs_PrimaryLanguagePlaceHolder = "hs_primarylanguageplaceholder";
 			public const string hs_primarylanguageref = "hs_primarylanguageref";
 			public const string hs_PrimaryLanguageReference = "hs_primarylanguagereference";
 			public const string hs_primarylanguagesid = "hs_primarylanguagesid";
@@ -502,11 +510,13 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_receivereminderguardian = "hs_receivereminderguardian";
 			public const string hs_receivereminderperson = "hs_receivereminderperson";
 			public const string hs_registrymapped = "hs_registrymapped";
+			public const string hs_relationshipcomments = "hs_relationshipcomments";
 			public const string hs_ReleaseRemandDate = "hs_releaseremanddate";
 			public const string hs_religion = "hs_religion";
+			public const string hs_religionref = "hs_religionref";
 			public const string hs_Religions = "hs_religions";
 			public const string hs_ReligiousImportance = "hs_religiousimportance";
-			public const string hs_ReligiousPracticesPlaceHolder = "hs_religiouspracticesplaceholder";
+			public const string hs_religiousotherinformation = "hs_religiousotherinformation";
 			public const string hs_remindercontactmethod = "hs_remindercontactmethod";
 			public const string hs_reminderfrequencyguardian = "hs_reminderfrequencyguardian";
 			public const string hs_reminderfrequencyperson = "hs_reminderfrequencyperson";
@@ -523,7 +533,6 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_secondarylanguagesid = "hs_secondarylanguagesid";
 			public const string hs_sensitive = "hs_sensitive";
 			public const string hs_ServiceCentre = "hs_servicecentre";
-			public const string hs_serviceproviderclaim = "hs_serviceproviderclaim";
 			public const string hs_Sex = "hs_sex";
 			public const string hs_sexassignedatbirth = "hs_sexassignedatbirth";
 			public const string hs_sexref = "hs_sexref";
@@ -533,7 +542,6 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_significantcsroles = "hs_significantcsroles";
 			public const string hs_SMARTReferral = "hs_smartreferral";
 			public const string hs_Source = "hs_source";
-			public const string hs_speaksaboriginaltorresstraitislander = "hs_speaksaboriginaltorresstraitislander";
 			public const string hs_specialdietaryrequirements = "hs_specialdietaryrequirements";
 			public const string hs_stateofbirth = "hs_stateofbirth";
 			public const string hs_stateterritoryofbirth = "hs_stateterritoryofbirth";
@@ -542,6 +550,8 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_support = "hs_support";
 			public const string hs_SupportLevel = "hs_supportlevel";
 			public const string hs_supportlevels = "hs_supportlevels";
+			public const string hs_suspecteddisability = "hs_suspecteddisability";
+			public const string hs_suspecteddisabilitycomments = "hs_suspecteddisabilitycomments";
 			public const string hs_syncwithicms = "hs_syncwithicms";
 			public const string hs_TeamName = "hs_teamname";
 			public const string hs_testethnicity = "hs_testethnicity";
@@ -571,14 +581,11 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string hs_verificationdateforgenderidentities = "hs_verificationdateforgenderidentities";
 			public const string hs_verified = "hs_verified";
 			public const string hs_verifiedby = "hs_verifiedby";
-			public const string hs_VisaRecordsPlaceHolder = "hs_visarecordsplaceholder";
 			public const string hs_visarequired = "hs_visarequired";
-			public const string hs_whatdoesmyculturemeantome = "hs_whatdoesmyculturemeantome";
 			public const string hs_yearofarrivalinaustralia = "hs_yearofarrivalinaustralia";
 			public const string hs_yjcasemanager = "hs_yjcasemanager";
 			public const string hs_yjcasestatus = "hs_yjcasestatus";
 			public const string hs_yjcentre = "hs_yjcentre";
-			public const string hs_youth_justice_info_placeholdeer = "hs_youth_justice_info_placeholdeer";
 			public const string hs_ypreceivereminder = "hs_ypreceivereminder";
 			public const string hs_ypreminderfrequency = "hs_ypreminderfrequency";
 			public const string ImportSequenceNumber = "importsequencenumber";
@@ -664,6 +671,13 @@ namespace CSYW.Unify.Genogram.Entities
 			public const string Referencingcontact_customer_contacts = "contact_customer_contacts";
 			public const string Referencingcontact_master_contact = "contact_master_contact";
 			public const string Referencinghs_Contact_DefaultApprover_Contact = "hs_Contact_DefaultApprover_Contact";
+			public const string Referencinghs_contact_ndisplancoordinator_contact = "hs_contact_ndisplancoordinator_contact";
+			public const string Referencinghs_contact_ndisplanmanager_contact = "hs_contact_ndisplanmanager_contact";
+		}
+		
+		public static class Relationships
+		{
+			public const string hs_contact_relatedcontacts = "hs_contact_relatedcontacts";
 		}
 		
 		/// <summary>
@@ -4315,6 +4329,46 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_additionaldisabilityinformation")]
+		public string hs_additionaldisabilityinformation
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_additionaldisabilityinformation");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_additionaldisabilityinformation");
+				this.SetAttributeValue("hs_additionaldisabilityinformation", value);
+				this.OnPropertyChanged("hs_additionaldisabilityinformation");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_additionalrelationshipinformation")]
+		public string hs_additionalrelationshipinformation
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_additionalrelationshipinformation");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_additionalrelationshipinformation");
+				this.SetAttributeValue("hs_additionalrelationshipinformation", value);
+				this.OnPropertyChanged("hs_additionalrelationshipinformation");
+			}
+		}
+		
+		/// <summary>
 		/// Comments relevant to Adoption or Cultural Adoption
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_adoptioncomments")]
@@ -4468,7 +4522,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Age in months
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_agemonthscalculated")]
 		public System.Nullable<decimal> hs_agemonthscalculated
@@ -4541,7 +4595,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Age in years
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ageyearscalculated")]
 		public System.Nullable<decimal> hs_ageyearscalculated
@@ -4754,6 +4808,19 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// Date of Birth as a date
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_birthdateadj")]
+		public System.Nullable<System.DateTime> hs_birthdateadj
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_birthdateadj");
+			}
+		}
+		
+		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_birthdateconfidence")]
@@ -4790,6 +4857,26 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_birthhospital");
 				this.SetAttributeValue("hs_birthhospital", value);
 				this.OnPropertyChanged("hs_birthhospital");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_birthname")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_BirthName
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_birthname");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_BirthName");
+				this.SetAttributeValue("hs_birthname", value);
+				this.OnPropertyChanged("hs_BirthName");
 			}
 		}
 		
@@ -4937,6 +5024,26 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_careenvironment")]
+		public string hs_CareEnvironment
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_careenvironment");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_CareEnvironment");
+				this.SetAttributeValue("hs_careenvironment", value);
+				this.OnPropertyChanged("hs_CareEnvironment");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_carerentityname")]
 		public string hs_CarerEntityName
 		{
@@ -4951,6 +5058,68 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_CarerEntityName");
 				this.SetAttributeValue("hs_carerentityname", value);
 				this.OnPropertyChanged("hs_CarerEntityName");
+			}
+		}
+		
+		/// <summary>
+		/// Carer Organization Location
+///
+///
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_carerorganizationlocation")]
+		public string hs_CarerOrganizationLocation
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_carerorganizationlocation");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_CarerOrganizationLocation");
+				this.SetAttributeValue("hs_carerorganizationlocation", value);
+				this.OnPropertyChanged("hs_CarerOrganizationLocation");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_carerorganizationname")]
+		public string hs_CarerOrganizationName
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_carerorganizationname");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_CarerOrganizationName");
+				this.SetAttributeValue("hs_carerorganizationname", value);
+				this.OnPropertyChanged("hs_CarerOrganizationName");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_carertypes")]
+		public string hs_CarerTypes
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_carertypes");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_CarerTypes");
+				this.SetAttributeValue("hs_carertypes", value);
+				this.OnPropertyChanged("hs_CarerTypes");
 			}
 		}
 		
@@ -5157,20 +5326,60 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_child_and_family_info_placeholder")]
-		public string hs_child_and_family_info_placeholder
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_childaddress")]
+		public string hs_ChildAddress
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetAttributeValue<string>("hs_child_and_family_info_placeholder");
+				return this.GetAttributeValue<string>("hs_childaddress");
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.OnPropertyChanging("hs_child_and_family_info_placeholder");
-				this.SetAttributeValue("hs_child_and_family_info_placeholder", value);
-				this.OnPropertyChanged("hs_child_and_family_info_placeholder");
+				this.OnPropertyChanging("hs_ChildAddress");
+				this.SetAttributeValue("hs_childaddress", value);
+				this.OnPropertyChanged("hs_ChildAddress");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_childemail")]
+		public string hs_ChildEmail
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_childemail");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ChildEmail");
+				this.SetAttributeValue("hs_childemail", value);
+				this.OnPropertyChanged("hs_ChildEmail");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_childphone")]
+		public string hs_ChildPhone
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_childphone");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ChildPhone");
+				this.SetAttributeValue("hs_childphone", value);
+				this.OnPropertyChanged("hs_ChildPhone");
 			}
 		}
 		
@@ -5231,6 +5440,46 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_Community");
 				this.SetAttributeValue("hs_community", value);
 				this.OnPropertyChanged("hs_Community");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_confirmeddisability")]
+		public virtual hs_yesnoonly? hs_confirmeddisability
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return ((hs_yesnoonly?)(EntityOptionSetEnum.GetEnum(this, "hs_confirmeddisability")));
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_confirmeddisability");
+				this.SetAttributeValue("hs_confirmeddisability", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+				this.OnPropertyChanged("hs_confirmeddisability");
+			}
+		}
+		
+		/// <summary>
+		/// Any additional comments about a person’s cultural & language connections
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_connectioncomments")]
+		public string hs_connectioncomments
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_connectioncomments");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_connectioncomments");
+				this.SetAttributeValue("hs_connectioncomments", value);
+				this.OnPropertyChanged("hs_connectioncomments");
 			}
 		}
 		
@@ -5555,26 +5804,6 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalbackgroundenddate")]
-		public System.Nullable<System.DateTime> hs_culturalbackgroundenddate
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_culturalbackgroundenddate");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalbackgroundenddate");
-				this.SetAttributeValue("hs_culturalbackgroundenddate", value);
-				this.OnPropertyChanged("hs_culturalbackgroundenddate");
-			}
-		}
-		
-		/// <summary>
 		/// A flag column that when true indicates the person does not wish to identify as one of the values that can be stored in column hs_CulturalBackground.
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalbackgroundnominated")]
@@ -5591,46 +5820,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_culturalbackgroundnominated");
 				this.SetAttributeValue("hs_culturalbackgroundnominated", value);
 				this.OnPropertyChanged("hs_culturalbackgroundnominated");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalbackgroundstartdate")]
-		public System.Nullable<System.DateTime> hs_culturalbackgroundstartdate
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_culturalbackgroundstartdate");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalbackgroundstartdate");
-				this.SetAttributeValue("hs_culturalbackgroundstartdate", value);
-				this.OnPropertyChanged("hs_culturalbackgroundstartdate");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalcommitmenttitle")]
-		public string hs_culturalcommitmenttitle
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_culturalcommitmenttitle");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalcommitmenttitle");
-				this.SetAttributeValue("hs_culturalcommitmenttitle", value);
-				this.OnPropertyChanged("hs_culturalcommitmenttitle");
 			}
 		}
 		
@@ -5735,67 +5924,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// Cultural consideration usage for the Cultural name entered
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalnameconsideration")]
-		public string hs_culturalnameconsideration
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_culturalnameconsideration");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalnameconsideration");
-				this.SetAttributeValue("hs_culturalnameconsideration", value);
-				this.OnPropertyChanged("hs_culturalnameconsideration");
-			}
-		}
-		
-		/// <summary>
-		/// The end date when the usuage of the Cultural Name shall expire
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalnameenddate")]
-		public System.Nullable<System.DateTime> hs_culturalnameenddate
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_culturalnameenddate");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalnameenddate");
-				this.SetAttributeValue("hs_culturalnameenddate", value);
-				this.OnPropertyChanged("hs_culturalnameenddate");
-			}
-		}
-		
-		/// <summary>
-		/// Start Date in which usage of the Cultural Name shall begin
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalnamestartdate")]
-		public System.Nullable<System.DateTime> hs_culturalnamestartdate
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_culturalnamestartdate");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalnamestartdate");
-				this.SetAttributeValue("hs_culturalnamestartdate", value);
-				this.OnPropertyChanged("hs_culturalnamestartdate");
-			}
-		}
-		
-		/// <summary>
-		/// Person's wants to know about Person's cultural background
+		/// What does the person want to know about their cultural and family background
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalpersonaldiscovery")]
 		public string hs_culturalpersonaldiscovery
@@ -5815,27 +5944,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// This is just a place holder. This can be removed once the actual implementation is done.
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalpracticesplaceholder")]
-		public string hs_CulturalPracticesPlaceHolder
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_culturalpracticesplaceholder");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_CulturalPracticesPlaceHolder");
-				this.SetAttributeValue("hs_culturalpracticesplaceholder", value);
-				this.OnPropertyChanged("hs_CulturalPracticesPlaceHolder");
-			}
-		}
-		
-		/// <summary>
-		/// placeholder
+		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalprimarysupport")]
 		public string hs_culturalprimarysupport
@@ -5871,46 +5980,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_CulturalStartDate");
 				this.SetAttributeValue("hs_culturalstartdate", value);
 				this.OnPropertyChanged("hs_CulturalStartDate");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturalstrength")]
-		public string hs_culturalstrength
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_culturalstrength");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturalstrength");
-				this.SetAttributeValue("hs_culturalstrength", value);
-				this.OnPropertyChanged("hs_culturalstrength");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_culturaltotem")]
-		public string hs_culturaltotem
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_culturaltotem");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_culturaltotem");
-				this.SetAttributeValue("hs_culturaltotem", value);
-				this.OnPropertyChanged("hs_culturaltotem");
 			}
 		}
 		
@@ -6578,46 +6647,6 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_datelastattendedgp")]
-		public System.Nullable<System.DateTime> hs_Datelastattendedgp
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_datelastattendedgp");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_Datelastattendedgp");
-				this.SetAttributeValue("hs_datelastattendedgp", value);
-				this.OnPropertyChanged("hs_Datelastattendedgp");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_datelastattendedgpdentist")]
-		public System.Nullable<System.DateTime> hs_datelastattendedgpdentist
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_datelastattendedgpdentist");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_datelastattendedgpdentist");
-				this.SetAttributeValue("hs_datelastattendedgpdentist", value);
-				this.OnPropertyChanged("hs_datelastattendedgpdentist");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_dateofbirth")]
 		public System.Nullable<System.DateTime> hs_Dateofbirth
 		{
@@ -6672,6 +6701,19 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_dateofdeath");
 				this.SetAttributeValue("hs_dateofdeath", value);
 				this.OnPropertyChanged("hs_dateofdeath");
+			}
+		}
+		
+		/// <summary>
+		/// Date of Passing as a date.
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_dateofdeathadj")]
+		public System.Nullable<System.DateTime> hs_dateofdeathadj
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_dateofdeathadj");
 			}
 		}
 		
@@ -6836,7 +6878,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Comments relevant to the disability information
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_disabilitycomments")]
 		public string hs_disabilitycomments
@@ -7198,46 +7240,6 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_driverlicense")]
-		public string hs_DriverLicense
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_driverlicense");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_DriverLicense");
-				this.SetAttributeValue("hs_driverlicense", value);
-				this.OnPropertyChanged("hs_DriverLicense");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ecomaps_placeholder")]
-		public string hs_ecomaps_placeholder
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_ecomaps_placeholder");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_ecomaps_placeholder");
-				this.SetAttributeValue("hs_ecomaps_placeholder", value);
-				this.OnPropertyChanged("hs_ecomaps_placeholder");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_educationcomments")]
 		public string hs_educationcomments
 		{
@@ -7292,26 +7294,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_eligibleforesp");
 				this.SetAttributeValue("hs_eligibleforesp", value);
 				this.OnPropertyChanged("hs_eligibleforesp");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_eligibleforndisplan")]
-		public System.Nullable<bool> hs_eligibleforndisplan
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<bool>>("hs_eligibleforndisplan");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_eligibleforndisplan");
-				this.SetAttributeValue("hs_eligibleforndisplan", value);
-				this.OnPropertyChanged("hs_eligibleforndisplan");
 			}
 		}
 		
@@ -7649,22 +7631,22 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Gender that the person identifies with
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_genogram_section_placeholder")]
-		public string hs_genogram_section_placeholder
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_genderref")]
+		public virtual hs_GenderIdentity? hs_genderref
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetAttributeValue<string>("hs_genogram_section_placeholder");
+				return ((hs_GenderIdentity?)(EntityOptionSetEnum.GetEnum(this, "hs_genderref")));
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.OnPropertyChanging("hs_genogram_section_placeholder");
-				this.SetAttributeValue("hs_genogram_section_placeholder", value);
-				this.OnPropertyChanged("hs_genogram_section_placeholder");
+				this.OnPropertyChanging("hs_genderref");
+				this.SetAttributeValue("hs_genderref", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+				this.OnPropertyChanged("hs_genderref");
 			}
 		}
 		
@@ -7909,46 +7891,6 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// Icon Aboriginal
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_iconaboriginal")]
-		public string hs_iconaboriginal
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_iconaboriginal");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_iconaboriginal");
-				this.SetAttributeValue("hs_iconaboriginal", value);
-				this.OnPropertyChanged("hs_iconaboriginal");
-			}
-		}
-		
-		/// <summary>
-		/// Icon Torres Strait Islander
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_icontorresstraitislander")]
-		public string hs_icontorresstraitislander
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_icontorresstraitislander");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_icontorresstraitislander");
-				this.SetAttributeValue("hs_icontorresstraitislander", value);
-				this.OnPropertyChanged("hs_icontorresstraitislander");
-			}
-		}
-		
-		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_indigenousstatus")]
@@ -8109,6 +8051,26 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// Is the person adopted?
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_isadopted")]
+		public System.Nullable<bool> hs_isadopted
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<bool>>("hs_isadopted");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_isadopted");
+				this.SetAttributeValue("hs_isadopted", value);
+				this.OnPropertyChanged("hs_isadopted");
+			}
+		}
+		
+		/// <summary>
 		/// Is Current I&A
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_iscurrentia")]
@@ -8189,6 +8151,46 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// Is this person eligible for NDIS Plan
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_iseligibleforndisplan")]
+		public virtual hs_yesnoonly? hs_iseligibleforndisplan
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return ((hs_yesnoonly?)(EntityOptionSetEnum.GetEnum(this, "hs_iseligibleforndisplan")));
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_iseligibleforndisplan");
+				this.SetAttributeValue("hs_iseligibleforndisplan", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+				this.OnPropertyChanged("hs_iseligibleforndisplan");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_isthechildinacarearrangement")]
+		public System.Nullable<bool> hs_Isthechildinacarearrangement
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<bool>>("hs_isthechildinacarearrangement");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_Isthechildinacarearrangement");
+				this.SetAttributeValue("hs_isthechildinacarearrangement", value);
+				this.OnPropertyChanged("hs_Isthechildinacarearrangement");
+			}
+		}
+		
+		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_isthedateofbirthestimated")]
@@ -8245,26 +8247,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_languagecomments");
 				this.SetAttributeValue("hs_languagecomments", value);
 				this.OnPropertyChanged("hs_languagecomments");
-			}
-		}
-		
-		/// <summary>
-		/// Either null or empty, or the date time in UTC time that the last request was made to do a quick sync for a given child and to commence bringing in their relationships.
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_lasticmssyncattemptdate")]
-		public System.Nullable<System.DateTime> hs_LastICMSSyncAttemptDate
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<System.DateTime>>("hs_lasticmssyncattemptdate");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_LastICMSSyncAttemptDate");
-				this.SetAttributeValue("hs_lasticmssyncattemptdate", value);
-				this.OnPropertyChanged("hs_LastICMSSyncAttemptDate");
 			}
 		}
 		
@@ -8351,26 +8333,6 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_levelofeducationengagement")]
-		public virtual hs_LevelofEducationEngagement? hs_levelofeducationengagement
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return ((hs_LevelofEducationEngagement?)(EntityOptionSetEnum.GetEnum(this, "hs_levelofeducationengagement")));
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_levelofeducationengagement");
-				this.SetAttributeValue("hs_levelofeducationengagement", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
-				this.OnPropertyChanged("hs_levelofeducationengagement");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_lookingforwork")]
 		public virtual hs_lookingforwork? hs_lookingforwork
 		{
@@ -8405,6 +8367,26 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_masterpersonid");
 				this.SetAttributeValue("hs_masterpersonid", value);
 				this.OnPropertyChanged("hs_masterpersonid");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_medicarenum")]
+		public string hs_medicarenum
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_medicarenum");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_medicarenum");
+				this.SetAttributeValue("hs_medicarenum", value);
+				this.OnPropertyChanged("hs_medicarenum");
 			}
 		}
 		
@@ -8525,6 +8507,46 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_NDISNumber");
 				this.SetAttributeValue("hs_ndisnumber", value);
 				this.OnPropertyChanged("hs_NDISNumber");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ndisplancoordinator")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_ndisplancoordinator
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_ndisplancoordinator");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ndisplancoordinator");
+				this.SetAttributeValue("hs_ndisplancoordinator", value);
+				this.OnPropertyChanged("hs_ndisplancoordinator");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ndisplanmanager")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_ndisplanmanager
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_ndisplanmanager");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_ndisplanmanager");
+				this.SetAttributeValue("hs_ndisplanmanager", value);
+				this.OnPropertyChanged("hs_ndisplanmanager");
 			}
 		}
 		
@@ -8835,7 +8857,27 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Other Community Connection details
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_othercommunityconnections")]
+		public string hs_othercommunityconnections
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_othercommunityconnections");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_othercommunityconnections");
+				this.SetAttributeValue("hs_othercommunityconnections", value);
+				this.OnPropertyChanged("hs_othercommunityconnections");
+			}
+		}
+		
+		/// <summary>
+		/// Name of the Country of Birth
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_othercountryofbirth")]
 		public string hs_othercountryofbirth
@@ -8851,6 +8893,106 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_othercountryofbirth");
 				this.SetAttributeValue("hs_othercountryofbirth", value);
 				this.OnPropertyChanged("hs_othercountryofbirth");
+			}
+		}
+		
+		/// <summary>
+		/// Details of other country of origin for the person's father
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_othercountryoforiginfather")]
+		public string hs_othercountryoforiginfather
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_othercountryoforiginfather");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_othercountryoforiginfather");
+				this.SetAttributeValue("hs_othercountryoforiginfather", value);
+				this.OnPropertyChanged("hs_othercountryoforiginfather");
+			}
+		}
+		
+		/// <summary>
+		/// Details of other country of origin for the person's mother
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_othercountryoforiginmother")]
+		public string hs_othercountryoforiginmother
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_othercountryoforiginmother");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_othercountryoforiginmother");
+				this.SetAttributeValue("hs_othercountryoforiginmother", value);
+				this.OnPropertyChanged("hs_othercountryoforiginmother");
+			}
+		}
+		
+		/// <summary>
+		/// Other Cultural Connection details
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherculturalconnections")]
+		public string hs_otherculturalconnections
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_otherculturalconnections");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_otherculturalconnections");
+				this.SetAttributeValue("hs_otherculturalconnections", value);
+				this.OnPropertyChanged("hs_otherculturalconnections");
+			}
+		}
+		
+		/// <summary>
+		/// Other cultural connection details for the person's father
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherculturalconnectionsfather")]
+		public string hs_otherculturalconnectionsfather
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_otherculturalconnectionsfather");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_otherculturalconnectionsfather");
+				this.SetAttributeValue("hs_otherculturalconnectionsfather", value);
+				this.OnPropertyChanged("hs_otherculturalconnectionsfather");
+			}
+		}
+		
+		/// <summary>
+		/// Other cultural connection details for the person's mother
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherculturalconnectionsmother")]
+		public string hs_otherculturalconnectionsmother
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_otherculturalconnectionsmother");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_otherculturalconnectionsmother");
+				this.SetAttributeValue("hs_otherculturalconnectionsmother", value);
+				this.OnPropertyChanged("hs_otherculturalconnectionsmother");
 			}
 		}
 		
@@ -8871,6 +9013,26 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_othergenderidentity");
 				this.SetAttributeValue("hs_othergenderidentity", value);
 				this.OnPropertyChanged("hs_othergenderidentity");
+			}
+		}
+		
+		/// <summary>
+		/// Other language connection details
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherlangaugeconnections")]
+		public string hs_otherlangaugeconnections
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_otherlangaugeconnections");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_otherlangaugeconnections");
+				this.SetAttributeValue("hs_otherlangaugeconnections", value);
+				this.OnPropertyChanged("hs_otherlangaugeconnections");
 			}
 		}
 		
@@ -8955,6 +9117,26 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// Other Religion
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherreligiontxt")]
+		public string hs_otherreligiontxt
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_otherreligiontxt");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_otherreligiontxt");
+				this.SetAttributeValue("hs_otherreligiontxt", value);
+				this.OnPropertyChanged("hs_otherreligiontxt");
+			}
+		}
+		
+		/// <summary>
 		/// Other Secondary Language
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_othersecondarylanguage")]
@@ -8995,7 +9177,7 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Name of the State/Territory of Birth
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_otherstate")]
 		public string hs_otherstate
@@ -9117,26 +9299,6 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_personalertsummary")]
-		public string hs_personalertsummary
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_personalertsummary");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_personalertsummary");
-				this.SetAttributeValue("hs_personalertsummary", value);
-				this.OnPropertyChanged("hs_personalertsummary");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_personcategory")]
 		public Microsoft.Xrm.Sdk.EntityReference hs_PersonCategory
 		{
@@ -9235,6 +9397,65 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// Image content of the Contact in registered Person Identification format
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_photoidentification")]
+		public byte[] hs_photoidentification
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<byte[]>("hs_photoidentification");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_photoidentification");
+				this.SetAttributeValue("hs_photoidentification", value);
+				this.OnPropertyChanged("hs_photoidentification");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_photoidentification_timestamp")]
+		public System.Nullable<long> hs_photoidentification_Timestamp
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<long>>("hs_photoidentification_timestamp");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_photoidentification_url")]
+		public string hs_photoidentification_URL
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_photoidentification_url");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_photoidentificationid")]
+		public System.Nullable<System.Guid> hs_photoidentificationId
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<System.Nullable<System.Guid>>("hs_photoidentificationid");
+			}
+		}
+		
+		/// <summary>
 		/// Position of the person within the associated organisation
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_position")]
@@ -9255,42 +9476,22 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// 
+		/// Any relevant information to support the communication and engagement with the person
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_practitionertelephone")]
-		public string hs_practitionertelephone
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_practicalengagementconsiderations")]
+		public string hs_practicalengagementconsiderations
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetAttributeValue<string>("hs_practitionertelephone");
+				return this.GetAttributeValue<string>("hs_practicalengagementconsiderations");
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.OnPropertyChanging("hs_practitionertelephone");
-				this.SetAttributeValue("hs_practitionertelephone", value);
-				this.OnPropertyChanged("hs_practitionertelephone");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_practitionertype")]
-		public virtual System.Collections.Generic.IEnumerable<hs_PractitionerType> hs_PractitionerType
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return EntityOptionSetEnum.GetMultiEnum<hs_PractitionerType>(this, "hs_practitionertype");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_PractitionerType");
-				this.SetAttributeValue("hs_practitionertype", EntityOptionSetEnum.GetMultiEnum(this, "hs_practitionertype", value));
-				this.OnPropertyChanged("hs_PractitionerType");
+				this.OnPropertyChanging("hs_practicalengagementconsiderations");
+				this.SetAttributeValue("hs_practicalengagementconsiderations", value);
+				this.OnPropertyChanged("hs_practicalengagementconsiderations");
 			}
 		}
 		
@@ -9351,46 +9552,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_preferredgender");
 				this.SetAttributeValue("hs_preferredgender", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
 				this.OnPropertyChanged("hs_preferredgender");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_preferredpractitioner")]
-		public string hs_preferredpractitioner
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_preferredpractitioner");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_preferredpractitioner");
-				this.SetAttributeValue("hs_preferredpractitioner", value);
-				this.OnPropertyChanged("hs_preferredpractitioner");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_preferredpractitioneraddress")]
-		public string hs_preferredpractitioneraddress
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_preferredpractitioneraddress");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_preferredpractitioneraddress");
-				this.SetAttributeValue("hs_preferredpractitioneraddress", value);
-				this.OnPropertyChanged("hs_preferredpractitioneraddress");
 			}
 		}
 		
@@ -9531,26 +9692,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_PrimaryLanguage");
 				this.SetAttributeValue("hs_primarylanguage", value);
 				this.OnPropertyChanged("hs_PrimaryLanguage");
-			}
-		}
-		
-		/// <summary>
-		/// This is just a place holder. Can be removed after the actual implementation
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_primarylanguageplaceholder")]
-		public string hs_PrimaryLanguagePlaceHolder
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_primarylanguageplaceholder");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_PrimaryLanguagePlaceHolder");
-				this.SetAttributeValue("hs_primarylanguageplaceholder", value);
-				this.OnPropertyChanged("hs_PrimaryLanguagePlaceHolder");
 			}
 		}
 		
@@ -9935,6 +10076,26 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// General Relationship Comments
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_relationshipcomments")]
+		public string hs_relationshipcomments
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_relationshipcomments");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_relationshipcomments");
+				this.SetAttributeValue("hs_relationshipcomments", value);
+				this.OnPropertyChanged("hs_relationshipcomments");
+			}
+		}
+		
+		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_releaseremanddate")]
@@ -9971,6 +10132,26 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_religion");
 				this.SetAttributeValue("hs_religion", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
 				this.OnPropertyChanged("hs_religion");
+			}
+		}
+		
+		/// <summary>
+		/// Religion
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_religionref")]
+		public Microsoft.Xrm.Sdk.EntityReference hs_religionref
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<Microsoft.Xrm.Sdk.EntityReference>("hs_religionref");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_religionref");
+				this.SetAttributeValue("hs_religionref", value);
+				this.OnPropertyChanged("hs_religionref");
 			}
 		}
 		
@@ -10015,22 +10196,22 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// This is just a place holder. Can be removed after the actual implementation
+		/// Additional religious information
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_religiouspracticesplaceholder")]
-		public string hs_ReligiousPracticesPlaceHolder
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_religiousotherinformation")]
+		public string hs_religiousotherinformation
 		{
 			[System.Diagnostics.DebuggerNonUserCode()]
 			get
 			{
-				return this.GetAttributeValue<string>("hs_religiouspracticesplaceholder");
+				return this.GetAttributeValue<string>("hs_religiousotherinformation");
 			}
 			[System.Diagnostics.DebuggerNonUserCode()]
 			set
 			{
-				this.OnPropertyChanging("hs_ReligiousPracticesPlaceHolder");
-				this.SetAttributeValue("hs_religiouspracticesplaceholder", value);
-				this.OnPropertyChanged("hs_ReligiousPracticesPlaceHolder");
+				this.OnPropertyChanging("hs_religiousotherinformation");
+				this.SetAttributeValue("hs_religiousotherinformation", value);
+				this.OnPropertyChanged("hs_religiousotherinformation");
 			}
 		}
 		
@@ -10355,26 +10536,6 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// The value of the acr claim returned from the Open Id authentication of a service provider.
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_serviceproviderclaim")]
-		public string hs_serviceproviderclaim
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_serviceproviderclaim");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_serviceproviderclaim");
-				this.SetAttributeValue("hs_serviceproviderclaim", value);
-				this.OnPropertyChanged("hs_serviceproviderclaim");
-			}
-		}
-		
-		/// <summary>
 		/// 
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_sex")]
@@ -10557,26 +10718,6 @@ namespace CSYW.Unify.Genogram.Entities
 		/// <summary>
 		/// 
 		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_speaksaboriginaltorresstraitislander")]
-		public System.Nullable<bool> hs_speaksaboriginaltorresstraitislander
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<System.Nullable<bool>>("hs_speaksaboriginaltorresstraitislander");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_speaksaboriginaltorresstraitislander");
-				this.SetAttributeValue("hs_speaksaboriginaltorresstraitislander", value);
-				this.OnPropertyChanged("hs_speaksaboriginaltorresstraitislander");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_specialdietaryrequirements")]
 		public string hs_specialdietaryrequirements
 		{
@@ -10731,6 +10872,46 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_supportlevels");
 				this.SetAttributeValue("hs_supportlevels", value);
 				this.OnPropertyChanged("hs_supportlevels");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_suspecteddisability")]
+		public virtual hs_yesnoonly? hs_suspecteddisability
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return ((hs_yesnoonly?)(EntityOptionSetEnum.GetEnum(this, "hs_suspecteddisability")));
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_suspecteddisability");
+				this.SetAttributeValue("hs_suspecteddisability", value.HasValue ? new Microsoft.Xrm.Sdk.OptionSetValue((int)value) : null);
+				this.OnPropertyChanged("hs_suspecteddisability");
+			}
+		}
+		
+		/// <summary>
+		/// 
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_suspecteddisabilitycomments")]
+		public string hs_suspecteddisabilitycomments
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetAttributeValue<string>("hs_suspecteddisabilitycomments");
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("hs_suspecteddisabilitycomments");
+				this.SetAttributeValue("hs_suspecteddisabilitycomments", value);
+				this.OnPropertyChanged("hs_suspecteddisabilitycomments");
 			}
 		}
 		
@@ -11259,26 +11440,6 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
-		/// This is just a place holder. Can be removed after the actual implementation
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_visarecordsplaceholder")]
-		public string hs_VisaRecordsPlaceHolder
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_visarecordsplaceholder");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_VisaRecordsPlaceHolder");
-				this.SetAttributeValue("hs_visarecordsplaceholder", value);
-				this.OnPropertyChanged("hs_VisaRecordsPlaceHolder");
-			}
-		}
-		
-		/// <summary>
 		/// Visa Required
 		/// </summary>
 		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_visarequired")]
@@ -11295,26 +11456,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_visarequired");
 				this.SetAttributeValue("hs_visarequired", value);
 				this.OnPropertyChanged("hs_visarequired");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_whatdoesmyculturemeantome")]
-		public string hs_whatdoesmyculturemeantome
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_whatdoesmyculturemeantome");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_whatdoesmyculturemeantome");
-				this.SetAttributeValue("hs_whatdoesmyculturemeantome", value);
-				this.OnPropertyChanged("hs_whatdoesmyculturemeantome");
 			}
 		}
 		
@@ -11395,26 +11536,6 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_yjcentre");
 				this.SetAttributeValue("hs_yjcentre", value);
 				this.OnPropertyChanged("hs_yjcentre");
-			}
-		}
-		
-		/// <summary>
-		/// 
-		/// </summary>
-		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_youth_justice_info_placeholdeer")]
-		public string hs_youth_justice_info_placeholdeer
-		{
-			[System.Diagnostics.DebuggerNonUserCode()]
-			get
-			{
-				return this.GetAttributeValue<string>("hs_youth_justice_info_placeholdeer");
-			}
-			[System.Diagnostics.DebuggerNonUserCode()]
-			set
-			{
-				this.OnPropertyChanging("hs_youth_justice_info_placeholdeer");
-				this.SetAttributeValue("hs_youth_justice_info_placeholdeer", value);
-				this.OnPropertyChanged("hs_youth_justice_info_placeholdeer");
 			}
 		}
 		
@@ -13029,6 +13150,46 @@ namespace CSYW.Unify.Genogram.Entities
 		}
 		
 		/// <summary>
+		/// 1:N hs_contact_ndisplancoordinator_contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.Genogram.Entities.Contact> Referencedhs_contact_ndisplancoordinator_contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencedhs_contact_ndisplancoordinator_contact");
+				this.SetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.OnPropertyChanged("Referencedhs_contact_ndisplancoordinator_contact");
+			}
+		}
+		
+		/// <summary>
+		/// 1:N hs_contact_ndisplanmanager_contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.Genogram.Entities.Contact> Referencedhs_contact_ndisplanmanager_contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencedhs_contact_ndisplanmanager_contact");
+				this.SetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.OnPropertyChanged("Referencedhs_contact_ndisplanmanager_contact");
+			}
+		}
+		
+		/// <summary>
 		/// 1:N hs_hs_genogramversion_person_contact
 		/// </summary>
 		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_hs_genogramversion_person_contact")]
@@ -13045,6 +13206,46 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("hs_hs_genogramversion_person_contact");
 				this.SetRelatedEntities<CSYW.Unify.Genogram.Entities.hs_genogramversion>("hs_hs_genogramversion_person_contact", null, value);
 				this.OnPropertyChanged("hs_hs_genogramversion_person_contact");
+			}
+		}
+		
+		/// <summary>
+		/// N:N hs_contact_relatedcontacts
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.Genogram.Entities.Contact> Referencinghs_contact_relatedcontacts
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencinghs_contact_relatedcontacts");
+				this.SetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.OnPropertyChanged("Referencinghs_contact_relatedcontacts");
+			}
+		}
+		
+		/// <summary>
+		/// N:N hs_contact_relatedcontacts
+		/// </summary>
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referenced)]
+		public System.Collections.Generic.IEnumerable<CSYW.Unify.Genogram.Entities.Contact> Referencedhs_contact_relatedcontacts
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referenced);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencedhs_contact_relatedcontacts");
+				this.SetRelatedEntities<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_relatedcontacts", Microsoft.Xrm.Sdk.EntityRole.Referenced, value);
+				this.OnPropertyChanged("Referencedhs_contact_relatedcontacts");
 			}
 		}
 		
@@ -13122,6 +13323,48 @@ namespace CSYW.Unify.Genogram.Entities
 				this.OnPropertyChanging("Referencinghs_Contact_DefaultApprover_Contact");
 				this.SetRelatedEntity<CSYW.Unify.Genogram.Entities.Contact>("hs_Contact_DefaultApprover_Contact", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
 				this.OnPropertyChanged("Referencinghs_Contact_DefaultApprover_Contact");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_contact_ndisplancoordinator_contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ndisplancoordinator")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public CSYW.Unify.Genogram.Entities.Contact Referencinghs_contact_ndisplancoordinator_contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencinghs_contact_ndisplancoordinator_contact");
+				this.SetRelatedEntity<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplancoordinator_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.OnPropertyChanged("Referencinghs_contact_ndisplancoordinator_contact");
+			}
+		}
+		
+		/// <summary>
+		/// N:1 hs_contact_ndisplanmanager_contact
+		/// </summary>
+		[Microsoft.Xrm.Sdk.AttributeLogicalNameAttribute("hs_ndisplanmanager")]
+		[Microsoft.Xrm.Sdk.RelationshipSchemaNameAttribute("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing)]
+		public CSYW.Unify.Genogram.Entities.Contact Referencinghs_contact_ndisplanmanager_contact
+		{
+			[System.Diagnostics.DebuggerNonUserCode()]
+			get
+			{
+				return this.GetRelatedEntity<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing);
+			}
+			[System.Diagnostics.DebuggerNonUserCode()]
+			set
+			{
+				this.OnPropertyChanging("Referencinghs_contact_ndisplanmanager_contact");
+				this.SetRelatedEntity<CSYW.Unify.Genogram.Entities.Contact>("hs_contact_ndisplanmanager_contact", Microsoft.Xrm.Sdk.EntityRole.Referencing, value);
+				this.OnPropertyChanged("Referencinghs_contact_ndisplanmanager_contact");
 			}
 		}
 		

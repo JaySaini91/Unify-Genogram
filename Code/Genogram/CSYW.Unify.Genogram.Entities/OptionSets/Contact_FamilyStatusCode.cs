@@ -15,10 +15,6 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Chosen not to disclose", 8)]
-		Chosennottodisclose = 717710002,
-		
-		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("De Facto", 5)]
 		DeFacto = 3,
 		
@@ -33,6 +29,10 @@ namespace CSYW.Unify.Genogram.Entities
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Partnered", 7)]
 		Partnered = 717710001,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Prefer not to say", 8)]
+		Prefernottosay = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Separated", 0)]

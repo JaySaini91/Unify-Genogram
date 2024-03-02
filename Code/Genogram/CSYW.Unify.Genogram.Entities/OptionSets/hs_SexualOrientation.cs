@@ -15,43 +15,47 @@ namespace CSYW.Unify.Genogram.Entities
 	{
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Aromantic", 8, "#0000ff")]
+		[OptionSetMetadataAttribute("Aromantic", 0, "#0000ff")]
 		Aromantic = 717710009,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Asexual", 6, "#0000ff")]
+		[OptionSetMetadataAttribute("Asexual", 1, "#0000ff")]
 		Asexual = 717710007,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Bisexual", 3, "#0000ff")]
+		[OptionSetMetadataAttribute("Bisexual", 2, "#0000ff")]
 		Bisexual = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Demisexual", 7, "#0000ff")]
+		[OptionSetMetadataAttribute("Demisexual", 3, "#0000ff")]
 		Demisexual = 717710008,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Gay", 1, "#0000ff")]
+		[OptionSetMetadataAttribute("Gay", 4, "#0000ff")]
 		Gay = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Lesbian", 2, "#0000ff")]
+		[OptionSetMetadataAttribute("Heterosexual", 5, "#0000ff")]
+		Heterosexual = 717710000,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Lesbian", 6, "#0000ff")]
 		Lesbian = 717710002,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Other", 9, "#0000ff")]
-		Other = 717710010,
+		[OptionSetMetadataAttribute("Not Listed", 10)]
+		NotListed = 717710012,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Pansexual", 5, "#0000ff")]
+		[OptionSetMetadataAttribute("Pansexual", 7, "#0000ff")]
 		Pansexual = 717710006,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Queer", 4, "#0000ff")]
-		Queer = 717710005,
+		[OptionSetMetadataAttribute("Prefer not to say", 9)]
+		Prefernottosay = 717710011,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Straight (heterosexual)", 0, "#0000ff")]
-		Straight_heterosexual = 717710000,
+		[OptionSetMetadataAttribute("Queer", 8, "#0000ff")]
+		Queer = 717710005,
 	}
 }

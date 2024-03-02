@@ -171,8 +171,10 @@ Write-Host ". .\Install-Tools.ps1" -ForegroundColor DarkGray
 
 $ToolsDir = Resolve-Path "$PSScriptRoot"
 $CmdletsDir = Resolve-Path "$PSScriptRoot\packages\DataverseCmdlets.$($version)\tools"
-$solutionPackagerExePath = Resolve-Path "$ToolsDir\packages\Microsoft.CrmSdk.CoreTools.9.1.0.111\content\bin\coretools\SolutionPackager.exe";
-$MonoCecilDllFile = Resolve-Path "$PSScriptRoot\packages\Mono.Cecil.0.11.4\lib\net40\Mono.Cecil.dll" 
+$MicrosoftCrmSdkCoreToolsDir = (gci "$ToolsDir\packages\Microsoft.CrmSdk.CoreTools.*" | sort $_.FullName -Desc | select $_.FullName) # Find latest.
+$solutionPackagerExePath = Resolve-Path "$MicrosoftCrmSdkCoreToolsDir\content\bin\coretools\SolutionPackager.exe";
+$MonoCecilDllDir = (gci "$PSScriptRoot\packages\Mono.Cecil.*" | sort $_.FullName -Desc | select $_.FullName)  # Find latest.
+$MonoCecilDllFile = Resolve-Path "$MonoCecilDllDir\lib\net40\Mono.Cecil.dll" 
 $DefaultSettingsFile = Resolve-Path "$ToolsDir\settings.xml"
 
 # Find the latest MSBuild on the PC.

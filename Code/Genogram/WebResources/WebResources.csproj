@@ -84,10 +84,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="js\common\activityFormBase.js" />
     <Content Include="js\common\entityEdit.js" />
     <Content Include="js\common\entityEditComponentBase.js" />
     <Content Include="js\common\entityEditFormAdaptor.js" />
     <Content Include="js\common\pcfControlFormAdaptor.js" />
+    <Content Include="js\common\unifyCaseFormBase.js" />
     <Content Include="js\common\unifyUtils.js" />
     <Content Include="js\genogramversion\genogramversion.js" />
     <Content Include="Web.config" />
@@ -122,11 +124,13 @@
     <Folder Include="libs\" />
   </ItemGroup>
   <ItemGroup>
+    <TypeScriptCompile Include="ts\common\activityFormBase.ts" />
     <TypeScriptCompile Include="ts\common\entityEdit.ts" />
     <TypeScriptCompile Include="ts\common\entityEditComponentBase.ts" />
     <TypeScriptCompile Include="ts\common\entityEditFormAdaptor.ts" />
     <TypeScriptCompile Include="ts\common\pcfControlFormAdaptor.ts" />
     <TypeScriptCompile Include="ts\common\primaryEntityFormBase.ts" />
+    <TypeScriptCompile Include="ts\common\unifyCaseFormBase.ts" />
     <TypeScriptCompile Include="ts\common\unifyUtils.ts" />
     <TypeScriptCompile Include="ts\genogramversion\genogramversion.ts" />
     <TypeScriptCompile Include="ts\common\common.ts" />

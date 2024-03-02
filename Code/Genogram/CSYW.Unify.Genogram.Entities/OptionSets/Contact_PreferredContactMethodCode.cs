@@ -19,6 +19,10 @@ namespace CSYW.Unify.Genogram.Entities
 		Email = 2,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Fax", 7)]
+		Fax = 8,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("In Person", 4)]
 		InPerson = 6,
 		
@@ -37,5 +41,9 @@ namespace CSYW.Unify.Genogram.Entities
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("SMS", 3)]
 		SMS = 4,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Video Conference", 6)]
+		VideoConference = 7,
 	}
 }

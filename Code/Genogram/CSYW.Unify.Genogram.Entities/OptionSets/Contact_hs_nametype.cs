@@ -19,20 +19,24 @@ namespace CSYW.Unify.Genogram.Entities
 		Alias = 717710003,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Birth", 5, "#0000ff")]
-		Birth = 717710005,
+		[OptionSetMetadataAttribute("Birth Name", 5, "#0000ff")]
+		BirthName = 717710005,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Cultural", 1, "#0000ff")]
-		Cultural = 717710001,
+		[OptionSetMetadataAttribute("Contact Name", 8, "#0000ff")]
+		ContactName = 717710008,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Legal", 0, "#0000ff")]
-		Legal = 717710000,
+		[OptionSetMetadataAttribute("Cultural Name", 1, "#0000ff")]
+		CulturalName = 717710001,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
-		[OptionSetMetadataAttribute("Maiden", 4, "#0000ff")]
-		Maiden = 717710004,
+		[OptionSetMetadataAttribute("Legal Name", 0, "#0000ff")]
+		LegalName = 717710000,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Maiden Name", 4, "#0000ff")]
+		MaidenName = 717710004,
 		
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Tribal", 6, "#0000ff")]
@@ -41,5 +45,9 @@ namespace CSYW.Unify.Genogram.Entities
 		[System.Runtime.Serialization.EnumMemberAttribute()]
 		[OptionSetMetadataAttribute("Unborn", 2, "#0000ff")]
 		Unborn = 717710002,
+		
+		[System.Runtime.Serialization.EnumMemberAttribute()]
+		[OptionSetMetadataAttribute("Unknown", 7, "#0000ff")]
+		Unknown = 717710007,
 	}
 }
