@@ -1,2 +1,278 @@
-@import "./app/lib/neo4jd3/css/neo4jd3.css" ;
+/*@import "./app/lib/neo4jd3/css/neo4jd3.css" ;*/
 
+a {
+    color: #1F7A6A;
+}
+
+    a:hover {
+        color: #145247;
+    }
+
+
+.btn-primary {
+    background-color: #1F7A6A;
+    border-color: #1F7A6A;
+}
+
+    .btn-primary:hover {
+        background-color: #145247;
+        border-color: #145247;
+    }
+
+    .btn-primary:focus {
+        background-color: #0F3D35;
+        border-color: #0F3D35;
+    }
+
+    .btn-primary:focus, .btn-secondary:focus, .btn-check:checked + .btn-outline-primary:active {
+        outline: 1px solid #000 !important;
+        outline-offset: 1px;
+    }
+
+.btn-primary, .btn-secondary, .btn-group .btn-outline-primary, .modal-content {
+    border-radius: unset;
+}
+
+.btn-secondary {
+    background-color: #959595;
+    border-color: #959595;
+}
+
+.btn, .btn:focus, .btn-check:checked + .btn-outline-primary:focus {
+    box-shadow: none !important;
+}
+
+.bg-primary {
+    background-color: #E2F8F4 !important;
+}
+
+.btn-group {
+    background-color: #F7F7F7;
+    padding: 4px;
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: #1F7A6A;
+    border: none;
+    font-weight: 600;
+}
+
+    .btn-check:checked + .btn-outline-primary:hover {
+        background-color: #1F7A6A;
+        color: #fff;
+    }
+
+
+.btn-group .btn-outline-primary {
+    border: none;
+    color: #444444;
+}
+
+    .btn-group .btn-outline-primary:hover {
+        background-color: #E3E3E3;
+        color: #444;
+    }
+
+.btn-outline-primary:active:focus {
+    outline: 1px solid #000 !important;
+}
+
+.header-btn {
+    background-color: transparent;
+}
+
+.form-select {
+    border: none;
+}
+
+    .form-select:focus {
+        outline: 0;
+        box-shadow: none;
+    }
+
+.form-switch .form-check-input {
+    border-color: #605E5C;
+    color: #605E5C;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgb%2896, 94, 92%29'/%3e%3c/svg%3e");
+    cursor: pointer;
+}
+
+    .form-switch .form-check-input:focus {
+        box-shadow: none;
+        outline: 1px solid #000;
+        outline-offset: 1px;
+    }
+
+    .form-switch .form-check-input:checked {
+        background-color: #0F3D35;
+    }
+
+        .form-switch .form-check-input:checked:hover {
+            background-color: #145247;
+        }
+
+    .form-switch .form-check-input:focus:not(:checked) {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgb%2896, 94, 92%29'/%3e%3c/svg%3e");
+    }
+
+.nav-tabs,
+.nav-tabs .nav-link {
+    border: none;
+    background-color: transparent;
+    color: inherit;
+}
+
+    .nav-tabs .nav-link.active {
+        background-color: transparent;
+        position: relative;
+    }
+
+
+.nav-link.active::after {
+    content: '';
+    display: block;
+    border-bottom: 2px solid #1F7A6A;
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    left: 0;
+    z-index: 9999;
+}
+
+#myDiagramDiv {
+    background-color: rgb(248, 248, 248);
+    border: 1px solid black;
+    width: 100%;
+    height: 800px;
+    position: relative;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+}
+
+#genogramCanvas {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 2;
+    user-select: none;
+    touch-action: none;
+    width: 1054px;
+    height: 598px;
+}
+
+#ecoMapDiagramDiv {
+    border: 1px solid black;
+    background: #fff;
+    width: 100%;
+    height: 800px;
+    position: relative;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+}
+
+#ecoMapCanvas {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 2;
+    user-select: none;
+    touch-action: none;
+    width: 1054px;
+    height: 598px;
+}
+
+.neo4jd3 {
+    height: 800px;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid black;
+}
+
+.legend-panel {
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: -300px;
+    width: 320px;
+    height: 100%;
+    background-color: white;
+    overflow-y: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    transition: left 0.3s ease;
+    z-index: 3;
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+    .legend-panel.show {
+        left: 8px;
+        opacity: 1;
+    }
+
+.legend-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.legend-content {
+    padding: 20px;
+}
+
+.legend-group {
+    margin-top: 12px;
+}
+
+.legend-group-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.legend-icon {
+    width: 20px;
+}
+
+.legend-button {
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    background-color: #fff;
+    color: #444444;
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .legend-button:hover {
+        background-color: #F7F7F7;
+    }
+
+    .legend-button:active {
+        background-color: #E1DFDD;
+    }
+
+    .legend-button:focus {
+        outline: 1px solid #000 !important;
+    }
+
+.close-legend-button {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #444;
+}
