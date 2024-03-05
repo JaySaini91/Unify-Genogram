@@ -4,6 +4,7 @@ import { createTemplate_M } from "./geno_template_M";
 import { createTemplate_F } from "./geno_template_F";
 import { createTemplate_FOCUS } from "./geno_template_FOCUS";
 import { createTemplate_NB } from "./geno_template_NB";
+import {createTemplate_G} from "./geno_template_G";
 
 export let myDiagram = null;
 export function renderGenoDiagramData(transformedDataSet, focusElement) {
@@ -166,7 +167,7 @@ function changeColor(e, obj) {
 export function initGenogram(loadSettings) {
   if (loadSettings.genogramDiagramInitialized) {
     console.debug("Diagram already initialized");
-    retrun;
+    return;
   }
 
   // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
@@ -317,6 +318,17 @@ export function initGenogram(loadSettings) {
     var personId = nodeObj.part.data.pid;
   }
 
+  var ageVerificationMap = {
+
+    "VERIFIED" : "V",
+    "REPORTED" : "R",
+    "ESTIMATED": "E"
+  };
+  function ageVerificationCodeMap(age){
+    if(age == null) return "";
+    return (ageVerificationMap[age.toUpperCase()])? ageVerificationMap[age.toUpperCase()]:"";
+  }
+
   // two different node templates, one for each sex,
   // named by the category value in the node data object\
 
@@ -327,11 +339,13 @@ export function initGenogram(loadSettings) {
   handlers.nonbinaryGeometry = nonbinaryGeometry;
   handlers.onclickOfNode = onclickOfNode;
   handlers.reloadDiagram = reloadDiagram;
+  handlers.ageVerificationCodeMap = ageVerificationCodeMap;
   //handlers.expandNode = expandNode;
-  createTemplate_M(myDiagram, handlers); // Male
-  createTemplate_F(myDiagram, handlers); // Female
+  createTemplate_G(myDiagram, handlers,"M"); // Male
+  createTemplate_G(myDiagram, handlers, "F"); // Female
+  createTemplate_G(myDiagram, handlers, "G"); // Every one else other than Male and Female. G for Generic
   createTemplate_FOCUS(myDiagram, handlers); // Selected Person
-  createTemplate_NB(myDiagram, handlers); // Selected Person
+
 
   // the representation of each label node -- nothing shows on a Marriage Link
   myDiagram.nodeTemplateMap.add(
@@ -1021,11 +1035,18 @@ function onclickOfNode(e, obj) {
   //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
   fld_gender.value = obj.part.data.sexText ? obj.part.data.sexText : null;
   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
+  fld_gender_identity.value = obj.part.data.genderIdentity ? obj.part.data.genderIdentity : null;
+  //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
   fld_ethinicity.value = obj.part.data.ethnicity
     ? obj.part.data.ethnicity
     : null;
+  fld_religion.value = obj.part.data.religion ? obj.part.data.religion : null;
   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
   fld_dob.value = obj.part.data.dob ? obj.part.data.dob : null;
+
+   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
+   fld_age.value = obj.part.data.age ? obj.part.data.age : null;
+
   //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
   fld_cul_identity.value = obj.part.data.culturalbackgroundText
     ? obj.part.data.culturalbackgroundText

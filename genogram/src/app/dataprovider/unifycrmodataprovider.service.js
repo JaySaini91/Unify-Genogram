@@ -58,17 +58,25 @@ export class UnifyCRMODataProvider extends DataProvider{
         /*Add Sex* */
         personObj.sexType = jsonResponse.value[0].hs_sexassignedatbirth ;
         personObj.sexText = jsonResponse.value[0]["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+
+        /* Add Gender Identities */
+        personObj.genderIdentityTypes = (jsonResponse.value[0].hs_genderidentities)?[jsonResponse.value[0].hs_genderidentities]:[] ;
+        personObj.genderIdentities = (jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]:[] ;
+
         /*Add Death */
         personObj.passed = jsonResponse.value[0].hs_personpassed ; // true false
         personObj.culturalbackground = jsonResponse.value[0].hs_culturalbackground ; // 717710001 / 717710000 / 717710004 / 717710005
         personObj.culturalbackgroundText = jsonResponse.value[0]["hs_culturalbackground@OData.Community.Display.V1.FormattedValue"] ;
         personObj.ageverified = jsonResponse.value[0]["_hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue"] ;
         personObj.dob = jsonResponse.value[0]["hs_birthdate@OData.Community.Display.V1.FormattedValue"] ;
-        personObj.age = jsonResponse.value[0]["hs_estimatedageyrs"] ;
+        personObj.age = jsonResponse.value[0]["hs_ageyearscalculated"] ;
         personObj.address = jsonResponse.value[0]["_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue"] ;
         personObj.casemanager = jsonResponse.value[0]["_hs_casemanager_value@OData.Community.Display.V1.FormattedValue"] ;
         personObj.religion = jsonResponse.value[0]["hs_religion"] ;
         personObj.ethnicity = jsonResponse.value[0]["hs_ethnicitytext"] ;
+        personObj.religion = jsonResponse.value[0]["_hs_religionref_value@OData.Community.Display.V1.FormattedValue"] ;
+        personObj.relationshipstatus = jsonResponse.value[0]["familystatuscode@OData.Community.Display.V1.FormattedValue"] ;
+        
   
         
         if(personObj.personID) personObj.personID = personObj.personID.trim();
@@ -90,7 +98,7 @@ export class UnifyCRMODataProvider extends DataProvider{
             dataset = this.loadSettings._person_rel_read_check[contactID];
             //return ;
         }else{
-            var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed)";
+            var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed)";
             dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         }
 
@@ -121,7 +129,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
 
-        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
+        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed, _hs_birthdateconfidence_value,hs_ageyearscalculated,_hs_primarylinkedaddress_value,_hs_casemanager_value,_hs_religionref_value, familystatuscode)";
 
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
@@ -154,17 +162,33 @@ export class UnifyCRMODataProvider extends DataProvider{
         toPersonObj.sexType = rel.record2id_contact.hs_sexassignedatbirth ;
         toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.passed = rel.record2id_contact.hs_personpassed ;
-        toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        //toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"] ;
+        /**
+         * Mapping Gender Identities :             
+         * "hs_genderidentities@OData.Community.Display.V1.FormattedValue": "Female / Girl / Woman; Male / Boy / Man; Non-binary; Gender non-conforming; Brotherboy; Sistergirl; Agender; Genderqueer; Not yet asked; Prefer not to say; Not listed",
+           "hs_genderidentities": "717710000,717710001,717710002,717710003,717710004,717710005,717710008,717710009,717710010,717710011,717710012",
+         */
+
+        toPersonObj.genderIdentityTypes = (rel.record2id_contact.hs_genderidentities)?[rel.record2id_contact.hs_genderidentities]:[] ;
+        toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?[rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]]:[] ;
+
+        /**
+         * Unborn child details
+         *  "hs_unbornchildstatus@OData.Community.Display.V1.FormattedValue": "Unborn",
+            "hs_unbornchildstatus": 717710000,
+         */
 
         toPersonObj.culturalbackground = rel.record2id_contact.hs_culturalbackground ; // 717710001 / 717710000 / 717710004 / 717710005
         toPersonObj.culturalbackgroundText = rel.record2id_contact["hs_culturalbackground@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.ageverified =  rel.record2id_contact["_hs_birthdateconfidence_value@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.dob =  rel.record2id_contact["hs_birthdate@OData.Community.Display.V1.FormattedValue"] ;
-        toPersonObj.age =  rel.record2id_contact["hs_estimatedageyrs"] ;
+        toPersonObj.age =  rel.record2id_contact["hs_ageyearscalculated"] ;
         toPersonObj.address =  rel.record2id_contact["_hs_primarylinkedaddress_value@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.casemanager =  rel.record2id_contact["_hs_casemanager_value@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.religion =  rel.record2id_contact["hs_religion"] ;
-        toPersonObj.ethnicity =  rel.record2id_contact["hs_ethnicitytext"] ;
+        toPersonObj.ethnicity =  rel.record2id_contact["hs_ethnicitytext"] ;        
+        toPersonObj.religion =  rel.record2id_contact["_hs_religionref_value@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.relationshipstatus =  rel.record2id_contact["familystatuscode@OData.Community.Display.V1.FormattedValue"] ;
         
         if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
         this.addGraphNode(toPersonObj);

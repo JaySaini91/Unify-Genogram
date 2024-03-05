@@ -56,34 +56,38 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
         { width: 8, height: 8, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }, new go.Binding("visible", "e",function(expanded) { return !expanded; })),
         $(go.Shape, "BpmnTaskUser",
           { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
-        $(go.Picture, {
-          column: 0, width: 30, height: 30,
-          margin: 0, imageStretch: go.GraphObject.UniformToFill
-        }, new go.Binding("source", "pathU")),
-        $(go.Panel,
-          { // for each attribute show a Shape at a particular place in the overall square
-            itemTemplate:
-              $(go.Panel,
-                $(go.Shape,
-                  { stroke: null, strokeWidth: 0 },
-                  new go.Binding("fill", "", handlers.attrFill),
-                  new go.Binding("geometry", "", handlers.maleGeometry))
-              ),
-            margin: 1
-          },
-          new go.Binding("itemArray", "a")
-        )
+      
       ),
-      $(go.Panel, "Table",
-        $(go.Picture, {
-          column: 0,
-          margin: 2
-        }, new go.Binding("source", "pathT")),
-        $(go.Picture, {
-          column: 1,
-          margin: 2
-        }, new go.Binding("source", "pathA")
-        )),
+
+      $(go.Picture, {
+        column: 1, width: 20, height: 20,
+        margin: 2
+      }, new go.Binding("source", "pathRelationship")
+      ),
+    
+    $(go.Panel,
+      { // for each attribute show a Shape at a particular place in the overall square
+        itemTemplate:
+          $(go.Panel,
+            $(go.Shape,
+              { stroke: null, strokeWidth: 0 },
+              new go.Binding("fill", "", handlers.attrFill),
+              new go.Binding("geometry", "", handlers.maleGeometry))
+          ),
+        margin: 1
+      },
+      new go.Binding("itemArray", "a")
+    ),
+    $(go.Panel, "Table",
+    $(go.Picture, {
+      column: 0, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "pathT")),
+    $(go.Picture, {
+      column: 1, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "pathA")
+    )),
 
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 15px Georgia, Serif" },
@@ -102,7 +106,7 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
 
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-          new go.Binding("text", "ageverified", v => " (" + v + ")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
+          new go.Binding("text", "ageverified", v => " ("+handlers.ageVerificationCodeMap(v)+")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
       ),
       //$(go.TextBlock,
       //  { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },

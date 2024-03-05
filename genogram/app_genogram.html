@@ -44,7 +44,7 @@
     <script id="code">
       // below would have expired already.
       var AUTH_TOKEN =
-        /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6ImtXYmthYTZxczh3c1RuQndpaU5ZT2hIYm5BdyIsImtpZCI6ImtXYmthYTZxczh3c1RuQndpaU5ZT2hIYm5BdyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcwNjYxNjMxNCwibmJmIjoxNzA2NjE2MzE0LCJleHAiOjE3MDY2MjAyMTQsImFpbyI6IkUyVmdZRWpxUCt0bis1d2h5Yk9CVGJGL212c2FBQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJrT0VQMmRsaHJVLWI5dEJiR3RnckFBIiwidmVyIjoiMS4wIiwieG1zX2NhZSI6IjEifQ.n7DTlpR6WKfcr7kTi0Af4KNpBMpn89dpl0bI1iAKqNHWDWEgRLp6eEGVeOzAqjJwvOYE5zYc16bhX1AVlUeRfezCznqVgg4-8dokjhNv3OJcd4jwAHXn7uND0lz0J99QnfHbORCJxd2dWxVCiztX_ORaSLSUhoyrU-LVl-F9GRQT0aZ3fvCcDHIJ-8X0ARBi1e4ThKeX6-vME_3KYhNl9hOz0rpmMYDLtAQxAWfTGMIOmV_l8_Zxr4-8nKPqkB5xwNk2xnM_XBwfdTo-16YH_ste3hMFUDRpluBaaVzPfO-dImPP2P-_EVxhe7rNIwvfAMiwlaAxlWyFbFadet4XVg"/*TE*/
+        /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IlhSdmtvOFA3QTNVYVdTblU3Yk05blQwTWpoQSIsImtpZCI6IlhSdmtvOFA3QTNVYVdTblU3Yk05blQwTWpoQSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcwOTYyMDM0NCwibmJmIjoxNzA5NjIwMzQ0LCJleHAiOjE3MDk2MjQyNDQsImFpbyI6IkUyTmdZT2pNczUveTlraGtrT3VTNTQxUlNVSzVBQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJUTmZCV052c0xrZV83X0hGVkN0X0FBIiwidmVyIjoiMS4wIiwieG1zX2NhZSI6IjEifQ.poIolUOW02yEJQS71HgajQujouwxZkgFOQ5Swkkv_G3ZjeGatrX_ll0nZrWdjuWlPAMgmNs9ETAjvxCRwEFtAM_HhuvbJkRT-vz8GPEIEBeoqWQMhBh60NQPdGibxTzdTfPAVq52K9qODU0PPVHoLUNHV0TV6yQ0nR9ptnGMU0Ov8hP0_rvaKpZMyW8xYLvApSo-jWUd4VR_-daFVR8R4fO878Umhs0xgdyhNnlQ-iCC4I3s2faIvbRvT4cOgUHUIHidxjcB0UtELk5p3izvFiyDPQ9o_y-5L0eTWd_0vk24_5HMxuvq2_lLicMOjIleDkk3oEnsSbRj-r_FoY7Dkg"/*TE*/
       document.addEventListener(
         "DOMContentLoaded",
         function () {
@@ -557,6 +557,17 @@
                 />
               </div>
             </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="usr">Gender Identity:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="fld_gender_identity"
+                  disabled
+                />
+              </div>
+            </div>
 
             <div class="row">
               <div class="form-group">
@@ -575,6 +586,22 @@
                 <input type="text" class="form-control" id="fld_dob" disabled />
               </div>
             </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="fld_dob">Age:</label>
+                <input type="text" class="form-control" id="fld_age" disabled />
+              </div>
+            </div>
+            <div class="row">
+              <div class="form-group">
+                <label for="fld_religion">Religion:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="fld_religion"
+                  disabled
+                />
+              </div>
             <div class="row">
               <div class="form-group">
                 <label for="fld_cul_identity">Cultural Identity:</label>

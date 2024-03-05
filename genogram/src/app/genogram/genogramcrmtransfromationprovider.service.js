@@ -88,7 +88,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             console.log(g.node(element))
 
             var elementData = g.node(element)
-            var gNode = { n: elementData.fullName, pid: elementData.personID, a: [], e:elementData.expanded };
+            var gNode = { n: elementData.fullName, pid: elementData.personID, a: [], e: elementData.expanded };
             //this.isParentNotRecordedAtSource(element); // Debugging this statement
             //this.hasRelationship(element,CONSTANTS.REL_FATHER);
 
@@ -114,7 +114,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                 otherIndex++;
                 gNode.rel = elementData.relationshipName;
                 //gNode.s = "M";
-                gNode.s = this.getSex(elementData.sexText);
+                gNode.s = this.getTemplateCode(elementData.sexText);
                 this.setAllIndicatiors(gNode, elementData)
                 gNode.m = 0;
                 gNode.f = 0;
@@ -186,11 +186,11 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                 // }
                 this.addHusbandConnection(motherNode, fatherNode.key)
                 motherNode.d = 0;  // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S               
-                
+
                 // if(!motherNode.unknownParent){
                 // fatherNode.ux = motherNode.key;
                 // }
-                this.addWifeConnection(fatherNode,motherNode.key);
+                this.addWifeConnection(fatherNode, motherNode.key);
                 fatherNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
             }
 
@@ -201,40 +201,42 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         return null;
     }
 
-    addWifeConnection(husbandNode, wifeKey){
-     
-        if(husbandNode.ux == null){
+    addWifeConnection(husbandNode, wifeKey) {
+
+        if (husbandNode.ux == null) {
             husbandNode.ux = [];
 
-         }
-         else if(typeof husbandNode.ux === "number"){
+        }
+        else if (typeof husbandNode.ux === "number") {
             husbandNode.ux = [husbandNode.ux];
-         }
+        }
 
-         if( ! husbandNode.ux.includes(wifeKey)){
+        if (!husbandNode.ux.includes(wifeKey)) {
             husbandNode.ux.push(wifeKey);
-         }
+        }
     }
 
-    addHusbandConnection(wifeNode, husbandKey){
-     
-        if(wifeNode.vir == null){
+    addHusbandConnection(wifeNode, husbandKey) {
+
+        if (wifeNode.vir == null) {
             wifeNode.vir = [];
 
-         }
-         else if(typeof wifeNode.vir === "number"){
+        }
+        else if (typeof wifeNode.vir === "number") {
             wifeNode.vir = [wifeNode.vir];
-         }
+        }
 
-         if( ! wifeNode.vir.includes(husbandKey)){
+        if (!wifeNode.vir.includes(husbandKey)) {
             wifeNode.vir.push(husbandKey);
-         }
+        }
     }
 
     setAllIndicatiors(nodeObj, nodeData) {
         if (nodeData.unknownParent) {
             this.setUnknownIndicators(nodeObj);
             nodeObj.unknownParent = nodeData.unknownParent;
+            nodeObj.sexText = nodeData.sexText;
+            this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, false, true); // This also needs to determine the unknown aspect of it.
             return;
         }
 
@@ -243,17 +245,20 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         }
 
         //("M" == this.getSex(nodeData.sexText))?this.setMaleIndicators(nodeObj):this.setFemaleMaleIndicators(nodeObj);
+        this.setRelationShipStatus(nodeObj, nodeData.relationshipstatus);
+        this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, false, false); // This also needs to determine the unknown aspect of it.
 
-        switch (this.getSex(nodeData.sexText)) {
-            case "M": this.setMaleIndicators(nodeObj); break;
-            case "F": this.setFemaleMaleIndicators(nodeObj); break;
-            //case "NB": Then what?     
-        }
+        // This call is redundant remove it.
+        // switch (this.getSex(nodeData.sexText)) {
+        //     case "M": this.setMaleIndicators(nodeObj); break;
+        //     case "F": this.setFemaleMaleIndicators(nodeObj); break;
+        //     //case "NB": Then what?     
+        // }
 
         switch (nodeData.culturalbackground) {
-            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); // "Both Aboriginal and Torres Strait Islander"
-            case 717710004: this.setAboriginalIndicators(nodeObj); // Aboriginal
-            case 717710000: this.setTorresstraitislanderIndicators(nodeObj); // "Torres Strait Islander"            
+            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); break; // "Both Aboriginal and Torres Strait Islander"
+            case 717710004: this.setAboriginalIndicators(nodeObj);break; // Aboriginal
+            case 717710000: this.setTorresstraitislanderIndicators(nodeObj);break; // "Torres Strait Islander"            
         }
 
         nodeObj.culturalbackgroundText = nodeData.culturalbackgroundText;
@@ -266,26 +271,118 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         nodeObj.casemanager = nodeData.casemanager;
         nodeObj.religion = nodeData.religion;
         nodeObj.ethnicity = nodeData.ethnicity;
-        nodeObj.redacted = (nodeData.redacted)?true:false;
-        nodeObj.redacted_name = (nodeData.redacted)?nodeData.redacted_name:nodeData.fullName;
-        nodeObj.redacted_dob = (nodeData.redacted)?nodeData.redacted_dob:nodeData.dob;
+        nodeObj.redacted = (nodeData.redacted) ? true : false;
+        nodeObj.redacted_name = (nodeData.redacted) ? nodeData.redacted_name : nodeData.fullName;
+        nodeObj.redacted_dob = (nodeData.redacted) ? nodeData.redacted_dob : nodeData.dob;
+        nodeObj.relationshipstatus = nodeData.relationshipstatus;
+      
+    }
 
+    setRelationShipStatus(nodeObj, relationshipstatus){
 
+        switch (relationshipstatus){
+            case "Single":  break; 
+            case "Married": nodeObj.pathRelationship = "./images/hs_Relationship-icon-married.svg"; break; 
+            case "De Facto": nodeObj.pathRelationship = "./images/hs_Relationship-icon-defacto.svg"; break; 
+            case "Separated": nodeObj.pathRelationship = "./images/hs_Relationship-icon-separated.svg"; break; 
+            case "Divorced": nodeObj.pathRelationship = "./images/hs_Relationship-icon-divorced.svg"; break; 
+            case "Widowed": nodeObj.pathRelationship = "./images/hs_Relationship-icon-widowed.svg"; break; 
+            case "Partnered": nodeObj.pathRelationship = "./images/hs_Relationship-icon-partnered.svg"; break; 
+            case "Prefer not to say":  break; 
+        }
 
     }
 
+    setGenderShapes(nodeObj, sexType, genderType, Unborn, Unknown) {
+        var derivedGenderCode = "G-U"; // unknown gender is the fallback to everything
 
+        if (Unborn) derivedGenderCode = "UBORN";
+        else if (Unknown) derivedGenderCode = "U-P";
+        else if (sexType == CONSTANTS.SEX_ASSIGNED_AT_BIRTH.MALE) {
+            if (this.isGenderIdentitySelectedAsUnknown(genderType)) derivedGenderCode = "G-U-M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.MALE)) derivedGenderCode = "M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.GENDER_NON_CONFORMING)) derivedGenderCode = "NC-M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.BROTHERBOY)) derivedGenderCode = "T-M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.NON_BINARY)) derivedGenderCode = "NB";
+
+
+        }
+        else if (sexType == CONSTANTS.SEX_ASSIGNED_AT_BIRTH.FEMALE) {
+            if (this.isGenderIdentitySelectedAsUnknown(genderType)) derivedGenderCode = "G-U-F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.FEMALE)) derivedGenderCode = "F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.GENDER_NON_CONFORMING)) derivedGenderCode = "NC-F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.SISTERGIRL)) derivedGenderCode = "T-F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.NON_BINARY)) derivedGenderCode = "NB";
+
+        }
+        else if (sexType == CONSTANTS.SEX_ASSIGNED_AT_BIRTH.INTERSEX) {
+            derivedGenderCode = "I";
+
+        }
+        else if (this.isSexSelectedAsUnknown(sexType)) {
+            if (this.isGenderIdentitySelectedAsUnknown(genderType)) derivedGenderCode = "G-U";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.MALE)) derivedGenderCode = "M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.GENDER_NON_CONFORMING)) derivedGenderCode = "NC-M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.BROTHERBOY)) derivedGenderCode = "T-M";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.FEMALE)) derivedGenderCode = "F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.SISTERGIRL)) derivedGenderCode = "T-F";
+            if (genderType.includes(CONSTANTS.GENDER_IDENTITY.NON_BINARY)) derivedGenderCode = "NB";
+
+        }
+    
+
+
+        // Gender Queer is not mapped.
+
+        switch (derivedGenderCode) {
+            case "M": nodeObj.svgpath = "./images/hs_Gender-Male-BW.svg"; break; // mapped
+            case "F": nodeObj.svgpath = "./images/hs_Gender-Female-BW.svg"; break; // mapped
+            case "GF": nodeObj.svgpath = "./images/hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
+            case "I": nodeObj.svgpath = "./images/hs_Gender-Intersex-BW.svg"; break; // mapped
+            case "NB": nodeObj.svgpath = "./images/hs_Gender-Non-binary-BW.svg"; break; // mapped
+            case "NC-F": nodeObj.svgpath = "./images/hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
+            case "NC-M": nodeObj.svgpath = "./images/hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
+            case "T-F": nodeObj.svgpath = "./images/hs_Gender-Transgender-female-BW.svg"; break; // mapped
+            case "T-M": nodeObj.svgpath = "./images/hs_Gender-Transgender-male-BW.svg"; break; // mapped
+            case "G-U-F": nodeObj.svgpath = "./images/hs_Gender-Unknown-Female-BW.svg"; break; // mapped
+            case "G-U-M": nodeObj.svgpath = "./images/hs_Gender-Unknown-Male-BW.svg"; break; // mapped
+            case "UBORN": nodeObj.svgpath = "./images/hs_Pregnancy-Unborn-BW.svg"; break; // mapped
+            case "G-U": nodeObj.svgpath = "./images/hs_Unknown-gender-BW.svg"; break;  // not mapped
+            case "U-P": nodeObj.svgpath = "./images/hs_Unknown-person-colour-BW.svg"; break; // not mapped 
+        }
+
+        nodeObj.genderCodeInternal = derivedGenderCode;
+        nodeObj.genderIdentity = genderType;
+    }
+
+    isGenderIdentitySelectedAsUnknown(genderType){
+
+        if(!genderType || genderType.length <= 0 || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_LISTED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_YET_ASKED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.PREFER_NOT_TO_SAY))
+        {
+            return true ;
+        }
+
+    }
+
+    isSexSelectedAsUnknown(sexType){
+
+        if(!sexType || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PURPOSELY_LEFT_BLANK) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.NOT_YET_ASKED) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PREFER_NOT_TO_SAY))
+        {
+            return true ;
+        }
+
+    }
 
     setMaleIndicators(nodeObj) {
 
-       // nodeObj.a.push("F");
-        
+        // nodeObj.a.push("F");
+
     }
 
     setFemaleMaleIndicators(nodeObj) {
 
-       // nodeObj.a.push("B");
-        
+        // nodeObj.a.push("B");
+
     }
 
     setDeathIndicators(nodeObj) {
@@ -295,17 +392,28 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     setTorresstraitislanderIndicators(nodeObj) {
 
-        nodeObj.pathT = "./hs_person_status_torres_strait_islander.png";
+        //nodeObj.pathT = "./images/hs_person_status_torres_strait_islander.png";
+        nodeObj.pathT = "./images/hs_Ethnicity-Torres-Strait-Islander.svg";
     }
 
     setAboriginalIndicators(nodeObj) {
 
-        nodeObj.pathA = "./hs_person_status_aboriginal.png";
+        //nodeObj.pathA = "./images/hs_person_status_aboriginal.png";
+        nodeObj.pathA = "./images/hs_Ethnicity-Aboriginal.svg";
     }
 
     setUnknownIndicators(nodeObj) {
 
-        nodeObj.pathU = "./hs_unknownperson.png";
+        nodeObj.pathU = "./images/hs_unknownperson.png";
+    }
+
+    getSvgPathByGender(genderIdentity) {
+
+        switch (genderIdentity) {
+            case "M": return "images/hs_Gender-Male-B&W.svg"; break;
+            case "F": return "images/hs_Gender-Female-B&W.svg"; break;
+        }
+
     }
 
 
@@ -323,7 +431,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             //  personObj.personID = jsonResponse.value[0].hs_personid; 
             // "sexType": 717710002,
             //"sexText": "Male",
-            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded":true };
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded": true };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_MOTHER);
             this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
@@ -343,7 +451,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             //  personObj.personID = jsonResponse.value[0].hs_personid; 
             // "sexType": 717710002,
             //"sexText": "Male",
-            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded":true };
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded": true };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_FATHER);
             this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
@@ -416,22 +524,22 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     /**Does this person has no listed parent? */
     hasRelationship(pNode, relationshipName) {
         var g = this.loadSettings.graph;
-   
+
         console.debug("Has  >> " + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).length + " " + relationshipName);
-        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName) ;
-   
+        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName);
+
 
     }
 
-      /**Does this person has no listed parent? */
-      hasRelationshipAnyway(pNode, relationshipName) {
+    /**Does this person has no listed parent? */
+    hasRelationshipAnyway(pNode, relationshipName) {
         var g = this.loadSettings.graph;
-   
+
         //console.debug("Has << >>" + [g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName),g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)].length + " " + relationshipName);
         console.debug("Has << >>" + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)).length + " " + relationshipName);
-        
+
         return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName));
- 
+
 
     }
 
@@ -445,6 +553,20 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             case "Female": return "F";
             case "Non-binary": return "NB";
             default: return "M";
+        }
+    }
+
+    getTemplateCode(sexText) {
+
+
+        switch (sexText) {
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.MALE: return "M";
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.FEMALE: return "F";
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.INTERSEX: return "G";
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.NOT_LISTED: return "G";
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.NOT_YET_ASKED: return "G";
+            case CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PREFER_NOT_TO_SAY: return "G";
+            default: return "G";
         }
     }
 }
