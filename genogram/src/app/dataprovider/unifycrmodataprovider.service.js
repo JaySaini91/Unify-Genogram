@@ -1,7 +1,12 @@
 import * as CONSTANTS from "../utils/constants.js" ;
 import { DataProvider } from "../dataprovider.service"
 import * as graphlib  from "@dagrejs/graphlib";
+const mentalCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Mental Health Condition"
+const medicalCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Medical Condition" && !(record["hs_medicalconditiontype"] === 717710002)
+const alcoholDrugAbuseCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Medical Condition" && (record["hs_medicalconditiontype"] === 717710002)
+        
 export class UnifyCRMODataProvider extends DataProvider{
+
     constructor(loadSettings){
         super(loadSettings)
         this.loadSettings = loadSettings;
@@ -21,7 +26,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         }
 
         //var personEndpoint = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
-        var personEndpoint = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)";
+        var personEndpoint = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/contacts?$filter=(hs_personid%20eq%20%27"+this.loadSettings.personID+"%27)&$expand=hs_contact_hs_healthrecord_Person($select=hs_medicalconditiontype,hs_healthrecordtype,hs_name,statuscode,hs_startdate,hs_enddate)";
 
         var dataset = await this.callAPI(personEndpoint);
         var personObj = this.getPersonDetailsFromResponse(dataset);
@@ -76,8 +81,40 @@ export class UnifyCRMODataProvider extends DataProvider{
         personObj.ethnicity = jsonResponse.value[0]["hs_ethnicitytext"] ;
         personObj.religion = jsonResponse.value[0]["_hs_religionref_value@OData.Community.Display.V1.FormattedValue"] ;
         personObj.relationshipstatus = jsonResponse.value[0]["familystatuscode@OData.Community.Display.V1.FormattedValue"] ;
+
+        personObj.unbornchilddetails = jsonResponse.value[0]["hs_unbornchilddetails"];
+        /**Capture status only if the unborn child details toggle is enabled */
+        if(personObj.unbornchilddetails) personObj.unbornchildstatus = jsonResponse.value[0]["hs_unbornchildstatus@OData.Community.Display.V1.FormattedValue"];
         
-  
+        /**Extract health conditions */
+        personObj.medicalconditions = [];
+        // const mentalCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Mental Health Condition"
+        // const medicalCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Medical Condition" && !(record["hs_medicalconditiontype"] === 717710002)
+        // const alcoholDrugAbuseCondition = (record) =>  record["hs_healthrecordtype@OData.Community.Display.V1.FormattedValue"] === "Medical Condition" && (record["hs_medicalconditiontype"] === 717710002)
+        
+        // 7177710002 = Alcohol/drug/substance dependence - medical intervention required
+
+        if(jsonResponse.value[0].hs_contact_hs_healthrecord_Person){
+
+            if(jsonResponse.value[0].hs_contact_hs_healthrecord_Person.some(mentalCondition)) {
+                personObj.mentalillness = true;
+                personObj.medicalconditions.push("mentalcondition");
+            }
+
+            if
+            (jsonResponse.value[0].hs_contact_hs_healthrecord_Person.some(medicalCondition)){
+                personObj.physicalillness = true
+                personObj.medicalconditions.push("physicalcondition");
+            }
+
+            if(jsonResponse.value[0].hs_contact_hs_healthrecord_Person.some(alcoholDrugAbuseCondition)) {
+                personObj.alcoholanddrugabuse = true;
+                personObj.medicalconditions.push("alcoholdrugabusecondition");
+            }
+            
+
+        }
+
         
         if(personObj.personID) personObj.personID = personObj.personID.trim();
         return personObj;
@@ -98,7 +135,7 @@ export class UnifyCRMODataProvider extends DataProvider{
             dataset = this.loadSettings._person_rel_read_check[contactID];
             //return ;
         }else{
-            var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed)";
+            var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed, hs_unbornchildstatus, hs_unbornchilddetails)";
             dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         }
 
@@ -129,7 +166,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
 
-        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed, _hs_birthdateconfidence_value,hs_ageyearscalculated,_hs_primarylinkedaddress_value,_hs_casemanager_value,_hs_religionref_value, familystatuscode)";
+        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed, _hs_birthdateconfidence_value,hs_ageyearscalculated,_hs_primarylinkedaddress_value,_hs_casemanager_value,_hs_religionref_value, familystatuscode, hs_unbornchildstatus, hs_unbornchilddetails;$expand=hs_contact_hs_healthrecord_Person($select=hs_medicalconditiontype,hs_healthrecordtype,hs_name,statuscode,hs_startdate,hs_enddate))";
 
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
@@ -172,11 +209,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         toPersonObj.genderIdentityTypes = (rel.record2id_contact.hs_genderidentities)?[rel.record2id_contact.hs_genderidentities]:[] ;
         toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?[rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]]:[] ;
 
-        /**
-         * Unborn child details
-         *  "hs_unbornchildstatus@OData.Community.Display.V1.FormattedValue": "Unborn",
-            "hs_unbornchildstatus": 717710000,
-         */
+        
 
         toPersonObj.culturalbackground = rel.record2id_contact.hs_culturalbackground ; // 717710001 / 717710000 / 717710004 / 717710005
         toPersonObj.culturalbackgroundText = rel.record2id_contact["hs_culturalbackground@OData.Community.Display.V1.FormattedValue"] ;
@@ -189,6 +222,37 @@ export class UnifyCRMODataProvider extends DataProvider{
         toPersonObj.ethnicity =  rel.record2id_contact["hs_ethnicitytext"] ;        
         toPersonObj.religion =  rel.record2id_contact["_hs_religionref_value@OData.Community.Display.V1.FormattedValue"] ;
         toPersonObj.relationshipstatus =  rel.record2id_contact["familystatuscode@OData.Community.Display.V1.FormattedValue"] ;
+        toPersonObj.medicalconditions = [];
+        if(rel.record2id_contact.hs_contact_hs_healthrecord_Person){
+
+            if(rel.record2id_contact.hs_contact_hs_healthrecord_Person.some(mentalCondition)) {
+                toPersonObj.mentalillness = true;
+                toPersonObj.medicalconditions.push("mentalcondition");
+            }
+
+            if
+            (rel.record2id_contact.hs_contact_hs_healthrecord_Person.some(medicalCondition)){
+                toPersonObj.physicalillness = true
+                toPersonObj.medicalconditions.push("physicalcondition");
+            }
+
+            if(rel.record2id_contact.hs_contact_hs_healthrecord_Person.some(alcoholDrugAbuseCondition)) {
+                toPersonObj.alcoholanddrugabuse = true;
+                toPersonObj.medicalconditions.push("alcoholdrugabusecondition");
+            }
+            
+
+        }
+
+        /**
+         * Unborn child details
+         *  "hs_unbornchildstatus@OData.Community.Display.V1.FormattedValue": "Unborn",
+            "hs_unbornchildstatus": 717710000,
+         */
+        toPersonObj.unbornchilddetails = rel.record2id_contact["hs_unbornchilddetails"];
+        /**Capture status only if the unborn child details toggle is enabled */
+        if(toPersonObj.unbornchilddetails) toPersonObj.unbornchildstatus = rel.record2id_contact["hs_unbornchildstatus@OData.Community.Display.V1.FormattedValue"];
+
         
         if(toPersonObj.personID) toPersonObj.personID  = toPersonObj.personID.trim();
         this.addGraphNode(toPersonObj);

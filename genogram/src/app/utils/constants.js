@@ -34,6 +34,13 @@ export const GENDER_IDENTITY = {
 
 }
 
+export const MEDICAL_CONDITIONS = {
+    PHYSICAL : "Female / Girl / Woman",
+    MENTAL : "Male / Boy / Man",
+    ALCOHOL_DRUG_ABUSE : "Non-binary"
+
+}
+
 export const SEX_ASSIGNED_AT_BIRTH = {
     FEMALE : "Female",
     MALE : "Male",

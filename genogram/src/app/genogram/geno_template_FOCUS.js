@@ -53,17 +53,13 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       $(go.Panel,
         { name: "ICON" },
         $(go.Shape, "PlusLine",
-        { width: 8, height: 8, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }, new go.Binding("visible", "e",function(expanded) { return !expanded; })),
+        { width: 8, height: 8, strokeWidth: 2, fill: "white", stroke: "#919191" }, new go.Binding("visible", "e",function(expanded) { return !expanded; })),
         $(go.Shape, "BpmnTaskUser",
-          { width: 40, height: 40, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
+          { width: 35, height: 35, strokeWidth: 2, fill: "white", stroke: "#919191", portId: "" }),
       
       ),
 
-      $(go.Picture, {
-        column: 1, width: 20, height: 20,
-        margin: 2
-      }, new go.Binding("source", "pathRelationship")
-      ),
+    
     
     $(go.Panel,
       { // for each attribute show a Shape at a particular place in the overall square
@@ -79,15 +75,39 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       new go.Binding("itemArray", "a")
     ),
     $(go.Panel, "Table",
+    $(go.Picture, "Horizontal", {
+      row: 0, column: 1, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "pathRelationship")
+    ),
     $(go.Picture, {
-      column: 0, width: 20, height: 20,
+      row: 1, column: 0, width: 20, height: 20,
       margin: 2
     }, new go.Binding("source", "pathT")),
     $(go.Picture, {
-      column: 1, width: 20, height: 20,
+      row: 1, column: 1, width: 20, height: 20,
       margin: 2
     }, new go.Binding("source", "pathA")
-    )),
+    ),
+    $(go.Picture, {
+      row: 2, column: 0, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "mentalillness", v => handlers.showMetalillness(v))),
+    $(go.Picture, {
+      row: 2, column: 1, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "physicalillness", v => handlers.showPhysicalillness(v))),
+   
+    $(go.Picture, {
+      row: 2, column: 3, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showAlcoholabuse(v))),
+    
+    $(go.Picture, {
+      row: 2, column: 4, width: 20, height: 20,
+      margin: 2
+    }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showDrugabuse(v)))
+    ),
 
       $(go.TextBlock,
         { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 15px Georgia, Serif" },

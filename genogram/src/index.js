@@ -5,7 +5,7 @@ import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion} from "./app/app"
-import {app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
+import {app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
 import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
@@ -120,4 +120,11 @@ export function redactNode(event, nodeObj){
     var personId = nodeObj.part.data.pid ;
     app_redactNode(nodeObj);
     
+}
+
+export function showAdvancedPersonDetails(selectVal){
+   // console.log("showAdvancedPersonDetails called" )
+    app_showAdvancedPersonDetails(personDetailsSwitch.checked);
+    reloadDiagram();
+   
 }

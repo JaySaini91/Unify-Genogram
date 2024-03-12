@@ -236,7 +236,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             this.setUnknownIndicators(nodeObj);
             nodeObj.unknownParent = nodeData.unknownParent;
             nodeObj.sexText = nodeData.sexText;
-            this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, false, true); // This also needs to determine the unknown aspect of it.
+            this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, null, true); // This also needs to determine the unknown aspect of it.
             return;
         }
 
@@ -246,7 +246,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
         //("M" == this.getSex(nodeData.sexText))?this.setMaleIndicators(nodeObj):this.setFemaleMaleIndicators(nodeObj);
         this.setRelationShipStatus(nodeObj, nodeData.relationshipstatus);
-        this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, false, false); // This also needs to determine the unknown aspect of it.
+        this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, nodeData.unbornchildstatus, false); // This also needs to determine the unknown aspect of it.
 
         // This call is redundant remove it.
         // switch (this.getSex(nodeData.sexText)) {
@@ -275,19 +275,26 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         nodeObj.redacted_name = (nodeData.redacted) ? nodeData.redacted_name : nodeData.fullName;
         nodeObj.redacted_dob = (nodeData.redacted) ? nodeData.redacted_dob : nodeData.dob;
         nodeObj.relationshipstatus = nodeData.relationshipstatus;
+
+        nodeObj.mentalillness = nodeData.mentalillness;
+        nodeObj.physicalillness = nodeData.physicalillness;
+        nodeObj.alcoholanddrugabuse = nodeData.alcoholanddrugabuse;
+        nodeObj.unbornchildstatus = nodeData.unbornchildstatus;
       
     }
 
     setRelationShipStatus(nodeObj, relationshipstatus){
 
+        var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
+        pathPrefix = "/webresources/"
         switch (relationshipstatus){
             case "Single":  break; 
-            case "Married": nodeObj.pathRelationship = "./images/hs_Relationship-icon-married.svg"; break; 
-            case "De Facto": nodeObj.pathRelationship = "./images/hs_Relationship-icon-defacto.svg"; break; 
-            case "Separated": nodeObj.pathRelationship = "./images/hs_Relationship-icon-separated.svg"; break; 
-            case "Divorced": nodeObj.pathRelationship = "./images/hs_Relationship-icon-divorced.svg"; break; 
-            case "Widowed": nodeObj.pathRelationship = "./images/hs_Relationship-icon-widowed.svg"; break; 
-            case "Partnered": nodeObj.pathRelationship = "./images/hs_Relationship-icon-partnered.svg"; break; 
+            case "Married": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-married.svg"; break; 
+            case "De Facto": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-defacto.svg"; break; 
+            case "Separated": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-separated.svg"; break; 
+            case "Divorced": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-divorced.svg"; break; 
+            case "Widowed": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-widowed.svg"; break; 
+            case "Partnered": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-partnered.svg"; break; 
             case "Prefer not to say":  break; 
         }
 
@@ -296,7 +303,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     setGenderShapes(nodeObj, sexType, genderType, Unborn, Unknown) {
         var derivedGenderCode = "G-U"; // unknown gender is the fallback to everything
 
-        if (Unborn) derivedGenderCode = "UBORN";
+        if ( Unborn !=null ) derivedGenderCode = "UBORN";
         else if (Unknown) derivedGenderCode = "U-P";
         else if (sexType == CONSTANTS.SEX_ASSIGNED_AT_BIRTH.MALE) {
             if (this.isGenderIdentitySelectedAsUnknown(genderType)) derivedGenderCode = "G-U-M";
@@ -334,21 +341,25 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
         // Gender Queer is not mapped.
 
+        var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
+        pathPrefix = "/webresources/";
+       
+
         switch (derivedGenderCode) {
-            case "M": nodeObj.svgpath = "./images/hs_Gender-Male-BW.svg"; break; // mapped
-            case "F": nodeObj.svgpath = "./images/hs_Gender-Female-BW.svg"; break; // mapped
-            case "GF": nodeObj.svgpath = "./images/hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
-            case "I": nodeObj.svgpath = "./images/hs_Gender-Intersex-BW.svg"; break; // mapped
-            case "NB": nodeObj.svgpath = "./images/hs_Gender-Non-binary-BW.svg"; break; // mapped
-            case "NC-F": nodeObj.svgpath = "./images/hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
-            case "NC-M": nodeObj.svgpath = "./images/hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
-            case "T-F": nodeObj.svgpath = "./images/hs_Gender-Transgender-female-BW.svg"; break; // mapped
-            case "T-M": nodeObj.svgpath = "./images/hs_Gender-Transgender-male-BW.svg"; break; // mapped
-            case "G-U-F": nodeObj.svgpath = "./images/hs_Gender-Unknown-Female-BW.svg"; break; // mapped
-            case "G-U-M": nodeObj.svgpath = "./images/hs_Gender-Unknown-Male-BW.svg"; break; // mapped
-            case "UBORN": nodeObj.svgpath = "./images/hs_Pregnancy-Unborn-BW.svg"; break; // mapped
-            case "G-U": nodeObj.svgpath = "./images/hs_Unknown-gender-BW.svg"; break;  // not mapped
-            case "U-P": nodeObj.svgpath = "./images/hs_Unknown-person-colour-BW.svg"; break; // not mapped 
+            case "M": nodeObj.svgpath = pathPrefix+"hs_Gender-Male-BW.svg"; break; // mapped
+            case "F": nodeObj.svgpath = pathPrefix+"hs_Gender-Female-BW.svg"; break; // mapped
+            case "GF": nodeObj.svgpath = pathPrefix+"hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
+            case "I": nodeObj.svgpath = pathPrefix+"hs_Gender-Intersex-BW.svg"; break; // mapped
+            case "NB": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-binary-BW.svg"; break; // mapped
+            case "NC-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
+            case "NC-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
+            case "T-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Transgender-female-BW.svg"; break; // mapped
+            case "T-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Transgender-male-BW.svg"; break; // mapped
+            case "G-U-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Unknown-Female-BW.svg"; break; // mapped
+            case "G-U-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Unknown-Male-BW.svg"; break; // mapped
+            case "UBORN": nodeObj.svgpath = pathPrefix+"hs_Pregnancy-Unborn-BW.svg"; break; // mapped
+            case "G-U": nodeObj.svgpath = pathPrefix+"hs_Unknown-gender-BW.svg"; break;  // not mapped
+            case "U-P": nodeObj.svgpath = pathPrefix+"hs_Unknown-person-colour-BW.svg"; break; // not mapped 
         }
 
         nodeObj.genderCodeInternal = derivedGenderCode;
@@ -392,14 +403,16 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     setTorresstraitislanderIndicators(nodeObj) {
 
-        //nodeObj.pathT = "./images/hs_person_status_torres_strait_islander.png";
-        nodeObj.pathT = "./images/hs_Ethnicity-Torres-Strait-Islander.svg";
+        //nodeObj.pathT = pathPrefix+"hs_person_status_torres_strait_islander.png";
+        var  pathPrefix = "/webresources/";
+        nodeObj.pathT = pathPrefix+"hs_Ethnicity-Torres-Strait-Islander.svg";
     }
 
     setAboriginalIndicators(nodeObj) {
 
         //nodeObj.pathA = "./images/hs_person_status_aboriginal.png";
-        nodeObj.pathA = "./images/hs_Ethnicity-Aboriginal.svg";
+        var  pathPrefix = "/webresources/";
+        nodeObj.pathA = pathPrefix+"hs_Ethnicity-Aboriginal.svg";
     }
 
     setUnknownIndicators(nodeObj) {

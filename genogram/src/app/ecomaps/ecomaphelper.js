@@ -1,5 +1,5 @@
 import * as go from 'gojs';
-//import {RadialLayout} from "../lib/RadialLayout.js"
+import {RadialLayout} from "../lib/RadialLayout.js"
 var layerThickness = 100;  // how thick each ring should be
 let myEcoMapDiagram = null ;
 

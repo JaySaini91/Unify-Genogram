@@ -172,15 +172,39 @@ export function createDebugTemplate_F(myDiagram, handlers) {
         )
       ),
       $(go.Panel, "Table",
+        $(go.Picture, "Horizontal", {
+          row: 0, column: 1, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathRelationship")
+        ),
         $(go.Picture, {
-          column: 0,width: 20, height: 20,
+          row: 1, column: 0, width: 20, height: 20,
           margin: 2
         }, new go.Binding("source", "pathT")),
         $(go.Picture, {
-          column: 1,width: 20, height: 20,
+          row: 1, column: 1, width: 20, height: 20,
           margin: 2
         }, new go.Binding("source", "pathA")
-        )),
+        ),
+        $(go.Picture, {
+          row: 2, column: 0, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathA", v => handlers.showMetalillness(v))),
+        $(go.Picture, {
+          row: 2, column: 1, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "physicalillness", v => handlers.showPhysicalillness(v))),
+       
+        $(go.Picture, {
+          row: 2, column: 3, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showAlcoholabuse(v))),
+        
+        $(go.Picture, {
+          row: 2, column: 4, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showDrugabuse(v)))
+        ),
       $(go.Panel, "Vertical",
         $(go.TextBlock,
           { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },

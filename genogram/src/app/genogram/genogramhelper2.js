@@ -7,6 +7,7 @@ import { createTemplate_NB } from "./geno_template_NB";
 import {createTemplate_G} from "./geno_template_G";
 
 export let myDiagram = null;
+var diagramLoadSettings = null;
 export function renderGenoDiagramData(transformedDataSet, focusElement) {
   setupDiagram(myDiagram, transformedDataSet, focusElement);
   // const $ = go.GraphObject.make;
@@ -165,6 +166,7 @@ function changeColor(e, obj) {
 }
 
 export function initGenogram(loadSettings) {
+  diagramLoadSettings = loadSettings;
   if (loadSettings.genogramDiagramInitialized) {
     console.debug("Diagram already initialized");
     return;
@@ -329,6 +331,34 @@ export function initGenogram(loadSettings) {
     return (ageVerificationMap[age.toUpperCase()])? ageVerificationMap[age.toUpperCase()]:"";
   }
 
+  function showMetalillness(hasMetalillness){
+    var pathPrefix = "/webresources/";
+        return pathPrefix+"hs_MC-Mental-illness.svg";
+  }
+  function showPhysicalillness(hasPhysicalillness){
+    var pathPrefix = "/webresources/"
+    return pathPrefix+"hs_MC-Physical-Illness.svg";
+  }
+  function showAlcoholabuse(hasAlcoholanddrugabuse){
+    var pathPrefix = "/webresources/"
+    return pathPrefix+"hs_MC-Alcohol-abuse.svg";
+  }
+
+  function showDrugabuse(hasAlcoholanddrugabuse){
+    var pathPrefix = "/webresources/"
+    return pathPrefix+"hs_MC-Drug-abuse.svg";
+  }
+
+  function showAdvancedPersonFields(val){
+  // return false ;
+    if(val && val.includes("Unknown")) return false ;
+    if(diagramLoadSettings.showAdvancedPersonDetails){
+      return true;
+    }
+    else return false ;
+  }
+ 
+
   // two different node templates, one for each sex,
   // named by the category value in the node data object\
 
@@ -340,6 +370,11 @@ export function initGenogram(loadSettings) {
   handlers.onclickOfNode = onclickOfNode;
   handlers.reloadDiagram = reloadDiagram;
   handlers.ageVerificationCodeMap = ageVerificationCodeMap;
+  handlers.showMetalillness = showMetalillness;
+  handlers.showPhysicalillness = showPhysicalillness;
+  handlers.showAlcoholabuse = showAlcoholabuse;
+  handlers.showDrugabuse = showDrugabuse;
+  handlers.showAdvancedPersonFields = showAdvancedPersonFields
   //handlers.expandNode = expandNode;
   createTemplate_G(myDiagram, handlers,"M"); // Male
   createTemplate_G(myDiagram, handlers, "F"); // Female
@@ -1027,7 +1062,7 @@ function onclickOfNode(e, obj) {
   //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
   fld_cid.value = obj.part.data.cid ? obj.part.data.cid : null;
   //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
-  fld_rel.value = obj.part.data.rel ? obj.part.data.rel : null;
+  fld_rel_status.value = obj.part.data.relationshipstatus ? obj.part.data.relationshipstatus : null;
   //if(obj.part.data.n)fld_name.value = obj.part.data.n;
   fld_name.value = obj.part.data.n ? obj.part.data.n : null;
   //if(obj.part.data.address) fld_address.value = obj.part.data.address;

@@ -273,3 +273,7 @@ export function app_redactNode(nodeObj){
    return ;
 
 }
+
+export function app_showAdvancedPersonDetails(toggleShowAdvanceFields){
+loadSettings.showAdvancedPersonDetails = toggleShowAdvanceFields ;
+}
