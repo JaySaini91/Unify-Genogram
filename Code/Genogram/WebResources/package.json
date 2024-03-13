@@ -17,7 +17,7 @@
     "test": "cross-env NODE_ENV=--experimental-vm-modules node_modules/jest/bin/jest.js",
     "coverage": "jest --coverage"
   },
-    "devDependencies": {
+  "devDependencies": {
     "@types/jest": "29.5.10",
     "@types/node": "20.9.4",
     "@types/xrm": "9.0.77",
@@ -39,6 +39,6 @@
   },
   "dependencies": {
     "postinstall": "^0.8.0",
-    "unify-common-library": "^1.0.67"
+    "unify-common-library": "1.0.73"
   }
 }
