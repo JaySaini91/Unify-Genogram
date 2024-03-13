@@ -66,7 +66,8 @@ export class UnifyCRMODataProvider extends DataProvider{
 
         /* Add Gender Identities */
         personObj.genderIdentityTypes = (jsonResponse.value[0].hs_genderidentities)?[jsonResponse.value[0].hs_genderidentities]:[] ;
-        personObj.genderIdentities = (jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]:[] ;
+//        personObj.genderIdentities = (jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?jsonResponse.value[0]["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]:[] ;
+        personObj.genderIdentities = (jsonResponse.value[0]["hs_genderref@OData.Community.Display.V1.FormattedValue"])?[jsonResponse.value[0]["hs_genderref@OData.Community.Display.V1.FormattedValue"]]:[] ;
 
         /*Add Death */
         personObj.passed = jsonResponse.value[0].hs_personpassed ; // true false
@@ -166,7 +167,7 @@ export class UnifyCRMODataProvider extends DataProvider{
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/hs_involvedpersons?$filter=(hs_Person/contactid%20eq%20"+contactID+")";
         //var relationshipUrlString = "https://unify-sit11.api.crm6.dynamics.com/api/data/v9.1/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_personpassed, _hs_birthdateconfidence_value,hs_estimatedageyrs,_hs_primarylinkedaddress_value,_hs_casemanager_value,hs_religion)";
 
-        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_personpassed, _hs_birthdateconfidence_value,hs_ageyearscalculated,_hs_primarylinkedaddress_value,_hs_casemanager_value,_hs_religionref_value, familystatuscode, hs_unbornchildstatus, hs_unbornchilddetails;$expand=hs_contact_hs_healthrecord_Person($select=hs_medicalconditiontype,hs_healthrecordtype,hs_name,statuscode,hs_startdate,hs_enddate))";
+        var relationshipUrlString = this.loadSettings.clientSettings.get(CONSTANTS.CLIENT_SETTING_API_BASE_URL)+"/connections?$filter=((record1id_contact/contactid%20eq%20"+contactID+") and (record2objecttypecode eq 2) and (statecode eq 0))&$expand=record2id_contact($select=hs_personid,hs_age, fullname, hs_birthdate, hs_persontype, hs_culturalbackground, hs_ethnicitytext, hs_sexassignedatbirth,hs_genderidentities,hs_genderref,hs_personpassed, _hs_birthdateconfidence_value,hs_ageyearscalculated,_hs_primarylinkedaddress_value,_hs_casemanager_value,_hs_religionref_value, familystatuscode, hs_unbornchildstatus, hs_unbornchilddetails;$expand=hs_contact_hs_healthrecord_Person($select=hs_medicalconditiontype,hs_healthrecordtype,hs_name,statuscode,hs_startdate,hs_enddate))";
 
         var dataset = await this.callAPI(relationshipUrlString); // Move the lines below to .then function()
         // Check for API response
@@ -207,7 +208,8 @@ export class UnifyCRMODataProvider extends DataProvider{
          */
 
         toPersonObj.genderIdentityTypes = (rel.record2id_contact.hs_genderidentities)?[rel.record2id_contact.hs_genderidentities]:[] ;
-        toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?[rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]]:[] ;
+        //toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"])?[rel.record2id_contact["hs_genderidentities@OData.Community.Display.V1.FormattedValue"]]:[] ;
+        toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderref@OData.Community.Display.V1.FormattedValue"])?[rel.record2id_contact["hs_genderref@OData.Community.Display.V1.FormattedValue"]]:[] ;
 
         
 

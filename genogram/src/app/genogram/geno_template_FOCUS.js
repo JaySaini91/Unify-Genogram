@@ -75,58 +75,88 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
       new go.Binding("itemArray", "a")
     ),
     $(go.Panel, "Table",
-    $(go.Picture, "Horizontal", {
-      row: 0, column: 1, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "pathRelationship")
-    ),
-    $(go.Picture, {
-      row: 1, column: 0, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "pathT")),
-    $(go.Picture, {
-      row: 1, column: 1, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "pathA")
-    ),
-    $(go.Picture, {
-      row: 2, column: 0, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "mentalillness", v => handlers.showMetalillness(v))),
-    $(go.Picture, {
-      row: 2, column: 1, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "physicalillness", v => handlers.showPhysicalillness(v))),
+        $(go.Picture, "Horizontal", {
+          row: 0, column: 1, columnSpan: 2,
+          margin: 2
+        }, new go.Binding("source", "pathRelationship")
+        ),
+        $(go.TextBlock, "stretch: Horizontal",
+          { row: 1, column: 0, columnSpan: 8, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "n"), new go.Binding("visible", "n", function (n) { return (n.includes('Unknown')) ? false : true })),
+        $(go.TextBlock,
+          { row: 2, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "rel")),
+        // $(go.TextBlock,
+        //   { row: 1, column: 0, margin:2,  columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
+        //   new go.Binding("text", "dob")),
+        $(go.Panel, "Horizontal", { row: 3, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal },
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+            new go.Binding("text", "dob")),
+
+          $(go.TextBlock,
+            { textAlign: "center", maxSize: new go.Size(80, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+            new go.Binding("text", "ageverified", v => " (" + handlers.ageVerificationCodeMap(v) + ")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
+          $(go.TextBlock,
+            { textAlign: "left", maxSize: new go.Size(80, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+            new go.Binding("text", "age", v => " Age: " + v)),
+        ),
+
+      ),
+
+      $(go.Panel, "Table",
+
+
+        $(go.Picture, {
+          row: 3, column: 0, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathT")),
+        $(go.Picture, {
+          row: 3, column: 1, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "pathA")
+        ),
+        $(go.Picture, {
+          row: 3, column: 3, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "mentalillness", v => handlers.showMetalillness(v))),
+        $(go.Picture, {
+          row: 3, column: 4, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "physicalillness", v => handlers.showPhysicalillness(v))),
+
+        $(go.Picture, {
+          row: 3, column: 5, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showAlcoholabuse(v))),
+
+        $(go.Picture, {
+          row: 3, column: 6, width: 20, height: 20,
+          margin: 2
+        }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showDrugabuse(v))),
+      ),
+
+      $(go.Panel, "Table",
+        
+        $(go.TextBlock, "Religion: ",
+          { row: 0, column: 0, columnSpan: 2, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "12px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "religion"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+        $(go.TextBlock,
+          { row: 0, column: 3, columnSpan: 6, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "10px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "religion"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+        $(go.TextBlock, "Case Manager: ",
+          { row: 1, column: 0, columnSpan: 2, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "12px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+        $(go.TextBlock,
+          { row: 1, column: 3, columnSpan: 6, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "10px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "casemanager"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+        $(go.TextBlock, "Address: ",
+          { row: 2, column: 0, columnSpan: 2, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "12px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+        $(go.TextBlock,
+          { row: 2, column: 3, columnSpan: 6, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "10px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "address"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
    
-    $(go.Picture, {
-      row: 2, column: 3, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showAlcoholabuse(v))),
-    
-    $(go.Picture, {
-      row: 2, column: 4, width: 20, height: 20,
-      margin: 2
-    }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showDrugabuse(v)))
-    ),
-
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 15px Georgia, Serif" },
-        new go.Binding("text", "n")),
-      $(go.TextBlock,
-        { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-        new go.Binding("text", "rel")),
-      //$(go.TextBlock,
-      //  { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)" },
-      //  new go.Binding("text", "pid")),
-
-      $(go.Panel, "Horizontal",
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
-          new go.Binding("text", "dob")),
-
-        $(go.TextBlock,
-          { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 12px Georgia, Serif" },
-          new go.Binding("text", "ageverified", v => " ("+handlers.ageVerificationCodeMap(v)+")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
       ),
       //$(go.TextBlock,
       //  { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },

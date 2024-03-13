@@ -77,7 +77,7 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
             new go.Binding("text", "ageverified", v => " (" + handlers.ageVerificationCodeMap(v) + ")"), new go.Binding("stroke", "ageverified", h => h == "Verified" ? "green" : "red"),),
           $(go.TextBlock,
             { textAlign: "left", maxSize: new go.Size(80, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
-            new go.Binding("text", "age", v => "Age: " + v)),
+            new go.Binding("text", "age", v => " Age: " + v)),
         ),
 
       ),

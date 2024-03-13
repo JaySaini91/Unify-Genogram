@@ -1,9 +1,9 @@
 import { reloadDiagram } from "../app";
 import * as go from "gojs";
-import { createTemplate_M } from "./geno_template_M";
-import { createTemplate_F } from "./geno_template_F";
+//import { createTemplate_M } from "./geno_template_M";
+//import { createTemplate_F } from "./geno_template_F";
 import { createTemplate_FOCUS } from "./geno_template_FOCUS";
-import { createTemplate_NB } from "./geno_template_NB";
+//import { createTemplate_NB } from "./geno_template_NB";
 import {createTemplate_G} from "./geno_template_G";
 
 export let myDiagram = null;
