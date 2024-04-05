@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{49f3a3b6-37da-ee11-904c-000d3ad25a98}</WebResourceId>
+  <Name>hs_Relationship-icon-divorced.svg</Name>
+  <DisplayName>Relationship-icon-divorced.svg</DisplayName>
+  <WebResourceType>11</WebResourceType>
+  <IntroducedVersion>1.0.0.10</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/hs_Relationship-icon-divorcedsvg49F3A3B6-37DA-EE11-904C-000D3AD25A98</FileName>
+</WebResource>

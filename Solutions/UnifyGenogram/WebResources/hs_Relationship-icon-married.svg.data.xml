@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{6f2caa8c-d1da-ee11-904d-00224893374f}</WebResourceId>
+  <Name>hs_Relationship-icon-married.svg</Name>
+  <DisplayName>Relationship-icon-married.svg</DisplayName>
+  <WebResourceType>11</WebResourceType>
+  <IntroducedVersion>1.0.0.10</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/hs_Relationship-icon-marriedsvg6F2CAA8C-D1DA-EE11-904D-00224893374F</FileName>
+</WebResource>
