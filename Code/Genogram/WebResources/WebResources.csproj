@@ -102,6 +102,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="README.MD" />
+    <None Include="packages.config" />
+    <Content Include="packages.lock.json" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
