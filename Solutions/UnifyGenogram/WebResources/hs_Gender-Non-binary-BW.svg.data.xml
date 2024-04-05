@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{766783cd-19da-ee11-904d-00224812347a}</WebResourceId>
+  <Name>hs_Gender-Non-binary-BW.svg</Name>
+  <DisplayName>Gender-Non-binary-BW.svg</DisplayName>
+  <WebResourceType>11</WebResourceType>
+  <IntroducedVersion>1.0.0.10</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/hs_Gender-Non-binary-BWsvg766783CD-19DA-EE11-904D-00224812347A</FileName>
+</WebResource>

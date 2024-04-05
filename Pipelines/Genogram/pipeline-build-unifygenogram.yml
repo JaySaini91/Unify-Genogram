@@ -88,11 +88,11 @@ stages:
         versionSpec: '16.x'
       displayName: 'Install Node.js'
 
-    - task: Npm@1
-      displayName: 'npm install'
-      inputs:
-        workingDir: '$(System.DefaultWorkingDirectory)/$(codePath)/WebResources'
-        verbose: false
+#    - task: Npm@1
+#      displayName: 'npm install'
+#      inputs:
+#        workingDir: '$(System.DefaultWorkingDirectory)/$(codePath)/WebResources'
+#        verbose: false
         
     - task: MSBuild@1
       displayName: 'BUILD: plugins, test libraries, cmdlets'

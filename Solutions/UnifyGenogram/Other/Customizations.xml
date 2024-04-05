@@ -36,8 +36,20 @@
   <CustomControls />
   <SolutionPluginAssemblies />
   <AppModuleSiteMaps />
-  <AppModules />
   <EntityDataProviders />
+  <EntityImageConfigs>
+    <EntityImageConfig>
+      <parententitylogicalname>hs_genogramversion</parententitylogicalname>
+      <primaryimageattribute>hs_picture</primaryimageattribute>
+    </EntityImageConfig>
+  </EntityImageConfigs>
+  <AttributeImageConfigs>
+    <AttributeImageConfig>
+      <attributelogicalname>hs_picture</attributelogicalname>
+      <parententitylogicalname>hs_genogramversion</parententitylogicalname>
+      <canstorefullimage>1</canstorefullimage>
+    </AttributeImageConfig>
+  </AttributeImageConfigs>
   <Languages>
     <Language>1033</Language>
   </Languages>
