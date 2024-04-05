@@ -99,10 +99,7 @@
       <RootComponent type="61" schemaName="hs_genogram" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram_contact_handler" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram_intake_handler" behavior="0" />
-      <RootComponent type="61" schemaName="hs_genogram_loader" behavior="0" />
       <RootComponent type="61" schemaName="hs_genogram_main.js" behavior="0" />
-      <RootComponent type="61" schemaName="hs_genogram_preview" behavior="0" />
-      <RootComponent type="61" schemaName="hs_genogram_version_handler" behavior="0" />
       <RootComponent type="61" schemaName="hs_Legend.svg" behavior="0" />
       <RootComponent type="61" schemaName="hs_MC-Alcohol-abuse.svg" behavior="0" />
       <RootComponent type="61" schemaName="hs_MC-Drug-abuse.svg" behavior="0" />
