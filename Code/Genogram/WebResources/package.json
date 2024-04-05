@@ -1,7 +1,7 @@
 {
-  "name": "csyw.unify.genogram",
+  "name": "csyw.unify.common",
   "version": "1.0.0",
-  "description": "Unify Genogram front-end libraries",
+  "description": "Unify Common Solution front-end libraries",
   "main": "index.js",
   "author": "David Hsieh (chia-chang.hsieh@cyjma.qld.gov.au)",
   "license": "UNLICENSED",
@@ -39,6 +39,6 @@
   },
   "dependencies": {
     "postinstall": "^0.8.0",
-    "unify-common-library": "1.0.73"
+    "unify-common-library": "1.0.75"
   }
 }
