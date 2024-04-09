@@ -118,7 +118,6 @@
       <RootComponent type="61" schemaName="hs_Unknown-gender-BW.svg" behavior="0" />
       <RootComponent type="61" schemaName="hs_unknownperson.png" behavior="0" />
       <RootComponent type="61" schemaName="hs_Unknown-person-colour-BW.svg" behavior="0" />
-      <RootComponent type="62" schemaName="hs_UnifyGenogram" behavior="0" />
       <RootComponent type="91" id="{88cd4b20-b633-4f3b-8090-cc840df0ec7e}" schemaName="CSYW.Unify.Genogram.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=fde220bc19ad9da2" behavior="0" />
     </RootComponents>
     <MissingDependencies>
