@@ -4,6 +4,7 @@ using CSYW.Unify.Common.Framework.Xrm;
 using CSYW.Unify.Common.Shared.Integration;
 using CSYW.Unify.Genogram.Shared.Models;
 using CSYW.Unify.Genogram.Shared.Processors;
+using Microsoft.Xrm.Sdk;
 
 namespace CSYW.Unify.Genogram.Plugins.GenogramVersion
 {
@@ -16,6 +17,7 @@ namespace CSYW.Unify.Genogram.Plugins.GenogramVersion
         public const string CreateGenogramVersionApi_messageName = "hs_creategenogramversionapi";
         public const string CreateGenogramVersionApi_RequestParameterName_personId = "personId";
         public const string CreateGenogramVersionApi_RequestParameterName_contactId = "contactId";
+        public const string CreateGenogramVersionApi_RequestParameterName_type= "type";
         public const string CreateGenogramVersionApi_RequestParameterName_sourceData = "sourceData";
         public const string CreateGenogramVersionApi_RequestParameterName_imageData = "imageData";
         public const string CreateGenogramVersionApi_RequestParameterName_comments = "comments";
@@ -63,11 +65,25 @@ namespace CSYW.Unify.Genogram.Plugins.GenogramVersion
             // Get the input parameters. 
             var personGuid = (Guid?)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_contactId);
             var personRefId = (string)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_personId);
+            var type = (OptionSetValue)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_type);
             var sourceData = (string)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_sourceData);
             var imageDataStr = (string)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_imageData); // In base 64 encode format.
             var comments = (string)processService.GetInputParameter(CreateGenogramVersionApi_RequestParameterName_comments);
 
-            var diagramType = Entities.hs_genogramversion_hs_type.Genogram;// TO DO: Find out if this should be passed in
+            // Get the type. Default is Genogram. 
+            Entities.hs_genogramversion_hs_type diagramType;
+            if (type == null)
+            {
+                diagramType = Entities.hs_genogramversion_hs_type.Genogram;
+            }
+            else if (typeof(Entities.hs_genogramversion_hs_type).IsEnumDefined(type.Value))
+            {
+                diagramType = (Entities.hs_genogramversion_hs_type)type.Value;
+            }
+            else
+            {
+                throw new InvalidPluginExecutionException($"Invalid Genogram Version type {type}");
+            }
 
             // Deserialise the input parameters.
             byte[] pictureImage = null;

@@ -1,8 +1,8 @@
 ﻿using CSYW.Unify.Common.Framework.Xrm.Test;
-using CSYW.Unify.Common.Shared.Integration;
 using CSYW.Unify.Genogram.Plugins.GenogramVersion;
 using CSYW.Unify.Genogram.Shared.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.Xrm.Sdk;
 using System;
 using System.Net;
 
@@ -29,6 +29,8 @@ namespace CSYW.Unify.Genogram.Plugins.Debug
         private readonly byte[] pictureImage1 = GenogramVersionApi.DecodeBase64ToByteArray(pictureImageEncoded1);
         private const string sourceData1 = @"{ ""diagram"" : { ""x"" : 200, ""y"" : ""250"" }";
         private const string comments1 = "Added another relative";
+        private readonly OptionSetValue GenogramType = new OptionSetValue((int)Entities.hs_genogramversion_hs_type.Genogram);
+        private readonly OptionSetValue EcomapType = new OptionSetValue((int)Entities.hs_genogramversion_hs_type.Ecomap);
 
         /// <summary>
         /// Runs before each test. 
@@ -56,6 +58,7 @@ namespace CSYW.Unify.Genogram.Plugins.Debug
                 personGuid: personGuid1,
                 personRefId: null,
                 pictureImage: pictureImage1,
+                type: EcomapType,
                 sourceData: sourceData1,
                 comments: comments1,
                 out Guid? genogramVersionId,
@@ -83,6 +86,7 @@ namespace CSYW.Unify.Genogram.Plugins.Debug
             string personRefId,
  //         hs_genogramversion_hs_type diagramType,
             byte[] pictureImage,
+            OptionSetValue type,
             string sourceData,
             string comments,
             out Guid? genogramVersionId,
@@ -98,6 +102,7 @@ namespace CSYW.Unify.Genogram.Plugins.Debug
             executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_contactId] = personGuid;
             executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_personId] = personRefId;
             executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_imageData] = encodedPictureImage;
+            executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_type] = type;
             executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_sourceData] = sourceData;
             executionContext.InputParameters[GenogramVersionApi.CreateGenogramVersionApi_RequestParameterName_comments] = comments;
 
