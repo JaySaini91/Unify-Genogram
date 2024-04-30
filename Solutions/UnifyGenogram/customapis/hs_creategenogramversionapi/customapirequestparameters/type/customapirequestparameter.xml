@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="type">
+  <description default="Type, e.g. 717710000 (Genogram) and 717710001 (Ecomap). Defauls to 717710000 , i.e. Genogram.">
+    <label description="Type, e.g. 717710000 (Genogram) and 717710001 (Ecomap). Defauls to 717710000 , i.e. Genogram." languagecode="1033" />
+  </description>
+  <displayname default="Create Genogram Version-In-type">
+    <label description="Create Genogram Version-In-type" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Type</name>
+  <type>9</type>
+</customapirequestparameter>

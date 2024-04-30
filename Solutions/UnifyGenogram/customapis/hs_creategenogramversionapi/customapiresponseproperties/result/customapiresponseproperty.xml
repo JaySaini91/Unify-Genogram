@@ -6,6 +6,6 @@
     <label description="Create Genogram Version-Out-result" languagecode="1033" />
   </displayname>
   <iscustomizable>0</iscustomizable>
-  <name>Create Genogram Version-Out-result</name>
+  <name>Result</name>
   <type>10</type>
 </customapiresponseproperty>
