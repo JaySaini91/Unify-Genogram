@@ -7,7 +7,7 @@
 		solutionName =											"UnifyGenogram"
 		dataDir =														"..\Data\Genogram"
 		solutionExtractPath =								"..\Solutions\UnifyGenogram"
-		mappingFile =												"..\Solutions\UnifyGenogram\Mapping\mapping.xml"
+		mappingFile =												"..\Solutions\Mapping\UnifyGenogram_mapping.xml"
 		tempFolderForSolutionExtracts =			"temp\UnifyGenogram"
 	/>
 </settings>
