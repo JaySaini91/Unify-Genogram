@@ -34,6 +34,14 @@ export const GENDER_IDENTITY = {
 
 }
 
+export const ECOMAP_LEVEL = {
+    LEVEL_1:717710000,
+    LEVEL_2:717710001,
+    LEVEL_3:717710002,
+    LEVEL_4:717710003,
+
+}
+
 export const MEDICAL_CONDITIONS = {
     PHYSICAL : "Female / Girl / Woman",
     MENTAL : "Male / Boy / Man",
@@ -48,6 +56,12 @@ export const SEX_ASSIGNED_AT_BIRTH = {
     NOT_YET_ASKED:"Not yet asked",
     PREFER_NOT_TO_SAY:"Prefer not to say",
     PURPOSELY_LEFT_BLANK:"Purposely left blank"
+
+}
+
+export const CONNECTION_OBJECT_TYPE = {
+    ORGANIZATION : 1,
+    PERSON : 2
 
 }
 

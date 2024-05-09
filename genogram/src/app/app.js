@@ -4,6 +4,7 @@ import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.servi
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { getImageData, initGenogram, myDiagram } from "./genogram/genogramhelper2.js"; 
+import { getEcomapImageData } from "./ecomaps/ecomaphelper.js";
 import { _setUpDebugMarkup} from "./genogram/genogramhelper2.js"; 
 import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
 import { ProfileViewHandler } from "./profile/profileviewhandler.service";
@@ -15,6 +16,7 @@ import * as goFigures from "./lib/Figures.js"
 import { Preview } from "./preview/preview.service.js";
 import {GenogramRedactHandler} from "./actions/geno_redacthandler.service.js"
 import { initEcomap } from "./ecomaps/ecomaphelper.js";
+import { EcoMapRenderer } from "./ecomaps/ecomaprenderer.service.js";
 
 //import * as d3 from "d3";
 
@@ -32,7 +34,8 @@ export function genoapp_init(clientSettings) {
    loadSettings._person_rel_read_check = new Object();
    //loadSettings.personID = personID;
    loadSettings.graph = g;
-   initEcomap();
+   loadSettings.graphEdgeCollection = {"1":"default"};
+   //initEcomap();
   // return ;
    //initGenogram();
    //Load data //
@@ -57,17 +60,27 @@ export function genoapp_init(clientSettings) {
       loadSettings.graphRender = new D3GraphRenderer(loadSettings);
 
       loadSettings.graphRender.render(loadSettings);
+      initEcomap(loadSettings);
+      loadSettings.ecomapRender = new EcoMapRenderer(loadSettings);
+      loadSettings.ecomapRender.render(loadSettings);
+      
+
+
 
 
    })
       .catch((e) => {
          console.debug("Error adding person to graph" + e.message);
+         console.debug(e.stack);
 
          console.debug("Initializing Blank Genogram");
          initGenogram(loadSettings);
          let genogramRenderer = new GenogramRenderer(loadSettings);
          loadSettings.render = genogramRenderer;
          loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+         initEcomap(loadSettings);
+         loadSettings.ecomapRender = new EcoMapRenderer(loadSettings);
+         loadSettings.ecomapRender.render(loadSettings);
          
 
       });
@@ -76,35 +89,35 @@ export function genoapp_init(clientSettings) {
 
 }
 
-/** Is this used. This should be deleted */
-export function genogram_init_pit(personId, graphData) {
-   loadSettings = getSettings();
-   //var g = new graphlib.Graph(); // TODO: how to import this
-   var g = graphlib.json.read(JSON.parse(graphData));
-   let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
-   let authenticator = new AppAuthenticator(loadSettings);
-   loadSettings.authenticator = authenticator;
-   loadSettings.relationshipLookup = relationshipLookUp;
-   loadSettings._person_rel_read_check = new Object();
-   loadSettings.personID = personID;
-   loadSettings.graph = g;
-   //initGenogram();
-   //Load data //
-   let dataProvider = null;
-   if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
-      dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
-   loadSettings.DataProvider = dataProvider;
-   console.debug("data red from CRM");
-   initGenogram();
-   let genogramRenderer = new GenogramRenderer(loadSettings);
-   loadSettings.render = genogramRenderer;
-   genogramRenderer.render(loadSettings);
+// /** Is this used. This should be deleted */
+// export function genogram_init_pit(personId, graphData) {
+//    loadSettings = getSettings();
+//    //var g = new graphlib.Graph(); // TODO: how to import this
+//    var g = graphlib.json.read(JSON.parse(graphData));
+//    let relationshipLookUp = new StaticRelationshipLookup(loadSettings);
+//    let authenticator = new AppAuthenticator(loadSettings);
+//    loadSettings.authenticator = authenticator;
+//    loadSettings.relationshipLookup = relationshipLookUp;
+//    loadSettings._person_rel_read_check = new Object();
+//    loadSettings.personID = personID;
+//    loadSettings.graph = g;
+//    //initGenogram();
+//    //Load data //
+//    let dataProvider = null;
+//    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
+//       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
+//    loadSettings.DataProvider = dataProvider;
+//    console.debug("data red from CRM");
+//    initGenogram();
+//    let genogramRenderer = new GenogramRenderer(loadSettings);
+//    loadSettings.render = genogramRenderer;
+//    genogramRenderer.render(loadSettings);
 
-   //let d3graphRederer = new D3GraphRenderer(loadSettings);
-   loadSettings.graphRender = new D3GraphRenderer(loadSettings);
+//    //let d3graphRederer = new D3GraphRenderer(loadSettings);
+//    loadSettings.graphRender = new D3GraphRenderer(loadSettings);
 
-   loadSettings.graphRender.render(loadSettings);
-}
+//    loadSettings.graphRender.render(loadSettings);
+// }
 
 export function appendPersonGraphToDiagram(personIdInput, depth) {
 
@@ -124,12 +137,15 @@ export function appendPersonGraphToDiagram(personIdInput, depth) {
 
       loadSettings.render.render(loadSettings);
       loadSettings.graphRender.render(loadSettings);
+      loadSettings.ecomapRender.render(loadSettings);
 
 
    })
    .catch((e) => {
 
       console.debug("Error adding person to graph" + e.message);
+      console.debug(e.stack);
+      
       //initGenogram();
       //let genogramRenderer = new GenogramRenderer(loadSettings);
       //loadSettings.render = genogramRenderer;
@@ -167,7 +183,8 @@ function getAccessToken() { // This needs to be deleted
 
 export function reloadDiagram() {
 
-   loadSettings.render.render(loadSettings)
+   loadSettings.render.render(loadSettings);
+   loadSettings.ecomapRender.render(loadSettings); // reload ecomaps as well
 }
 
 export function addPersonandExplorePersonIDToDiagram(personIdInput, depth) {
@@ -244,6 +261,13 @@ export function createGenogramVersion(comments) {
    loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
 }
 
+export function app_createEcomapVersion(comments) {
+   var imageData = getEcomapImageData();
+   var base64ContentOfImage = imageData.src.replace("data:image/png;base64,", "");
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+}
+
+
 function getSettings(clientSettings) {
    let settings = new Object();
    settings.clientSettings = clientSettings;
@@ -276,4 +300,20 @@ export function app_redactNode(nodeObj){
 
 export function app_showAdvancedPersonDetails(toggleShowAdvanceFields){
 loadSettings.showAdvancedPersonDetails = toggleShowAdvanceFields ;
+}
+
+export function app_showPersonAttributes(personId){
+
+   var viewHandler = new ProfileViewHandler(loadSettings);
+   viewHandler.showPersonAttributes(personId)
+
+   return;
+   
+
+}
+
+export function app_showEcoMap(personId){
+
+   loadSettings.ecomapRender.render(loadSettings, personId); // reload ecomaps as well
+
 }

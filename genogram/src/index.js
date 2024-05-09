@@ -2,10 +2,11 @@ import * as CONSTANTS from "./app/utils/constants.js" ;
 import "./main.scss";
 import {genoapp_init} from "./app/app";
 import {printDiagram} from "./app/genogram/genogramhelper2.js"
+import {ecomapherlper_printEcomapDiagram} from "./app/ecomaps/ecomaphelper.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
-import {createGenogramVersion} from "./app/app"
-import {app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph} from "./app/app"
+import {createGenogramVersion, app_createEcomapVersion, app_showEcoMap} from "./app/app"
+import {app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph, app_showPersonAttributes} from "./app/app"
 import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
@@ -32,6 +33,10 @@ export function showDocumentInModal(url){
 
 export function printGenoDiagram(){
     printDiagram();
+}
+
+export function printEcomapDiagram(){
+    ecomapherlper_printEcomapDiagram();
 }
 
 export function refreshDiagram(){
@@ -75,6 +80,26 @@ export function saveGenogramVersion(){
 
 }
 
+export function saveEcomapVersion(){
+
+    //alert("create version called")
+    console.debug("save Ecomap called");
+
+    //createGenogramVersion
+    //var personId = fld_personId.value;
+    //var contactId = fld_cid.value; // load the contactID into the load settings.
+    //var imageData = fld_cid.value;
+    var comments = fld_comments.value;
+
+
+
+
+    app_createEcomapVersion(comments)
+
+}
+
+
+
 
 export function expandNode(event, nodeObj){
 
@@ -108,6 +133,13 @@ export function showProfile(event, nodeObj){
 
 }
 
+export function showPersonAttributes(event, nodeObj){
+    var personId  = nodeObj.part.data.pid ;
+    console.debug("personID ="+ personId);
+    app_showPersonAttributes(personId);
+
+}
+
 export function showPersonNetwork(event, nodeObj){
 
     var contactId  = nodeObj.part.data.cid ;
@@ -128,3 +160,11 @@ export function showAdvancedPersonDetails(selectVal){
     reloadDiagram();
    
 }
+
+export function showEcoMap(event, nodeObj){
+    var personId = nodeObj.part.data.pid ;
+    if(personId == null) return ;
+    app_showEcoMap(personId);
+
+}
+

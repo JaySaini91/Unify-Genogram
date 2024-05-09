@@ -161,8 +161,7 @@ export class DataProvider{
             console.debug ("calling with CRM authentication queryString = " + queryString );
             const req = await window.parent.Xrm.WebApi.retrieveMultipleRecords("hs_genogramversion", queryString);
             return {"value":req.entities}
-           // return req.entities;
-            //return JSON.stringify({"value":req.entities});
+
         }
 
         return null ;
@@ -226,11 +225,7 @@ export class DataProvider{
                 $('.saveGenogramStatusMsg').html('<span style="color:green;">Genogram version saved successfully.</p>');
 
                 $('#idSaveGenogram').modal('hide');
-                // show success notification and close the window.
-                // The WinOpportunityRequest does not return any response body content. So we
-                // need not access the response.json() property.
-        
-                // Perform other operations as required.
+
             }
         })
         .catch(function(error) {
@@ -264,10 +259,15 @@ export class DataProvider{
         graph.setNode(personObj.personID, personObj);
     }
 
-    addGraphEdge(sourcePersonObj, targetPersonObj, rel){
+    addGraphEdge(sourcePersonObj, targetPersonObj, rel, ecomaplevel, description){
 
         var graph = this.loadSettings.graph;
-        graph.setEdge(sourcePersonObj.personID, targetPersonObj.personID, rel);
+        graph.setEdge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID, "a":"apple"}, rel);
+        console.log("%%% input label" + rel)
+        var edge = graph.edge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID});
+        this.loadSettings.graphEdgeCollection[sourcePersonObj.personID+":"+targetPersonObj.personID+":"+rel] = {"ecomaplevel":ecomaplevel, "description":description};
+        console.log("%%%=output label" + rel);
+
     }
 
    

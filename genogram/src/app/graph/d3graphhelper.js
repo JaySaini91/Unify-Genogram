@@ -108,39 +108,13 @@ export function loadD3Graph(renderInput, personID, personFullName, loadSettings)
  }
 
  function onclickOfGraphNode2(node, loadSettings) { 
-   console.debug("On graph click node called");
-   //alert(node.id);
    var graphNodeData = loadSettings.DataProvider.getGraphDataAsJSON().nodes.find(p => { return p.v == node.id }).value;
-   fld_pid.value = (graphNodeData.personID)? graphNodeData.personID:null ;
-   fld_cid.value = (graphNodeData.contactID)? graphNodeData.contactID:null ;
-   fld_rel.value = (graphNodeData.relationshipName)? graphNodeData.relationshipName:null ;
-   fld_name.value = (graphNodeData.fullName)? graphNodeData.fullName:null ;
-   fld_address.value = (graphNodeData.address)? graphNodeData.address:null ;
-   fld_gender.value = (graphNodeData.sexText)? graphNodeData.sexText:null ;
-   fld_ethinicity.value = (graphNodeData.ethnicity)? graphNodeData.ethnicity:null ;
-   fld_dob.value = (graphNodeData.dob)? graphNodeData.dob:null ;
-   fld_cul_identity.value = (graphNodeData.culturalbackgroundText)? graphNodeData.culturalbackgroundText:null ;
-   
-   //alert(graphNodeData.fullName)
-   return;
-   //alert("Clicked on " + obj.part.data.pid);
-   fld_pid.value =  (obj.part.data.pid)?obj.part.data.pid:null;
-   //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else 
-   //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
-   fld_cid.value = (obj.part.data.cid)?obj.part.data.cid:null;
-   //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
-   fld_rel.value =  (obj.part.data.rel)?obj.part.data.rel:null;
-   //if(obj.part.data.n)fld_name.value = obj.part.data.n;
-   fld_name.value = (obj.part.data.n)?obj.part.data.n:null;
-   //if(obj.part.data.address) fld_address.value = obj.part.data.address;
-   fld_address.value = (obj.part.data.address)?obj.part.data.address:null;
-   //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
-   fld_gender.value = (obj.part.data.sexText)?obj.part.data.sexText: null;
-   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
-   fld_ethinicity.value = (obj.part.data.ethnicity)? obj.part.data.ethnicity:null;
-   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
-   fld_dob.value = (obj.part.data.dob)?obj.part.data.dob:null;
-   //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
-   fld_cul_identity.value = (obj.part.data.culturalbackgroundText)?obj.part.data.culturalbackgroundText:null;
+   if(graphNodeData.personID){
+      var viewHandler = new ProfileViewHandler(loadSettings);
+      viewHandler.showPersonAttributes(graphNodeData.personID)
+      console.debug("On graph click node called");
+   }
+   return ;
+
  
  } 

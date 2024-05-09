@@ -1,7 +1,16 @@
 import * as go from 'gojs';
-import {RadialLayout} from "../lib/RadialLayout.js"
+import { RadialLayout } from "../lib/RadialLayout.js"
+import { createEcoMapTemplate_G } from './ecomap_template_G.js';
+import { createEcoMapTemplate_R } from './ecomap_template_R.js';
+import { createEcoMapTemplate_LIST } from './ecomap_template_LIST.js';
+
 var layerThickness = 100;  // how thick each ring should be
-let myEcoMapDiagram = null ;
+let myEcoMapDiagram = null;
+var diagramLoadSettings = null;
+const level1_color = "#ABEBC6";
+const level2_color = "#AED6F1";
+const level3_color = "#FCF3CF";
+const level4_color = "#FAE5D3";
 /**
  * Todo:
  * - Control how the levels are represented on rings.
@@ -9,8 +18,8 @@ let myEcoMapDiagram = null ;
  * - Disable clickability.
  * - Include echomap levels in the data reads
  */
-export function initEcomap() {
-
+export function initEcomap(loadSettings) {
+    diagramLoadSettings = loadSettings;
     // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
     // For details, see https://gojs.net/latest/intro/buildingObjects.html
     const $$ = go.GraphObject.make;  // for conciseness in defining templates
@@ -19,6 +28,7 @@ export function initEcomap() {
         $$(go.Diagram, "ecoMapDiagramDiv", // must be the ID or reference to div
             {
                 initialAutoScale: go.Diagram.Uniform,
+                "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
                 isReadOnly: true,
                 maxSelectionCount: 1,
                 layout: $$(RadialLayout, {
@@ -45,13 +55,17 @@ export function initEcomap() {
                     { margin: 4, font: "bold 12pt sans-serif" },
                     new go.Binding("text")),
                 $$(go.TextBlock,  // bound to node data
-                    new go.Binding("text", "color", c => "Color: " + c)),
-                $$(go.TextBlock,  // bound to Adornment because of call to Binding.ofObject
-                    new go.Binding("text", "", ad => "Connections: " + ad.adornedPart.linksConnected.count).ofObject())
+                    new go.Binding("text", "description")),
+                //$$(go.TextBlock,  // bound to node data
+                //    new go.Binding("text", "description", c => "Description: " + c)),
+               // $$(go.TextBlock,  // bound to Adornment because of call to Binding.ofObject
+               //     new go.Binding("text", "", ad => "Connections: " + ad.adornedPart.linksConnected.count).ofObject())
             )  // end Vertical Panel
         );  // end Adornment
 
+
     // define the Node template
+    /*
     myEcoMapDiagram.nodeTemplate =
         $$(go.Node, "Spot",
             {
@@ -68,9 +82,14 @@ export function initEcomap() {
                 { width: layerThickness, textAlign: "center" },
                 new go.Binding("alignment", "", computeTextAlignment),
                 new go.Binding("angle", "angle", ensureUpright),
-                new go.Binding("text"))
+                new go.Binding("text")),
+            // $$(go.TextBlock,
+            //     { width: layerThickness, textAlign: "center" },
+            //     new go.Binding("alignment", "", computeTextAlignment2),
+            //     new go.Binding("angle", "angle", ensureUpright),
+            //     new go.Binding("text"))
         );
-
+*/
     function makeAnnularWedge(data) {
         var angle = data.angle;
         var sweep = data.sweep;
@@ -100,12 +119,53 @@ export function initEcomap() {
         return new go.Spot(0.5, 0.5, p.x, p.y);
     }
 
+    function computeTextAlignment2(data) {
+        var angle = data.angle;
+        var radius = data.radius;
+        if (angle === undefined || radius === undefined) return go.Spot.Center;
+        var p = new go.Point(radius + layerThickness / 2, 0).rotate(angle + 10);
+        return new go.Spot(0.5, 0.5, p.x, p.y);
+    }
+
     function ensureUpright(angle) {
         if (angle > 90 && angle < 270) return angle + 180;
         return angle;
     }
 
+    function showAdvancedPersonFields(val) {
+        // return false ;
+        if (val && val.includes("Unknown")) return false;
+        if (diagramLoadSettings.showAdvancedPersonDetails) {
+            return true;
+        }
+        else return false;
+    }
+    var ageVerificationMap = {
+
+        "VERIFIED": "V",
+        "REPORTED": "R",
+        "ESTIMATED": "E"
+    };
+    function ageVerificationCodeMap(age) {
+        if (age == null) return "";
+        return (ageVerificationMap[age.toUpperCase()]) ? ageVerificationMap[age.toUpperCase()] : "";
+    }
+
+    var handlers = new Object();
+    handlers.makeAnnularWedge = makeAnnularWedge;
+    handlers.computeTextAlignment = computeTextAlignment;
+    handlers.ensureUpright = ensureUpright;
+    handlers.nodeClicked = nodeClicked;
+    handlers.commonToolTip = commonToolTip;
+    handlers.layerThickness = layerThickness;
+    handlers.showAdvancedPersonFields = showAdvancedPersonFields;
+    handlers.ageVerificationCodeMap = ageVerificationCodeMap;
+    createEcoMapTemplate_G(myEcoMapDiagram, handlers)
+    createEcoMapTemplate_R(myEcoMapDiagram, handlers)
+    createEcoMapTemplate_LIST(myEcoMapDiagram, handlers)
+
     // this is the root node, at the center of the circular layers
+    /*
     myEcoMapDiagram.nodeTemplateMap.add("Root",
         $$(go.Node, "Auto",
             {
@@ -119,29 +179,169 @@ export function initEcomap() {
                 { fill: "white", strokeWidth: 0.5, spot1: go.Spot.TopLeft, spot2: go.Spot.BottomRight }),
             $$(go.TextBlock,
                 { font: "bold 14pt sans-serif", textAlign: "center" },
-                new go.Binding("text"))
+                new go.Binding("text")),
+            $$(go.Panel, "Table",
+                $$(go.Picture, {
+                  row: 3, column: 0, width: 20, height: 20,
+                  margin: 2
+                }, new go.Binding("source", "pathT")),
+                $$(go.Picture, {
+                  row: 3, column: 1, width: 20, height: 20,
+                  margin: 2
+                }, new go.Binding("source", "pathA")
+                )
+               
+              ),
+  
         ));
+        */
 
     // define the Link template -- don't show anything!
     myEcoMapDiagram.linkTemplate =
         $$(go.Link);
 
-    generateGraph();
+    //generateGraph();
 }
 
-function generateGraph() {
+export function loadEcoMap(nodeDataArray, linkDataArray, selectedNodeKey, deltaNodes) {
+
+    /*  
+      console.log(">>>>>>>>>>>>manual creation of node");
+      var node = new go.Node("Auto");
+      var shape = new go.Shape();
+      shape.figure = "RoundedRectangle";
+      shape.fill = "lightblue";
+      shape.strokeWidth = 3;
+      node.add(shape);
+      var textblock = new go.TextBlock();
+      textblock.text = "Hello!";
+      textblock.margin = 5;
+      node.add(textblock);
+      myEcoMapDiagram.add(node);
+      */
+    myEcoMapDiagram.model = new go.GraphLinksModel(nodeDataArray, linkDataArray);
+    var selectedPersonIndex = nodeDataArray.findIndex(obj => obj.key == selectedNodeKey)
+    var selectedPerson = nodeDataArray[selectedPersonIndex]; // Find the index of the selected node.
+    var selectedNode = myEcoMapDiagram.findNodeForData(selectedPerson);
+    nodeClicked(null, selectedNode);
+    //return ;
+    const $$ = go.GraphObject.make;
+    // myEcoMapDiagram.add(
+    //     $$(go.Part, { location: new go.Point(-60, -60) },
+    //         $$(go.TextBlock, "A Title", { font: "bold 24pt sans-serif", stroke: "green" })));
+
+    addLegendIfNotThere();
+    addConnectionsWithNoLevels(deltaNodes);
+
+        // myEcoMapDiagram.add(
+        //     $$(go.Part,  { position: new go.Point(400, -400), selectable: true },
+        //       $$(go.TextBlock,
+        //         { text: "Enter comments                  ",
+        //           background: "lightblue",
+        //           editable: true, isMultiline: true })
+        //     ));
+}
+
+function addConnectionsWithNoLevels( deltaNodesArray){
+
+    const $$ = go.GraphObject.make;
+    var relationshipTable = findPartInDiagram("ecomapconnectionstable");
+    if(relationshipTable !== null) myEcoMapDiagram.remove(relationshipTable) ;
+    // var connectionsTablePart = new go.Part("Table",{
+    //     postion: new go.Point(400, 300),
+    //     selectable:false,
+    //     name:"ecomapconnectionstable"
+    // })
+    myEcoMapDiagram.add(
+        $$(go.Part, "Table",
+            { position: new go.Point(600, 100), selectable: false, name:"ecomapconnectionstable" },
+            $$(go.TextBlock, "Other Relationships:",
+                { row: 0, font: "bold 14pt sans-serif" }),  // end row 0
+
+
+        
+        ));
+
+    var connectionsTablePart = findPartInDiagram("ecomapconnectionstable");
+    //myEcoMapDiagram.add(connectionsTablePart);
+    // var tableHeader = connectionsTablePart.add(
+    //     new go.TextBlock("Relationships",{ row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+    // );
+
+    for (var i=0; i< deltaNodesArray.length; i++){
+        // tableHeader.add( new go.Panel("Horizontal"),{
+        //     row: i+1, alignment: go.Spot.Left 
+        // }).
+        connectionsTablePart.add( new go.TextBlock(deltaNodesArray[i].text+" ("+deltaNodesArray[i].rel+")",{  row: i+1, column:0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }))
+        console.log("added  connection ecomap - "+ i + deltaNodesArray[i].text)
+    }
+    
+    
+
+}
+
+function addLegendIfNotThere(){
+    const $$ = go.GraphObject.make;
+    var legend = findPartInDiagram("ecomaplegend");
+    if(legend !== null) myEcoMapDiagram.remove(legend) ;
+    myEcoMapDiagram.add(
+        $$(go.Part, "Table",
+            { position: new go.Point(400, 300), selectable: false, name:"ecomaplegend" },
+            $$(go.TextBlock, "EcoMap Levels",
+                { row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),  // end row 0
+            $$(go.Panel, "Horizontal",
+                { row: 1, alignment: go.Spot.Left },
+                $$(go.Shape, "Rectangle",
+                    { desiredSize: new go.Size(30, 30), fill: level1_color, margin: 5 }),
+                $$(go.TextBlock, "Ecomap lvl 1 - Strong/close connection",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+            ),  // end row 1
+            $$(go.Panel, "Horizontal",
+                { row: 2, alignment: go.Spot.Left },
+                $$(go.Shape, "Rectangle",
+                    { desiredSize: new go.Size(30, 30), fill: level2_color, margin: 5 }),
+                $$(go.TextBlock, "Ecomap lvl 2 - Medium/moderate connection",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+            ),  // end row 2
+            $$(go.Panel, "Horizontal",
+                { row: 3, alignment: go.Spot.Left },
+                $$(go.Shape, "Rectangle",
+                    { desiredSize: new go.Size(30, 30), fill: level3_color, margin: 5 }),
+                $$(go.TextBlock, "Ecomap lvl 3 - Low connection",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+            ),  // end row 3
+            $$(go.Panel, "Horizontal",
+                { row: 4, alignment: go.Spot.Left },
+                $$(go.Shape, "Rectangle",
+                    { desiredSize: new go.Size(30, 30), fill: level4_color, margin: 5 }),
+                $$(go.TextBlock, "Ecomap lvl 4 - Negative connection",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+            )  // end row 4
+        ));
+
+}
+
+function findPartInDiagram(name) {
+    var it = myEcoMapDiagram.parts;
+    while (it.next()) {
+      if (it.value.name === name) return it.value;
+    }
+    return null;
+  }
+
+export function generateGraph() {
 
 
     var names = [
-        "Jennifer Matrix", "Level 1", "Level 2", "Level 3", "Vincent Benedict (Brother)", "John Matrix (Father)", "Biryani","Helen Tasker (Mother)", "John Cornor (Uncle)",
-        "John Tasker(Maternal Grandfather)","Malhem" , "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
+        "Jennifer Matrix", "Level 1", "Level 2", "Level 3", "Vincent Benedict (Brother)", "John Matrix (Father)", "Biryani", "Helen Tasker (Mother)", "John Cornor (Uncle)",
+        "John Tasker(Maternal Grandfather)", "Malhem", "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
 
     ];
 
     var nodeDataArray = [];
     for (var i = 0; i < names.length; i++) {
-        nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
-        //nodeDataArray.push({ key: i, text: names[i], color: '#247145' });
+        //nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
+        nodeDataArray.push({ key: i, text: names[i], color: '#D3D3D3' });
     }
 
     var linkDataArray = [];
@@ -155,7 +355,7 @@ function generateGraph() {
     linkDataArray.push({ from: 1, to: 7, color: '#FFD700' });
     linkDataArray.push({ from: 2, to: 8, color: '#FFD700' });
     linkDataArray.push({ from: 2, to: 9, color: '#FFD700' });
-    
+
     // linkDataArray.push({ from: 0, to: 2, color: '#240000'});
     // linkDataArray.push({ from: 1, to: 3, color: 200 });
     // linkDataArray.push({ from: 1, to: 4, color: 200 });
@@ -191,7 +391,9 @@ function nodeClicked(e, root) {
     // all other nodes should be visible and use the default category
     diagram.nodes.each(n => {
         n.visible = true;
-        if (n !== root) n.category = "";
+        //if (n !== root) n.category = ""; MOHAN
+        if (n !== root && n.category !== "LIST") n.category = "";
+        console.log("diagram node is = " + n.category);
     });
     // make this Node the root
     root.category = "Root";
@@ -203,4 +405,29 @@ function nodeClicked(e, root) {
     // tell the RadialLayout what the root node should be
     // setting this property will automatically invalidate the layout and then perform it again
     diagram.layout.root = root;
+}
+
+export function ecomapherlper_printEcomapDiagram() {
+    //alert("click called")
+    var db = myEcoMapDiagram.documentBounds.copy();
+    var boundswidth = db.width;
+    var boundsheight = db.height;
+    var svg = myEcoMapDiagram.makeImage({
+        size: new go.Size(boundswidth, boundsheight),
+    });
+    var newTab = window.open();
+    newTab.document.body.appendChild(svg);
+    return;
+}
+
+export function getEcomapImageData() {
+    //alert("click called")
+    var db = myEcoMapDiagram.documentBounds.copy();
+    var boundswidth = db.width;
+    var boundsheight = db.height;
+    var svg = myEcoMapDiagram.makeImage({
+        size: new go.Size(boundswidth, boundsheight),
+    });
+
+    return svg;
 }

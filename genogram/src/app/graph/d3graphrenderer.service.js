@@ -15,8 +15,8 @@ export class D3GraphRenderer extends Renderer{
         let dataProvider = null;
         if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
         //dataProvider = new CRMODataProvider(loadSettings);    
-        dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
-        loadSettings.DataProvider = dataProvider
+        dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    Why is the data provider getting initialized again. This could be doubling up the calls.
+        loadSettings.DataProvider = dataProvider // Is this replacing the loadsetting in the arguments?
         var backendDataSet = null ;
         //var backendDataSet = dataProvider.readData(loadSettings); // TO DO Implementation pending
         //this.loadSettings.graph = graphlib.json.read(JSON.parse(graphsample)) // Initialize the graph object
