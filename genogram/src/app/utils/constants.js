@@ -19,4 +19,35 @@ export var CLIENT_SETTING_CONTEXT = "context";
 export var CLIENT_SETTING_SOURCE_ENTITY_ID = "source_entity_id";
 export var CLIENT_SETTING_SOURCE_ENTITY_TYPE = "source_entity_type";
 export var CLIENT_SETTING_API_BASE_URL = "_api_base_url";
+export const GENDER_IDENTITY = {
+    FEMALE : "Female / Girl / Woman",
+    MALE : "Male / Boy / Man",
+    NON_BINARY : "Non-binary",
+    GENDER_NON_CONFORMING:"Gender non-conforming",
+    BROTHERBOY:"Brotherboy",
+    SISTERGIRL:"Sistergirl",
+    AGENDER:"Agender",
+    GENDERQUEER:"Genderqueer",
+    NOT_YET_ASKED:"Not yet asked",
+    PREFER_NOT_TO_SAY:"Prefer not to say",
+    NOT_LISTED:"Not listed"
+
+}
+
+export const MEDICAL_CONDITIONS = {
+    PHYSICAL : "Female / Girl / Woman",
+    MENTAL : "Male / Boy / Man",
+    ALCOHOL_DRUG_ABUSE : "Non-binary"
+
+}
+
+export const SEX_ASSIGNED_AT_BIRTH = {
+    FEMALE : "Female",
+    MALE : "Male",
+    INTERSEX : "Intersex",
+    NOT_YET_ASKED:"Not yet asked",
+    PREFER_NOT_TO_SAY:"Prefer not to say",
+    PURPOSELY_LEFT_BLANK:"Purposely left blank"
+
+}
 

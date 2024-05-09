@@ -1,8 +1,14 @@
 import * as go from 'gojs';
-//import {RadialLayout} from "../lib/RadialLayout.js"
+import {RadialLayout} from "../lib/RadialLayout.js"
 var layerThickness = 100;  // how thick each ring should be
 let myEcoMapDiagram = null ;
-
+/**
+ * Todo:
+ * - Control how the levels are represented on rings.
+ * - Control the colors of the rings.
+ * - Disable clickability.
+ * - Include echomap levels in the data reads
+ */
 export function initEcomap() {
 
     // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
@@ -127,24 +133,33 @@ function generateGraph() {
 
 
     var names = [
-        "Jennifer Matrix", " ", "Vincent Benedict (Brother)", "John Matrix (Father)", "Helen Tasker (Mother)", "John Cornor (Uncle)",
-        "John Tasker(Maternal Grandfather)", , "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
+        "Jennifer Matrix", "Level 1", "Level 2", "Level 3", "Vincent Benedict (Brother)", "John Matrix (Father)", "Biryani","Helen Tasker (Mother)", "John Cornor (Uncle)",
+        "John Tasker(Maternal Grandfather)","Malhem" , "Sarah Cornor(Paternal Grandmother)", "Christien Anderson (Neighbour)", "Mary Robinson (Friend)"
 
     ];
 
     var nodeDataArray = [];
     for (var i = 0; i < names.length; i++) {
-        //nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
-        nodeDataArray.push({ key: i, text: names[i], color: '#247145' });
+        nodeDataArray.push({ key: i, text: names[i], color: go.Brush.randomColor(128, 240) });
+        //nodeDataArray.push({ key: i, text: names[i], color: '#247145' });
     }
 
     var linkDataArray = [];
     var num = nodeDataArray.length;
     linkDataArray.push({ from: 0, to: 1, color: '#FFD700' });
+    linkDataArray.push({ from: 1, to: 2, color: '#FFD700' });
+    linkDataArray.push({ from: 2, to: 3, color: '#FFD700' });
+    linkDataArray.push({ from: 0, to: 4, color: '#FFD700' });
+    linkDataArray.push({ from: 0, to: 5, color: '#FFD700' });
+    linkDataArray.push({ from: 1, to: 6, color: '#FFD700' });
+    linkDataArray.push({ from: 1, to: 7, color: '#FFD700' });
+    linkDataArray.push({ from: 2, to: 8, color: '#FFD700' });
+    linkDataArray.push({ from: 2, to: 9, color: '#FFD700' });
+    
     // linkDataArray.push({ from: 0, to: 2, color: '#240000'});
-    linkDataArray.push({ from: 1, to: 3, color: 200 });
-    linkDataArray.push({ from: 1, to: 4, color: 200 });
-    linkDataArray.push({ from: 4, to: 5, color: 200 });
+    // linkDataArray.push({ from: 1, to: 3, color: 200 });
+    // linkDataArray.push({ from: 1, to: 4, color: 200 });
+    // linkDataArray.push({ from: 4, to: 5, color: 200 });
     //linkDataArray.push({ from: 0, to: 5, color: 200});
     /*
     for (var i = 10; i < num * 2; i++) {

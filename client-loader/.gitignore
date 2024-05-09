@@ -1,2 +1,5 @@
 .DS_Store
 loginconfig.py
+.macvenv
+.winbook
+.m3max
