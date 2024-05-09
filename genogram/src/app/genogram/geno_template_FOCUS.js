@@ -167,8 +167,8 @@ export function createTemplate_FOCUS(myDiagram, handlers) {
     //$(go.TextBlock,
     //  { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },
     //  new go.Binding("text", "casemanager", v => "Case Manager: " + v)),
-    { click: handlers.onclickOfNode },
-    { mouseHover: handlers.onclickOfNode },
+    { click: EntryPoint.showPersonAttributes },
+    { mouseHover: EntryPoint.showPersonAttributes },
     {
       contextMenu:     // define a context menu for each node
         $("ContextMenu",  // that has one button

@@ -367,7 +367,7 @@ export function initGenogram(loadSettings) {
   handlers.maleGeometry = maleGeometry;
   handlers.femaleGeometry = femaleGeometry;
   handlers.nonbinaryGeometry = nonbinaryGeometry;
-  handlers.onclickOfNode = onclickOfNode;
+  //handlers.onclickOfNode = onclickOfNode;
   handlers.reloadDiagram = reloadDiagram;
   handlers.ageVerificationCodeMap = ageVerificationCodeMap;
   handlers.showMetalillness = showMetalillness;
@@ -1026,67 +1026,67 @@ export function getImageData() {
   return svg;
 }
 
-function printDiagram1() {
-  console.log("print diagram called");
-  var img = myDiagram.makeImageData({
-    scale: 1.5,
-    size: new go.Size(100, 100),
-    type: "image/jpeg",
-  });
-  PrintContent(img);
-}
+// function printDiagram1() {
+//   console.log("print diagram called");
+//   var img = myDiagram.makeImageData({
+//     scale: 1.5,
+//     size: new go.Size(100, 100),
+//     type: "image/jpeg",
+//   });
+//   PrintContent(img);
+// }
 
-function makeJPEG() {
-  var jpegImage = myDiagram.makeImage({
-    scale: 1,
-    background: "#3d76d3",
-    type: "image/jpeg",
-  });
-  PrintContent(jpegImage);
-}
+// function makeJPEG() {
+//   var jpegImage = myDiagram.makeImage({
+//     scale: 1,
+//     background: "#3d76d3",
+//     type: "image/jpeg",
+//   });
+//   PrintContent(jpegImage);
+// }
 
-function PrintContent(jpegImage) {
-  var printWindow = window.open("", "", "height=200,width=400");
-  printWindow.document.write("<html><head><title>DIV Contents</title>");
-  printWindow.document.write("</head><body >");
-  printWindow.document.write(jpegImage);
-  printWindow.document.write("</body></html>");
-  printWindow.document.close();
-  printWindow.print();
-}
+// function PrintContent(jpegImage) {
+//   var printWindow = window.open("", "", "height=200,width=400");
+//   printWindow.document.write("<html><head><title>DIV Contents</title>");
+//   printWindow.document.write("</head><body >");
+//   printWindow.document.write(jpegImage);
+//   printWindow.document.write("</body></html>");
+//   printWindow.document.close();
+//   printWindow.print();
+// }
 
-function onclickOfNode(e, obj) {
-  //alert("Clicked on " + obj.part.data.pid);
-  fld_pid.value = obj.part.data.pid ? obj.part.data.pid : null;
-  //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else
-  //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
-  fld_cid.value = obj.part.data.cid ? obj.part.data.cid : null;
-  //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
-  fld_rel_status.value = obj.part.data.relationshipstatus ? obj.part.data.relationshipstatus : null;
-  //if(obj.part.data.n)fld_name.value = obj.part.data.n;
-  fld_name.value = obj.part.data.n ? obj.part.data.n : null;
-  //if(obj.part.data.address) fld_address.value = obj.part.data.address;
-  fld_address.value = obj.part.data.address ? obj.part.data.address : null;
-  //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
-  fld_gender.value = obj.part.data.sexText ? obj.part.data.sexText : null;
-  //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
-  fld_gender_identity.value = obj.part.data.genderIdentity ? obj.part.data.genderIdentity : null;
-  //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
-  fld_ethinicity.value = obj.part.data.ethnicity
-    ? obj.part.data.ethnicity
-    : null;
-  fld_religion.value = obj.part.data.religion ? obj.part.data.religion : null;
-  //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
-  fld_dob.value = obj.part.data.dob ? obj.part.data.dob : null;
+// function onclickOfNode(e, obj) {
+//   //alert("Clicked on " + obj.part.data.pid);
+//   fld_pid.value = obj.part.data.pid ? obj.part.data.pid : null;
+//   //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else
+//   //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
+//   fld_cid.value = obj.part.data.cid ? obj.part.data.cid : null;
+//   //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
+//   fld_rel_status.value = obj.part.data.relationshipstatus ? obj.part.data.relationshipstatus : null;
+//   //if(obj.part.data.n)fld_name.value = obj.part.data.n;
+//   fld_name.value = obj.part.data.n ? obj.part.data.n : null;
+//   //if(obj.part.data.address) fld_address.value = obj.part.data.address;
+//   fld_address.value = obj.part.data.address ? obj.part.data.address : null;
+//   //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
+//   fld_gender.value = obj.part.data.sexText ? obj.part.data.sexText : null;
+//   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
+//   fld_gender_identity.value = obj.part.data.genderIdentity ? obj.part.data.genderIdentity : null;
+//   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
+//   fld_ethinicity.value = obj.part.data.ethnicity
+//     ? obj.part.data.ethnicity
+//     : null;
+//   fld_religion.value = obj.part.data.religion ? obj.part.data.religion : null;
+//   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
+//   fld_dob.value = obj.part.data.dob ? obj.part.data.dob : null;
 
-   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
-   fld_age.value = obj.part.data.age ? obj.part.data.age : null;
+//    //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
+//    fld_age.value = obj.part.data.age ? obj.part.data.age : null;
 
-  //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
-  fld_cul_identity.value = obj.part.data.culturalbackgroundText
-    ? obj.part.data.culturalbackgroundText
-    : null;
-}
+//   //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
+//   fld_cul_identity.value = obj.part.data.culturalbackgroundText
+//     ? obj.part.data.culturalbackgroundText
+//     : null;
+// }
 
 function appendChildrenLegend() {
   console.log(myDiagram.model.Tc);

@@ -5,6 +5,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     constructor(loadSettings) {
         super(loadSettings);
         this.loadSettings = loadSettings;
+        this.pathPrefix = "/webresources/";
+        //this.pathPrefix = "./images/";
     }
     //method to return the string
     transform(dataset) {
@@ -135,6 +137,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             var FatherKey = 0;
             var MotherKey = 0;
             outEdges.forEach(rel => {
+                console.log("%%% = property of edge" + rel)
                 var relationshipLabel = g.edge(rel);
                 if (relationshipLabel == "Father" || relationshipLabel == "Mother") {
                     var relativePersonID = rel.w;
@@ -239,9 +242,13 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, null, true); // This also needs to determine the unknown aspect of it.
             return;
         }
-
+        
         if (nodeData.passed) {
+            nodeObj.passed = true;
             this.setDeathIndicators(nodeObj);
+        }
+        else{
+            nodeObj.passed = false;
         }
 
         //("M" == this.getSex(nodeData.sexText))?this.setMaleIndicators(nodeObj):this.setFemaleMaleIndicators(nodeObj);
@@ -256,9 +263,10 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         // }
 
         switch (nodeData.culturalbackground) {
-            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); break; // "Both Aboriginal and Torres Strait Islander"
-            case 717710004: this.setAboriginalIndicators(nodeObj);break; // Aboriginal
-            case 717710000: this.setTorresstraitislanderIndicators(nodeObj);break; // "Torres Strait Islander"            
+            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); if(nodeData.passed) nodeObj.atsi_passed=true ; break; // "Both Aboriginal and Torres Strait Islander"
+            case 717710004: this.setAboriginalIndicators(nodeObj);if(nodeData.passed) nodeObj.atsi_passed=true; break; // Aboriginal
+            case 717710000: this.setTorresstraitislanderIndicators(nodeObj);if(nodeData.passed) nodeObj.atsi_passed=true; break; // "Torres Strait Islander" 
+            default: nodeObj.atsi_passed=false ;           
         }
 
         nodeObj.culturalbackgroundText = nodeData.culturalbackgroundText;
@@ -275,7 +283,6 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         nodeObj.redacted_name = (nodeData.redacted) ? nodeData.redacted_name : nodeData.fullName;
         nodeObj.redacted_dob = (nodeData.redacted) ? nodeData.redacted_dob : nodeData.dob;
         nodeObj.relationshipstatus = nodeData.relationshipstatus;
-
         nodeObj.mentalillness = nodeData.mentalillness;
         nodeObj.physicalillness = nodeData.physicalillness;
         nodeObj.alcoholanddrugabuse = nodeData.alcoholanddrugabuse;
@@ -285,16 +292,16 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     setRelationShipStatus(nodeObj, relationshipstatus){
 
-        var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
-        pathPrefix = "/webresources/"
+        //var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
+        //this.pathPrefix = "/webresources/"
         switch (relationshipstatus){
             case "Single":  break; 
-            case "Married": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-married.svg"; break; 
-            case "De Facto": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-defacto.svg"; break; 
-            case "Separated": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-separated.svg"; break; 
-            case "Divorced": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-divorced.svg"; break; 
-            case "Widowed": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-widowed.svg"; break; 
-            case "Partnered": nodeObj.pathRelationship = pathPrefix+"hs_Relationship-icon-partnered.svg"; break; 
+            case "Married": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-married.svg"; break; 
+            case "De Facto": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-defacto.svg"; break; 
+            case "Separated": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-separated.svg"; break; 
+            case "Divorced": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-divorced.svg"; break; 
+            case "Widowed": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-widowed.svg"; break; 
+            case "Partnered": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-partnered.svg"; break; 
             case "Prefer not to say":  break; 
         }
 
@@ -341,25 +348,25 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
         // Gender Queer is not mapped.
 
-        var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
-        pathPrefix = "/webresources/";
+        //var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
+        //pathPrefix = "/webresources/";
        
 
         switch (derivedGenderCode) {
-            case "M": nodeObj.svgpath = pathPrefix+"hs_Gender-Male-BW.svg"; break; // mapped
-            case "F": nodeObj.svgpath = pathPrefix+"hs_Gender-Female-BW.svg"; break; // mapped
-            case "GF": nodeObj.svgpath = pathPrefix+"hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
-            case "I": nodeObj.svgpath = pathPrefix+"hs_Gender-Intersex-BW.svg"; break; // mapped
-            case "NB": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-binary-BW.svg"; break; // mapped
-            case "NC-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
-            case "NC-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
-            case "T-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Transgender-female-BW.svg"; break; // mapped
-            case "T-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Transgender-male-BW.svg"; break; // mapped
-            case "G-U-F": nodeObj.svgpath = pathPrefix+"hs_Gender-Unknown-Female-BW.svg"; break; // mapped
-            case "G-U-M": nodeObj.svgpath = pathPrefix+"hs_Gender-Unknown-Male-BW.svg"; break; // mapped
-            case "UBORN": nodeObj.svgpath = pathPrefix+"hs_Pregnancy-Unborn-BW.svg"; break; // mapped
-            case "G-U": nodeObj.svgpath = pathPrefix+"hs_Unknown-gender-BW.svg"; break;  // not mapped
-            case "U-P": nodeObj.svgpath = pathPrefix+"hs_Unknown-person-colour-BW.svg"; break; // not mapped 
+            case "M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Male-BW.svg"; break; // mapped
+            case "F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Female-BW.svg"; break; // mapped
+            case "GF": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
+            case "I": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Intersex-BW.svg"; break; // mapped
+            case "NB": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-binary-BW.svg"; break; // mapped
+            case "NC-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
+            case "NC-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
+            case "T-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Transgender-female-BW.svg"; break; // mapped
+            case "T-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Transgender-male-BW.svg"; break; // mapped
+            case "G-U-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Unknown-Female-BW.svg"; break; // mapped
+            case "G-U-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Unknown-Male-BW.svg"; break; // mapped
+            case "UBORN": nodeObj.svgpath = this.pathPrefix+"hs_Pregnancy-Unborn-BW.svg"; break; // mapped
+            case "G-U": nodeObj.svgpath = this.pathPrefix+"hs_Unknown-gender-BW.svg"; break;  // not mapped
+            case "U-P": nodeObj.svgpath = this.pathPrefix+"hs_Unknown-person-colour-BW.svg"; break; // not mapped 
         }
 
         nodeObj.genderCodeInternal = derivedGenderCode;
@@ -397,22 +404,22 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     }
 
     setDeathIndicators(nodeObj) {
-
+        nodeObj.passed = true;
         nodeObj.a.push("S");
     }
 
     setTorresstraitislanderIndicators(nodeObj) {
 
         //nodeObj.pathT = pathPrefix+"hs_person_status_torres_strait_islander.png";
-        var  pathPrefix = "/webresources/";
-        nodeObj.pathT = pathPrefix+"hs_Ethnicity-Torres-Strait-Islander.svg";
+        //var  pathPrefix = "/webresources/";
+        nodeObj.pathT = this.pathPrefix+"hs_Ethnicity-Torres-Strait-Islander.svg";
     }
 
     setAboriginalIndicators(nodeObj) {
 
         //nodeObj.pathA = "./images/hs_person_status_aboriginal.png";
-        var  pathPrefix = "/webresources/";
-        nodeObj.pathA = pathPrefix+"hs_Ethnicity-Aboriginal.svg";
+        //var  pathPrefix = "/webresources/";
+        nodeObj.pathA = this.pathPrefix+"hs_Ethnicity-Aboriginal.svg";
     }
 
     setUnknownIndicators(nodeObj) {

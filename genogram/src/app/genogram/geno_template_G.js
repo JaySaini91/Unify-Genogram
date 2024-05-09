@@ -60,7 +60,7 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
         ),
         $(go.TextBlock, "stretch: Horizontal",
           { row: 1, column: 0, columnSpan: 8, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
-          new go.Binding("text", "n"), new go.Binding("visible", "n", function (n) { return (n.includes('Unknown')) ? false : true })),
+          new go.Binding("text", "n"), new go.Binding("visible", "", function (data) { return (data.n.includes('Unknown') || data.atsi_passed) ? false : true })),
         $(go.TextBlock,
           { row: 2, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
           new go.Binding("text", "rel")),
@@ -118,7 +118,7 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
         
         $(go.TextBlock, "Religion: ",
           { row: 0, column: 0, columnSpan: 2, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "12px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
-          new go.Binding("text", "religion"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
+           new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
         $(go.TextBlock,
           { row: 0, column: 3, columnSpan: 6, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "10px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
           new go.Binding("text", "religion"), new go.Binding("visible", "n", function (n) { return handlers.showAdvancedPersonFields(n)})),
@@ -186,8 +186,8 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
       //$(go.TextBlock,
       //  { textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "Italic small-caps bold 10px Georgia, Serif" },
       //  new go.Binding("text", "casemanager", v => "Case Manager: " + v)),
-      { click: handlers.onclickOfNode },
-      { mouseHover: handlers.onclickOfNode },
+      { click: EntryPoint.showPersonAttributes },
+      { mouseHover: EntryPoint.showPersonAttributes },
       {
         contextMenu:     // define a context menu for each node
           $("ContextMenu",  // that has one button
