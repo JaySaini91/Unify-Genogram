@@ -1,4 +1,5 @@
 import { execute, retrieveMultiple, WebApiConfig } from 'dataverse-webapi';
+import { util_getMappedRelName, util_getActualRelName } from "../utils/util.js";
 export class ProfileViewHandler {
     constructor(loadSettings){
        
@@ -59,6 +60,38 @@ export class ProfileViewHandler {
         fld_cul_identity.value = graphNode.culturalbackgroundText
            ? graphNode.culturalbackgroundText
            : null;
+        this.showRelationships(personId);
      
+     }
+
+     showRelationships(personId){
+        var g = this.loadSettings.graph;
+        //var element = g.node(personId);
+        var outEdges = g.outEdges(personId);
+        let relationshipList = document.getElementById("tbl_relationshiplist");
+        /**Purge the list */
+        while (relationshipList.firstChild) {
+            relationshipList.removeChild(relationshipList.firstChild);
+            }
+        /**Populate the list */
+        outEdges.forEach(rel => {
+            console.log("%%% = property of edge" + rel)
+            var relationshipLabel = g.edge(rel);
+            var relationshipName = util_getMappedRelName(relationshipLabel, true); // add util to the imports.
+            var relativePersonID = rel.w;
+            var relativeGraphNode = g.node(relativePersonID);
+            var relName = relativeGraphNode.fullName ? relativeGraphNode.fullName : null;
+            //var relativeDisplayStr = relName + " ("+relationshipName+")";
+            var relativeDisplayStr = relationshipName+" : "+relName;
+            let li = document.createElement('li');
+            li.classList.add("list-group-item");
+           //li.classList.add("list-group-item-info");
+           //li.classList.add("p-1");
+           
+            li.innerText = relativeDisplayStr;
+            relationshipList.appendChild(li);
+
+        })
+
      }
 }

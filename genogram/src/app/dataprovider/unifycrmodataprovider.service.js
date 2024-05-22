@@ -264,18 +264,131 @@ export class UnifyCRMODataProvider extends DataProvider {
         //);
 
     }
+    
+    deriveGenogramFriendlyRelationshipName(relationshipName, sexType){
+        const FATHER_MAP = ['Father',
+            'Father - Aboriginal kin & Torres Strait Islander custom',
+            'Father - Aboriginal kinship',
+            'Father - Torres Strait Islander custom',
+            'Father/Mother',
+            'Father/Mother - Aboriginal kin & Torres Strait Islander custom',
+            'Father/Mother - Aboriginal kinship',
+            'Father/Mother - Torres Strait Islander custom',
+            'Parent',
+            //'Stepfather',
+            //'Stepfather/Stepmother'
+        ];
+
+        const MOTHER_MAP = ['Mother',
+            'Mother - Aboriginal kin & Torres Strait Islander custom',
+            'Mother - Aboriginal kinship',
+            'Mother - Torres Strait Islander custom',
+            'Father/Mother',
+            'Father/Mother - Aboriginal kin & Torres Strait Islander custom',
+            'Father/Mother - Aboriginal kinship',
+            'Father/Mother - Torres Strait Islander custom',
+            'Parent',
+            //'Stepmother',
+            //'Stepfather/Stepmother'
+           
+            
+        ];
+
+        const SON_MAP = ['Son',
+            'Son - Aboriginal kin & Torres Strait Islander custom',
+            'Son - Aboriginal kinship',
+            'Son - Torres Strait Islander custom',
+            'Daughter/Son',
+            'Daughter/Son - Aboriginal kin & Torres Strait Islander custom',
+            'Daughter/Son - Aboriginal kinship',
+            'Daughter/Son - Torres Strait Islander custom',
+            //'Stepson',
+            'Child'
+            
+        ];
+
+        const DAUGHTER_MAP = ['Daughter',
+            'Daughter - Aboriginal kin & Torres Strait Islander custom',
+            'Daughter - Aboriginal kinship',
+            'Daughter - Torres Strait Islander custom',
+            'Daughter/Son',
+            'Daughter/Son - Aboriginal kin & Torres Strait Islander custom',
+            'Daughter/Son - Aboriginal kinship',
+            'Daughter/Son - Torres Strait Islander custom',
+            //'Stepdaughter',
+            'Child'
+        ];
+
+        const HUSBAND_MAP = ['Husband',
+            'De facto',
+            'Partner',
+            'Spouse/Partner',
+            'Ex-partner'
+           
+        ];
+
+        const WIFE_MAP = ['Wife',
+            'De facto',
+            'Partner',
+            'Spouse/Partner',
+            'Sibling'
+        ];
+
+        const BROTHER_MAP = ['Brother',
+            'Brother/Sister',
+            //'Stepbrother/Stepsister',
+            'Half-brother',
+            'Half-brother/Half-sister'
+           
+        ];
+
+        const SISTER_MAP = ['Sister',
+            'Brother/Sister',
+            //'Stepbrother/Stepsister',
+            'Half-sister',
+            'Half-brother/Half-sister'
+        ];
+
+
+        var genogramFriendlyRelationShipName = relationshipName;
+      
+        if(FATHER_MAP.includes(relationshipName)) {
+            genogramFriendlyRelationShipName = 'Father'
+        } else if(MOTHER_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Mother'
+        } else if(SON_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Son'
+        } else if(DAUGHTER_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Daughter'
+        } else if(HUSBAND_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Husband'
+        } else if(WIFE_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Wife'
+        } else if(BROTHER_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Brother'
+        } else if(SISTER_MAP.includes(relationshipName)){
+            genogramFriendlyRelationShipName = 'Sister'
+        }
+
+        console.debug (`Mapped relationship for ${relationshipName} is ${genogramFriendlyRelationShipName}`);
+        return genogramFriendlyRelationShipName;
+
+
+    }
 
     createTargetPersonObjectFromRelationship(rel){
 
             var toPersonObj = new Object();
             toPersonObj.fullName = rel.record2id_contact.fullname;
+            toPersonObj.sexType = rel.record2id_contact.hs_sexassignedatbirth;
+            toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"];
             toPersonObj.relationship_id = rel["_record2roleid_value"];
-            toPersonObj.relationshipName = rel["_record2roleid_value@OData.Community.Display.V1.FormattedValue"]
+            toPersonObj.relationshipName = rel["_record2roleid_value@OData.Community.Display.V1.FormattedValue"];
+            toPersonObj.mappedRelationshipName = this.deriveGenogramFriendlyRelationshipName(toPersonObj.relationshipName, toPersonObj.sexText )
             //var ecomaplevel = rel["hs_ecomaplevel"];
             toPersonObj.contactID = rel.record2id_contact.contactid;
             toPersonObj.personID = rel.record2id_contact.hs_personid;
-            toPersonObj.sexType = rel.record2id_contact.hs_sexassignedatbirth;
-            toPersonObj.sexText = rel.record2id_contact["hs_sexassignedatbirth@OData.Community.Display.V1.FormattedValue"];
+           
             toPersonObj.passed = rel.record2id_contact.hs_personpassed;
             toPersonObj.genderIdentityTypes = (rel.record2id_contact.hs_genderidentities) ? [rel.record2id_contact.hs_genderidentities] : [];
             toPersonObj.genderIdentities = (rel.record2id_contact["hs_genderref@OData.Community.Display.V1.FormattedValue"]) ? [rel.record2id_contact["hs_genderref@OData.Community.Display.V1.FormattedValue"]] : [];

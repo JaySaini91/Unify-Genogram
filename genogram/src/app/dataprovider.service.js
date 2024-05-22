@@ -262,12 +262,18 @@ export class DataProvider{
     addGraphEdge(sourcePersonObj, targetPersonObj, rel, ecomaplevel, description){
 
         var graph = this.loadSettings.graph;
-        graph.setEdge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID, "a":"apple"}, rel);
+
+        //graph.setEdge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID, "a":"apple"}, rel);
+        graph.setEdge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID, "a":"apple"}, this.createRelationshipString(targetPersonObj.mappedRelationshipName, rel));
         console.log("%%% input label" + rel)
         var edge = graph.edge({"v":sourcePersonObj.personID, "w":targetPersonObj.personID});
-        this.loadSettings.graphEdgeCollection[sourcePersonObj.personID+":"+targetPersonObj.personID+":"+rel] = {"ecomaplevel":ecomaplevel, "description":description};
+        this.loadSettings.graphEdgeCollection[sourcePersonObj.personID+":"+targetPersonObj.personID+":"+rel] = {"ecomaplevel":ecomaplevel, "description":description, "mappedRelationshipName": targetPersonObj.mappedRelationshipName};
         console.log("%%%=output label" + rel);
 
+    }
+
+    createRelationshipString(mappedRelationshipName, ActualRelationshipName){
+        return mappedRelationshipName+":"+ActualRelationshipName;
     }
 
    

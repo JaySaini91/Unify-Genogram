@@ -10,6 +10,7 @@ export class D3GraphRenderer extends Renderer{
     }
     //method to return the string
     render(loadSettings){
+        //return ;
         this.loadSettings = loadSettings
         //return (`call to render genogram ${this.loadSettings.mode}`);
         let dataProvider = null;

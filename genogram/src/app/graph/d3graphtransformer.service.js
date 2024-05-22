@@ -1,5 +1,6 @@
 import * as CONSTANTS from "../utils/constants.js" ;
 import {TransformationProvider} from "../transformationprovider.service.js"
+import { util_getMappedRelName, util_getActualRelName } from "../utils/util.js";
 import * as graphlib  from "@dagrejs/graphlib";
 export class D3GraphTransformer extends TransformationProvider{
     constructor(loadSettings){
@@ -28,7 +29,7 @@ export class D3GraphTransformer extends TransformationProvider{
         alledges.forEach( sedge => {
             var trelationship = new Object();
             trelationship.id = i+++"" ;
-            trelationship.type = sedge.value;
+            trelationship.type = util_getActualRelName(sedge.value);
             if(!trelationship.type)
             trelationship.type = "Unknown"
             trelationship.startNode = sedge.v;

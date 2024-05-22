@@ -398,6 +398,7 @@ export function initGenogram(loadSettings) {
       go.Link,
       {
         routing: go.Link.Orthogonal,
+        //curve: go.Curve.JumpOver, // Mohan
         corner: 5,
         layerName: "Background",
         selectable: false,
@@ -411,19 +412,19 @@ export function initGenogram(loadSettings) {
       go.Link,
       { selectable: false, layerName: "Background" },
       $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
-      $(
-        go.Panel,
-        "Auto", // this whole Panel is a link label
-        $(
-          go.Shape,
-          "XLine",
-          { fill: "yellow", stroke: "gray" },
-          new go.Binding("fill", "d", (k) => (k === 0 ? "" : 0)),
-          new go.Binding("fill", "d", (k) => (k === 0 ? "" : 0)),
-          new go.Binding("strokeWidth", "d", (k) => (k === 0 ? 0 : 3))
-        ),
-        $(go.TextBlock, { margin: 3 }, new go.Binding("text", "ds"))
-      )
+      // $(
+      //   go.Panel,
+      //   "Auto", // this whole Panel is a link label
+      //   $(
+      //     go.Shape,
+      //     "XLine",
+      //     { fill: "yellow", stroke: "blue" },
+      //     new go.Binding("fill", "d", (k) => (k === 0 ? "" : 0)),
+      //     new go.Binding("fill", "d", (k) => (k === 0 ? "" : 0)),
+      //     new go.Binding("strokeWidth", "d", (k) => (k === 0 ? 0 : 0))
+      //   )//,
+      //   //$(go.TextBlock, { margin: 3 }, new go.Binding("text", "ds"))
+      // )
     )
   );
 
@@ -1026,67 +1027,6 @@ export function getImageData() {
   return svg;
 }
 
-// function printDiagram1() {
-//   console.log("print diagram called");
-//   var img = myDiagram.makeImageData({
-//     scale: 1.5,
-//     size: new go.Size(100, 100),
-//     type: "image/jpeg",
-//   });
-//   PrintContent(img);
-// }
-
-// function makeJPEG() {
-//   var jpegImage = myDiagram.makeImage({
-//     scale: 1,
-//     background: "#3d76d3",
-//     type: "image/jpeg",
-//   });
-//   PrintContent(jpegImage);
-// }
-
-// function PrintContent(jpegImage) {
-//   var printWindow = window.open("", "", "height=200,width=400");
-//   printWindow.document.write("<html><head><title>DIV Contents</title>");
-//   printWindow.document.write("</head><body >");
-//   printWindow.document.write(jpegImage);
-//   printWindow.document.write("</body></html>");
-//   printWindow.document.close();
-//   printWindow.print();
-// }
-
-// function onclickOfNode(e, obj) {
-//   //alert("Clicked on " + obj.part.data.pid);
-//   fld_pid.value = obj.part.data.pid ? obj.part.data.pid : null;
-//   //if(obj.part.data.pid) fld_pid.value = obj.part.data.pid; else
-//   //if(obj.part.data.cid) fld_cid.value = obj.part.data.cid;
-//   fld_cid.value = obj.part.data.cid ? obj.part.data.cid : null;
-//   //if(obj.part.data.rel) fld_rel.value = obj.part.data.rel;
-//   fld_rel_status.value = obj.part.data.relationshipstatus ? obj.part.data.relationshipstatus : null;
-//   //if(obj.part.data.n)fld_name.value = obj.part.data.n;
-//   fld_name.value = obj.part.data.n ? obj.part.data.n : null;
-//   //if(obj.part.data.address) fld_address.value = obj.part.data.address;
-//   fld_address.value = obj.part.data.address ? obj.part.data.address : null;
-//   //if(obj.part.data.sexText) fld_gender.value = obj.part.data.sexText;
-//   fld_gender.value = obj.part.data.sexText ? obj.part.data.sexText : null;
-//   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
-//   fld_gender_identity.value = obj.part.data.genderIdentity ? obj.part.data.genderIdentity : null;
-//   //if(obj.part.data.ethnicity) fld_ethinicity.value = obj.part.data.ethnicity;
-//   fld_ethinicity.value = obj.part.data.ethnicity
-//     ? obj.part.data.ethnicity
-//     : null;
-//   fld_religion.value = obj.part.data.religion ? obj.part.data.religion : null;
-//   //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
-//   fld_dob.value = obj.part.data.dob ? obj.part.data.dob : null;
-
-//    //if(obj.part.data.dob) fld_dob.value = obj.part.data.dob;
-//    fld_age.value = obj.part.data.age ? obj.part.data.age : null;
-
-//   //if(obj.part.data.culturalbackgroundText) fld_cul_identity.value = obj.part.data.culturalbackgroundText;
-//   fld_cul_identity.value = obj.part.data.culturalbackgroundText
-//     ? obj.part.data.culturalbackgroundText
-//     : null;
-// }
 
 function appendChildrenLegend() {
   console.log(myDiagram.model.Tc);

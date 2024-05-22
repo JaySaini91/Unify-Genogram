@@ -57,11 +57,15 @@
                                     class="icon icon-fw icon-search mx-1"></i>Search</button>
                             <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()"><i
                                     class="icon icon-fw icon-refresh mx-1"></i>Refresh</button>
+                    
                             <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()"><i
                                     class="icon icon-fw icon-print mx-1"></i>Print</button>
                             <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
                                 data-bs-target="#saveGenogramModal"><i
                                     class="icon icon-fw icon-save mx-1"></i>Save</button>
+                            <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
+                                    data-bs-target="#idDebugGenogramMarkup" onclick="EntryPoint.loadGenogramDebugWindow()"><i
+                                        class="icon icon-fw icon-save mx-1"></i>Debug</button>
 
                         </div>
                     </div>
@@ -76,13 +80,16 @@
                                     onclick="EntryPoint.showAdvancedPersonDetails()">
                             </div>
                         </div>
-
+                        
 
                         <!-- Meta Buttons -->
                         <div class="d-flex justify-content-between gap-4">
-                            <select class="form-select" id="yearSelect" aria-label="Default select example">
+                            <select class="form-select" id="addressSelect" aria-label="Default select example">
                                 <!-- JavaScript will populate options here -->
                             </select>
+                            <!--select class="form-select" id="yearSelect" aria-label="Default select example">
+                                <!-- JavaScript will populate options here -->
+                            </select-->
 
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="btnradio" id="liveRadio" autocomplete="off"
@@ -313,6 +320,15 @@
             <!-- Person Detail Sidebar Container -->
             <div class="col-3">
                 <div class="shadow bg-white">
+                    <div class="p-2 align-items-center d-flex bg-primary">
+                        <h6 class="p-1">Relationships</h6>
+                    </div>
+                    <div>
+                        <ol class="list-group" id="tbl_relationshiplist">
+                          
+                           
+                          </ol>
+                    </div>
                     <!-- Sidebar Header -->
                     <div class="p-2 align-items-center d-flex bg-primary">
                         <h6 class="p-1">Person Details</h6>
@@ -493,6 +509,7 @@
                             </div>
                         </div>
                     </div>
+                 
                 </div>
             </div>
         </div>
@@ -590,6 +607,64 @@
         </div>
     </div>
 
+    <div
+      class="modal fade"
+      tabindex="-1"
+      id="idDebugGenogramMarkup"
+      role="dialog"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Debug</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Used only for frontend debugging. Won't be available in
+              production.
+            </p>
+            <div style="margin: 0 auto">
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_genogrammarkup">Comments</label>
+
+                  <textarea
+                    class="form-control"
+                    rows="10"
+                    id="fld_genogrammarkup"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="EntryPoint.applyGenogramDebugData()"
+            >
+              Apply Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
         // Get current year
         var currentYear = new Date().getFullYear();
@@ -598,16 +673,30 @@
         var select = document.getElementById("yearSelect");
 
         // Loop to add the current year and the last 4 years to the dropdown
-        for (var i = 0; i < 5; i++) {
+        for (var i = 0; i < 5 && select; i++) {
             var option = document.createElement("option");
             option.text = currentYear - i;
             option.value = currentYear - i;
             select.appendChild(option);
         }
+
+        var addressSelect = document.getElementById("addressSelect");
+        var option = document.createElement("option");
+        option.text = "";
+        option.value =  "SELECT ADDRESS";
+        addressSelect.appendChild(option);
+        var option = document.createElement("option");
+        option.text = "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
+        option.value =  "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
+        addressSelect.appendChild(option);
+        option = document.createElement("option");
+        option.text = "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
+        option.value =  "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
+        addressSelect.appendChild(option);
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNTI0OTcyNCwibmJmIjoxNzE1MjQ5NzI0LCJleHAiOjE3MTUyNTM2MjQsImFpbyI6IkUyTmdZSkNPbjdqQjdjR2xhUnF2RGZvNGJMbW5BZ0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJmRHQ5b1FnOXEwVzFGOEtoUHF1VkFBIiwidmVyIjoiMS4wIn0.nfnUBbSQ6RT3Syd7LAs5hAwtrQRmVqyTEy3TdCj_smlCJuEWBgaSacHpT6FQJ_s2zVa3ajiXV2ExkLCPWwzU_eu39TK0KT_AzLgJsdy-Q3a4NH_VS1F-T9bfFqvMKg5ljdIyCvive_L-xsBPJ9Wqt0CuiTroQTXped1KJkAs5YFmZfermp_9HPzNhf3KMBxlkEZt512zKz_uTRFaYPXABCFsxcNv-iCZU2NL4OZtra3E2OGp5ixlf8umWBhMGF07kPaGve4mtPgOC3NtovwMRpnxf4IhCZnSOIQvkxqiwObdFyoHaVbA2y9TJNJKPDyJytWXv4LylnyaE-6OA_NUUw"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNjM0Mjc4MCwibmJmIjoxNzE2MzQyNzgwLCJleHAiOjE3MTYzNDY2ODAsImFpbyI6IkUyTmdZR0NVVlpUZTFudnVuNCtpL2xVMWwxeDVBQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJJcVRvMWlSOWhFdTdkZlhlZUlBUkFBIiwidmVyIjoiMS4wIn0.Pm4Snm3BBk2cRNjPQ20Krv3UxeRtffG9OQ4szYysB1KJclgHOjcdhCwotBuNtuVtjZwPBa2Bgf-dj2oDxAO0WwWI4rEEWc-lRBiXkGP1uYfQfpAFfqQTvB3FtT_GnfJOYuJLEU1cOtOvZXE-xphohSlwhMpHas6BQmcNl7NKZTbeME3gRABkuzbmnz9sVEcp2JdyPFq6FARPW89y1CxfbEXYnSEfqopxASHZk0UOItleFXaCjD5wae1ChlxTRIT3g5dO7hJsb0q0XlMgCuPX3exNYk6T9179ePs5AXfxr9MgLfT2IbntJEe7RyX0sxyDhUqoFLy55cBMd_JCwyDZ5w"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
