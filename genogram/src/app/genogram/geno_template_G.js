@@ -61,9 +61,12 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
         $(go.TextBlock, "stretch: Horizontal",
           { row: 1, column: 0, columnSpan: 8, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
           new go.Binding("text", "n"), new go.Binding("visible", "", function (data) { return (data.n.includes('Unknown') || data.atsi_passed) ? false : true })),
+        // $(go.TextBlock,
+        //   {  editable: true, row: 2, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+        //   new go.Binding("text", "rel")),
         $(go.TextBlock,
-          { row: 2, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
-          new go.Binding("text", "rel")),
+          {  editable: true, row: 2, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+          new go.Binding("text", "",  v => handlers.showRelationships(v))),
         // $(go.TextBlock,
         //   { row: 1, column: 0, margin:2,  columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "center", maxSize: new go.Size(80, NaN), background: "rgba(255,255,255,0.5)", font: "small-caps bold 12px Georgia, Serif" },
         //   new go.Binding("text", "dob")),
@@ -79,6 +82,7 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
             { textAlign: "left", maxSize: new go.Size(80, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
             new go.Binding("text", "age", v => " Age: " + v)),
         ),
+   
 
       ),
 
@@ -113,6 +117,9 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
           margin: 2
         }, new go.Binding("source", "alcoholanddrugabuse", v => handlers.showDrugabuse(v))),
       ),
+      // $(go.TextBlock,
+      //   {  editable: true, background:"yellow", row: 4, column: 0, columnSpan: 4, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
+      //   ""),
 
       $(go.Panel, "Table",
         

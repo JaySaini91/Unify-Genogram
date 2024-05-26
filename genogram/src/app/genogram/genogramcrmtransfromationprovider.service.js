@@ -2,6 +2,7 @@ import * as CONSTANTS from "../utils/constants.js";
 import { util_getMappedRelName, util_getActualRelName } from "../utils/util.js";
 import { TransformationProvider } from "../transformationprovider.service.js"
 import * as graphlib from "@dagrejs/graphlib";
+var graphLocalCopy = null;
 export class GenogramCRMTransformationProvider extends TransformationProvider {
     constructor(loadSettings) {
         super(loadSettings);
@@ -168,8 +169,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                             //Test relativeNode.vir = FatherKey; // Should this be vir
                             //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
-                    } else if(util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_MOTHER){
-                        if (currentNode.m  == 0) currentNode.m  = relativeNodeKey;
+                    } else if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_MOTHER) {
+                        if (currentNode.m == 0) currentNode.m = relativeNodeKey;
                     }
                     // this.loadSettings.renderInput.push(currentNode);
                 }
@@ -209,12 +210,13 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         })
 
         this.updateRelationshipLabels(this.loadSettings.personID);
+        this.eliminateNonFamilyRelationships()
         console.debug(this.loadSettings.renderInput);
         console.debug(JSON.stringify(this.loadSettings.renderInput));
         return null;
     }
 
-    updateRelationshipLabels(element){
+    updateRelationshipLabels(element) {
 
         var g = this.loadSettings.graph;
         var outEdges = g.outEdges(element);
@@ -225,14 +227,58 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             console.log("%%% = property of edge" + rel)
             var relativePersonID = rel.w;
             var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
-            if(relativeNode == null) return;
+            if (relativeNode == null) return;
             var relationshipLabel = g.edge(rel);
-            console.debug("Relationship outledge =" + relationshipLabel+ " on the node = "+relativeNode.rel)
+            console.debug("Relationship outledge =" + relationshipLabel + " on the node = " + relativeNode.rel)
             relationshipLabel = util_getActualRelName(relationshipLabel)
-            if(relationshipLabel != relativeNode.rel)
+            if (relationshipLabel != relativeNode.rel)
                 relativeNode.rel = relationshipLabel;
+            relativeNode.rel_verified = true;
 
         })
+
+    }
+
+    eliminateNonFamilyRelationships() {
+        var g = this.loadSettings.graph;
+        var element = this.loadSettings.personID
+        var selectedNode = this.loadSettings.renderInput.find(id => id.pid == element);
+        var allNodes = g.nodes();
+        graphLocalCopy = g;
+        var weights = graphlib.alg.dijkstra(g, element, this.nonFamilyWeight);
+        allNodes.forEach(gNode => {
+            var targetPersonID = g.node(gNode).personID
+            var score = weights[targetPersonID];
+            if (score && score.distance > 500) {
+                console.log("Node needs to be removed");
+                var currentNode = this.loadSettings.renderInput.find(id => id.pid == targetPersonID);
+                if (currentNode)
+                    this.removeElementFromGenogramRenderInput(currentNode.pid)
+
+            }
+        })
+
+
+    }
+
+    removeElementFromGenogramRenderInput(personID) {
+
+        for (var i = 0; this.loadSettings.renderInput && i < this.loadSettings.renderInput.length; i++) {
+            if (this.loadSettings.renderInput[i].pid == personID) {
+                this.loadSettings.renderInput.splice(i, 1);
+            }
+        }
+
+    }
+
+    nonFamilyWeight(edge) {
+        var g = graphLocalCopy;
+        var relationshipLabel = g.edge(edge);
+        if (CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2.includes(util_getActualRelName(relationshipLabel)))
+            return 0;
+        else
+            return 1000;
+
 
     }
 
@@ -246,21 +292,34 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             console.log("%%% = property of edge" + rel)
             var relativePersonID = rel.w;
             var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
-            if(relativeNode == null) return ; // exit
+            if (relativeNode == null) return; // exit
             var relativeNodeKey = relativeNode.key;
             var relationshipLabel = g.edge(rel);
             if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_HUSBAND) {
-                this.addHusbandConnection(currentNode,relativeNodeKey);
+                this.addHusbandConnection(currentNode, relativeNodeKey, relationshipLabel);
 
-            } else if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_WIFE){
-                this.addWifeConnection(currentNode,relativeNodeKey);
+            } else if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_WIFE) {
+                this.addWifeConnection(currentNode, relativeNodeKey, relationshipLabel);
 
             }
         })
 
     }
 
-    addWifeConnection(husbandNode, wifeKey) {
+    addPartnerRelationshipStatus(fromPartnerNode, toPartnerKey, relationshipLabel, relationshipType, relationshipListProperty){
+
+        if (util_getActualRelName(relationshipLabel) == relationshipType) {
+            if (fromPartnerNode[relationshipListProperty] == null) {
+                fromPartnerNode[relationshipListProperty] = [];
+            }
+
+            if (!fromPartnerNode[relationshipListProperty].includes(toPartnerKey)) {
+                fromPartnerNode[relationshipListProperty].push(toPartnerKey);
+            }
+        }
+    }
+
+    addWifeConnection(husbandNode, wifeKey, relationshipLabel) {
 
         if (husbandNode.ux == null) {
             husbandNode.ux = [];
@@ -273,9 +332,26 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         if (!husbandNode.ux.includes(wifeKey)) {
             husbandNode.ux.push(wifeKey);
         }
+        if (relationshipLabel == null) return;
+
+        /**Now set if this is a separation */
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel, CONSTANTS.RELATIONSHIP_EX_PARTNER, CONSTANTS.LINK_EXPARTNERLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DIVORCED, CONSTANTS.LINK_DIVORCEDLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_WIDOWED, CONSTANTS.LINK_WIDOWEDLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS,CONSTANTS.RELATIONSHIP_DE_FACTO, CONSTANTS.LINK_DEFACTOLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_PARTNER, CONSTANTS.LINK_PARTNEREDLIST);
+        // if (util_getActualRelName(relationshipLabel) == CONSTANTS.RELATIONSHIP_EX_PARTNER) {
+        //     if (husbandNode.sir == null) {
+        //         husbandNode.sir = [];
+        //     }
+
+        //     if (!husbandNode.sir.includes(wifeKey)) {
+        //         husbandNode.sir.push(wifeKey);
+        //     }
+        // }
     }
 
-    addHusbandConnection(wifeNode, husbandKey) {
+    addHusbandConnection(wifeNode, husbandKey, relationshipLabel) {
 
         if (wifeNode.vir == null) {
             wifeNode.vir = [];
@@ -288,6 +364,24 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         if (!wifeNode.vir.includes(husbandKey)) {
             wifeNode.vir.push(husbandKey);
         }
+        if (relationshipLabel == null) return;
+        /**Now set if this is a separation */
+
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_EX_PARTNER, CONSTANTS.LINK_EXPARTNERLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DIVORCED, CONSTANTS.LINK_DIVORCEDLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_WIDOWED, CONSTANTS.LINK_WIDOWEDLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DE_FACTO, CONSTANTS.LINK_DEFACTOLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_PARTNER, CONSTANTS.LINK_PARTNEREDLIST);
+
+        // if (util_getActualRelName(relationshipLabel) == CONSTANTS.RELATIONSHIP_EX_PARTNER) {
+        //     if (wifeNode.sir == null) {
+        //         wifeNode.sir = [];
+        //     }
+
+        //     if (!wifeNode.sir.includes(husbandKey)) {
+        //         wifeNode.sir.push(husbandKey);
+        //     }
+        // }
     }
 
     setAllIndicatiors(nodeObj, nodeData) {
@@ -506,10 +600,10 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             //  personObj.personID = jsonResponse.value[0].hs_personid; 
             // "sexType": 717710002,
             //"sexText": "Male",
-            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded": true, mappedRelationshipName: CONSTANTS.REL_MOTHER};
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded": true, mappedRelationshipName: CONSTANTS.REL_MOTHER };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_MOTHER);
-            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON);
             // TODO Should the system setup a relationship between parents.
         }
 
@@ -530,7 +624,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded": true, mappedRelationshipName: CONSTANTS.REL_FATHER };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_FATHER);
-            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON);
             // TODO Should the system setup a relationship between parents.
         }
 
@@ -563,14 +657,15 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             siblingMother = this.hasRelationship(siblingLink.w, CONSTANTS.REL_MOTHER);
             if (siblingMother.length > 0 && siblingFather.length > 0) {
                 console.debug("pNode =" + pNode + "Father =" + siblingFather.w);
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingFather[0].w }, CONSTANTS.REL_FATHER)
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingFather[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
+                //toPersonObj.mappedRelationshipName = this.deriveGenogramFriendlyRelationshipName(toPersonObj.relationshipName, toPersonObj.sexText )
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingFather[0].w, 'mappedRelationshipName': CONSTANTS.REL_FATHER}, CONSTANTS.REL_FATHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingFather[0].w }, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON)
 
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingFather, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingFather,pNode, CONSTANTS.REL_FATHER )
                 console.debug("pNode =" + pNode + "Father =" + siblingMother.w);
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingMother[0].w }, CONSTANTS.REL_MOTHER)
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingMother[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingMother[0].w, 'mappedRelationshipName': CONSTANTS.REL_MOTHER  }, CONSTANTS.REL_MOTHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingMother[0].w }, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON  }, CONSTANTS.REL_SON)
 
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingMother, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingMother,pNode, CONSTANTS.REL_MOTHER )
@@ -580,20 +675,20 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     }
 
-   
+
     /*
     This method is deprecated.
     */
     hasBiologicalRelationship_deprecated(pNode) {
 
-   
+
 
         return (this.hasRelationshipAnyway(pNode, CONSTANTS.REL_FATHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_MOTHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_BROTHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SISTER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SON).length > 0 ||
-            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_DAUGHTER).length > 0 ||  
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_DAUGHTER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_HUSBAND).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_WIFE).length > 0);
 
@@ -602,12 +697,12 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     /**Looks up into an long list of relationships that should be displayed on Genogram */
     hasBiologicalRelationship(pNode) {
 
-        for(var relIndex =0; relIndex < CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2.length; relIndex++ ){
+        for (var relIndex = 0; relIndex < CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2.length; relIndex++) {
             /** Check if this is a biological relationship using actual map */
-            if (this.hasRelationshipAnyway(pNode, CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2[relIndex], true).length > 0 ) return true;
+            if (this.hasRelationshipAnyway(pNode, CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2[relIndex], true).length > 0) return true;
         }
 
-       return false; // If no match return false; This is likely a support network relationship.
+        return false; // If no match return false; This is likely a support network relationship.
 
     }
 

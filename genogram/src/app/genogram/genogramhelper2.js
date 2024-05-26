@@ -1,4 +1,5 @@
 import { reloadDiagram } from "../app";
+import * as CONSTANTS from "../utils/constants.js";
 import * as go from "gojs";
 //import { createTemplate_M } from "./geno_template_M";
 //import { createTemplate_F } from "./geno_template_F";
@@ -8,6 +9,8 @@ import {createTemplate_G} from "./geno_template_G";
 
 export let myDiagram = null;
 var diagramLoadSettings = null;
+var pathPrefix = "/webresources/";
+//var pathPrefix = "./images/";
 export function renderGenoDiagramData(transformedDataSet, focusElement) {
   setupDiagram(myDiagram, transformedDataSet, focusElement);
   // const $ = go.GraphObject.make;
@@ -357,6 +360,46 @@ export function initGenogram(loadSettings) {
     }
     else return false ;
   }
+
+  function showRelationships(data){
+    if(data.rel_verified){
+      return data.rel
+    }
+    else return "-----"
+
+  }
+
+  /**This function is used to bind source on the relationship links */
+function getRelationshipImage(data){
+  if (data && data.separated) return pathPrefix + "hs_Relationship-icon-separated.svg";
+  else if (data && data.divorced) return pathPrefix + "hs_Relationship-icon-divorced.svg";
+  else if (data && data.widowed) return pathPrefix + "hs_Relationship-icon-widowed.svg";
+  else if (data && data.defacto) return pathPrefix + "hs_Relationship-icon-defacto.svg";
+  else if (data && data.partnered) return pathPrefix + "hs_Relationship-icon-partnered.svg";
+}
+
+function showRelationStatus(data){
+  return (data && (data.separated || data.divorced || data.widowed || data.defacto ))? true: false ;
+
+}
+
+function showRelationshipWithStokeColor(data){
+
+  if(data && (data.defacto || data.partnered)){
+    return "green";
+  }  else if(data && (data.defacto || data.partnered || data.separated)){
+    return "brown";
+  }
+  else return "#5d8cc1";
+}
+
+function showRelationshipWithStokeDash(data){
+
+  if(data && (data.defacto || data.partnered)){
+    return [4, 2];
+  }  
+  else return [];
+}
  
 
   // two different node templates, one for each sex,
@@ -375,6 +418,7 @@ export function initGenogram(loadSettings) {
   handlers.showAlcoholabuse = showAlcoholabuse;
   handlers.showDrugabuse = showDrugabuse;
   handlers.showAdvancedPersonFields = showAdvancedPersonFields
+  handlers.showRelationships = showRelationships
   //handlers.expandNode = expandNode;
   createTemplate_G(myDiagram, handlers,"M"); // Male
   createTemplate_G(myDiagram, handlers, "F"); // Female
@@ -401,7 +445,7 @@ export function initGenogram(loadSettings) {
         //curve: go.Curve.JumpOver, // Mohan
         corner: 5,
         layerName: "Background",
-        selectable: false,
+        selectable: true,
       },
       $(go.Shape, { stroke: "#424242", strokeWidth: 2 })
     );
@@ -410,8 +454,45 @@ export function initGenogram(loadSettings) {
     "Marriage", // for marriage relationships
     $(
       go.Link,
-      { selectable: false, layerName: "Background" },
-      $(go.Shape, { strokeWidth: 2.5, stroke: "#5d8cc1" /* blue */ }),
+      { selectable: true, layerName: "Background" },
+      $(go.Shape, { strokeWidth: 2.5, /*stroke: "#5d8cc1" , strokeDashArray: [4, 2] */},
+      new go.Binding("stroke", "", v => showRelationshipWithStokeColor(v)),
+      new go.Binding("strokeDashArray", "", v => showRelationshipWithStokeDash(v))
+      ),
+      // $(go.Shape, "Line2",
+      //     { position: new go.Point(40, 0), width: 12, height: 12, strokeWidth: 1, fill: "white", stroke: "black", portId: "" },
+      //      new go.Binding("visible", "separated")),
+      $(go.Picture, {
+            width: 40, height: 40,
+            margin: 2
+          }, 
+          new go.Binding("source", "", v => getRelationshipImage(v))
+          ,new go.Binding("visible", "separated")),
+      $(go.Picture, {
+            width: 40, height: 40,
+            margin: 2
+          }, 
+          new go.Binding("source", "", v => getRelationshipImage(v))
+          ,new go.Binding("visible", "divorced")),
+      $(go.Picture, {
+            width: 40, height: 40,
+            margin: 2
+          }, 
+          new go.Binding("source", "", v => getRelationshipImage(v))
+          ,new go.Binding("visible", "widowed")),
+      $(go.Picture, {
+            width: 40, height: 40,
+            margin: 2
+          }, 
+          new go.Binding("source", "", v => getRelationshipImage(v))
+          ,new go.Binding("visible", "defacto")),
+      // $(go.Picture, {
+      //       width: 40, height: 40,
+      //       margin: 2
+      //     }, 
+      //     new go.Binding("source", "", v => getRelationshipImage(v))
+      //     ,new go.Binding("visible", "partnered")),
+     
       // $(
       //   go.Panel,
       //   "Auto", // this whole Panel is a link label
@@ -628,6 +709,7 @@ function setupMarriages(diagram) {
         if (link === null) {
           // add a label node for the marriage link
           const mlab = { s: "LinkLabel" };
+          
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
           const mdata = {
@@ -637,6 +719,11 @@ function setupMarriages(diagram) {
             category: "Marriage",
             d: data.d,
             ds: data.ds,
+            separated: (isPartnerRelationshipStatus(data, wife, CONSTANTS.LINK_EXPARTNERLIST))? true:false,
+            divorced: (isPartnerRelationshipStatus(data, wife, CONSTANTS.LINK_DIVORCEDLIST))? true:false,
+            widowed: (isPartnerRelationshipStatus(data, wife, CONSTANTS.LINK_WIDOWEDLIST))? true:false,
+            defacto: (isPartnerRelationshipStatus(data, wife, CONSTANTS.LINK_DEFACTOLIST))? true:false,
+            partnered: (isPartnerRelationshipStatus(data, wife, CONSTANTS.LINK_PARTNEREDLIST))? true:false,
           };
           model.addLinkData(mdata);
         }
@@ -670,6 +757,11 @@ function setupMarriages(diagram) {
             category: "Marriage",
             d: data.d,
             ds: data.ds,
+            separated: (isPartnerRelationshipStatus(data, husband, CONSTANTS.LINK_EXPARTNERLIST))? true:false,
+            divorced: (isPartnerRelationshipStatus(data, husband, CONSTANTS.LINK_DIVORCEDLIST))? true:false,
+            widowed: (isPartnerRelationshipStatus(data, husband, CONSTANTS.LINK_WIDOWEDLIST))? true:false,
+            defacto: (isPartnerRelationshipStatus(data, husband, CONSTANTS.LINK_DEFACTOLIST))? true:false,
+            partnered: (isPartnerRelationshipStatus(data, husband, CONSTANTS.LINK_PARTNEREDLIST))? true:false,
           };
           model.addLinkData(mdata);
         }
@@ -677,6 +769,45 @@ function setupMarriages(diagram) {
     }
   }
 }
+
+
+function isPartnerRelationshipStatus(nodeData, partnerKey, relationshipType){
+
+  if(nodeData && nodeData[relationshipType] && nodeData[relationshipType].includes(partnerKey)) return true;
+
+}
+
+// function isPartnerRelationshipStatusSeparated(nodeData, partnerKey){
+
+//   if(nodeData && nodeData[CONSTANTS.LINK_EXPARTNERLIST] && nodeData[CONSTANTS.LINK_EXPARTNERLIST].includes(partnerKey)) return true;
+
+// }
+
+// function isPartnerRelationshipStatusDivorced(nodeData, partnerKey){
+
+//   if(nodeData && nodeData[CONSTANTS.LINK_DIVORCEDLIST] && nodeData[CONSTANTS.LINK_DIVORCEDLIST].includes(partnerKey)) return true;
+
+// }
+
+// function isPartnerRelationshipStatusWidowed(nodeData, partnerKey){
+
+//   if(nodeData && nodeData[CONSTANTS.LINK_WIDOWEDLIST]  && nodeData[CONSTANTS.LINK_WIDOWEDLIST].includes(partnerKey)) return true;
+
+// }
+
+// function isPartnerRelationshipStatusDefacto(nodeData, partnerKey){
+
+//   if(nodeData && nodeData[CONSTANTS.LINK_DEFACTOLIST]  && nodeData[CONSTANTS.LINK_DEFACTOLIST].includes(partnerKey)) return true;
+
+// }
+
+// function isPartnerRelationshipStatusPartnered(nodeData, partnerKey){
+
+//   if(nodeData && nodeData[CONSTANTS.LINK_PARTNEREDLIST] && nodeData[CONSTANTS.LINK_PARTNEREDLIST].includes(partnerKey)) return true;
+
+// }
+
+
 
 // process parent-child relationships once all marriages are known
 function setupParents(diagram) {

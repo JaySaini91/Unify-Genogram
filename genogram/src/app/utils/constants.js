@@ -312,3 +312,16 @@ export const BIOLOGICAL_RELATIONSHIP_MAP2 =
 "Uncle",
 "Unknown",
 "Wife"]
+
+export const RELATIONSHIP_EX_PARTNER = "Ex-partner";
+export const RELATIONSHIP_DIVORCED = "Divorced";
+export const RELATIONSHIP_WIDOWED = "Widowed";
+export const RELATIONSHIP_DE_FACTO = "De facto";
+export const RELATIONSHIP_PARTNER = "Partner";
+
+export const LINK_EXPARTNERLIST = "expartnerlist";
+export const LINK_DIVORCEDLIST = "divorcedlist";
+export const LINK_WIDOWEDLIST = "widowedlist";
+export const LINK_DEFACTOLIST = "defactolist";
+export const LINK_PARTNEREDLIST = "partneredlist";
+
