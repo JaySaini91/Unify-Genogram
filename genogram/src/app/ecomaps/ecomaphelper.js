@@ -205,20 +205,7 @@ export function initEcomap(loadSettings) {
 
 export function loadEcoMap(nodeDataArray, linkDataArray, selectedNodeKey, deltaNodes) {
 
-    /*  
-      console.log(">>>>>>>>>>>>manual creation of node");
-      var node = new go.Node("Auto");
-      var shape = new go.Shape();
-      shape.figure = "RoundedRectangle";
-      shape.fill = "lightblue";
-      shape.strokeWidth = 3;
-      node.add(shape);
-      var textblock = new go.TextBlock();
-      textblock.text = "Hello!";
-      textblock.margin = 5;
-      node.add(textblock);
-      myEcoMapDiagram.add(node);
-      */
+
     myEcoMapDiagram.model = new go.GraphLinksModel(nodeDataArray, linkDataArray);
     var selectedPersonIndex = nodeDataArray.findIndex(obj => obj.key == selectedNodeKey)
     var selectedPerson = nodeDataArray[selectedPersonIndex]; // Find the index of the selected node.
@@ -226,58 +213,33 @@ export function loadEcoMap(nodeDataArray, linkDataArray, selectedNodeKey, deltaN
     nodeClicked(null, selectedNode);
     //return ;
     const $$ = go.GraphObject.make;
-    // myEcoMapDiagram.add(
-    //     $$(go.Part, { location: new go.Point(-60, -60) },
-    //         $$(go.TextBlock, "A Title", { font: "bold 24pt sans-serif", stroke: "green" })));
 
+    /** Show legends*/
     addLegendIfNotThere();
-    addConnectionsWithNoLevels(deltaNodes);
+    
+    /** This shows the connections with no levels */
+    //addConnectionsWithNoLevels(deltaNodes);
 
-        // myEcoMapDiagram.add(
-        //     $$(go.Part,  { position: new go.Point(400, -400), selectable: true },
-        //       $$(go.TextBlock,
-        //         { text: "Enter comments                  ",
-        //           background: "lightblue",
-        //           editable: true, isMultiline: true })
-        //     ));
 }
 
-function addConnectionsWithNoLevels( deltaNodesArray){
+/** This function is not called any more. Can be deleted once confirmed. Information is available in the right panel.*/
+function addConnectionsWithNoLevels_deprecated( deltaNodesArray){
 
     const $$ = go.GraphObject.make;
     var relationshipTable = findPartInDiagram("ecomapconnectionstable");
     if(relationshipTable !== null) myEcoMapDiagram.remove(relationshipTable) ;
-    // var connectionsTablePart = new go.Part("Table",{
-    //     postion: new go.Point(400, 300),
-    //     selectable:false,
-    //     name:"ecomapconnectionstable"
-    // })
-    myEcoMapDiagram.add(
+     myEcoMapDiagram.add(
         $$(go.Part, "Table",
             { position: new go.Point(600, 100), selectable: false, name:"ecomapconnectionstable" },
             $$(go.TextBlock, "Other Relationships:",
                 { row: 0, font: "bold 14pt sans-serif" }),  // end row 0
-
-
-        
+       
         ));
-
     var connectionsTablePart = findPartInDiagram("ecomapconnectionstable");
-    //myEcoMapDiagram.add(connectionsTablePart);
-    // var tableHeader = connectionsTablePart.add(
-    //     new go.TextBlock("Relationships",{ row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
-    // );
-
     for (var i=0; i< deltaNodesArray.length; i++){
-        // tableHeader.add( new go.Panel("Horizontal"),{
-        //     row: i+1, alignment: go.Spot.Left 
-        // }).
         connectionsTablePart.add( new go.TextBlock(deltaNodesArray[i].text+" ("+deltaNodesArray[i].rel+")",{  row: i+1, column:0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }))
         console.log("added  connection ecomap - "+ i + deltaNodesArray[i].text)
     }
-    
-    
-
 }
 
 function addLegendIfNotThere(){
@@ -286,36 +248,70 @@ function addLegendIfNotThere(){
     if(legend !== null) myEcoMapDiagram.remove(legend) ;
     myEcoMapDiagram.add(
         $$(go.Part, "Table",
-            { position: new go.Point(400, 300), selectable: false, name:"ecomaplegend" },
+            { position: new go.Point(600, 100), selectable: false, name:"ecomaplegend" }, // Old cordinates were 400,300
             $$(go.TextBlock, "EcoMap Levels",
                 { row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),  // end row 0
             $$(go.Panel, "Horizontal",
                 { row: 1, alignment: go.Spot.Left },
                 $$(go.Shape, "Rectangle",
                     { desiredSize: new go.Size(30, 30), fill: level1_color, margin: 5 }),
-                $$(go.TextBlock, "Ecomap lvl 1 - Strong/close connection",
-                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+                $$(go.TextBlock, "Level 1: Strong",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+                {
+                    toolTip:  // define a tooltip for each node that displays the color as text
+                        $$("ToolTip",
+                        { "Border.fill": level1_color },
+                        { background: "transparent" },
+                     
+                        $$(go.TextBlock, { margin: 4, font: "12pt sans-serif", width: 150 },
+                            "Level 1: People who support the child the most/know about the child’s situation/the child is most connected to/have an important, strong and position relationship with the child.")
+                        )  // end of Adornment
+                    }
             ),  // end row 1
             $$(go.Panel, "Horizontal",
                 { row: 2, alignment: go.Spot.Left },
                 $$(go.Shape, "Rectangle",
                     { desiredSize: new go.Size(30, 30), fill: level2_color, margin: 5 }),
-                $$(go.TextBlock, "Ecomap lvl 2 - Medium/moderate connection",
-                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+                $$(go.TextBlock, "Level 2: Moderate",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+                {
+                    toolTip:  // define a tooltip for each node that displays the color as text
+                        $$("ToolTip",
+                        { "Border.fill": level2_color },
+                        $$(go.TextBlock, { margin: 4, font: "12pt sans-serif",  width: 150 },
+                            "Level 2: Provide some support to the child/have some connection with the child/know a little bit about what the child is dealing with.")
+                        )  // end of Adornment
+                }
             ),  // end row 2
             $$(go.Panel, "Horizontal",
                 { row: 3, alignment: go.Spot.Left },
                 $$(go.Shape, "Rectangle",
                     { desiredSize: new go.Size(30, 30), fill: level3_color, margin: 5 }),
-                $$(go.TextBlock, "Ecomap lvl 3 - Low connection",
-                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+                $$(go.TextBlock, "Level 3: Weak",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+                {
+                    toolTip:  // define a tooltip for each node that displays the color as text
+                        $$("ToolTip",
+                        { "Border.fill": level3_color },
+                        $$(go.TextBlock, { margin: 4, font: "12pt sans-serif",  width: 150 },
+                            "Level 3: Have a tenuous or weak connection to the child/disconnected from the child/not supporting right now, but may in the future.")
+                        )  // end of Adornment
+                }
             ),  // end row 3
             $$(go.Panel, "Horizontal",
                 { row: 4, alignment: go.Spot.Left },
                 $$(go.Shape, "Rectangle",
                     { desiredSize: new go.Size(30, 30), fill: level4_color, margin: 5 }),
-                $$(go.TextBlock, "Ecomap lvl 4 - Negative connection",
-                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" })
+                $$(go.TextBlock, "Level 4: Stressful",
+                    { font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+                {
+                    toolTip:  // define a tooltip for each node that displays the color as text
+                        $$("ToolTip",
+                        { "Border.fill": level4_color },
+                        $$(go.TextBlock, { margin: 4, font: "12pt sans-serif",  width: 150 },
+                            "Level 4: Stressful, unhealthy, dysfunctional relationships/people who make things harder/may not be safe or appropriate to offer help or support to the child.")
+                        )  // end of Adornment
+                }
             )  // end row 4
         ));
 

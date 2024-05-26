@@ -145,10 +145,10 @@ span.box-deceased:before,span.box:before {
 
 .list-group-item{
     z-index: 2;
-    color: #fff;
+    /*color: #fff;*/
     border-radius: 0px !important;
     background-color: #fff !important;
-    border-color: #337ab7 !important;
+    /*border-color: #337ab7 !important;*/
 }
 
 .search{

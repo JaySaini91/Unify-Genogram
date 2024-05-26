@@ -1,5 +1,6 @@
 import * as CONSTANTS from "../utils/constants.js" ;
 import {TransformationProvider} from "../transformationprovider.service.js"
+import { util_getMappedRelName, util_getActualRelName } from "../utils/util.js";
 import * as graphlib  from "@dagrejs/graphlib";
 import {GenogramCRMTransformationProvider} from "../genogram/genogramcrmtransfromationprovider.service.js"
 export class EcoMapTransformer extends TransformationProvider{
@@ -104,11 +105,11 @@ export class EcoMapTransformer extends TransformationProvider{
 
             var ecomaplevel = 0;
             var relationshipName = this.loadSettings.graph.edge(rel);
-            var ecomaplevelObj  = this.loadSettings.graphEdgeCollection[rel.v+":"+rel.w+":"+relationshipName];
+            var ecomaplevelObj  = this.loadSettings.graphEdgeCollection[rel.v+":"+rel.w+":"+util_getActualRelName(relationshipName)];
             var ecomapNode = ecomapNodes.find((ecomapNode) => ecomapNode.key == rel.w);
             //ecomapNodes.find((ecomapNode) => ecomapNode.key == rel.w).rel = relationshipName;
             if(!ecomapNode) return ;
-            ecomapNode.rel = relationshipName;
+            ecomapNode.rel = util_getActualRelName(relationshipName);
             
             if(ecomaplevelObj){
 

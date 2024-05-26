@@ -1,6 +1,8 @@
 import * as CONSTANTS from "../utils/constants.js";
+import { util_getMappedRelName, util_getActualRelName } from "../utils/util.js";
 import { TransformationProvider } from "../transformationprovider.service.js"
 import * as graphlib from "@dagrejs/graphlib";
+var graphLocalCopy = null;
 export class GenogramCRMTransformationProvider extends TransformationProvider {
     constructor(loadSettings) {
         super(loadSettings);
@@ -139,7 +141,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             outEdges.forEach(rel => {
                 console.log("%%% = property of edge" + rel)
                 var relationshipLabel = g.edge(rel);
-                if (relationshipLabel == "Father" || relationshipLabel == "Mother") {
+                // if (relationshipLabel == "Father" || relationshipLabel == "Mother") { // TODO: Replace these to the util function
+                if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_FATHER || util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_MOTHER) { // TODO: Replace these to the util function
                     var relativePersonID = rel.w;
                     var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
                     if (relativeNode == null) {
@@ -147,7 +150,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                         return;
                     }
                     var relativeNodeKey = relativeNode.key;
-                    if (relationshipLabel == "Father") {
+                    if (util_getMappedRelName(relationshipLabel, true) == CONSTANTS.REL_FATHER) {
                         currentNode.f = relativeNodeKey;
                         FatherKey = relativeNodeKey;
                         //currentNode.s = "M" // Why is current node set as Male. This is wrong. 
@@ -157,7 +160,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                             //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
                     }
-                    if (relationshipLabel == "Mother") {
+                    if (util_getMappedRelName(relationshipLabel, true) == CONSTANTS.REL_MOTHER) {
                         currentNode.m = relativeNodeKey;
                         MotherKey = relativeNodeKey;
                         //currentNode.s = "F" // Why is current node sex setup?   
@@ -166,6 +169,8 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
                             //Test relativeNode.vir = FatherKey; // Should this be vir
                             //Test relativeNode.d = 0; // Set divorce status as 0 but if they are divorced or separated set it to 1 and set ds= D or S
                         }
+                    } else if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_MOTHER) {
+                        if (currentNode.m == 0) currentNode.m = relativeNodeKey;
                     }
                     // this.loadSettings.renderInput.push(currentNode);
                 }
@@ -199,12 +204,122 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
 
         });
+
+        allNodes.forEach(element => {
+            this.findPartners(element);
+        })
+
+        this.updateRelationshipLabels(this.loadSettings.personID);
+        this.eliminateNonFamilyRelationships()
         console.debug(this.loadSettings.renderInput);
         console.debug(JSON.stringify(this.loadSettings.renderInput));
         return null;
     }
 
-    addWifeConnection(husbandNode, wifeKey) {
+    updateRelationshipLabels(element) {
+
+        var g = this.loadSettings.graph;
+        var outEdges = g.outEdges(element);
+        var currentNode = this.loadSettings.renderInput.find(id => id.pid == element);
+        if (currentNode == null) return;
+        var currentNodeKey = currentNode.key;
+        outEdges.forEach(rel => {
+            console.log("%%% = property of edge" + rel)
+            var relativePersonID = rel.w;
+            var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
+            if (relativeNode == null) return;
+            var relationshipLabel = g.edge(rel);
+            console.debug("Relationship outledge =" + relationshipLabel + " on the node = " + relativeNode.rel)
+            relationshipLabel = util_getActualRelName(relationshipLabel)
+            if (relationshipLabel != relativeNode.rel)
+                relativeNode.rel = relationshipLabel;
+            relativeNode.rel_verified = true;
+
+        })
+
+    }
+
+    eliminateNonFamilyRelationships() {
+        var g = this.loadSettings.graph;
+        var element = this.loadSettings.personID
+        var selectedNode = this.loadSettings.renderInput.find(id => id.pid == element);
+        var allNodes = g.nodes();
+        graphLocalCopy = g;
+        var weights = graphlib.alg.dijkstra(g, element, this.nonFamilyWeight);
+        allNodes.forEach(gNode => {
+            var targetPersonID = g.node(gNode).personID
+            var score = weights[targetPersonID];
+            if (score && score.distance > 500) {
+                console.log("Node needs to be removed");
+                var currentNode = this.loadSettings.renderInput.find(id => id.pid == targetPersonID);
+                if (currentNode)
+                    this.removeElementFromGenogramRenderInput(currentNode.pid)
+
+            }
+        })
+
+
+    }
+
+    removeElementFromGenogramRenderInput(personID) {
+
+        for (var i = 0; this.loadSettings.renderInput && i < this.loadSettings.renderInput.length; i++) {
+            if (this.loadSettings.renderInput[i].pid == personID) {
+                this.loadSettings.renderInput.splice(i, 1);
+            }
+        }
+
+    }
+
+    nonFamilyWeight(edge) {
+        var g = graphLocalCopy;
+        var relationshipLabel = g.edge(edge);
+        if (CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2.includes(util_getActualRelName(relationshipLabel)))
+            return 0;
+        else
+            return 1000;
+
+
+    }
+
+    findPartners(element) {
+        var g = this.loadSettings.graph;
+        var outEdges = g.outEdges(element);
+        var currentNode = this.loadSettings.renderInput.find(id => id.pid == element);
+        if (currentNode == null) return;
+        var currentNodeKey = currentNode.key;
+        outEdges.forEach(rel => {
+            console.log("%%% = property of edge" + rel)
+            var relativePersonID = rel.w;
+            var relativeNode = this.loadSettings.renderInput.find(id => id.pid == relativePersonID);
+            if (relativeNode == null) return; // exit
+            var relativeNodeKey = relativeNode.key;
+            var relationshipLabel = g.edge(rel);
+            if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_HUSBAND) {
+                this.addHusbandConnection(currentNode, relativeNodeKey, relationshipLabel);
+
+            } else if (util_getMappedRelName(relationshipLabel, false) == CONSTANTS.REL_WIFE) {
+                this.addWifeConnection(currentNode, relativeNodeKey, relationshipLabel);
+
+            }
+        })
+
+    }
+
+    addPartnerRelationshipStatus(fromPartnerNode, toPartnerKey, relationshipLabel, relationshipType, relationshipListProperty){
+
+        if (util_getActualRelName(relationshipLabel) == relationshipType) {
+            if (fromPartnerNode[relationshipListProperty] == null) {
+                fromPartnerNode[relationshipListProperty] = [];
+            }
+
+            if (!fromPartnerNode[relationshipListProperty].includes(toPartnerKey)) {
+                fromPartnerNode[relationshipListProperty].push(toPartnerKey);
+            }
+        }
+    }
+
+    addWifeConnection(husbandNode, wifeKey, relationshipLabel) {
 
         if (husbandNode.ux == null) {
             husbandNode.ux = [];
@@ -217,9 +332,26 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         if (!husbandNode.ux.includes(wifeKey)) {
             husbandNode.ux.push(wifeKey);
         }
+        if (relationshipLabel == null) return;
+
+        /**Now set if this is a separation */
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel, CONSTANTS.RELATIONSHIP_EX_PARTNER, CONSTANTS.LINK_EXPARTNERLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DIVORCED, CONSTANTS.LINK_DIVORCEDLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_WIDOWED, CONSTANTS.LINK_WIDOWEDLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS,CONSTANTS.RELATIONSHIP_DE_FACTO, CONSTANTS.LINK_DEFACTOLIST);
+        this.addPartnerRelationshipStatus(husbandNode, wifeKey, relationshipLabel,CONSTANTS.RELATIONSHIP_PARTNER, CONSTANTS.LINK_PARTNEREDLIST);
+        // if (util_getActualRelName(relationshipLabel) == CONSTANTS.RELATIONSHIP_EX_PARTNER) {
+        //     if (husbandNode.sir == null) {
+        //         husbandNode.sir = [];
+        //     }
+
+        //     if (!husbandNode.sir.includes(wifeKey)) {
+        //         husbandNode.sir.push(wifeKey);
+        //     }
+        // }
     }
 
-    addHusbandConnection(wifeNode, husbandKey) {
+    addHusbandConnection(wifeNode, husbandKey, relationshipLabel) {
 
         if (wifeNode.vir == null) {
             wifeNode.vir = [];
@@ -232,6 +364,24 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         if (!wifeNode.vir.includes(husbandKey)) {
             wifeNode.vir.push(husbandKey);
         }
+        if (relationshipLabel == null) return;
+        /**Now set if this is a separation */
+
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_EX_PARTNER, CONSTANTS.LINK_EXPARTNERLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DIVORCED, CONSTANTS.LINK_DIVORCEDLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_WIDOWED, CONSTANTS.LINK_WIDOWEDLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_DE_FACTO, CONSTANTS.LINK_DEFACTOLIST);
+        this.addPartnerRelationshipStatus(wifeNode, husbandKey, relationshipLabel,CONSTANTS.RELATIONSHIP_PARTNER, CONSTANTS.LINK_PARTNEREDLIST);
+
+        // if (util_getActualRelName(relationshipLabel) == CONSTANTS.RELATIONSHIP_EX_PARTNER) {
+        //     if (wifeNode.sir == null) {
+        //         wifeNode.sir = [];
+        //     }
+
+        //     if (!wifeNode.sir.includes(husbandKey)) {
+        //         wifeNode.sir.push(husbandKey);
+        //     }
+        // }
     }
 
     setAllIndicatiors(nodeObj, nodeData) {
@@ -242,12 +392,12 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             this.setGenderShapes(nodeObj, nodeData.sexText, nodeData.genderIdentities, null, true); // This also needs to determine the unknown aspect of it.
             return;
         }
-        
+
         if (nodeData.passed) {
             nodeObj.passed = true;
             this.setDeathIndicators(nodeObj);
         }
-        else{
+        else {
             nodeObj.passed = false;
         }
 
@@ -263,10 +413,10 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         // }
 
         switch (nodeData.culturalbackground) {
-            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); if(nodeData.passed) nodeObj.atsi_passed=true ; break; // "Both Aboriginal and Torres Strait Islander"
-            case 717710004: this.setAboriginalIndicators(nodeObj);if(nodeData.passed) nodeObj.atsi_passed=true; break; // Aboriginal
-            case 717710000: this.setTorresstraitislanderIndicators(nodeObj);if(nodeData.passed) nodeObj.atsi_passed=true; break; // "Torres Strait Islander" 
-            default: nodeObj.atsi_passed=false ;           
+            case 717710001: this.setTorresstraitislanderIndicators(nodeObj); this.setAboriginalIndicators(nodeObj); if (nodeData.passed) nodeObj.atsi_passed = true; break; // "Both Aboriginal and Torres Strait Islander"
+            case 717710004: this.setAboriginalIndicators(nodeObj); if (nodeData.passed) nodeObj.atsi_passed = true; break; // Aboriginal
+            case 717710000: this.setTorresstraitislanderIndicators(nodeObj); if (nodeData.passed) nodeObj.atsi_passed = true; break; // "Torres Strait Islander" 
+            default: nodeObj.atsi_passed = false;
         }
 
         nodeObj.culturalbackgroundText = nodeData.culturalbackgroundText;
@@ -287,22 +437,22 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
         nodeObj.physicalillness = nodeData.physicalillness;
         nodeObj.alcoholanddrugabuse = nodeData.alcoholanddrugabuse;
         nodeObj.unbornchildstatus = nodeData.unbornchildstatus;
-      
+
     }
 
-    setRelationShipStatus(nodeObj, relationshipstatus){
+    setRelationShipStatus(nodeObj, relationshipstatus) {
 
         //var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
         //this.pathPrefix = "/webresources/"
-        switch (relationshipstatus){
-            case "Single":  break; 
-            case "Married": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-married.svg"; break; 
-            case "De Facto": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-defacto.svg"; break; 
-            case "Separated": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-separated.svg"; break; 
-            case "Divorced": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-divorced.svg"; break; 
-            case "Widowed": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-widowed.svg"; break; 
-            case "Partnered": nodeObj.pathRelationship = this.pathPrefix+"hs_Relationship-icon-partnered.svg"; break; 
-            case "Prefer not to say":  break; 
+        switch (relationshipstatus) {
+            case "Single": break;
+            case "Married": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-married.svg"; break;
+            case "De Facto": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-defacto.svg"; break;
+            case "Separated": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-separated.svg"; break;
+            case "Divorced": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-divorced.svg"; break;
+            case "Widowed": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-widowed.svg"; break;
+            case "Partnered": nodeObj.pathRelationship = this.pathPrefix + "hs_Relationship-icon-partnered.svg"; break;
+            case "Prefer not to say": break;
         }
 
     }
@@ -310,7 +460,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
     setGenderShapes(nodeObj, sexType, genderType, Unborn, Unknown) {
         var derivedGenderCode = "G-U"; // unknown gender is the fallback to everything
 
-        if ( Unborn !=null ) derivedGenderCode = "UBORN";
+        if (Unborn != null) derivedGenderCode = "UBORN";
         else if (Unknown) derivedGenderCode = "U-P";
         else if (sexType == CONSTANTS.SEX_ASSIGNED_AT_BIRTH.MALE) {
             if (this.isGenderIdentitySelectedAsUnknown(genderType)) derivedGenderCode = "G-U-M";
@@ -343,50 +493,48 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             if (genderType.includes(CONSTANTS.GENDER_IDENTITY.NON_BINARY)) derivedGenderCode = "NB";
 
         }
-    
+
 
 
         // Gender Queer is not mapped.
 
         //var pathPrefix =   (this.loadSettings.clientSettings[CONSTANTS.CLIENT_SETTING_LOAD_TYPE] == CONSTANTS.LOAD_TYPE_STAND_ALONE)?"./images/":"/webresources/";
         //pathPrefix = "/webresources/";
-       
+
 
         switch (derivedGenderCode) {
-            case "M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Male-BW.svg"; break; // mapped
-            case "F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Female-BW.svg"; break; // mapped
-            case "GF": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
-            case "I": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Intersex-BW.svg"; break; // mapped
-            case "NB": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-binary-BW.svg"; break; // mapped
-            case "NC-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
-            case "NC-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
-            case "T-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Transgender-female-BW.svg"; break; // mapped
-            case "T-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Transgender-male-BW.svg"; break; // mapped
-            case "G-U-F": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Unknown-Female-BW.svg"; break; // mapped
-            case "G-U-M": nodeObj.svgpath = this.pathPrefix+"hs_Gender-Unknown-Male-BW.svg"; break; // mapped
-            case "UBORN": nodeObj.svgpath = this.pathPrefix+"hs_Pregnancy-Unborn-BW.svg"; break; // mapped
-            case "G-U": nodeObj.svgpath = this.pathPrefix+"hs_Unknown-gender-BW.svg"; break;  // not mapped
-            case "U-P": nodeObj.svgpath = this.pathPrefix+"hs_Unknown-person-colour-BW.svg"; break; // not mapped 
+            case "M": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Male-BW.svg"; break; // mapped
+            case "F": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Female-BW.svg"; break; // mapped
+            case "GF": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Genderfluid-BW.svg"; break; // not - mapped
+            case "I": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Intersex-BW.svg"; break; // mapped
+            case "NB": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Non-binary-BW.svg"; break; // mapped
+            case "NC-F": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Non-conforming-Female-BW.svg"; break; // mapped
+            case "NC-M": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Non-conforming-Male-BW.svg"; break; // mapped
+            case "T-F": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Transgender-female-BW.svg"; break; // mapped
+            case "T-M": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Transgender-male-BW.svg"; break; // mapped
+            case "G-U-F": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Unknown-Female-BW.svg"; break; // mapped
+            case "G-U-M": nodeObj.svgpath = this.pathPrefix + "hs_Gender-Unknown-Male-BW.svg"; break; // mapped
+            case "UBORN": nodeObj.svgpath = this.pathPrefix + "hs_Pregnancy-Unborn-BW.svg"; break; // mapped
+            case "G-U": nodeObj.svgpath = this.pathPrefix + "hs_Unknown-gender-BW.svg"; break;  // not mapped
+            case "U-P": nodeObj.svgpath = this.pathPrefix + "hs_Unknown-person-colour-BW.svg"; break; // not mapped 
         }
 
         nodeObj.genderCodeInternal = derivedGenderCode;
         nodeObj.genderIdentity = genderType;
     }
 
-    isGenderIdentitySelectedAsUnknown(genderType){
+    isGenderIdentitySelectedAsUnknown(genderType) {
 
-        if(!genderType || genderType.length <= 0 || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_LISTED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_YET_ASKED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.PREFER_NOT_TO_SAY))
-        {
-            return true ;
+        if (!genderType || genderType.length <= 0 || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_LISTED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.NOT_YET_ASKED) || genderType.includes(CONSTANTS.GENDER_IDENTITY.PREFER_NOT_TO_SAY)) {
+            return true;
         }
 
     }
 
-    isSexSelectedAsUnknown(sexType){
+    isSexSelectedAsUnknown(sexType) {
 
-        if(!sexType || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PURPOSELY_LEFT_BLANK) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.NOT_YET_ASKED) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PREFER_NOT_TO_SAY))
-        {
-            return true ;
+        if (!sexType || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PURPOSELY_LEFT_BLANK) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.NOT_YET_ASKED) || sexType.includes(CONSTANTS.SEX_ASSIGNED_AT_BIRTH.PREFER_NOT_TO_SAY)) {
+            return true;
         }
 
     }
@@ -412,14 +560,14 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
         //nodeObj.pathT = pathPrefix+"hs_person_status_torres_strait_islander.png";
         //var  pathPrefix = "/webresources/";
-        nodeObj.pathT = this.pathPrefix+"hs_Ethnicity-Torres-Strait-Islander.svg";
+        nodeObj.pathT = this.pathPrefix + "hs_Ethnicity-Torres-Strait-Islander.svg";
     }
 
     setAboriginalIndicators(nodeObj) {
 
         //nodeObj.pathA = "./images/hs_person_status_aboriginal.png";
         //var  pathPrefix = "/webresources/";
-        nodeObj.pathA = this.pathPrefix+"hs_Ethnicity-Aboriginal.svg";
+        nodeObj.pathA = this.pathPrefix + "hs_Ethnicity-Aboriginal.svg";
     }
 
     setUnknownIndicators(nodeObj) {
@@ -439,6 +587,7 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
 
 
+
     findSingleFathers(pNode) {
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
         var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
@@ -451,17 +600,18 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             //  personObj.personID = jsonResponse.value[0].hs_personid; 
             // "sexType": 717710002,
             //"sexText": "Male",
-            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded": true };
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Female", "unknownParent": true, "expanded": true, mappedRelationshipName: CONSTANTS.REL_MOTHER };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_MOTHER);
-            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON);
+            // TODO Should the system setup a relationship between parents.
         }
 
     }
 
     findSingleMothers(pNode) {
         var father = this.hasRelationship(pNode, CONSTANTS.REL_FATHER);
-        var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER);
+        var mother = this.hasRelationship(pNode, CONSTANTS.REL_MOTHER); // Strict match is false
         var gender = "Male";
         if ((father.length <= 0 && mother.length > 0)) {
             var parentName = "Unknown" + "Parent" + pNode;
@@ -471,13 +621,16 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             //  personObj.personID = jsonResponse.value[0].hs_personid; 
             // "sexType": 717710002,
             //"sexText": "Male",
-            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded": true };
+            var newParent = { 'fullName': parentName, 'contactID': "na", 'personID': parentPersonID, 'sexType': 717710001, 'sexText': "Male", "unknownParent": true, "expanded": true, mappedRelationshipName: CONSTANTS.REL_FATHER };
             this.loadSettings.DataProvider.addGraphNode(newParent);
             this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, newParent, CONSTANTS.REL_FATHER);
-            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode }, CONSTANTS.REL_SON);
+            this.loadSettings.DataProvider.addGraphEdge(newParent, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON);
+            // TODO Should the system setup a relationship between parents.
         }
 
     }
+
+
 
     /** Check if a person  needs parental relationship to be derived */
     findFamily(pNode) {
@@ -504,14 +657,15 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             siblingMother = this.hasRelationship(siblingLink.w, CONSTANTS.REL_MOTHER);
             if (siblingMother.length > 0 && siblingFather.length > 0) {
                 console.debug("pNode =" + pNode + "Father =" + siblingFather.w);
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingFather[0].w }, CONSTANTS.REL_FATHER)
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingFather[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
+                //toPersonObj.mappedRelationshipName = this.deriveGenogramFriendlyRelationshipName(toPersonObj.relationshipName, toPersonObj.sexText )
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingFather[0].w, 'mappedRelationshipName': CONSTANTS.REL_FATHER}, CONSTANTS.REL_FATHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingFather[0].w }, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON }, CONSTANTS.REL_SON)
 
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingFather, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingFather,pNode, CONSTANTS.REL_FATHER )
                 console.debug("pNode =" + pNode + "Father =" + siblingMother.w);
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingMother[0].w }, CONSTANTS.REL_MOTHER)
-                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingMother[0].w }, { 'personID': pNode }, CONSTANTS.REL_SON)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': pNode }, { 'personID': siblingMother[0].w, 'mappedRelationshipName': CONSTANTS.REL_MOTHER  }, CONSTANTS.REL_MOTHER)
+                this.loadSettings.DataProvider.addGraphEdge({ 'personID': siblingMother[0].w }, { 'personID': pNode, 'mappedRelationshipName': CONSTANTS.REL_SON  }, CONSTANTS.REL_SON)
 
                 //this.loadSettings.DataProvider.addGraphEdge(pNode,siblingMother, CONSTANTS.REL_SON )
                 //this.loadSettings.DataProvider.addGraphEdge(siblingMother,pNode, CONSTANTS.REL_MOTHER )
@@ -521,45 +675,66 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
 
     }
 
-    hasBiologicalRelationship(pNode) {
 
-        // return (this.hasRelationship(pNode, CONSTANTS.REL_FATHER).length > 0 ||
-        //     this.hasRelationship(pNode, CONSTANTS.REL_MOTHER).length > 0 ||
-        //     this.hasRelationship(pNode, CONSTANTS.REL_BROTHER).length > 0 ||
-        //     this.hasRelationship(pNode, CONSTANTS.REL_SISTER).length > 0 ||
-        //     this.hasRelationship(pNode, CONSTANTS.REL_SON).length > 0 ||
-        //     this.hasRelationship(pNode, CONSTANTS.REL_DAUGHTER).length > 0);
+    /*
+    This method is deprecated.
+    */
+    hasBiologicalRelationship_deprecated(pNode) {
+
+
 
         return (this.hasRelationshipAnyway(pNode, CONSTANTS.REL_FATHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_MOTHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_BROTHER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SISTER).length > 0 ||
             this.hasRelationshipAnyway(pNode, CONSTANTS.REL_SON).length > 0 ||
-            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_DAUGHTER).length > 0);
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_DAUGHTER).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_HUSBAND).length > 0 ||
+            this.hasRelationshipAnyway(pNode, CONSTANTS.REL_WIFE).length > 0);
+
+    }
+
+    /**Looks up into an long list of relationships that should be displayed on Genogram */
+    hasBiologicalRelationship(pNode) {
+
+        for (var relIndex = 0; relIndex < CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2.length; relIndex++) {
+            /** Check if this is a biological relationship using actual map */
+            if (this.hasRelationshipAnyway(pNode, CONSTANTS.BIOLOGICAL_RELATIONSHIP_MAP2[relIndex], true).length > 0) return true;
+        }
+
+        return false; // If no match return false; This is likely a support network relationship.
 
     }
 
 
 
     /**Does this person has no listed parent? */
-    hasRelationship(pNode, relationshipName) {
+    hasRelationship(pNode, relationshipName, strictMatch = false) {
         var g = this.loadSettings.graph;
 
         console.debug("Has  >> " + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).length + " " + relationshipName);
-        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName);
+        if (strictMatch) {
+            return g.outEdges(pNode).filter(edge => util_getActualRelName(g.edge(edge)) === relationshipName);
+        } else {
+            return g.outEdges(pNode).filter(edge => util_getMappedRelName(g.edge(edge)) === relationshipName);
+        }
 
 
     }
 
     /**Does this person has no listed parent? */
-    hasRelationshipAnyway(pNode, relationshipName) {
+    hasRelationshipAnyway(pNode, relationshipName, strictMatch = false) {
         var g = this.loadSettings.graph;
 
         //console.debug("Has << >>" + [g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName),g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)].length + " " + relationshipName);
         console.debug("Has << >>" + g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName)).length + " " + relationshipName);
 
-        return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName));
-
+        // return g.outEdges(pNode).filter(edge => g.edge(edge) === relationshipName).concat(g.inEdges(pNode).filter(edge => g.edge(edge) === relationshipName));
+        if (strictMatch) {
+            return g.outEdges(pNode).filter(edge => util_getActualRelName(g.edge(edge)) === relationshipName).concat(g.inEdges(pNode).filter(edge => util_getActualRelName(g.edge(edge)) === relationshipName));
+        } else {
+            return g.outEdges(pNode).filter(edge => util_getMappedRelName(g.edge(edge)) === relationshipName).concat(g.inEdges(pNode).filter(edge => util_getMappedRelName(g.edge(edge)) === relationshipName));
+        }
 
     }
 

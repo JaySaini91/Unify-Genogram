@@ -10,6 +10,7 @@ export class EcoMapRenderer extends Renderer{
     }
     //method to return the string
     render(loadSettings, requestedPersonID){
+        //return; // TODO remove
         this.loadSettings = loadSettings
         //return (`call to render genogram ${this.loadSettings.mode}`);
         let dataProvider = null;
