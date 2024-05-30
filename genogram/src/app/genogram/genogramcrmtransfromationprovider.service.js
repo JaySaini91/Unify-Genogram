@@ -209,6 +209,10 @@ export class GenogramCRMTransformationProvider extends TransformationProvider {
             this.findPartners(element);
         })
 
+        this.loadSettings.renderInput.forEach(element => {
+           element.category = element.s ;
+        })
+
         this.updateRelationshipLabels(this.loadSettings.personID);
         this.eliminateNonFamilyRelationships()
         console.debug(this.loadSettings.renderInput);

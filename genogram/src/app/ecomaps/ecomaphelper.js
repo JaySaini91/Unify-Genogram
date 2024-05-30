@@ -1,5 +1,5 @@
 import * as go from 'gojs';
-import { RadialLayout } from "../lib/RadialLayout.js"
+//import { RadialLayout } from "../lib/RadialLayout.js"
 import { createEcoMapTemplate_G } from './ecomap_template_G.js';
 import { createEcoMapTemplate_R } from './ecomap_template_R.js';
 import { createEcoMapTemplate_LIST } from './ecomap_template_LIST.js';
@@ -24,28 +24,52 @@ export function initEcomap(loadSettings) {
     // For details, see https://gojs.net/latest/intro/buildingObjects.html
     const $$ = go.GraphObject.make;  // for conciseness in defining templates
 
-    myEcoMapDiagram =
-        $$(go.Diagram, "ecoMapDiagramDiv", // must be the ID or reference to div
-            {
-                initialAutoScale: go.Diagram.Uniform,
-                "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
-                isReadOnly: true,
-                maxSelectionCount: 1,
-                layout: $$(RadialLayout, {
+    // myEcoMapDiagram =
+    //     $$(go.Diagram, "ecoMapDiagramDiv", // must be the ID or reference to div
+    //         {
+    //             initialAutoScale: go.Diagram.Uniform,
+    //             "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
+    //             isReadOnly: true,
+    //             maxSelectionCount: 1,
+    //             layout: $$(RadialLayout, {
+    //                 maxLayers: 5,
+    //                 layerThickness: layerThickness,
+    //                 rotateNode: function (node, angle, sweep, radius) { // override
+    //                     // all nodes are centered at the origin
+    //                     node.location = this.arrangementOrigin;
+    //                     // because the Shape.geometry will be centered at the origin --
+    //                     // see makeAnnularWedge, below
+    //                     node.diagram.model.setDataProperty(node.data, "angle", angle);
+    //                     node.diagram.model.setDataProperty(node.data, "sweep", sweep);
+    //                     node.diagram.model.setDataProperty(node.data, "radius", radius);
+    //                 }
+    //             }),
+    //             "animationManager.isEnabled": true
+    //         });
+
+    myEcoMapDiagram = new go.Diagram(
+                'ecoMapDiagramDiv', // must be the ID or reference to div
+                {
+                  initialAutoScale: go.AutoScale.Uniform,
+                  isReadOnly: true,
+                  maxSelectionCount: 1,
+                  layout: $$(RadialLayout, {
                     maxLayers: 5,
                     layerThickness: layerThickness,
-                    rotateNode: function (node, angle, sweep, radius) { // override
-                        // all nodes are centered at the origin
-                        node.location = this.arrangementOrigin;
-                        // because the Shape.geometry will be centered at the origin --
-                        // see makeAnnularWedge, below
-                        node.diagram.model.setDataProperty(node.data, "angle", angle);
-                        node.diagram.model.setDataProperty(node.data, "sweep", sweep);
-                        node.diagram.model.setDataProperty(node.data, "radius", radius);
-                    }
-                }),
-                "animationManager.isEnabled": true
-            });
+                    rotateNode: function (node, angle, sweep, radius) {
+                      // method override must be function, not =>
+                      // all nodes are centered at the origin
+                      node.location = this.arrangementOrigin;
+                      // because the Shape.geometry will be centered at the origin --
+                      // see makeAnnularWedge, below
+                      node.diagram.model.setDataProperty(node.data, 'angle', angle);
+                      node.diagram.model.setDataProperty(node.data, 'sweep', sweep);
+                      node.diagram.model.setDataProperty(node.data, 'radius', radius);
+                    },
+                  }),
+                  'animationManager.isEnabled': false,
+                }
+              );
 
     var commonToolTip =
         $$("ToolTip",
