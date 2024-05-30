@@ -93,8 +93,17 @@
                                 <!-- JavaScript will populate options here -->
                             </select>
                             <!--select class="form-select" id="yearSelect" aria-label="Default select example">
-                                <!-- JavaScript will populate options here -->
+                              
                             </select-->
+                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <input type="radio" class="btn-check" name="drawRadio" id="drawRadio" autocomplete="off" onclick="EntryPoint.toggleFreeHand(true)"
+                                    >
+                                <label class="btn btn-outline-primary px-4" for="drawRadio">Draw</label>
+
+                                <input type="radio" class="btn-check" name="drawRadio" id="drawOffRadio"
+                                    autocomplete="off" onclick="EntryPoint.toggleFreeHand(false)" checked>
+                                <label class="btn btn-outline-primary" for="drawOffRadio">Off</label>
+                            </div>
 
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="btnradio" id="liveRadio" autocomplete="off"
@@ -122,6 +131,7 @@
                                 <button id="legendButton" class="legend-button">
                                     <img src="/webresources/hs_Legend.svg" /> Legend
                                 </button>
+                               
                                 <div id="legendPanel" class="legend-panel">
                                     <button id="closeLegendButton" class="close-legend-button">
                                         <i class="fas fa-times"></i>
@@ -743,7 +753,7 @@
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNjcxMTc3MywibmJmIjoxNzE2NzExNzczLCJleHAiOjE3MTY3MTU2NzMsImFpbyI6IkUyTmdZUGg1cDBPbDBQOGpRNENDdjRsSkVQOEtBQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJESHhMM0FxYmtrT1hObUVqaTFkR0FBIiwidmVyIjoiMS4wIn0.kD6kHtnLowMFWqtRY6IFegkMYjT0LfMFncvpD33weHDmsojUJl_Ei3xP2khnI9_Q5RMbnTbSlf1nQLtXBxbdRiZ5_x7EB7L34IA32-o1Dl11qiE14KtcNP-5nlNWxCbNHCTly9QT_Uqqi31WCFQFCwGw3S1YaJ-h3SLxDGyMDXayPmfZtFXHaxYYyYX-uzPvruyTOpP9TAQJyvKOtP4uoJdynQwNKLFUlz00JOuKS4cKnVicGbW8MwojuVVxXjfIIXUxIc52LDTW_LxRiKX4EYuD5wdaihMaD264t-vuG38e_VD3lC5b2g-t1ILljhCBMJ6E5TqTvqvS3cLPs8BS0w"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzEwMTc5MCwibmJmIjoxNzE3MTAxNzkwLCJleHAiOjE3MTcxMDU2OTAsImFpbyI6IkUyTmdZRGovcTd5ajR2R0dkOXUycHZ1OTZXMzhCd0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJuam81SGFWM2JraTZVX00xOHBvdEFBIiwidmVyIjoiMS4wIn0.Kf7T9rACxxkv38w2DaHabPeUgFBi23IGEZ198_S52AqNFI6i0voOxWwkVub2LMDYIj6_dqU_OZuw4abNjMZh-lMe9BwubRaFVZRi_JyAa3qYV1IqpHgRk__ZfcxIRuzO0bK-prpaubIiCfeMvd-yVtmTNffyn7rlY38TypyJ3AX0z1keLR_sgN6bgAp_AcLrR1KGjpZ6nlZH_PCxHjg012VKGC_TIsUbNsWDgm6n7WkfSxP40ASiBThdrTB5m1f17TCShF5Gvun8pURilpw-vGKgJ9HwXuoR-3UjofIc14jHsYATkQduhhULPMF5yhrEFT-oHl0fapTw7ulm4jpYkQ"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -838,6 +848,10 @@
     <script src="./dist/main.js"></script>
     <!--script src="https://unpkg.com/gojs@2.2.17/extensions/RadialLayout.js"></script-->
     <script src="/WebResources/hs_genogram_main.js"></script>
+    <!--script src="https://unpkg.com/gojs@3.0.2/release/go.js"></script-->
+    <script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/FreehandDrawingTool.js"></script>
+<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/GeometryReshapingTool.js"></script>
+<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/RadialLayout.js"></script>
 </body>
 
 </html>

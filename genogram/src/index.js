@@ -6,7 +6,7 @@ import {ecomapherlper_printEcomapDiagram} from "./app/ecomaps/ecomaphelper.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
 import {createGenogramVersion, app_createEcomapVersion, app_showEcoMap} from "./app/app"
-import {app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph, app_showPersonAttributes} from "./app/app"
+import {app_ReenableFreeHand, app_enableFreeHand_Genogram, app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph, app_showPersonAttributes} from "./app/app"
 import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
 
@@ -166,5 +166,14 @@ export function showEcoMap(event, nodeObj){
     if(personId == null) return ;
     app_showEcoMap(personId);
 
+}
+
+export function enableFreeHand_Genogram(){
+    app_enableFreeHand_Genogram();
+
+}
+
+export function toggleFreeHand(flag){
+    app_ReenableFreeHand(flag)
 }
 

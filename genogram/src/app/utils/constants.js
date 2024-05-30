@@ -125,7 +125,9 @@ export const HUSBAND_MAP = ['Husband',
     'De facto',
     'Partner',
     'Spouse/Partner',
-    'Ex-partner'
+    'Ex-partner',
+    "Divorced",
+"Widowed"
     
 ];
 
@@ -133,7 +135,8 @@ export const WIFE_MAP = ['Wife',
     'De facto',
     'Partner',
     'Spouse/Partner',
-    'Sibling'
+    "Divorced",
+"Widowed"
 ];
 
 export const BROTHER_MAP = ['Brother',
@@ -311,7 +314,9 @@ export const BIOLOGICAL_RELATIONSHIP_MAP2 =
 "Stepson",
 "Uncle",
 "Unknown",
-"Wife"]
+"Wife",
+"Divorced",
+"Widowed"]
 
 export const RELATIONSHIP_EX_PARTNER = "Ex-partner";
 export const RELATIONSHIP_DIVORCED = "Divorced";

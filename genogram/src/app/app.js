@@ -5,7 +5,7 @@ import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { getImageData, initGenogram, myDiagram } from "./genogram/genogramhelper2.js"; 
 import { getEcomapImageData } from "./ecomaps/ecomaphelper.js";
-import { _setUpDebugMarkup} from "./genogram/genogramhelper2.js"; 
+import { _setUpDebugMarkup, initFreeHand, ReenableFreeHand} from "./genogram/genogramhelper2.js"; 
 import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
 import { ProfileViewHandler } from "./profile/profileviewhandler.service";
 import { escapeJSON } from "./utils/util.js";
@@ -316,4 +316,14 @@ export function app_showEcoMap(personId){
 
    loadSettings.ecomapRender.render(loadSettings, personId); // reload ecomaps as well
 
+}
+
+export function app_enableFreeHand_Genogram(){
+
+   initFreeHand();
+
+}
+
+export function app_ReenableFreeHand(flag){
+   ReenableFreeHand(flag)
 }

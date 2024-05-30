@@ -179,29 +179,45 @@ export function initGenogram(loadSettings) {
   // For details, see https://gojs.net/latest/intro/buildingObjects.html
   const $ = go.GraphObject.make;
 
-  myDiagram = $(go.Diagram, "myDiagramDiv", {
-    initialAutoScale: go.Diagram.Uniform,
-    "undoManager.isEnabled": true,
-    "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
-    // when a node is selected, draw a big yellow circle behind it
-    nodeSelectionAdornmentTemplate: $(
-      go.Adornment,
-      "Auto",
-      { layerName: "Grid" }, // the predefined layer that is behind everything else
-      $(go.Shape, "Circle", { fill: "#c1cee3", stroke: null }),
-      $(go.Placeholder, { margin: 2 })
-    ),
-    // use a custom layout, defined below
-    layout: $(GenogramLayout, {
-      direction: 90,
-      layerSpacing: 30,
-      columnSpacing: 10,
-    }),
-  });
-  //var forelayer = myDiagram.findLayer("Foreground");
-  //myDiagram.addLayerBefore($(go.Layer, { name: "RedactName" }), forelayer);
+  // myDiagram = $(go.Diagram, "myDiagramDiv", {
+  //   initialAutoScale: go.Diagram.Uniform,
+  //   "undoManager.isEnabled": true,
+  //   "toolManager.mouseWheelBehavior": go.ToolManager.WheelZoom,
+  //   // when a node is selected, draw a big yellow circle behind it
+  //   nodeSelectionAdornmentTemplate: $(
+  //     go.Adornment,
+  //     "Auto",
+  //     { layerName: "Grid" }, // the predefined layer that is behind everything else
+  //     $(go.Shape, "Circle", { fill: "#c1cee3", stroke: null }),
+  //     $(go.Placeholder, { margin: 2 })
+  //   ),
+  //   // use a custom layout, defined below
+  //   layout: $(GenogramLayout, {
+  //     direction: 90,
+  //     layerSpacing: 30,
+  //     columnSpacing: 10,
+  //   }),
+  // });
 
-  // determine the color for each attribute shape
+  myDiagram =
+  new go.Diagram("myDiagramDiv",
+    {
+      "animationManager.isEnabled": false,
+      initialAutoScale: go.AutoScale.Uniform,
+      "toolManager.mouseWheelBehavior": go.WheelMode.Zoom,
+      "undoManager.isEnabled": true,
+      maxSelectionCount: 1,
+      // when a node is selected, draw a big yellow circle behind it
+      nodeSelectionAdornmentTemplate:
+        $(go.Adornment, "Auto",
+          { layerName: "Grid" },  // the predefined layer that is behind everything else
+          $(go.Shape, "Circle", { fill: "#c1cee3", stroke: null }),
+          $(go.Placeholder, { margin: 2 })
+        ),
+      layout:  // use a custom layout, defined above
+        $(GenogramLayout, { direction: 90, layerSpacing: 30, columnSpacing: 10 })
+    });
+
   function attrFill(a) {
     switch (a) {
       case "A":
@@ -647,11 +663,14 @@ function showRelationshipWithStokeDash(data){
 
 // create and initialize the Diagram.model given an array of node data representing people
 function setupDiagram(diagram, array, focusId) {
+
+  console.log("Setpu diagram called@@@@@@@@@@");
   diagram.model = new go.GraphLinksModel({
     // declare support for link label nodes
     linkLabelKeysProperty: "labelKeys",
     // this property determines which template is used
-    nodeCategoryProperty: "s",
+    //nodeCategoryProperty: "s",
+    nodeCategoryProperty: "category",
     // if a node data object is copied, copy its data.a Array
     copiesArrays: true,
     // create all of the nodes for people
@@ -666,6 +685,25 @@ function setupDiagram(diagram, array, focusId) {
     node.elt(0).stroke = go.Brush.randomColor(); // Did not work
     node.elt(0).fill = go.Brush.randomColor(); // Did not work
   }
+}
+
+function setupDiagram2(diagram, array, focusId) {
+  diagram.model =
+    new go.GraphLinksModel(
+      { // declare support for link label nodes
+        linkLabelKeysProperty: "labelKeys",
+        // this property determines which template is used
+        // nodeCategoryProperty: "s",
+        // if a node data object is copied, copy its data.a Array
+        copiesArrays: true,
+        // create all of the nodes for people
+        nodeDataArray: array
+      });
+  setupMarriages(diagram);
+  setupParents(diagram);
+
+  const node = diagram.findNodeForKey(focusId);
+  if (node !== null) node.isSelected = true;
 }
 
 function findMarriage(diagram, a, b) {
@@ -708,7 +746,7 @@ function setupMarriages(diagram) {
         const link = findMarriage(diagram, key, wife);
         if (link === null) {
           // add a label node for the marriage link
-          const mlab = { s: "LinkLabel" };
+          const mlab = { s: "LinkLabel", category: "LinkLabel" };
           
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
@@ -747,7 +785,7 @@ function setupMarriages(diagram) {
         const link = findMarriage(diagram, key, husband);
         if (link === null) {
           // add a label node for the marriage link
-          const mlab = { s: "LinkLabel" };
+          const mlab = { s: "LinkLabel", category: "LinkLabel" };
           model.addNodeData(mlab);
           // add the marriage link itself, also referring to the label node
           const mdata = {
@@ -837,11 +875,308 @@ function setupParents(diagram) {
 }
 
 // A custom layout that shows the two families related to a person's parents
+// class GenogramLayout extends go.LayeredDigraphLayout {
+//   constructor() {
+//     super();
+//     this.initializeOption = go.LayeredDigraphLayout.InitDepthFirstIn;
+//     this.spouseSpacing = 30; // minimum space between spouses
+//   }
+
+//   makeNetwork(coll) {
+//     // generate LayoutEdges for each parent-child Link
+//     const net = this.createNetwork();
+//     if (coll instanceof go.Diagram) {
+//       this.add(net, coll.nodes, true);
+//       this.add(net, coll.links, true);
+//     } else if (coll instanceof go.Group) {
+//       this.add(net, coll.memberParts, false);
+//     } else if (coll.iterator) {
+//       this.add(net, coll.iterator, false);
+//     }
+//     return net;
+//   }
+
+//   // internal method for creating LayeredDigraphNetwork where husband/wife pairs are represented
+//   // by a single LayeredDigraphVertex corresponding to the label Node on the marriage Link
+//   add(net, coll, nonmemberonly) {
+//     const horiz = this.direction == 0.0 || this.direction == 180.0;
+//     const multiSpousePeople = new go.Set();
+//     // consider all Nodes in the given collection
+//     const it = coll.iterator;
+//     while (it.next()) {
+//       const node = it.value;
+//       if (!(node instanceof go.Node)) continue;
+//       if (!node.isLayoutPositioned || !node.isVisible()) continue;
+//       if (nonmemberonly && node.containingGroup !== null) continue;
+//       // if it's an unmarried Node, or if it's a Link Label Node, create a LayoutVertex for it
+//       if (node.isLinkLabel) {
+//         // get marriage Link
+//         const link = node.labeledLink;
+//         const spouseA = link.fromNode;
+//         const spouseB = link.toNode;
+//         // create vertex representing both husband and wife
+//         const vertex = net.addNode(node);
+//         // now define the vertex size to be big enough to hold both spouses
+//         if (horiz) {
+//           vertex.height =
+//             spouseA.actualBounds.height +
+//             this.spouseSpacing +
+//             spouseB.actualBounds.height;
+//           vertex.width = Math.max(
+//             spouseA.actualBounds.width,
+//             spouseB.actualBounds.width
+//           );
+//           vertex.focus = new go.Point(
+//             vertex.width / 2,
+//             spouseA.actualBounds.height + this.spouseSpacing / 2
+//           );
+//         } else {
+//           vertex.width =
+//             spouseA.actualBounds.width +
+//             this.spouseSpacing +
+//             spouseB.actualBounds.width;
+//           vertex.height = Math.max(
+//             spouseA.actualBounds.height,
+//             spouseB.actualBounds.height
+//           );
+//           vertex.focus = new go.Point(
+//             spouseA.actualBounds.width + this.spouseSpacing / 2,
+//             vertex.height / 2
+//           );
+//         }
+//       } else {
+//         // don't add a vertex for any married person!
+//         // instead, code above adds label node for marriage link
+//         // assume a marriage Link has a label Node
+//         let marriages = 0;
+//         node.linksConnected.each((l) => {
+//           if (l.isLabeledLink) marriages++;
+//         });
+//         if (marriages === 0) {
+//           net.addNode(node);
+//         } else if (marriages > 1) {
+//           multiSpousePeople.add(node);
+//         }
+//       }
+//     }
+//     // now do all Links
+//     it.reset();
+//     while (it.next()) {
+//       const link = it.value;
+//       if (!(link instanceof go.Link)) continue;
+//       if (!link.isLayoutPositioned || !link.isVisible()) continue;
+//       if (nonmemberonly && link.containingGroup !== null) continue;
+//       // if it's a parent-child link, add a LayoutEdge for it
+//       if (!link.isLabeledLink) {
+//         const parent = net.findVertex(link.fromNode); // should be a label node
+//         const child = net.findVertex(link.toNode);
+//         if (child !== null) {
+//           // an unmarried child
+//           net.linkVertexes(parent, child, link);
+//         } else {
+//           // a married child
+//           link.toNode.linksConnected.each((l) => {
+//             if (!l.isLabeledLink) return; // if it has no label node, it's a parent-child link
+//             // found the Marriage Link, now get its label Node
+//             const mlab = l.labelNodes.first();
+//             // parent-child link should connect with the label node,
+//             // so the LayoutEdge should connect with the LayoutVertex representing the label node
+//             const mlabvert = net.findVertex(mlab);
+//             if (mlabvert !== null) {
+//               net.linkVertexes(parent, mlabvert, link);
+//             }
+//           });
+//         }
+//       }
+//     }
+
+//     while (multiSpousePeople.count > 0) {
+//       // find all collections of people that are indirectly married to each other
+//       const node = multiSpousePeople.first();
+//       const cohort = new go.Set();
+//       this.extendCohort(cohort, node);
+//       // then encourage them all to be the same generation by connecting them all with a common vertex
+//       const dummyvert = net.createVertex();
+//       net.addVertex(dummyvert);
+//       const marriages = new go.Set();
+//       cohort.each((n) => {
+//         n.linksConnected.each((l) => {
+//           marriages.add(l);
+//         });
+//       });
+//       marriages.each((link) => {
+//         // find the vertex for the marriage link (i.e. for the label node)
+//         const mlab = link.labelNodes.first();
+//         const v = net.findVertex(mlab);
+//         if (v !== null) {
+//           net.linkVertexes(dummyvert, v, null);
+//         }
+//       });
+//       // done with these people, now see if there are any other multiple-married people
+//       multiSpousePeople.removeAll(cohort);
+//     }
+//   }
+
+//   // collect all of the people indirectly married with a person
+//   extendCohort(coll, node) {
+//     if (coll.has(node)) return;
+//     coll.add(node);
+//     node.linksConnected.each((l) => {
+//       if (l.isLabeledLink) {
+//         // if it's a marriage link, continue with both spouses
+//         this.extendCohort(coll, l.fromNode);
+//         this.extendCohort(coll, l.toNode);
+//       }
+//     });
+//   }
+
+//   assignLayers() {
+//     super.assignLayers();
+//     const horiz = this.direction == 0.0 || this.direction == 180.0;
+//     // for every vertex, record the maximum vertex width or height for the vertex's layer
+//     const maxsizes = [];
+//     this.network.vertexes.each((v) => {
+//       const lay = v.layer;
+//       let max = maxsizes[lay];
+//       if (max === undefined) max = 0;
+//       const sz = horiz ? v.width : v.height;
+//       if (sz > max) maxsizes[lay] = sz;
+//     });
+//     // now make sure every vertex has the maximum width or height according to which layer it is in,
+//     // and aligned on the left (if horizontal) or the top (if vertical)
+//     this.network.vertexes.each((v) => {
+//       const lay = v.layer;
+//       const max = maxsizes[lay];
+//       if (horiz) {
+//         v.focus = new go.Point(0, v.height / 2);
+//         v.width = max;
+//       } else {
+//         v.focus = new go.Point(v.width / 2, 0);
+//         v.height = max;
+//       }
+//     });
+//     // from now on, the LayeredDigraphLayout will think that the Node is bigger than it really is
+//     // (other than the ones that are the widest or tallest in their respective layer).
+//   }
+
+//   commitNodes() {
+//     super.commitNodes();
+//     const horiz = this.direction == 0.0 || this.direction == 180.0;
+//     // position regular nodes
+//     this.network.vertexes.each((v) => {
+//       if (v.node !== null && !v.node.isLinkLabel) {
+//         v.node.moveTo(v.x, v.y);
+//       }
+//     });
+//     // position the spouses of each marriage vertex
+//     this.network.vertexes.each((v) => {
+//       if (v.node === null) return;
+//       if (!v.node.isLinkLabel) return;
+//       const labnode = v.node;
+//       const lablink = labnode.labeledLink;
+//       // In case the spouses are not actually moved, we need to have the marriage link
+//       // position the label node, because LayoutVertex.commit() was called above on these vertexes.
+//       // Alternatively we could override LayoutVetex.commit to be a no-op for label node vertexes.
+//       lablink.invalidateRoute();
+//       let spouseA = lablink.fromNode;
+//       let spouseB = lablink.toNode;
+//       if (spouseA.opacity > 0 && spouseB.opacity > 0) {
+//         // prefer fathers on the left, mothers on the right
+//         if (spouseA.data.s === "F") {
+//           // sex is female
+//           const temp = spouseA;
+//           spouseA = spouseB;
+//           spouseB = temp;
+//         }
+//         // see if the parents are on the desired sides, to avoid a link crossing
+//         const aParentsNode = this.findParentsMarriageLabelNode(spouseA);
+//         const bParentsNode = this.findParentsMarriageLabelNode(spouseB);
+//         if (
+//           aParentsNode !== null &&
+//           bParentsNode !== null &&
+//           (horiz
+//             ? aParentsNode.position.x > bParentsNode.position.x
+//             : aParentsNode.position.y > bParentsNode.position.y)
+//         ) {
+//           // swap the spouses
+//           const temp = spouseA;
+//           spouseA = spouseB;
+//           spouseB = temp;
+//         }
+//         spouseA.moveTo(v.x, v.y);
+//         if (horiz) {
+//           spouseB.moveTo(
+//             v.x,
+//             v.y + spouseA.actualBounds.height + this.spouseSpacing
+//           );
+//         } else {
+//           spouseB.moveTo(
+//             v.x + spouseA.actualBounds.width + this.spouseSpacing,
+//             v.y
+//           );
+//         }
+//       } else if (spouseA.opacity === 0) {
+//         const pos = horiz
+//           ? new go.Point(v.x, v.centerY - spouseB.actualBounds.height / 2)
+//           : new go.Point(v.centerX - spouseB.actualBounds.width / 2, v.y);
+//         spouseB.move(pos);
+//         if (horiz) pos.y++;
+//         else pos.x++;
+//         spouseA.move(pos);
+//       } else if (spouseB.opacity === 0) {
+//         const pos = horiz
+//           ? new go.Point(v.x, v.centerY - spouseA.actualBounds.height / 2)
+//           : new go.Point(v.centerX - spouseA.actualBounds.width / 2, v.y);
+//         spouseA.move(pos);
+//         if (horiz) pos.y++;
+//         else pos.x++;
+//         spouseB.move(pos);
+//       }
+//       lablink.ensureBounds();
+//     });
+//     // position only-child nodes to be under the marriage label node
+//     this.network.vertexes.each((v) => {
+//       if (v.node === null || v.node.linksConnected.count > 1) return;
+//       const mnode = this.findParentsMarriageLabelNode(v.node);
+//       if (mnode !== null && mnode.linksConnected.count === 1) {
+//         // if only one child
+//         const mvert = this.network.findVertex(mnode);
+//         const newbnds = v.node.actualBounds.copy();
+//         if (horiz) {
+//           newbnds.y = mvert.centerY - v.node.actualBounds.height / 2;
+//         } else {
+//           newbnds.x = mvert.centerX - v.node.actualBounds.width / 2;
+//         }
+//         // see if there's any empty space at the horizontal mid-point in that layer
+//         const overlaps = this.diagram.findObjectsIn(
+//           newbnds,
+//           (x) => x.part,
+//           (p) => p !== v.node,
+//           true
+//         );
+//         if (overlaps.count === 0) {
+//           v.node.move(newbnds.position);
+//         }
+//       }
+//     });
+//   }
+
+//   findParentsMarriageLabelNode(node) {
+//     const it = node.findNodesInto();
+//     while (it.next()) {
+//       const n = it.value;
+//       if (n.isLinkLabel) return n;
+//     }
+//     return null;
+//   }
+// }
+
 class GenogramLayout extends go.LayeredDigraphLayout {
   constructor() {
     super();
-    this.initializeOption = go.LayeredDigraphLayout.InitDepthFirstIn;
-    this.spouseSpacing = 30; // minimum space between spouses
+    this.initializeOption = go.LayeredDigraphInit.DepthFirstIn;
+    this.spouseSpacing = 30;  // minimum space between spouses
+    this.isRouting = false;
   }
 
   makeNetwork(coll) {
@@ -867,52 +1202,36 @@ class GenogramLayout extends go.LayeredDigraphLayout {
     const it = coll.iterator;
     while (it.next()) {
       const node = it.value;
-      if (!(node instanceof go.Node)) continue;
+      if (!(node instanceof go.Node) || !node.data) continue;
       if (!node.isLayoutPositioned || !node.isVisible()) continue;
       if (nonmemberonly && node.containingGroup !== null) continue;
       // if it's an unmarried Node, or if it's a Link Label Node, create a LayoutVertex for it
       if (node.isLinkLabel) {
         // get marriage Link
         const link = node.labeledLink;
-        const spouseA = link.fromNode;
-        const spouseB = link.toNode;
-        // create vertex representing both husband and wife
-        const vertex = net.addNode(node);
-        // now define the vertex size to be big enough to hold both spouses
-        if (horiz) {
-          vertex.height =
-            spouseA.actualBounds.height +
-            this.spouseSpacing +
-            spouseB.actualBounds.height;
-          vertex.width = Math.max(
-            spouseA.actualBounds.width,
-            spouseB.actualBounds.width
-          );
-          vertex.focus = new go.Point(
-            vertex.width / 2,
-            spouseA.actualBounds.height + this.spouseSpacing / 2
-          );
-        } else {
-          vertex.width =
-            spouseA.actualBounds.width +
-            this.spouseSpacing +
-            spouseB.actualBounds.width;
-          vertex.height = Math.max(
-            spouseA.actualBounds.height,
-            spouseB.actualBounds.height
-          );
-          vertex.focus = new go.Point(
-            spouseA.actualBounds.width + this.spouseSpacing / 2,
-            vertex.height / 2
-          );
+        if (link.category === "Marriage") {
+          const spouseA = link.fromNode;
+          const spouseB = link.toNode;
+          // create vertex representing both husband and wife
+          const vertex = net.addNode(node);
+          // now define the vertex size to be big enough to hold both spouses
+          if (horiz) {
+            vertex.height = spouseA.actualBounds.height + this.spouseSpacing + spouseB.actualBounds.height;
+            vertex.width = Math.max(spouseA.actualBounds.width, spouseB.actualBounds.width);
+            vertex.focus = new go.Point(vertex.width / 2, spouseA.actualBounds.height + this.spouseSpacing / 2);
+          } else {
+            vertex.width = spouseA.actualBounds.width + this.spouseSpacing + spouseB.actualBounds.width;
+            vertex.height = Math.max(spouseA.actualBounds.height, spouseB.actualBounds.height);
+            vertex.focus = new go.Point(spouseA.actualBounds.width + this.spouseSpacing / 2, vertex.height / 2);
+          }
         }
       } else {
         // don't add a vertex for any married person!
         // instead, code above adds label node for marriage link
         // assume a marriage Link has a label Node
         let marriages = 0;
-        node.linksConnected.each((l) => {
-          if (l.isLabeledLink) marriages++;
+        node.linksConnected.each(l => {
+          if (l.category === "Marriage") marriages++;
         });
         if (marriages === 0) {
           net.addNode(node);
@@ -929,16 +1248,14 @@ class GenogramLayout extends go.LayeredDigraphLayout {
       if (!link.isLayoutPositioned || !link.isVisible()) continue;
       if (nonmemberonly && link.containingGroup !== null) continue;
       // if it's a parent-child link, add a LayoutEdge for it
-      if (!link.isLabeledLink) {
-        const parent = net.findVertex(link.fromNode); // should be a label node
+      if (link.category === "" && link.data) {
+        const parent = net.findVertex(link.fromNode);  // should be a label node
         const child = net.findVertex(link.toNode);
-        if (child !== null) {
-          // an unmarried child
+        if (child !== null) {  // an unmarried child
           net.linkVertexes(parent, child, link);
-        } else {
-          // a married child
-          link.toNode.linksConnected.each((l) => {
-            if (!l.isLabeledLink) return; // if it has no label node, it's a parent-child link
+        } else {  // a married child
+          link.toNode.linksConnected.each(l => {
+            if (l.category !== "Marriage" || !l.data) return;  // if it has no label node, it's a parent-child link
             // found the Marriage Link, now get its label Node
             const mlab = l.labelNodes.first();
             // parent-child link should connect with the label node,
@@ -961,14 +1278,14 @@ class GenogramLayout extends go.LayeredDigraphLayout {
       const dummyvert = net.createVertex();
       net.addVertex(dummyvert);
       const marriages = new go.Set();
-      cohort.each((n) => {
-        n.linksConnected.each((l) => {
+      cohort.each(n => {
+        n.linksConnected.each(l => {
           marriages.add(l);
-        });
+        })
       });
-      marriages.each((link) => {
+      marriages.each(link => {
         // find the vertex for the marriage link (i.e. for the label node)
-        const mlab = link.labelNodes.first();
+        const mlab = link.labelNodes.first()
         const v = net.findVertex(mlab);
         if (v !== null) {
           net.linkVertexes(dummyvert, v, null);
@@ -983,9 +1300,8 @@ class GenogramLayout extends go.LayeredDigraphLayout {
   extendCohort(coll, node) {
     if (coll.has(node)) return;
     coll.add(node);
-    node.linksConnected.each((l) => {
-      if (l.isLabeledLink) {
-        // if it's a marriage link, continue with both spouses
+    node.linksConnected.each(l => {
+      if (l.category === "Marriage") {  // if it's a marriage link, continue with both spouses
         this.extendCohort(coll, l.fromNode);
         this.extendCohort(coll, l.toNode);
       }
@@ -997,16 +1313,16 @@ class GenogramLayout extends go.LayeredDigraphLayout {
     const horiz = this.direction == 0.0 || this.direction == 180.0;
     // for every vertex, record the maximum vertex width or height for the vertex's layer
     const maxsizes = [];
-    this.network.vertexes.each((v) => {
+    this.network.vertexes.each(v => {
       const lay = v.layer;
       let max = maxsizes[lay];
       if (max === undefined) max = 0;
-      const sz = horiz ? v.width : v.height;
+      const sz = (horiz ? v.width : v.height);
       if (sz > max) maxsizes[lay] = sz;
     });
     // now make sure every vertex has the maximum width or height according to which layer it is in,
     // and aligned on the left (if horizontal) or the top (if vertical)
-    this.network.vertexes.each((v) => {
+    this.network.vertexes.each(v => {
       const lay = v.layer;
       const max = maxsizes[lay];
       if (horiz) {
@@ -1021,17 +1337,31 @@ class GenogramLayout extends go.LayeredDigraphLayout {
     // (other than the ones that are the widest or tallest in their respective layer).
   }
 
+  initializeIndices() {
+    super.initializeIndices();
+    const vertical = this.direction === 90 || this.direction === 270;
+    this.network.edges.each(e => {
+      if (e.fromVertex.node && e.fromVertex.node.isLinkLabel) {
+        e.portFromPos = vertical ? e.fromVertex.focusX : e.fromVertex.focusY;
+      }
+      if (e.toVertex.node && e.toVertex.node.isLinkLabel) {
+        e.portToPos = vertical ? e.toVertex.focusX : e.toVertex.focusY;
+      }
+    })
+  }
+
   commitNodes() {
     super.commitNodes();
-    const horiz = this.direction == 0.0 || this.direction == 180.0;
     // position regular nodes
-    this.network.vertexes.each((v) => {
+    this.network.vertexes.each(v => {
       if (v.node !== null && !v.node.isLinkLabel) {
-        v.node.moveTo(v.x, v.y);
+        v.node.position = new go.Point(v.x, v.y);
       }
     });
+
+    const horiz = this.direction == 0.0 || this.direction == 180.0;
     // position the spouses of each marriage vertex
-    this.network.vertexes.each((v) => {
+    this.network.vertexes.each(v => {
       if (v.node === null) return;
       if (!v.node.isLinkLabel) return;
       const labnode = v.node;
@@ -1044,8 +1374,7 @@ class GenogramLayout extends go.LayeredDigraphLayout {
       let spouseB = lablink.toNode;
       if (spouseA.opacity > 0 && spouseB.opacity > 0) {
         // prefer fathers on the left, mothers on the right
-        if (spouseA.data.s === "F") {
-          // sex is female
+        if (spouseA.category === "F") {  // sex is female
           const temp = spouseA;
           spouseA = spouseB;
           spouseB = temp;
@@ -1053,13 +1382,10 @@ class GenogramLayout extends go.LayeredDigraphLayout {
         // see if the parents are on the desired sides, to avoid a link crossing
         const aParentsNode = this.findParentsMarriageLabelNode(spouseA);
         const bParentsNode = this.findParentsMarriageLabelNode(spouseB);
-        if (
-          aParentsNode !== null &&
-          bParentsNode !== null &&
+        if (aParentsNode !== null && bParentsNode !== null &&
           (horiz
             ? aParentsNode.position.x > bParentsNode.position.x
-            : aParentsNode.position.y > bParentsNode.position.y)
-        ) {
+            : aParentsNode.position.y > bParentsNode.position.y)) {
           // swap the spouses
           const temp = spouseA;
           spouseA = spouseB;
@@ -1067,59 +1393,26 @@ class GenogramLayout extends go.LayeredDigraphLayout {
         }
         spouseA.moveTo(v.x, v.y);
         if (horiz) {
-          spouseB.moveTo(
-            v.x,
-            v.y + spouseA.actualBounds.height + this.spouseSpacing
-          );
+          spouseB.moveTo(v.x, v.y + spouseA.actualBounds.height + this.spouseSpacing);
         } else {
-          spouseB.moveTo(
-            v.x + spouseA.actualBounds.width + this.spouseSpacing,
-            v.y
-          );
+          spouseB.moveTo(v.x + spouseA.actualBounds.width + this.spouseSpacing, v.y);
         }
       } else if (spouseA.opacity === 0) {
         const pos = horiz
           ? new go.Point(v.x, v.centerY - spouseB.actualBounds.height / 2)
           : new go.Point(v.centerX - spouseB.actualBounds.width / 2, v.y);
         spouseB.move(pos);
-        if (horiz) pos.y++;
-        else pos.x++;
+        if (horiz) pos.y++; else pos.x++;
         spouseA.move(pos);
       } else if (spouseB.opacity === 0) {
         const pos = horiz
           ? new go.Point(v.x, v.centerY - spouseA.actualBounds.height / 2)
           : new go.Point(v.centerX - spouseA.actualBounds.width / 2, v.y);
         spouseA.move(pos);
-        if (horiz) pos.y++;
-        else pos.x++;
+        if (horiz) pos.y++; else pos.x++;
         spouseB.move(pos);
       }
       lablink.ensureBounds();
-    });
-    // position only-child nodes to be under the marriage label node
-    this.network.vertexes.each((v) => {
-      if (v.node === null || v.node.linksConnected.count > 1) return;
-      const mnode = this.findParentsMarriageLabelNode(v.node);
-      if (mnode !== null && mnode.linksConnected.count === 1) {
-        // if only one child
-        const mvert = this.network.findVertex(mnode);
-        const newbnds = v.node.actualBounds.copy();
-        if (horiz) {
-          newbnds.y = mvert.centerY - v.node.actualBounds.height / 2;
-        } else {
-          newbnds.x = mvert.centerX - v.node.actualBounds.width / 2;
-        }
-        // see if there's any empty space at the horizontal mid-point in that layer
-        const overlaps = this.diagram.findObjectsIn(
-          newbnds,
-          (x) => x.part,
-          (p) => p !== v.node,
-          true
-        );
-        if (overlaps.count === 0) {
-          v.node.move(newbnds.position);
-        }
-      }
     });
   }
 
@@ -1131,7 +1424,67 @@ class GenogramLayout extends go.LayeredDigraphLayout {
     }
     return null;
   }
+} // end GenogramLayout class
+
+/* Free hand starts*/
+export function initFreeHand() {
+  console.log("init freehand called");
+  var $ = go.GraphObject.make;
+
+ // myDiagram = new go.Diagram('myDiagramDiv');
+
+  myDiagram.toolManager.mouseDownTools.insertAt(3, new GeometryReshapingTool());
+
+  myDiagram.nodeTemplateMap.add(
+    'FreehandDrawing',
+    $(go.Part,
+      { locationSpot: go.Spot.Center, isLayoutPositioned: false },
+      new go.Binding('location', 'loc', go.Point.parse).makeTwoWay(go.Point.stringify),
+      {
+        selectionAdorned: true,
+        selectionObjectName: 'SHAPE',
+        // custom selection adornment: a blue rectangle
+        selectionAdornmentTemplate: $(go.Adornment, 'Auto', $(go.Shape, { stroke: 'dodgerblue', fill: null }), $(go.Placeholder, { margin: -1 })),
+      },
+      { resizable: true, resizeObjectName: 'SHAPE' },
+      { rotatable: true, rotateObjectName: 'SHAPE' },
+      { reshapable: true }, // GeometryReshapingTool assumes nonexistent Part.reshapeObjectName would be "SHAPE"
+      $(go.Shape,
+        { name: 'SHAPE', fill: null, strokeWidth: 1.5, strokeDashArray: [4, 2], stroke: 'red' },
+        new go.Binding('desiredSize', 'size', go.Size.parse).makeTwoWay(go.Size.stringify),
+        new go.Binding('angle').makeTwoWay(),
+        new go.Binding('geometryString', 'geo').makeTwoWay(),
+        new go.Binding('fill'),
+        //new go.Binding('stroke'),
+        new go.Binding('strokeWidth')
+      )
+    )
+  );
+
+  // create drawing tool for myDiagram, defined in FreehandDrawingTool.js
+  var tool = new FreehandDrawingTool();
+  // provide the default JavaScript object for a new polygon in the model
+  tool.archetypePartData = { stroke: 'green', strokeWidth: 3, category: 'FreehandDrawing' };
+  // allow the tool to start on top of an existing Part
+  tool.isBackgroundOnly = false;
+  // install as first mouse-move-tool
+  isFreeHandRegistered = true ;
+  myDiagram.toolManager.mouseMoveTools.insertAt(0, tool);
+
+  //load(); // load a simple diagram from the textarea
 }
+
+var isFreeHandRegistered = false ;
+export function ReenableFreeHand(draw) {
+  if(draw && !isFreeHandRegistered ){
+    initFreeHand(); 
+    return ;
+  }
+  var tool = myDiagram.toolManager.findTool('FreehandDrawing');
+  tool.isEnabled = draw;
+}
+
+
 
 export function printDiagram() {
   //alert("click called")
