@@ -46,11 +46,11 @@ namespace DataAccess.Controllers.Edge
         [HttpGet]
         [SwaggerOperation("GetRelationshipByFromAndTo")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesToE>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<RelatesTo>>> GetRelationshipByFromAndTo([FromQuery]
+        public async Task<ActionResult<IEnumerable<RelatesToE>>> GetRelationshipByFromAndTo([FromQuery]
                                                          [Required]
                                                          [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid GUID for From GUID")]
                                                           Guid FromGUID,
@@ -62,7 +62,7 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByGUID(FromGUID, ToGUID);
-            var _relationshipCollection = new List<RelatesTo>();
+            var _relationshipCollection = new List<RelatesToE>();
 
 
             if (response != null) 
@@ -83,11 +83,11 @@ namespace DataAccess.Controllers.Edge
         [HttpGet("{ID}")]
         [SwaggerOperation("GetRelationshipByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesTo>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesToE>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<RelatesTo>>> GetRelationshipByID([FromRoute]
+        public async Task<ActionResult<IEnumerable<RelatesToE>>> GetRelationshipByID([FromRoute]
                                                          [Required]
                                                          [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid ID")]
                                                           Guid ID)
@@ -95,7 +95,7 @@ namespace DataAccess.Controllers.Edge
 
 
             var response = await _genogramData.GetRelationshipByID(ID);
-            var _relationshipCollection = new List<RelatesTo>();
+            var _relationshipCollection = new List<RelatesToE>();
 
 
             if (response != null)
@@ -113,7 +113,8 @@ namespace DataAccess.Controllers.Edge
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<RelatesTo>>> UpsertRelationship([FromBody] RelatesTo relationship)
+        [Produces("application/json")]
+        public async Task<ActionResult<IEnumerable<RelatesToE>>> UpsertRelationship([FromBody] RelatesToE relationship)
         {
             try
             {
@@ -126,7 +127,7 @@ namespace DataAccess.Controllers.Edge
 
                 var fromResponse = await _genogramData.GetPersonByGUID(relationship.FromId);
                 var toResponse = await _genogramData.GetPersonByGUID(relationship.ToId);
-                var _personCollection = new List<Person>();
+                var _personCollection = new List<PersonV>();
 
                 if (fromResponse != null)
                 {
@@ -147,7 +148,7 @@ namespace DataAccess.Controllers.Edge
 
                 var response = await _genogramData.GetRelationshipByGUID(relationship.FromId, relationship.ToId);
 
-                var _relationshipCollection = new List<RelatesTo>();
+                var _relationshipCollection = new List<RelatesToE>();
 
 
                 if (response != null)
@@ -236,6 +237,7 @@ namespace DataAccess.Controllers.Edge
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [Produces("application/json")]
         public async Task<ActionResult> DeleteRelationship([FromRoute]
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid ID)
@@ -246,7 +248,7 @@ namespace DataAccess.Controllers.Edge
 
 
                 var response = await _genogramData.GetRelationshipByID(ID);
-                var _relationshipCollection = new List<RelatesTo>();
+                var _relationshipCollection = new List<RelatesToE>();
                 
 
                 if(response!=null)
@@ -263,7 +265,7 @@ namespace DataAccess.Controllers.Edge
                 {
                     var response1 = await _genogramData.DeleteRelation(_relationshipCollection.First().ID);
                     var _response = await _genogramData.GetRelationshipByID(_relationshipCollection.First().ID);
-                    var _personCollection = new List<Person>();
+                    var _personCollection = new List<PersonV>();
                     
 
                     if(_response!=null)

@@ -82,58 +82,58 @@ namespace DirectAccess.IntegrationTest
         [Fact, TestPriority(1)]
         public async void RelationshipDataStore_InsertRelationship_CreateRelatesTo()
         { // arrange
-            Person newPerson1 = new Person()
+            PersonV newPerson1 = new PersonV()
             {
                 ID = _personGUID1,
 
                 Name = "David Chan",
                 Age = 24,
                 Gender = "Male",
-                Ethnicity = "Not Specified",
+                Ethnicities = new[] { "Not Specified", "Indian" },
                 CulturalStatus = "Neither Aboriginal nor Torres Strait Islander",
                 PersonID = "9862145W",
                 PrimaryAddress = "1 test street, sping season, qld -4322"
             };
-            Person newPerson2 = new Person()
+            PersonV newPerson2 = new PersonV()
             {
                 ID = _personGUID2,
 
                 Name = "Siva Vutukuru",
                 Age = 34,
                 Gender = "Male",
-                Ethnicity = "Not Specified",
+                Ethnicities = new[] { "Not Specified", "Indian" },
                 CulturalStatus = "Neither Aboriginal nor Torres Strait Islander",
                 PersonID = "9862145v",
                 PrimaryAddress = "1 test court, sping lakes, qld -4321"
             };
 
-            Person? getPerson1 = await _genogramDataStore.GetPersonByGUID(_personGUID1);
-            Person? getPerson2 = await _genogramDataStore.GetPersonByGUID(_personGUID2);
-            IEnumerable<Person> result=null;
-            IEnumerable<Person> result1=null;
+            PersonV? getPerson1 = await _genogramDataStore.GetPersonByGUID(_personGUID1);
+            PersonV? getPerson2 = await _genogramDataStore.GetPersonByGUID(_personGUID2);
+            IEnumerable<PersonV> result=null;
+            IEnumerable<PersonV> result1=null;
 
             
             if (getPerson1 ==null)
             {
                  result = await _genogramDataStore.CreatePerson(newPerson1);
-                getPerson1 = result.FirstOrDefault<Person>();
+                getPerson1 = result.FirstOrDefault<PersonV>();
                
             }
             if (getPerson2 == null)
             {
                  result1 = await _genogramDataStore.CreatePerson(newPerson2);
-                getPerson2 = result1.FirstOrDefault<Person>();
+                getPerson2 = result1.FirstOrDefault<PersonV>();
             }
 
 
             Assert.NotNull(getPerson1);
             Assert.NotNull(getPerson2);
-            RelatesTo req = new RelatesTo()
+            RelatesToE req = new RelatesToE()
             {
               ID = _relationship1,
             FromId = _personGUID1,
             ToId = _personGUID2,
-            EcoMapLevel = 2,
+            EcoMapLevel = "Level 2",
             RelationshipType = "Brother"
         };
             //act
@@ -142,7 +142,7 @@ namespace DirectAccess.IntegrationTest
             
             //Assert
             result3.Should().NotBeNull();
-            result3.Should().BeOfType<RelatesTo>();
+            result3.Should().BeOfType<RelatesToE>();
 
 
         }
@@ -194,12 +194,12 @@ namespace DirectAccess.IntegrationTest
             Guid _id = _relationship1;
           //  _id = new Guid("ba5b62ff-7733-4941-9b19-5d5d34465e1e");
            
-            int ecoMap = 21;
-            int oldEcomap;
+            string ecoMap = "Level 2";
+            string? oldEcomap;
             var newRelation = await _genogramDataStore.GetRelationshipByID(_id);
             if (newRelation != null)
             {
-                oldEcomap = (int)newRelation.EcoMapLevel;
+                oldEcomap = newRelation.EcoMapLevel;
                 newRelation.EcoMapLevel = ecoMap;
             }
             else
@@ -211,13 +211,13 @@ namespace DirectAccess.IntegrationTest
             var result = await _genogramDataStore.UpdateRelation(newRelation);
 
             var _relation1 = await _genogramDataStore.GetRelationshipByID(_id);
-            int newEco1 = (int)_relation1.EcoMapLevel;
+            string? newEco1 = _relation1.EcoMapLevel;
 
             //assert
             Assert.Equal(ecoMap, newEco1);
 
             result.Should().NotBeNull();
-            result.Should().BeOfType<RelatesTo>();
+            result.Should().BeOfType<RelatesToE>();
 
         }
 
@@ -237,7 +237,7 @@ namespace DirectAccess.IntegrationTest
             //Assert
 
             result.Should().NotBeNull();
-            result.Should().BeOfType<RelatesTo>();
+            result.Should().BeOfType<RelatesToE>();
         }
         [Fact, TestPriority(3)]
         public async void RelationshipDataStore_GetRelationshipbyGUID_ReturnRelatesTo()
@@ -252,7 +252,7 @@ namespace DirectAccess.IntegrationTest
             //Assert
             Assert.Equal(_relationship1, result.ID);
             result.Should().NotBeNull();
-            result.Should().BeOfType<RelatesTo>();
+            result.Should().BeOfType<RelatesToE>();
         }
 
         

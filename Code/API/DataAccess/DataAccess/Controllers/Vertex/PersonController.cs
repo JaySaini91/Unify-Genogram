@@ -28,7 +28,7 @@ namespace DataAccess.Controllers.Vertex
 {
     [ApiController]
     [Route("api/Genogram/Person")]
-    [Produces(MediaTypeNames.Application.Json)]
+  
 
     public class PersonController : ControllerBase
     {
@@ -55,8 +55,8 @@ namespace DataAccess.Controllers.Vertex
             List<string> RelationshipLabels = new List<string>();
             List<object> RelationshipObjects = new List<object>();
 
-            Dictionary<string, Person> Persons = new Dictionary<string, Person>();
-            Dictionary<string, RelatesTo> relationshipstemp = new Dictionary<string, RelatesTo>();
+            Dictionary<string, PersonV> Persons = new Dictionary<string, PersonV>();
+            Dictionary<string, RelatesToE> relationshipstemp = new Dictionary<string, RelatesToE>();
             Dictionary<string, RelationshipTemp> relationships = new Dictionary<string, RelationshipTemp>();
             List<Node> nodes = new List<Node>();
             List<RelationshipEdge> edges = new List<RelationshipEdge>();
@@ -83,7 +83,7 @@ namespace DataAccess.Controllers.Vertex
 
                         if (values[i].GetType().ToString().Equals("DataAccess.Models.Person"))
                         {
-                            var personObj = (Person)values[i];
+                            var personObj = (PersonV)values[i];
                             if (!Persons.ContainsKey(personObj.ID.ToString()))
                             {
                                 Persons.Add(personObj.ID.ToString(), personObj);
@@ -93,9 +93,9 @@ namespace DataAccess.Controllers.Vertex
                         }
                         else if (values[i].GetType().ToString().Equals("DataAccess.Models.RelatesTo"))
                         {
-                            var relationshipObj = (RelatesTo)values[i];
-                            relationshipObj.FromId = ((Person)values[i-1]).ID;
-                            relationshipObj.ToId = ((Person)values[i + 1]).ID;
+                            var relationshipObj = (RelatesToE)values[i];
+                            relationshipObj.FromId = ((PersonV)values[i-1]).ID;
+                            relationshipObj.ToId = ((PersonV)values[i + 1]).ID;
 
                             if (!relationshipstemp.ContainsKey(relationshipObj.ID.ToString()))
                                 {
@@ -166,13 +166,13 @@ namespace DataAccess.Controllers.Vertex
         [HttpGet("{PersonID}")]
         [SwaggerOperation("GetPersonByID")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<Person>), description: "Success")]
-        public async Task<ActionResult<IEnumerable<Person>>> GetPerson(string PersonID)
+        [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<PersonV>), description: "Success")]
+        public async Task<ActionResult<IEnumerable<PersonV>>> GetPerson(string PersonID)
         {
             if (PersonID == null) { return BadRequest("Person Id is not valid"); }
 
             var response = await _genogramData.GetPersonById(PersonID);
-            var _personCollection = new List<Person>();
+            var _personCollection = new List<PersonV>();
 
 
             foreach (var result in response)
@@ -194,16 +194,16 @@ namespace DataAccess.Controllers.Vertex
         [HttpGet]
         [SwaggerOperation("GetPersonByGuid")]
         [Produces("application/json")]
-        [SwaggerResponse(statusCode: 200, type: typeof(List<Person>), description: "Success")]
+        [SwaggerResponse(statusCode: 200, type: typeof(List<PersonV>), description: "Success")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<Person?>>> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
+        public async Task<ActionResult<IEnumerable<PersonV?>>> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
         {
             if (GUID == null) { return BadRequest("Id is not valid"); }
 
             var response = await _genogramData.GetPersonByGUID(GUID);
-            var _personCollection = new List<Person>();
+            var _personCollection = new List<PersonV>();
 
             if(response != null)
             {
@@ -228,15 +228,18 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<IEnumerable<Person>>> UpsertPerson([FromBody] Person personV)
+        [Produces("application/json")]
+        public async Task<ActionResult<IEnumerable<PersonV>>> UpsertPerson([FromBody] PersonV personV)
         {
             try
             {
 
                 if (personV == null) { return BadRequest(); }
+                
+                personV.pk = "Person";
 
                 var response =  await _genogramData.GetPersonByGUID(personV.ID);
-                var _personCollection = new List<Person>();
+                var _personCollection = new List<PersonV>();
                  
 
                 if (response != null)
@@ -252,6 +255,7 @@ namespace DataAccess.Controllers.Vertex
 
                 if (_personCollection.Count() != 0)
                 {
+                    
                     var updateResponse = await _genogramData.UpdatePerson(personV);
                     _personCollection.Clear();
                     if (updateResponse !=null)
@@ -313,6 +317,7 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [Produces("application/json")]
         public async Task<ActionResult> DeletePerson([FromRoute]
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
@@ -323,7 +328,7 @@ namespace DataAccess.Controllers.Vertex
 
 
                 var response = await _genogramData.GetPersonByGUID(GUID);
-                var _personCollection = new List<Person>();
+                var _personCollection = new List<PersonV>();
                 
 
                 if (response != null)
@@ -348,7 +353,7 @@ namespace DataAccess.Controllers.Vertex
                         return  BadRequest("Person couldn't be deleted as there was internal problem");
 
                     }
-                    return Ok( "Person deleted");
+                    return Ok("Person deleted");
                 }
                 else
                 {

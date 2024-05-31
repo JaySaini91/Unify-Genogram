@@ -39,8 +39,8 @@ namespace DirectAccess.ControllerTests
             Guid _toGUID = new Guid("12130c1f-1876-ee24-8179-00224893374f");
             
 
-            var relation = A.Fake<RelatesTo>();
-            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(_fromGUID,_toGUID)).Returns(Task.FromResult<RelatesTo?>(relation));
+            var relation = A.Fake<RelatesToE>();
+            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(_fromGUID,_toGUID)).Returns(Task.FromResult<RelatesToE?>(relation));
 
             //act
            
@@ -48,10 +48,10 @@ namespace DirectAccess.ControllerTests
 
             //Assert
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<RelatesTo>? returnRelations = null;
+            IEnumerable<RelatesToE>? returnRelations = null;
             if (result != null)
             {
-                returnRelations = result.Value as IEnumerable<RelatesTo>;
+                returnRelations = result.Value as IEnumerable<RelatesToE>;
             }
 
 
@@ -67,8 +67,8 @@ namespace DirectAccess.ControllerTests
             
             
 
-            var relation = A.Fake<RelatesTo>();
-            A.CallTo(() => _genogramDataStore.GetRelationshipByID(_Id)).Returns(Task.FromResult<RelatesTo?>(relation));
+            var relation = A.Fake<RelatesToE>();
+            A.CallTo(() => _genogramDataStore.GetRelationshipByID(_Id)).Returns(Task.FromResult<RelatesToE?>(relation));
 
             //act
 
@@ -76,10 +76,10 @@ namespace DirectAccess.ControllerTests
 
             //Assert
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<RelatesTo>? returnRelations = null;
+            IEnumerable<RelatesToE>? returnRelations = null;
             if (result != null)
             {
-                returnRelations = result.Value as IEnumerable<RelatesTo>;
+                returnRelations = result.Value as IEnumerable<RelatesToE>;
             }
 
 
@@ -93,18 +93,18 @@ namespace DirectAccess.ControllerTests
             Guid _relationshipGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
             Guid _fromGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
             Guid _toGUID = new Guid("12130c1f-1876-ee24-8179-00224893374f");
-            IEnumerable<RelatesTo?> relationships = A.CollectionOfDummy<RelatesTo>(1).AsEnumerable();
+            IEnumerable<RelatesToE?> relationships = A.CollectionOfDummy<RelatesToE>(1).AsEnumerable();
 
-            var _relationship = A.Fake<RelatesTo>();
+            var _relationship = A.Fake<RelatesToE>();
             _relationship.FromId = _fromGUID;
             _relationship.ToId = _toGUID;   
                 
            
-            var _person = A.Fake<Person>();
-            var _person1 = A.Fake<Person>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<Person?>(_person), Task.FromResult<Person?>(_person1));
-            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesTo?>(_relationship));
-            A.CallTo(()=> _genogramDataStore.UpdateRelation(_relationship)).Returns(Task.FromResult<RelatesTo?>(_relationship));
+            var _person = A.Fake<PersonV>();
+            var _person1 = A.Fake<PersonV>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
+            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesToE?>(_relationship));
+            A.CallTo(()=> _genogramDataStore.UpdateRelation(_relationship)).Returns(Task.FromResult<RelatesToE?>(_relationship));
 
 
             //act
@@ -117,10 +117,10 @@ namespace DirectAccess.ControllerTests
             //assert
 
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<RelatesTo>? returnRelations = null;
+            IEnumerable<RelatesToE>? returnRelations = null;
             if (result != null)
             {
-                returnRelations = result.Value as IEnumerable<RelatesTo>;
+                returnRelations = result.Value as IEnumerable<RelatesToE>;
             }
 
 
@@ -135,17 +135,17 @@ namespace DirectAccess.ControllerTests
             Guid _relationshipGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
             Guid _fromGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
             Guid _toGUID = new Guid("12130c1f-1876-ee24-8179-00224893374f");
-            IEnumerable<RelatesTo?> relationships = A.CollectionOfDummy<RelatesTo>(1).AsEnumerable();
+            IEnumerable<RelatesToE?> relationships = A.CollectionOfDummy<RelatesToE>(1).AsEnumerable();
 
-            var _relationship = A.Fake<RelatesTo>();
+            var _relationship = A.Fake<RelatesToE>();
             _relationship.FromId = _fromGUID;
             _relationship.ToId = _toGUID;
 
-            var _person = A.Fake<Person>();
-            var _person1 = A.Fake<Person>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<Person?>(_person), Task.FromResult<Person?>(_person1));
-            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesTo?>(null));
-            A.CallTo(() => _genogramDataStore.CreateRelation(_relationship)).Returns(Task.FromResult<RelatesTo?>(_relationship));
+            var _person = A.Fake<PersonV>();
+            var _person1 = A.Fake<PersonV>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
+            A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesToE?>(null));
+            A.CallTo(() => _genogramDataStore.CreateRelation(_relationship)).Returns(Task.FromResult<RelatesToE?>(_relationship));
 
 
             //act
@@ -158,10 +158,10 @@ namespace DirectAccess.ControllerTests
             //assert
 
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<RelatesTo>? returnRelations = null;
+            IEnumerable<RelatesToE>? returnRelations = null;
             if (result != null)
             {
-                returnRelations = result.Value as IEnumerable<RelatesTo>;
+                returnRelations = result.Value as IEnumerable<RelatesToE>;
             }
 
 
@@ -178,7 +178,7 @@ namespace DirectAccess.ControllerTests
         {
             // Arrange: Set up a fake response from GetRelationshipById
             var existingGuid = Guid.NewGuid();
-            var existingRelation = new RelatesTo { ID = existingGuid };
+            var existingRelation = new RelatesToE { ID = existingGuid };
             var deleteResult = A.CollectionOfDummy<IEnumerable<object>>(0);
             A.CallTo(() => _genogramDataStore.GetRelationshipByID(existingGuid)).ReturnsNextFromSequence(existingRelation, null);
 
@@ -200,8 +200,8 @@ namespace DirectAccess.ControllerTests
         {
             // Arrange: Set up a fake response from GetRelationshipById
             var nonExistingGuid = Guid.NewGuid();
-            var _relationship = A.Fake<RelatesTo>();
-            A.CallTo(() => _genogramDataStore.GetRelationshipByID(nonExistingGuid)).Returns(Task.FromResult<RelatesTo?>(null));
+            var _relationship = A.Fake<RelatesToE>();
+            A.CallTo(() => _genogramDataStore.GetRelationshipByID(nonExistingGuid)).Returns(Task.FromResult<RelatesToE?>(null));
  
             // Act: Call the DeleteRelationship method
             var result = await _relationshipController.DeleteRelationship(nonExistingGuid);

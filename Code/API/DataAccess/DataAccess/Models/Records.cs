@@ -14,38 +14,62 @@ namespace DataAccess.Models
 {
 
     #region "Nodes"
- 
-        public class Person : Vertex
-        {
-           
+
+    public class PersonV : Vertex
+    {
+
+       [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string PersonID { get; set; }
+
+         
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public bool? Passed { get; set; }
+
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        [Required]
+        public string Name { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? AgeVerified { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public Int64? Age { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        // [ValueInEnum(typeof(Reference.Gender), ErrorMessage = "Invalid gender value")]
+        public string? Gender { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? CulturalStatus { get; set; }
+
+       
+        public string[]? Ethnicities { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? PrimaryAddress { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? Religion { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? CaseManager { get; set; }
             
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public string PersonID { get; set; }
+        public DateTime? DOB { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [Required]
-            public string Name { get; set; }
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? UnBornChildStatus { get; set; }
 
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public bool? UnBornChildDetails { get; set; }
+        public string[]? MedicalConditions { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public Int64? Age { get; set; }
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        public string? GenderIdentities { get; set; }
 
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-           // [ValueInEnum(typeof(Reference.Gender), ErrorMessage = "Invalid gender value")]
-            public string? Gender { get; set; }
-
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public string? CulturalStatus { get; set; }
-
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            public string? Ethnicity { get; set; }
-
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
-            [JsonProperty("PrimaryAddress")]
-            
-            public string? PrimaryAddress { get; set; }
-        }
+      
+    }
 
 
         public class CarerV:Vertex
@@ -107,8 +131,8 @@ namespace DataAccess.Models
         }
         #endregion
 
-        #region "Edges"
-        public class RelatesTo: Edge
+    #region "Edges"
+        public class RelatesToE: Edge
         {
             
 
@@ -125,13 +149,13 @@ namespace DataAccess.Models
             public Guid ToId { get; set; }
 
             [Required]
-            [JsonConverter(typeof(ArrayToSingleStringConverter))]
+            [JsonConverter(typeof(ArrayToSingleStringConverter))] 
             
-            public string RelationshipType { get; set; }
+            public string? RelationshipType { get; set; }
 
             [JsonConverter(typeof(ArrayToSingleStringConverter))]
             
-            public Int64? EcoMapLevel { get; set; }
+            public string? EcoMapLevel { get; set; }
 
 
 
@@ -243,7 +267,7 @@ namespace DataAccess.Models
 
         #endregion
 
-        #region "Frontend"
+    #region "Frontend"
 
         public class NodeProperty
         {
@@ -276,7 +300,7 @@ namespace DataAccess.Models
         }
         #endregion
 
-        #region "Misc"
+    #region "Misc"
         public class RelationshipTemp
         {
             public String ID { get; set; }
@@ -291,14 +315,13 @@ namespace DataAccess.Models
             public string RelationshipType { get; set; }
 
 
-            public Int64? EcoMapLevel { get; set; }
+            public string? EcoMapLevel { get; set; }
 
 
 
         }
 
-   
-        #endregion
+    #endregion
 
-    }
+}
 

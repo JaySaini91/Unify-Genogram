@@ -73,7 +73,7 @@ namespace DataAccess.IntegrationTest
             var result = await _genogramDataStore.GetPersonByGUID(_GUID);
             if(result != null)
             {
-                result = (Person)await _genogramDataStore.DeletePerson(_GUID);
+                result = (PersonV)await _genogramDataStore.DeletePerson(_GUID);
             }
              
         }

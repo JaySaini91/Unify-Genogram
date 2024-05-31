@@ -5,13 +5,14 @@ using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Miscellaneous
 {
-    public class Mapper : IMapper
+    public class Mapper :IMapper
+        
     {
-      
-        public Person GetPersonObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
+
+        public PersonV GetPersonObj(Dictionary<string, object> result, Dictionary<string, object> _properties)
         {
 
-            Person _person = new Person();
+            PersonV _person = new PersonV();
             Int64 _age = 0;
             Guid _id;
 
@@ -31,15 +32,19 @@ namespace DataAccess.Miscellaneous
 
             _person.PrimaryAddress = (string?)GetPersonPropertyValue(_properties, "PrimaryAddress");
 
-            _person.Ethnicity = (string?)GetPersonPropertyValue(_properties, "Ethnicity");
+            _person.Ethnicities = (string[]?)GetPersonPropertyValue(_properties, "Ethnicities");
 
             _person.PersonID = (string)GetPersonPropertyValue(_properties, "PersonID");
+            
+                
+
+
 
             return _person;
         }
 
 
-        private  object? GetPersonPropertyValue(Dictionary<string, object> _properties, string PropertyName)
+        private object? GetPersonPropertyValue(Dictionary<string, object> _properties, string PropertyName)
         {
             object _dic = _properties.FirstOrDefault(x => x.Key.Equals(value: PropertyName)).Value;
             if (_dic != null)

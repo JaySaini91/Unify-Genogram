@@ -554,10 +554,68 @@
             "type": "string",
             "nullable": true
           },
-          "id": {
+          
+		  "sexType": {
+            "type": "string",
+			"nullable": "true"
+            
+          },
+		   "passed": {
+            "type": "string",
+			"nullable": "true"
+            
+          },
+		   "ageVerified": {
+            "type": "string",
+			"nullable": "true"
+            
+          },
+		   "religion": {
+            "type": "string",
+			"nullable": "true"
+            
+          },
+		  "caseManager": {
+            "type": "string",
+			"nullable": "true"
+            
+          },
+		  "dob": {
+            "type": "string",
+			"nullable": "true",
+			"format":"date-time"
+            
+          },
+		  "unBornChildStatus": {
+            "type": "string",
+			"nullable": "true"		
+            
+          },
+		  "unBornChildDetails": {
+            "type": "string",
+			"nullable": "true"		
+            
+          },
+		  "medicalConditions": [{
+            "type": "string",
+			"nullable": "true"		
+            
+          }],
+		  "generalIdentityTypes": [{
+            "type": "string",
+			"nullable": "true"		
+            
+          }],
+		  "generalIdentities": [{
+            "type": "string",
+			"nullable": "true"		
+            
+          }],
+		  "id": {
             "type": "string",
             "format": "uuid"
           },
+		  
           "pk": {
             "type": "string",
             "nullable": true

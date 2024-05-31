@@ -4,6 +4,6 @@ namespace DataAccess.Miscellaneous.Interfaces
 {
     public interface IMapper
     {
-        public Person GetPersonObj(Dictionary<string, object> result, Dictionary<string, object> _properties);
+        public PersonV GetPersonObj(Dictionary<string, object> result, Dictionary<string, object> _properties);
     }
 }

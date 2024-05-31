@@ -15,7 +15,7 @@ resources:
   repositories:
   - repository: self
     type: git
-    ref: refs/heads/develop
+    ref: refs/heads/feature/169764_GenogramAPI
 jobs:
 - job: Job_1
   displayName: Agent job 1
@@ -66,11 +66,19 @@ jobs:
 #       publishTestResults: true
 #       projects: '**/DataAccess.UnitTest/*.UnitTest.csproj'
 # Publish      
+
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifact (WebAPI): drop'
     inputs:
       PathtoPublish: $(Build.BinariesDirectory)\$(BuildConfiguration)
+      
   - task: PublishBuildArtifacts@1
-    displayName: 'Publish Artifact (Configuration): drop'
+    displayName: 'Publish Artifact (WebAPI): drop'
     inputs:
-      PathtoPublish: Code/API/DataAccess/ARM
+      PathtoPublish: $(Build.BinariesDirectory)\$(BuildConfiguration)
+  
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact: Infra steps'
+    inputs:
+      PathtoPublish: ' Code/API/DataAccess/DataAccess/ARM'
+      ArtifactName: infradrop

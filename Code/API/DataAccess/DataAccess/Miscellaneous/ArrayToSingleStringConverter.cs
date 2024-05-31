@@ -19,6 +19,7 @@ namespace DataAccess.Miscellaneous
             long outInt;
             decimal outDecimal;
             bool outBool;
+            DateTime outDate;
 
 
             switch (token.Type)
@@ -41,6 +42,7 @@ namespace DataAccess.Miscellaneous
                         {
                             return outBool;
                         }
+                       
                         else
                         {
 

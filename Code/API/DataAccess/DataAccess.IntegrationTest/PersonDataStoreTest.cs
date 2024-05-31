@@ -7,6 +7,7 @@ using DataAccess.Data;
 using DataAccess.Models;
 
 using DataAccess.IntegrationTest;
+using Microsoft.VisualBasic;
 
 // Set the orderer
 
@@ -70,17 +71,27 @@ namespace DirectAccess.IntegrationTest
         [Fact, TestPriority(1)]
         public async void PersonDataStore_InsertPerson_CreatePerson()
         {
-            Person newPerson = new Person()
+            
+            PersonV newPerson = new PersonV()
             {
                 ID = new Guid(_personGUID),
 
                 Name = "David Chan",
                 Age = 24,
+                AgeVerified = "Verified",
+                Passed = true,
+                DOB = DateTime.UtcNow.AddYears(-25),
                 Gender = "Male",
-                Ethnicity = "Not Specified",
+                Ethnicities = new[] { "Not Specified", "Indian" },
+                UnBornChildDetails = true,
+                UnBornChildStatus= "Child Born",
+                GenderIdentities="Male",
+                Religion="Hindu",
+                CaseManager="Jack Sparrow",
                 CulturalStatus = "Neither Aboriginal nor Torres Strait Islander",
                 PersonID = _personID,
-                PrimaryAddress = "1 test street, sping season, qld -4322"
+                PrimaryAddress = "1 test street, sping season, qld -4322",
+                pk ="Person"
             };
 
 
@@ -134,7 +145,7 @@ namespace DirectAccess.IntegrationTest
             Assert.Equal(newAge, newage1);
 
             result.Should().NotBeNull();
-            result.Should().BeOfType<Person>();
+            result.Should().BeOfType<PersonV>();
 
         }
 
@@ -167,7 +178,7 @@ namespace DirectAccess.IntegrationTest
             //Assert
 
             result.Should().NotBeNull();
-            result.Should().BeOfType<Person[]>();
+            result.Should().BeOfType<PersonV[]>();
         }
         [Fact, TestPriority(3)]
         public async void PersonDataStore_GetPersonbyGUID_ReturnPerson()
@@ -180,7 +191,7 @@ namespace DirectAccess.IntegrationTest
             //Assert
 
             result.Should().NotBeNull();
-            result.Should().BeOfType<Person>();
+            result.Should().BeOfType<PersonV>();
         }
 
         

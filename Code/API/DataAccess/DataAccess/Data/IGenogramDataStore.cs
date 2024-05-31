@@ -8,25 +8,25 @@ namespace DataAccess.Data
     public interface IGenogramDataStore
     {
         public Task<dynamic> GetHierarchy(string personid);
-        public Task<IEnumerable<Person>>GetPersonById(string personid);
+        public Task<IEnumerable<PersonV>>GetPersonById(string personid);
 
-        public Task<Person?> GetPersonByGUID(Guid GUID);
+        public Task<PersonV?> GetPersonByGUID(Guid GUID);
 
-        public Task<Person?> UpdatePerson(Person personV);
+        public Task<PersonV?> UpdatePerson(PersonV personV);
 
         public Task<IEnumerable<object>>DeletePerson(Guid personid);
 
-        public Task<IEnumerable<Person>> CreatePerson(Person personV);
+        public Task<IEnumerable<PersonV>> CreatePerson(PersonV personV);
 
 
-        public Task<RelatesTo?> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID);
+        public Task<RelatesToE?> GetRelationshipByGUID(Guid FromGUID, Guid ToGUID);
 
-        public Task<RelatesTo?> GetRelationshipByID(Guid ID);
-        public Task<RelatesTo?> UpdateRelation(RelatesTo relationE);
+        public Task<RelatesToE?> GetRelationshipByID(Guid ID);
+        public Task<RelatesToE?> UpdateRelation(RelatesToE relationE);
 
         public Task<IEnumerable<object>> DeleteRelation(Guid relationid);
 
-        public Task<RelatesTo?>  CreateRelation(RelatesTo relationE);
+        public Task<RelatesToE?>  CreateRelation(RelatesToE relationE);
 
 
 

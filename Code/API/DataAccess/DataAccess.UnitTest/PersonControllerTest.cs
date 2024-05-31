@@ -32,9 +32,9 @@ namespace DirectAccess.ControllerTests
         {
             //Arrange
             string _personID = "123456";
-            var persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+            var persons = A.CollectionOfDummy<PersonV>(1).AsEnumerable();
 
-            var person = A.Fake<Person>();
+            var person = A.Fake<PersonV>();
 
             A.CallTo(() => _genogramDataStore.GetPersonById(_personID)).Returns(Task.FromResult(persons));
           
@@ -45,10 +45,10 @@ namespace DirectAccess.ControllerTests
 
             //Assert
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<Person>? returnPersons = null;
+            IEnumerable<PersonV>? returnPersons = null;
             if (result != null)
             {
-                returnPersons = result.Value as IEnumerable<Person>;
+                returnPersons = result.Value as IEnumerable<PersonV>;
             }
            
 
@@ -64,20 +64,20 @@ namespace DirectAccess.ControllerTests
         {
             //Arrange
             Guid _personGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
-            IEnumerable<Person?> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+            IEnumerable<PersonV?> persons = A.CollectionOfDummy<PersonV>(1).AsEnumerable();
 
-            var person = A.Fake<Person>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(person));
+            var person = A.Fake<PersonV>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<PersonV?>(person));
 
            
             var actionResult = await _personController.GetPersonByGuid(_personGUID);
 
             //Assert
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<Person>? returnPersons = null;
+            IEnumerable<PersonV>? returnPersons = null;
             if (result != null)
             {
-                returnPersons = result.Value as IEnumerable<Person>;
+                returnPersons = result.Value as IEnumerable<PersonV>;
             }
 
 
@@ -89,11 +89,11 @@ namespace DirectAccess.ControllerTests
         {
             //Arrange
             Guid _personGUID = new Guid("12130c1f-1876-ee11-8179-00224893374f");
-            IEnumerable<Person?> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+            IEnumerable<PersonV?> persons = A.CollectionOfDummy<PersonV>(1).AsEnumerable();
 
-            var _person = A.Fake<Person>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(_person));
-            A.CallTo(()=> _genogramDataStore.UpdatePerson(_person)).Returns(Task.FromResult<Person?>(_person));
+            var _person = A.Fake<PersonV>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<PersonV?>(_person));
+            A.CallTo(()=> _genogramDataStore.UpdatePerson(_person)).Returns(Task.FromResult<PersonV?>(_person));
 
 
             //act
@@ -106,10 +106,10 @@ namespace DirectAccess.ControllerTests
             //assert
 
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<Person>? returnPersons = null;
+            IEnumerable<PersonV>? returnPersons = null;
             if (result != null)
             {
-                returnPersons = result.Value as IEnumerable<Person>;
+                returnPersons = result.Value as IEnumerable<PersonV>;
             }
 
 
@@ -122,10 +122,10 @@ namespace DirectAccess.ControllerTests
         {
             //arrange
             Guid _personGUID = new Guid();
-            IEnumerable<Person> persons = A.CollectionOfDummy<Person>(1).AsEnumerable();
+            IEnumerable<PersonV> persons = A.CollectionOfDummy<PersonV>(1).AsEnumerable();
            
-            var _person = A.Fake<Person>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<Person?>(null));
+            var _person = A.Fake<PersonV>();
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(_personGUID)).Returns(Task.FromResult<PersonV?>(null));
             A.CallTo(() => _genogramDataStore.CreatePerson(_person)).Returns(Task.FromResult(persons));
 
             //act
@@ -133,10 +133,10 @@ namespace DirectAccess.ControllerTests
             var actionResult = await _personController.UpsertPerson(_person);
 
             var result = actionResult.Result as OkObjectResult;
-            IEnumerable<Person>? returnPersons = null;
+            IEnumerable<PersonV>? returnPersons = null;
             if (result != null)
             {
-                returnPersons = result.Value as IEnumerable<Person>;
+                returnPersons = result.Value as IEnumerable<PersonV>;
             }
             //Assert
 
@@ -153,7 +153,7 @@ namespace DirectAccess.ControllerTests
         {
             // Arrange: Set up a fake response from GetPersonByGUID
             var existingGuid = Guid.NewGuid();
-            var existingPerson = new Person { ID = existingGuid };
+            var existingPerson = new PersonV { ID = existingGuid };
             var deleteResult = A.CollectionOfDummy<IEnumerable<object>>(0);
             A.CallTo(() => _genogramDataStore.GetPersonByGUID(existingGuid)).ReturnsNextFromSequence(existingPerson,null);
 
@@ -175,7 +175,7 @@ namespace DirectAccess.ControllerTests
         {
             // Arrange: Set up a fake response from GetPersonByGUID
             var nonExistingGuid = Guid.NewGuid();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(nonExistingGuid)).Returns(Task.FromResult<Person?>(null));
+            A.CallTo(() => _genogramDataStore.GetPersonByGUID(nonExistingGuid)).Returns(Task.FromResult<PersonV?>(null));
 
             // Act: Call the DeletePerson method
             var result = await _personController.DeletePerson(nonExistingGuid);
