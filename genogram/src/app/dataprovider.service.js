@@ -225,7 +225,7 @@ export class DataProvider {
                     $('#saveGenogramModal').modal('hide');
                 } else if (objectType == CONSTANTS.GENO_VERSION_OBJECT_TYPE_ECOMAP) {
                     $('.saveEcomapStatusMsg').html('<span style="color:green;">EcoMap version saved successfully.</p>');
-                    $('#saveEchomapModal').modal('hide');
+                    $('#saveEcomapModal').modal('hide');
                 }
 
             }
