@@ -15,6 +15,7 @@ import * as goFigures from "./lib/Figures.js"
 //import * as goRadialLayout from "./lib/RadialLayout.js"
 import { Preview } from "./preview/preview.service.js";
 import {GenogramRedactHandler} from "./actions/geno_redacthandler.service.js"
+import { EcoMapRedactHandler } from "./actions/ecomap_redacthandler.service.js";
 import { initEcomap } from "./ecomaps/ecomaphelper.js";
 import { EcoMapRenderer } from "./ecomaps/ecomaprenderer.service.js";
 
@@ -43,7 +44,9 @@ export function genoapp_init(clientSettings) {
    if (loadSettings.mode == CONSTANTS.SETTING_MODE_CRM)
       dataProvider = new UnifyCRMODataProvider(loadSettings);    // SIT11    
    loadSettings.DataProvider = dataProvider;
+   /**Initialize redation handlers. */
    loadSettings.RedactHandler = new GenogramRedactHandler(loadSettings);
+   loadSettings.EcoMapRedactHandler = new EcoMapRedactHandler(loadSettings);
    // One of data provider.
   
    var backendDataSet = dataProvider.readData(loadSettings).then(() => {
@@ -258,13 +261,13 @@ export function createGenogramVersion(comments) {
    //base64ContentOfImage = imageData.src.replace("data:image/jpeg;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/gif;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/bmp;base64,", "");
-   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, CONSTANTS.GENO_VERSION_OBJECT_TYPE_GENOGRAM, null);
 }
 
 export function app_createEcomapVersion(comments) {
-   var imageData = getEcomapImageData();
+   var imageData = getEcomapImageData();  
    var base64ContentOfImage = imageData.src.replace("data:image/png;base64,", "");
-   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, CONSTANTS.GENO_VERSION_OBJECT_TYPE_ECOMAP, null);
 }
 
 
@@ -294,6 +297,14 @@ export function app_redactNode(nodeObj){
 
    //var redactHandler = new GenogramRedactHandler(loadSettings);
    loadSettings.RedactHandler.redactNodeOnCanvas(nodeObj)
+   return ;
+
+}
+
+export function app_ecomap_redactNode(nodeObj){
+
+   //var redactHandler = new GenogramRedactHandler(loadSettings);
+   loadSettings.EcoMapRedactHandler.redactNodeOnCanvas(nodeObj)
    return ;
 
 }
