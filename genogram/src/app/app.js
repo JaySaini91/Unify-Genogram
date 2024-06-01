@@ -258,13 +258,13 @@ export function createGenogramVersion(comments) {
    //base64ContentOfImage = imageData.src.replace("data:image/jpeg;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/gif;base64,", ""); 
    //base64ContentOfImage = imageData.src.replace("data:image/bmp;base64,", "");
-   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, CONSTANTS.GENO_VERSION_OBJECT_TYPE_GENOGRAM, null);
 }
 
 export function app_createEcomapVersion(comments) {
    var imageData = getEcomapImageData();
    var base64ContentOfImage = imageData.src.replace("data:image/png;base64,", "");
-   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, null);
+   loadSettings.DataProvider.createGenogramVersion(loadSettings.personID, loadSettings.contactID, base64ContentOfImage, escapeJSON(JSON.stringify(graphlib.json.write(loadSettings.graph))), comments, CONSTANTS.GENO_VERSION_OBJECT_TYPE_ECOMAP, null);
 }
 
 

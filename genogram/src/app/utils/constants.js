@@ -21,6 +21,8 @@ export var CLIENT_SETTING_CONTEXT = "context";
 export var CLIENT_SETTING_SOURCE_ENTITY_ID = "source_entity_id";
 export var CLIENT_SETTING_SOURCE_ENTITY_TYPE = "source_entity_type";
 export var CLIENT_SETTING_API_BASE_URL = "_api_base_url";
+export const GENO_VERSION_OBJECT_TYPE_GENOGRAM =  717710000;
+export const GENO_VERSION_OBJECT_TYPE_ECOMAP =  717710001;
 export const GENDER_IDENTITY = {
     FEMALE : "Female / Girl / Woman",
     MALE : "Male / Boy / Man",

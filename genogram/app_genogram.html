@@ -565,12 +565,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <p class="saveGenogramStatusMsg"></p>
+                 
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
                         <div class="mb-3">
-                            <label for="fld_comments" class="form-label">Comments</label>
-                            <textarea class="form-control" id="fld_comments" rows="2"></textarea>
+                            <label for="fld_comments_genogram" class="form-label">Comments</label>
+                            <textarea class="form-control" id="fld_comments_genogram" rows="2"></textarea>
                         </div>
                     </form>
                     <p class="mb-0">A snapshot of the current view of the Genogram will be saved and added to the
@@ -596,12 +598,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <p class="saveEcomapstatusMsg"></p>
+                   
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
                         <div class="mb-3">
-                            <label for="fld_comments" class="form-label">Comments</label>
-                            <textarea class="form-control" id="fld_comments" rows="2"></textarea>
+                            <label for="fld_comments_ecomap" class="form-label">Comments</label>
+                            <textarea class="form-control" id="fld_comments_ecomap" rows="2"></textarea>
                         </div>
                     </form>
                     <p class="mb-0">A snapshot of the current view of the EcoMap will be saved and added to the
@@ -706,7 +710,7 @@
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzEwMTc5MCwibmJmIjoxNzE3MTAxNzkwLCJleHAiOjE3MTcxMDU2OTAsImFpbyI6IkUyTmdZRGovcTd5ajR2R0dkOXUycHZ1OTZXMzhCd0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJuam81SGFWM2JraTZVX00xOHBvdEFBIiwidmVyIjoiMS4wIn0.Kf7T9rACxxkv38w2DaHabPeUgFBi23IGEZ198_S52AqNFI6i0voOxWwkVub2LMDYIj6_dqU_OZuw4abNjMZh-lMe9BwubRaFVZRi_JyAa3qYV1IqpHgRk__ZfcxIRuzO0bK-prpaubIiCfeMvd-yVtmTNffyn7rlY38TypyJ3AX0z1keLR_sgN6bgAp_AcLrR1KGjpZ6nlZH_PCxHjg012VKGC_TIsUbNsWDgm6n7WkfSxP40ASiBThdrTB5m1f17TCShF5Gvun8pURilpw-vGKgJ9HwXuoR-3UjofIc14jHsYATkQduhhULPMF5yhrEFT-oHl0fapTw7ulm4jpYkQ"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzIzMTkxNSwibmJmIjoxNzE3MjMxOTE1LCJleHAiOjE3MTcyMzU4MTUsImFpbyI6IkUyTmdZSGhsdzc3cXlEbFZuZWMvWHZmTFZSd3ZCUUE9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiI5REdRVjZERkRFSzFkUVhMRWJObkFBIiwidmVyIjoiMS4wIn0.CO1umx2s-CVrLv4JyXe0wGPS9cG1r13Ma6u8P-TNe1NPkbobJNkpx6XhAK5y5tqY0qBcBc7HTffy4DqIKfX2vV-fvBmQvU-Z2SJsmZEi1JXpDjrNUvu51uV8_m_buagGqEoh5sASEr6M9inaQib2EWPjPKWjNNh1mNdKMVuJzVVch5fJDJ8SaCpPOr38mxsilxmmXSUc5pAHfdVuyzBVV-f6ABY9aSwSODj2pFOMsXV3rzDNDD39UzJVyfZGlhD_JmAXsT6sDzhWak7amllhb8es9U6qeSgY2Yx-8J-4sIwvWRHlhMB3LVXAAN2Th0P-VNuyiE29JhTleSydeLyTyw"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -742,8 +746,8 @@
             var target = $(e.target).attr("href");
             //alert(target) 
             /* something like this to pause audio or video */
-            $('video').trigger('pause');
-            $('audio').trigger("pause");
+            //$('video').trigger('pause');
+            //$('audio').trigger("pause");
             if ((target == '#ecomaps')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveEcomapModal");
                 printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()")

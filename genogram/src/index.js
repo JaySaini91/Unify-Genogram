@@ -71,7 +71,7 @@ export function saveGenogramVersion(){
     //var personId = fld_personId.value;
     //var contactId = fld_cid.value; // load the contactID into the load settings.
     //var imageData = fld_cid.value;
-    var comments = fld_comments.value;
+    var comments = fld_comments_genogram.value;
 
 
 
@@ -89,7 +89,7 @@ export function saveEcomapVersion(){
     //var personId = fld_personId.value;
     //var contactId = fld_cid.value; // load the contactID into the load settings.
     //var imageData = fld_cid.value;
-    var comments = fld_comments.value;
+    var comments = fld_comments_ecomap.value;
 
 
 
