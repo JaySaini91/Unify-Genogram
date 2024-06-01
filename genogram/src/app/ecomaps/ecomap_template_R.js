@@ -81,7 +81,7 @@ export function createEcoMapTemplate_R(myEcoMapDiagram, handlers, templateType) 
                         "_buttonFillOver": "skyblue"
                       },
                       $$(go.TextBlock, new go.Binding("text", "redacted", h => (h) ? "Undo Redact" : "Redact")),
-                      { click: EntryPoint.redactNode },),
+                      { click: EntryPoint.redactEcomapNode },),
         
         
         

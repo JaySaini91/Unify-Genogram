@@ -5,7 +5,7 @@ import { createEcoMapTemplate_R } from './ecomap_template_R.js';
 import { createEcoMapTemplate_LIST } from './ecomap_template_LIST.js';
 
 var layerThickness = 100;  // how thick each ring should be
-let myEcoMapDiagram = null;
+export let myEcoMapDiagram = null;
 var diagramLoadSettings = null;
 const level1_color = "#ABEBC6";
 const level2_color = "#AED6F1";

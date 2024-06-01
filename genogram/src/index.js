@@ -5,7 +5,7 @@ import {printDiagram} from "./app/genogram/genogramhelper2.js"
 import {ecomapherlper_printEcomapDiagram} from "./app/ecomaps/ecomaphelper.js"
 import {reloadDiagram } from "./app/app"
 import {addPersonandExplorePersonIDToDiagram} from "./app/app"
-import {createGenogramVersion, app_createEcomapVersion, app_showEcoMap} from "./app/app"
+import {createGenogramVersion, app_createEcomapVersion, app_showEcoMap, app_ecomap_redactNode} from "./app/app"
 import {app_ReenableFreeHand, app_enableFreeHand_Genogram, app_showAdvancedPersonDetails, app_redactNode, showCRMProfile, loadGenogramVersionImage, showGenogramVersionImageInWindow, showPersonNetworkInGraph, app_showPersonAttributes} from "./app/app"
 import {app_loadGenogramDebugWindow, app_applyGenogramDebugData} from "./app/app"
 import {ClientSettings} from "./app/clientsettings.service";
@@ -151,6 +151,12 @@ export function showPersonNetwork(event, nodeObj){
 export function redactNode(event, nodeObj){
     var personId = nodeObj.part.data.pid ;
     app_redactNode(nodeObj);
+    
+}
+
+export function redactEcomapNode(event, nodeObj){
+    var personId = nodeObj.part.data.pid ;
+    app_ecomap_redactNode(nodeObj);
     
 }
 
