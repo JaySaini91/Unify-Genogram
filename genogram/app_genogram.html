@@ -63,7 +63,7 @@
                             <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
                                 data-bs-target="#saveGenogramModal"><i
                                     class="icon icon-fw icon-save mx-1"></i>Save</button>
-                            <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
+                            <button id="openDebugButton" type="button" class="btn header-btn" data-bs-toggle="modal"
                                     data-bs-target="#idDebugGenogramMarkup" onclick="EntryPoint.loadGenogramDebugWindow()"><i
                                         class="icon icon-fw icon-save mx-1"></i>Debug</button>
 
@@ -710,7 +710,7 @@
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzIzMTkxNSwibmJmIjoxNzE3MjMxOTE1LCJleHAiOjE3MTcyMzU4MTUsImFpbyI6IkUyTmdZSGhsdzc3cXlEbFZuZWMvWHZmTFZSd3ZCUUE9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiI5REdRVjZERkRFSzFkUVhMRWJObkFBIiwidmVyIjoiMS4wIn0.CO1umx2s-CVrLv4JyXe0wGPS9cG1r13Ma6u8P-TNe1NPkbobJNkpx6XhAK5y5tqY0qBcBc7HTffy4DqIKfX2vV-fvBmQvU-Z2SJsmZEi1JXpDjrNUvu51uV8_m_buagGqEoh5sASEr6M9inaQib2EWPjPKWjNNh1mNdKMVuJzVVch5fJDJ8SaCpPOr38mxsilxmmXSUc5pAHfdVuyzBVV-f6ABY9aSwSODj2pFOMsXV3rzDNDD39UzJVyfZGlhD_JmAXsT6sDzhWak7amllhb8es9U6qeSgY2Yx-8J-4sIwvWRHlhMB3LVXAAN2Th0P-VNuyiE29JhTleSydeLyTyw"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzIzNjI0OSwibmJmIjoxNzE3MjM2MjQ5LCJleHAiOjE3MTcyNDAxNDksImFpbyI6IkUyTmdZSGo3c2Vhc2hNeTJ1L3ozNndwRTZoN2VBQUE9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJrNC15SV9GRnZrLTNidmRLM0Q5S0FBIiwidmVyIjoiMS4wIn0.MjVv572wE3XbM3rEkPPWTwyMxNkPKLXerCsnFktk36Q549VY6FiF53QGxjSvievBmSk2fK9dAjWseck9qwgG49R0H9QkSmQpFLIasGdpiyFgUZOCa0U593mGMGW241JJh3xZCsPV27qGbJhy0TJbPeERrTb1VE2sd-y16BcwnYL3sbP1DqIy-Y5iFprguBN9Wg2de_3yX5vJO0ALfaJsgejUJUz9e4Bm8V97maLxrpVv0xICu4oAK2loxhpwb0h7N2iJrWuoIigdTfg2UU8FfK0CxcK7KzFzIgiRgEqgItGRFf0wG0pGVpLIBxqXsOxZsSwRkPezmrGOxkgEabQOVg"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
