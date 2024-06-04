@@ -680,11 +680,13 @@ function setupDiagram(diagram, array, focusId) {
   setupParents(diagram);
 
   const node = diagram.findNodeForKey(focusId);
+  //addTitle();
   if (node !== null) {
     diagram.select(node);
     node.elt(0).stroke = go.Brush.randomColor(); // Did not work
     node.elt(0).fill = go.Brush.randomColor(); // Did not work
   }
+
 }
 
 function setupDiagram2(diagram, array, focusId) {
@@ -1488,6 +1490,7 @@ export function ReenableFreeHand(draw) {
 
 export function printDiagram() {
   //alert("click called")
+  addTitle("--"); //TODO
   var db = myDiagram.documentBounds.copy();
   var boundswidth = db.width;
   var boundsheight = db.height;
@@ -1496,18 +1499,20 @@ export function printDiagram() {
   });
   var newTab = window.open();
   newTab.document.body.appendChild(svg);
+  removeTitle();
   return;
 }
 
 export function getImageData() {
   //alert("click called")
+  addTitle("--"); //TODO
   var db = myDiagram.documentBounds.copy();
   var boundswidth = db.width;
   var boundsheight = db.height;
   var svg = myDiagram.makeImage({
     size: new go.Size(boundswidth, boundsheight),
   });
-
+  removeTitle();
   return svg;
 }
 
@@ -1550,4 +1555,110 @@ function stringToHTML(str) {
   var parser = new DOMParser();
   var doc = parser.parseFromString(str, "text/html");
   return doc.body;
+}
+
+
+/** Add title to Genogram */
+
+function addTitle2(clientName){
+
+  var currentdate = new Date(); 
+  var datetime = currentdate.getDate() + "/"
+                + (currentdate.getMonth()+1)  + "/" 
+                + currentdate.getFullYear() + " @ "  
+                + currentdate.getHours() + ":"  
+                + currentdate.getMinutes() + ":" 
+                + currentdate.getSeconds();
+
+  const $ = go.GraphObject.make;
+  var legend = findPartInDiagram("genogramTemplate");
+  if(legend !== null) myDiagram.remove(legend) ;
+  myDiagram.add(new go.Part("genogramTemplate").add(
+    new go.Shape({ fill: "white" }),
+    new go.Panel("Table", { stretch: go.Stretch.Fill, margin: 0.5 })
+      .addColumnDefinition(0, { sizing: go.Sizing.None, background: "white", coversSeparators: true })
+      .addColumnDefinition(1, { minimum: 100, background: "white", separatorStroke: "black" })
+      .addRowDefinition(0, { sizing: go.Sizing.None })
+      .addRowDefinition(1, { separatorStroke: "black" })
+      .add(
+        new go.Picture({ row: 0, column: 0,
+            rowSpan: 2, width: 48, height: 48, margin: 6 })
+          .bind("source", "pic"),
+        new go.TextBlock({ row: 0, column: 1,
+            stretch: go.Stretch.Horizontal, margin: 2, textAlign: "center" })
+          .bind("text", "text1"),
+        new go.TextBlock({ row: 1, column: 1,
+            stretch: go.Stretch.Fill, margin: 2, textAlign: "center" })
+          .bind("text", "text2")
+      )
+  ));
+
+}
+
+function addTitle(){
+  var clientName = "--";
+  var currentChild = diagramLoadSettings.renderInput.find(id => id.pid == diagramLoadSettings.personID);
+  if(currentChild)
+    clientName = currentChild.n;
+
+  var currentdate = new Date(); 
+  var datetime = currentdate.getDate() + "/"
+                + (currentdate.getMonth()+1)  + "/" 
+                + currentdate.getFullYear() + "T"  
+                + currentdate.getHours() + ":"  
+                + currentdate.getMinutes() + ":" 
+                + currentdate.getSeconds();
+
+  const $ = go.GraphObject.make;
+  var legend = findPartInDiagram("genogramTemplate");
+  if(legend !== null) myDiagram.remove(legend) ;
+  myDiagram.add(
+      $(go.Part, "Table",
+          { position: new go.Point(-100, -100), selectable: false, name:"genogramTemplate", 
+           //defaultRowSeparatorStroke: "gray",
+          // defaultColumnSeparatorStroke: "gray"
+        }, 
+        $(go.RowColumnDefinition, { column: 1 , separatorStroke: "#3c599b"}),
+
+        $(go.TextBlock, "G",
+        { row: 0, column:0, rowSpan: 3, textAlign: "left",  font: "60px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+           $(go.TextBlock, "Name: ",
+          { row: 0, column:1,  alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+          $(go.TextBlock, clientName,
+          { row: 0, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+          $(go.TextBlock, "Date: ",
+          { row: 1, column:1, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+          $(go.TextBlock, datetime,
+          { row: 1, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+          $(go.TextBlock, "Comments: ",
+          { row: 2, column:1, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+          $(go.TextBlock, fld_comments_genogram.value,
+          { row: 2, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+       
+      ));
+
+}
+
+var commentsBoxIndex = 0;
+export function addCommentsBoxToGenogram(){
+  const $ = go.GraphObject.make;
+  var commentsBoxLable = "userComments"+commentsBoxIndex++;
+  myDiagram.add(
+    $(go.Part, { location: new go.Point(100, -40) , name:commentsBoxLable, background:"lightgrey" },
+      $(go.TextBlock, "Add comments here", {  editable: true,  font: "14pt sans-serif", stroke: "brown" })));
+
+}
+
+function removeTitle(){
+  const $ = go.GraphObject.make;
+  var legend = findPartInDiagram("genogramTemplate");
+  if(legend !== null) myDiagram.remove(legend) ;
+}
+
+function findPartInDiagram(name) {
+  var it = myDiagram.parts;
+  while (it.next()) {
+    if (it.value.name === name) return it.value;
+  }
+  return null;
 }
