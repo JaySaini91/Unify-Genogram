@@ -57,7 +57,7 @@
                                     class="icon icon-fw icon-search mx-1"></i>Search</button>
                             <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()"><i
                                     class="icon icon-fw icon-refresh mx-1"></i>Refresh</button>
-                                    <button type="button" class="btn header-btn" onclick="EntryPoint.addCommentsBoxToGenogram()"><i
+                                    <button type="button" class="btn header-btn" id="addCommentButton" onclick="EntryPoint.addCommentsBoxToGenogram()"><i
                                         class="icon icon-fw icon-comment mx-1"></i>Add Comments</button>
                     
                             <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()"><i
@@ -714,7 +714,7 @@
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzQ2MzgwOCwibmJmIjoxNzE3NDYzODA4LCJleHAiOjE3MTc0Njc3MDgsImFpbyI6IkUyTmdZS2pYdXQzMVdiTm9VcGFtUXMvT05ST3ZBd0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6Il9iSnhIc1ZpcmtHTFhmZGxPRzBuQUEiLCJ2ZXIiOiIxLjAifQ.nIv9FlrlJNOliplKsozcr1iu6Dqt3bwfg4GYQCrka_fSgbpmOV-yojTezxGL0VhmKrB1Z9D75xOXSxFturZ_n_fzYeCFgCRwECId66OFob0kAgy0hI0AyiQ5rWlmFeqzt1EJAV8walcOReA8T57DfpQYGKkcAspdQzkdHTki0VOrVOUYcnDZgyXlEF8TK8JUjW2mID5hFcK01GnCFLJxaDp4lA5P_epBbcTXQTM1YVvKdoNVQ0QINReH-mcJHxXKVjtBCUA9ElZAx_FJJG_hO73Sr2lpNZbdf-tXSAneZzmZTJ3JkwOzW8gpjKmHLA4TiUR0MLibgCGtuGMRoTalCQ"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzU5NDczMCwibmJmIjoxNzE3NTk0NzMwLCJleHAiOjE3MTc1OTg2MzAsImFpbyI6IkUyTmdZSkNPbjdqQjdjR2xhUnF2RGZvNGJMbW5BZ0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6Il9uWmVLLTMwQkVlVEtaMXhHNjFHQUEiLCJ2ZXIiOiIxLjAifQ.a2T6qwSw0ekm3mQ6yvUvpyvGG7CaJ5EFzhNBsqraqBetcBE-__SdF62W1f33QMdo9i-w6PLOitWhhNUV2hzW2e-JUeKOQHraaBqzWMjEIafFKyWH6OQgLWdnX3YEIrXZBYfrEpuND_7SoxYY1J3J29_SfLWoOa6jppYiAaRYCmaq7aPZbskadaw_PARZfJRKMCLAAqEHXSop6UAW1tRrD5eflXKdb9UPRHFYEni5NIa_FJpF3qo7Fr1LQAZOKmSEWk5x4UeofRmcn9-4drkBhSQvcenm0eED2dK8jjsZ705EHwNgFzdHNdnBvjqn7Ipnp0zOsX5pba1dBfSHnlWDkQ"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -754,13 +754,18 @@
             //$('audio').trigger("pause");
             if ((target == '#ecomaps')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveEcomapModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToEcomap()");
             } else if ((target == '#genogram')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToGenogram()");
             }
             else if ((target == '#graph')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
+                saveDiagramButton.setAttribute("data-bs-target","");
+                printDiagramButton.setAttribute("onclick","");
+                addCommentButton.setAttribute("onclick","");
             }
             else{
 

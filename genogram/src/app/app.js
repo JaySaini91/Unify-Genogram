@@ -4,7 +4,7 @@ import { StaticRelationshipLookup } from "./utils/staticrelationshiplookup.servi
 import { GenogramRenderer } from "./genogram/genogramrender.service";
 import { D3GraphRenderer } from "./graph/d3graphrenderer.service";
 import { getImageData, initGenogram, myDiagram } from "./genogram/genogramhelper2.js"; 
-import { getEcomapImageData } from "./ecomaps/ecomaphelper.js";
+import { getEcomapImageData, addCommentsBoxToEcomap } from "./ecomaps/ecomaphelper.js";
 import { _setUpDebugMarkup, initFreeHand, ReenableFreeHand, addCommentsBoxToGenogram} from "./genogram/genogramhelper2.js"; 
 import { UnifyCRMODataProvider } from "./dataprovider/unifycrmodataprovider.service";
 import { ProfileViewHandler } from "./profile/profileviewhandler.service";
@@ -341,4 +341,9 @@ export function app_ReenableFreeHand(flag){
 
 export function app_addCommentsBoxToGenogram(){
    addCommentsBoxToGenogram();
+}
+
+
+export function app_addCommentsBoxToEcomap(){
+   addCommentsBoxToEcomap();
 }
