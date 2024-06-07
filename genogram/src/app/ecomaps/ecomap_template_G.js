@@ -34,7 +34,7 @@ export function createEcoMapTemplate_G(myEcoMapDiagram, handlers, templateType) 
             $$(go.Panel, "Table",
                 new go.Binding("alignment", "", handlers.computeTextAlignment),
                 $$(go.TextBlock,
-                    { row: 0, column: 0, columnSpan: 3 },
+                    { row: 1, column: 0, columnSpan: 3 },
                     { font: "bold 10pt sans-serif", textAlign: "center" },
                     // new go.Binding("alignment", "", handlers.computeTextAlignment),
                     new go.Binding("text")),

@@ -57,6 +57,8 @@
                                     class="icon icon-fw icon-search mx-1"></i>Search</button>
                             <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()"><i
                                     class="icon icon-fw icon-refresh mx-1"></i>Refresh</button>
+                                    <button type="button" class="btn header-btn" id="addCommentButton" onclick="EntryPoint.addCommentsBoxToGenogram()"><i
+                                        class="icon icon-fw icon-comment mx-1"></i>Add Comments</button>
                     
                             <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()"><i
                                     class="icon icon-fw icon-print mx-1"></i>Print</button>
@@ -84,12 +86,14 @@
 
                         <!-- Meta Buttons -->
                         <div class="d-flex justify-content-between gap-4">
+                           
                             <select class="form-select" id="addressSelect" aria-label="Default select example">
                                 <!-- JavaScript will populate options here -->
                             </select>
                             <!--select class="form-select" id="yearSelect" aria-label="Default select example">
                               
                             </select-->
+                            
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="drawRadio" id="drawRadio" autocomplete="off" onclick="EntryPoint.toggleFreeHand(true)"
                                     >
@@ -710,7 +714,7 @@
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzI0ODQyMCwibmJmIjoxNzE3MjQ4NDIwLCJleHAiOjE3MTcyNTIzMjAsImFpbyI6IkUyTmdZR2kvMG1SNjJQSEp5ZVhmcm1sOU9lSWFBUUE9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJrZmdJanpWNlBrR3VaV01mUTEwLUFBIiwidmVyIjoiMS4wIn0.cRwamquO3tBCNHYOSM7dkPz3DKoKG2tUAYAd3iZ5zd5YWsV80j4GgKNz2UoCvZ11M8OIJruxBucaraF1lxCB8JA9qB3krdij3Jy_egjo5rGUeYE_POpnPz2OqVGFWfqn-EspY4PeUW2r6ovzGLuIw4O2BYNmqi3YidKPEcn4bmb260lxXrMwnlfF7H82PlMFS8jcvlxFJn14-_BpmiReFMTPXAg4pyiFV3Ov1nKOJl8z95PDVGAgWzSfTkTqVj5OYu_6t4NdFFeqKcxByiawEONdJAOmkNMPeaozd-kp_It9c_Rhk18lkYDwl3S8Jyj09OqrXXPGdvICQ30rn2RXlg"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzU5NDczMCwibmJmIjoxNzE3NTk0NzMwLCJleHAiOjE3MTc1OTg2MzAsImFpbyI6IkUyTmdZSkNPbjdqQjdjR2xhUnF2RGZvNGJMbW5BZ0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6Il9uWmVLLTMwQkVlVEtaMXhHNjFHQUEiLCJ2ZXIiOiIxLjAifQ.a2T6qwSw0ekm3mQ6yvUvpyvGG7CaJ5EFzhNBsqraqBetcBE-__SdF62W1f33QMdo9i-w6PLOitWhhNUV2hzW2e-JUeKOQHraaBqzWMjEIafFKyWH6OQgLWdnX3YEIrXZBYfrEpuND_7SoxYY1J3J29_SfLWoOa6jppYiAaRYCmaq7aPZbskadaw_PARZfJRKMCLAAqEHXSop6UAW1tRrD5eflXKdb9UPRHFYEni5NIa_FJpF3qo7Fr1LQAZOKmSEWk5x4UeofRmcn9-4drkBhSQvcenm0eED2dK8jjsZ705EHwNgFzdHNdnBvjqn7Ipnp0zOsX5pba1dBfSHnlWDkQ"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -750,13 +754,18 @@
             //$('audio').trigger("pause");
             if ((target == '#ecomaps')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveEcomapModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToEcomap()");
             } else if ((target == '#genogram')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToGenogram()");
             }
             else if ((target == '#graph')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
+                saveDiagramButton.setAttribute("data-bs-target","");
+                printDiagramButton.setAttribute("onclick","");
+                addCommentButton.setAttribute("onclick","");
             }
             else{
 

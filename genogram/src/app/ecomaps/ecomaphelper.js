@@ -7,6 +7,7 @@ import { createEcoMapTemplate_LIST } from './ecomap_template_LIST.js';
 var layerThickness = 100;  // how thick each ring should be
 export let myEcoMapDiagram = null;
 var diagramLoadSettings = null;
+var selectedNodePersonId = null ;
 const level1_color = "#ABEBC6";
 const level2_color = "#AED6F1";
 const level3_color = "#FCF3CF";
@@ -51,8 +52,9 @@ export function initEcomap(loadSettings) {
                 'ecoMapDiagramDiv', // must be the ID or reference to div
                 {
                   initialAutoScale: go.AutoScale.Uniform,
-                  isReadOnly: true,
+                  isReadOnly: false,
                   maxSelectionCount: 1,
+                  "undoManager.isEnabled": true,
                   layout: $$(RadialLayout, {
                     maxLayers: 5,
                     layerThickness: layerThickness,
@@ -232,6 +234,7 @@ export function loadEcoMap(nodeDataArray, linkDataArray, selectedNodeKey, deltaN
 
     myEcoMapDiagram.model = new go.GraphLinksModel(nodeDataArray, linkDataArray);
     var selectedPersonIndex = nodeDataArray.findIndex(obj => obj.key == selectedNodeKey)
+    selectedNodePersonId = selectedNodeKey;
     var selectedPerson = nodeDataArray[selectedPersonIndex]; // Find the index of the selected node.
     var selectedNode = myEcoMapDiagram.findNodeForData(selectedPerson);
     nodeClicked(null, selectedNode);
@@ -247,24 +250,24 @@ export function loadEcoMap(nodeDataArray, linkDataArray, selectedNodeKey, deltaN
 }
 
 /** This function is not called any more. Can be deleted once confirmed. Information is available in the right panel.*/
-function addConnectionsWithNoLevels_deprecated( deltaNodesArray){
+// function addConnectionsWithNoLevels_deprecated( deltaNodesArray){
 
-    const $$ = go.GraphObject.make;
-    var relationshipTable = findPartInDiagram("ecomapconnectionstable");
-    if(relationshipTable !== null) myEcoMapDiagram.remove(relationshipTable) ;
-     myEcoMapDiagram.add(
-        $$(go.Part, "Table",
-            { position: new go.Point(600, 100), selectable: false, name:"ecomapconnectionstable" },
-            $$(go.TextBlock, "Other Relationships:",
-                { row: 0, font: "bold 14pt sans-serif" }),  // end row 0
+//     const $$ = go.GraphObject.make;
+//     var relationshipTable = findPartInDiagram("ecomapconnectionstable");
+//     if(relationshipTable !== null) myEcoMapDiagram.remove(relationshipTable) ;
+//      myEcoMapDiagram.add(
+//         $$(go.Part, "Table",
+//             { position: new go.Point(600, 100), selectable: false, name:"ecomapconnectionstable" },
+//             $$(go.TextBlock, "Other Relationships:",
+//                 { row: 0, font: "bold 14pt sans-serif" }),  // end row 0
        
-        ));
-    var connectionsTablePart = findPartInDiagram("ecomapconnectionstable");
-    for (var i=0; i< deltaNodesArray.length; i++){
-        connectionsTablePart.add( new go.TextBlock(deltaNodesArray[i].text+" ("+deltaNodesArray[i].rel+")",{  row: i+1, column:0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }))
-        console.log("added  connection ecomap - "+ i + deltaNodesArray[i].text)
-    }
-}
+//         ));
+//     var connectionsTablePart = findPartInDiagram("ecomapconnectionstable");
+//     for (var i=0; i< deltaNodesArray.length; i++){
+//         connectionsTablePart.add( new go.TextBlock(deltaNodesArray[i].text+" ("+deltaNodesArray[i].rel+")",{  row: i+1, column:0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }))
+//         console.log("added  connection ecomap - "+ i + deltaNodesArray[i].text)
+//     }
+// }
 
 function addLegendIfNotThere(){
     const $$ = go.GraphObject.make;
@@ -272,7 +275,7 @@ function addLegendIfNotThere(){
     if(legend !== null) myEcoMapDiagram.remove(legend) ;
     myEcoMapDiagram.add(
         $$(go.Part, "Table",
-            { position: new go.Point(600, 100), selectable: false, name:"ecomaplegend" }, // Old cordinates were 400,300
+            { position: new go.Point(600, 100), selectable: true, name:"ecomaplegend" }, // Old cordinates were 400,300
             $$(go.TextBlock, "EcoMap Levels",
                 { row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),  // end row 0
             $$(go.Panel, "Horizontal",
@@ -429,6 +432,7 @@ function nodeClicked(e, root) {
 
 export function ecomapherlper_printEcomapDiagram() {
     //alert("click called")
+    addTitle()
     var db = myEcoMapDiagram.documentBounds.copy();
     var boundswidth = db.width;
     var boundsheight = db.height;
@@ -437,6 +441,7 @@ export function ecomapherlper_printEcomapDiagram() {
     });
     var newTab = window.open();
     newTab.document.body.appendChild(svg);
+    removeTitle();
     return;
 }
 
@@ -451,3 +456,64 @@ export function getEcomapImageData() {
 
     return svg;
 }
+
+
+function addTitle(){
+    var clientName = "--";
+    var currentChild = diagramLoadSettings.renderInput.find(id => id.pid == selectedNodePersonId);
+    if(currentChild)
+      clientName = currentChild.n;
+  
+    var currentdate = new Date(); 
+    var datetime = currentdate.getDate() + "/"
+                  + (currentdate.getMonth()+1)  + "/" 
+                  + currentdate.getFullYear() + "T"  
+                  + currentdate.getHours() + ":"  
+                  + currentdate.getMinutes() + ":" 
+                  + currentdate.getSeconds();
+  
+    const $ = go.GraphObject.make;
+    var legend = findPartInDiagram("genogramTemplate");
+    if(legend !== null) myEcoMapDiagram.remove(legend) ;
+    myEcoMapDiagram.add(
+        $(go.Part, "Table",
+            { position: new go.Point(-500, -500), selectable: false, name:"genogramTemplate", 
+             //defaultRowSeparatorStroke: "gray",
+            // defaultColumnSeparatorStroke: "gray"
+          }, 
+          $(go.RowColumnDefinition, { column: 1 , separatorStroke: "#3c599b"}),
+  
+          $(go.TextBlock, "E",
+          { row: 0, column:0, rowSpan: 3, textAlign: "left",  font: "60px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+             $(go.TextBlock, "Name: ",
+            { row: 0, column:1,  alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+            $(go.TextBlock, clientName,
+            { row: 0, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+            $(go.TextBlock, "Date: ",
+            { row: 1, column:1, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+            $(go.TextBlock, datetime,
+            { row: 1, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+            $(go.TextBlock, "Comments: ",
+            { row: 2, column:1, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+            $(go.TextBlock, fld_comments_genogram.value,
+            { row: 2, column:2, alignment: go.Spot.Left, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),
+         
+        ));
+  
+  }
+  
+  var commentsBoxIndex = 0;
+  export function addCommentsBoxToEcomap(){
+    const $ = go.GraphObject.make;
+    var commentsBoxLable = "userComments"+commentsBoxIndex++;
+    myEcoMapDiagram.add(
+      $(go.Part, { location: new go.Point(-400, -400) , name:commentsBoxLable, background:"lightgrey" },
+        $(go.TextBlock, "Add comments here", {  editable: true,  font: "14pt sans-serif", stroke: "brown" })));
+  
+  }
+  
+  function removeTitle(){
+    const $ = go.GraphObject.make;
+    var legend = findPartInDiagram("genogramTemplate");
+    if(legend !== null) myEcoMapDiagram.remove(legend) ;
+  }

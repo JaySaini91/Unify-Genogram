@@ -53,11 +53,11 @@ export function createTemplate_G(myDiagram, handlers, templateType) {
       // ),
       // // 13px 'Helvetica Neue',Helvetica,Arial,sans-serif
       $(go.Panel, "Table",
-        $(go.Picture, "Horizontal", {
-          row: 0, column: 1, columnSpan: 2,
-          margin: 2
-        }, new go.Binding("source", "pathRelationship")
-        ),
+        // $(go.Picture, "Horizontal", {
+        //   row: 0, column: 1, columnSpan: 2,
+        //   margin: 2
+        // }, new go.Binding("source", "pathRelationship")
+        // ),
         $(go.TextBlock, "stretch: Horizontal",
           { row: 1, column: 0, columnSpan: 8, stretch: go.GraphObject.Horizontal, textAlign: "left", maxSize: new go.Size(150, NaN), font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif", stroke: "#444444" },
           new go.Binding("text", "n"), new go.Binding("visible", "", function (data) { return (data.n.includes('Unknown') || data.atsi_passed) ? false : true })),
