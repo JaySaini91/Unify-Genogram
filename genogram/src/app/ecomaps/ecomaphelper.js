@@ -4,7 +4,7 @@ import { createEcoMapTemplate_G } from './ecomap_template_G.js';
 import { createEcoMapTemplate_R } from './ecomap_template_R.js';
 import { createEcoMapTemplate_LIST } from './ecomap_template_LIST.js';
 
-var layerThickness = 100;  // how thick each ring should be
+var layerThickness = 170;  // how thick each ring should be
 export let myEcoMapDiagram = null;
 var diagramLoadSettings = null;
 var selectedNodePersonId = null ;
@@ -54,6 +54,7 @@ export function initEcomap(loadSettings) {
                   initialAutoScale: go.AutoScale.Uniform,
                   isReadOnly: false,
                   maxSelectionCount: 1,
+                  "toolManager.mouseWheelBehavior": go.WheelMode.Zoom,
                   "undoManager.isEnabled": true,
                   layout: $$(RadialLayout, {
                     maxLayers: 5,
@@ -477,7 +478,7 @@ function addTitle(){
     if(legend !== null) myEcoMapDiagram.remove(legend) ;
     myEcoMapDiagram.add(
         $(go.Part, "Table",
-            { position: new go.Point(-500, -500), selectable: false, name:"genogramTemplate", 
+            { position: new go.Point(-800, -800), selectable: false, name:"genogramTemplate", 
              //defaultRowSeparatorStroke: "gray",
             // defaultColumnSeparatorStroke: "gray"
           }, 
