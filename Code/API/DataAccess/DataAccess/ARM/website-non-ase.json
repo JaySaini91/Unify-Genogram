@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "website-name": {
+      "type": "string"
+    },
+    "asp-name": {
+      "type": "string",
+      "metadata": {
+        "description": "The name of the App Service plan to use for hosting the web app."
+      }
+    },
+    "asp-resource-group-name": {
+      "type": "string"
+    },
+     "asp-location": {
+      "type": "string"
+    }
+
+  },
+  "resources": [
+    {
+      "apiVersion": "2020-12-01",
+      "name": "[parameters('website-name')]",
+      "type": "Microsoft.Web/sites",
+      "location": "[parameters('asp-location')]",
+      "properties": {
+        "name": "[parameters('website-name')]",
+        "serverFarmId": "[resourceId(parameters('asp-resource-group-name'),'Microsoft.Web/serverFarms',parameters('asp-name'))]",
+        "hostNameSslStates": [
+          {
+            "name": "[concat(parameters('website-name'), '.azurewebsites.net')]",
+            "sslState": "Disabled",
+            "hostType": "Standard"
+          },
+          {
+            "name": "[concat(parameters('website-name'), '.scm.azurewebsites.net')]",
+            "sslState": "Disabled",
+            "hostType": "Repository"
+          }
+        ]
+        
+      }
+    }
+  ]
+}

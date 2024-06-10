@@ -9,24 +9,46 @@ using DataAccess.Miscellaneous.Interfaces;
 using DataAccess.Miscellaneous;
 using ExRam.Gremlinq.Core.AspNet;
 using ExRam.Gremlinq.Providers.CosmosDb;
+using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
+using static System.Collections.Specialized.BitVector32;
+using ExRam.Gremlinq.Support.NewtonsoftJson;
 
 var builder = WebApplication.CreateBuilder(args);
-var configuration = builder.Configuration;
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+
+var serviceProvider = builder.Services.BuildServiceProvider();
+var configuration = serviceProvider.GetService<IConfiguration>();
+if (configuration == null)
+{
+    throw new Exception("Unable to instantiate configuration. Error. Exiting...");
+}
+
 var Host = configuration["CosmosDbSettings:Host"];
 var PrimaryKey = configuration["CosmosDbSettings:PrimaryKey"];
 var Database = configuration["CosmosDbSettings:DatabaseName"];
 var Container = configuration["CosmosDbSettings:ContainerName"];
 
 
-builder.Services.AddGremlinq(setup =>
-                        setup.UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>((config, section) => config.At<DataAccess.Models.Vertex>("wss://" + Host + "/"
+//builder.Services.AddGremlinq(setup =>
+//                        setup.UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>((config, section) => config.At<DataAccess.Models.Vertex>("wss://" + Host + "/"
+//                                                                , Database
+//                                                                , Container)
+//                                                                .AuthenticateBy(PrimaryKey)
+//                                                                .WithPartitionKey(x=>x.pk)
+//                                                                .UseNewtonsoftJson()
+//)
+//);
+builder.Services.AddSingleton(configuration);
+
+builder.Services.AddGremlinq(configuration => configuration.UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>()
+                                                    .Configure((config,configsection) => config.At<DataAccess.Models.Vertex>("wss://" + Host + "/"
                                                                 , Database
                                                                 , Container)
                                                                 .AuthenticateBy(PrimaryKey)
-                                                                .WithPartitionKey(x=>x.pk)
+                                                                .WithPartitionKey(x => x.pk)
                                                                 .UseNewtonsoftJson()
-                                                                        )
-                            );
+                                                                ));
 
 
 // Add services to the container.
@@ -72,7 +94,7 @@ builder.Services.AddGremlinq(setup =>
 builder.Services.AddControllers().AddNewtonsoftJson();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c => {
+builder.Services.AddSwaggerGen();/* c => {
     c.SwaggerDoc("v1", new OpenApiInfo 
         { Title = "Genogram API", 
           Description ="Web API to work with genogram graph database",
@@ -83,7 +105,8 @@ builder.Services.AddSwaggerGen(c => {
     var xmlPath = System.IO.Path.Combine(AppContext.BaseDirectory, xmlFile);
     c.IncludeXmlComments(xmlPath);
 
-}).AddSwaggerGenNewtonsoftSupport();
+}).AddSwaggerGenNewtonsoftSupport();*/
+
 builder.Services.AddScoped<IGenogramDataStore, GenogramDataStore>();
 
 builder.Services.AddScoped<IMapper, Mapper>();
@@ -97,12 +120,11 @@ if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
     app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Genogram API v1"));
+    app.UseSwaggerUI();//c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Genogram API v1"));
 }
 else
 {
-    app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Genogram API v1"));
+  
     app.UseExceptionHandler("/error");
 }
 
@@ -113,10 +135,7 @@ app.UseAuthorization();
 
 app.UseRouting();
 
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapControllers();
-});
+app.MapControllers();
 
 
 

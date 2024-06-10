@@ -14,7 +14,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
  
 using Microsoft.AspNetCore.Builder;
- 
+using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
+using ExRam.Gremlinq.Support.NewtonsoftJson;
+
 
 namespace DataAccess.IntegrationTest
 {
@@ -43,8 +45,10 @@ namespace DataAccess.IntegrationTest
                         //{ "Gremlinq:CosmosDb:AuthKey", "yourAuthKey" }
                         //})
                         .Build())
+
+
                     .AddGremlinq(setup => setup
-                            .UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>((config, section) => config.At<Vertex>("wss://" + Host + "/"
+                            .UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>().Configure((config, section) => config.At<Vertex>("wss://" + Host + "/"
                                                                     , Database
                                                                     , Container)
                                                                     .AuthenticateBy(PrimaryKey)

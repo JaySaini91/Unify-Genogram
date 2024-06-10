@@ -1,11 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net7.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <DocumentationFile>DataAccess.xml</DocumentationFile>
+    <UserSecretsId>5bc2c931-f360-4888-a249-bf9347a65cf9</UserSecretsId>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -21,11 +22,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ExRam.Gremlinq.Core" Version="12.0.0-preview.1077" />
-    <PackageReference Include="ExRam.Gremlinq.Providers.CosmosDb" Version="12.0.0-preview.1077" />
-    <PackageReference Include="ExRam.Gremlinq.Providers.CosmosDb.AspNet" Version="12.0.0-preview.1077" />
-    <PackageReference Include="ExRam.Gremlinq.Support.NewtonsoftJson" Version="12.0.0-preview.1077" />
-    <PackageReference Include="Gremlin.Net" Version="3.7.0" />
+	<PackageReference Include="ExRam.Gremlinq.Core" Version="12.6.5" />
+	
+    <PackageReference Include="ExRam.Gremlinq.Providers.CosmosDb" Version="12.6.5" />
+    <PackageReference Include="ExRam.Gremlinq.Providers.CosmosDb.AspNet" Version="12.6.5" />
+    <PackageReference Include="ExRam.Gremlinq.Support.NewtonsoftJson" Version="12.6.5" />
+    <PackageReference Include="Gremlin.Net" Version="3.7.2" />
     <PackageReference Include="Microsoft.AspNetCore.JsonPatch" Version="8.0.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />

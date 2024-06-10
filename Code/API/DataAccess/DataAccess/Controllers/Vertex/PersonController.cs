@@ -236,7 +236,7 @@ namespace DataAccess.Controllers.Vertex
 
                 if (personV == null) { return BadRequest(); }
                 
-                personV.pk = "Person";
+                personV.pk = personV.PersonID;
 
                 var response =  await _genogramData.GetPersonByGUID(personV.ID);
                 var _personCollection = new List<PersonV>();

@@ -171,12 +171,8 @@
         "locations": "[variables('locations')]",
         "databaseAccountOfferType": "Standard",
         "enableAutomaticFailover": "[parameters('systemManagedFailover')]",
-         "virtualNetworkRules": [
-          {
-            "id": "[resourceId(parameters('ase-resourceGroup'), 'Microsoft.Network/virtualNetworks/subnets', parameters('ase-vnet'), parameters('ase-subnet'))]"
-          }
-        ],
-        "isVirtualNetworkFilterEnabled": "[parameters('isVirtualNetworkFilterEnabled')]"
+         "virtualNetworkRules": [], 
+        "isVirtualNetworkFilterEnabled": "false"
       }
          
     },
@@ -216,7 +212,7 @@
           },
           "partitionKey": {
             "paths": [
-              "/myPartitionKey"
+              "/pk"
             ],
             "kind": "Hash"
           }

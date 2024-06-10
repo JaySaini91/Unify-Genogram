@@ -61,29 +61,32 @@
               "value": "~2"
             },
             {
-              "name": "Host",
+              "name": "CosmosDbSettings:Host",
               "value": "[parameters('CosmosDb_Host')]"
             },
             {
-              "name": "DatabaseName",
+              "name": "CosmosDbSettings:DatabaseName",
               "value": "[parameters('CosmosDB_Database')]"
             },
             {
-              "name": "ContainerName",
+              "name": "CosmosDbSettings:ContainerName",
               "value": "[parameters('CosmosDB_ContainerName')]"
             },
             {
-              "name": "PrimaryKey",
+              "name": "CosmosDbSettings:PrimaryKey",
               "value": "[parameters('CosmosDB_PrimaryKey')]"
             },
             {
-              "name": "Port",
+              "name": "CosmosDbSettings:Port",
               "value": 443
             },
             {
-              "name": "EnableSSL",
-              "value": true
+              "name": "CosmosDbSettings:EnableSSL",
+              "value":  true
+        
             }
+           
+            
           ]
         }
       }

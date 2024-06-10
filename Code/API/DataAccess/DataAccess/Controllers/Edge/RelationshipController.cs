@@ -124,7 +124,7 @@ namespace DataAccess.Controllers.Edge
                 {
                     return StatusCode(StatusCodes.Status400BadRequest, "Both FromID and ToID cannot be same.");
                 }
-
+                
                 var fromResponse = await _genogramData.GetPersonByGUID(relationship.FromId);
                 var toResponse = await _genogramData.GetPersonByGUID(relationship.ToId);
                 var _personCollection = new List<PersonV>();

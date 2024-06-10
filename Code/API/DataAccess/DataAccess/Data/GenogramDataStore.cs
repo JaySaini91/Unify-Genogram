@@ -149,8 +149,8 @@ namespace DataAccess.Data
         {
 
 
-            PersonV? result = await _g.V()
-                                 .V<PersonV>(_person.ID)
+            PersonV? result = await _g.V<PersonV>(_person.ID)
+                            
 
                 .Property("Name", _person.Name)
                 .Property("PersonID", _person.PersonID)
