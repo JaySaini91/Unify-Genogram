@@ -8,23 +8,22 @@
     <meta name="viewport" content="width=device-width" />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"
-        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+            integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
     <link href="https://cdn.jsdelivr.net/npm/@devyr/mdl2-ui-icons@1.0.2/css/mdl2-ui-icons.min.css" rel="stylesheet">
     <!--link rel="stylesheet" href="./src/main_new1.css"-->
-    <link rel="stylesheet" href="/webresources/hs_style.css" />
-    <link rel="stylesheet" href="webresources/hs_style.css" />
+    <link rel="stylesheet" href="./webresources/hs_style.css" />
 
     <title>Genogram</title>
 </head>
 
 <body class="py-2">
     <div class="container-fluid">
-        <div class="row gx-2">
+        <div class="d-flex flex-row gap-2">
             <!-- Main Section Container -->
-            <div class="col-9">
+            <div class="flex-grow-1" id="tabContainer">
                 <div class="shadow bg-white">
                     <!-- Main Section -->
                     <!-- Header -->
@@ -33,19 +32,19 @@
                         <ul class="nav nav-tabs">
                             <li class="nav-item">
                                 <a class="nav-link active" id="genogram-tab" data-bs-toggle="tab" href="#genogram"
-                                    role="tab" aria-controls="genogram" aria-selected="true">
+                                   role="tab" aria-controls="genogram" aria-selected="true">
                                     <h6>Genogram</h6>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="ecomaps-tab" data-bs-toggle="tab" href="#ecomaps" role="tab"
-                                    aria-controls="ecomaps" aria-selected="false" onselect="enableEcomap()">
+                                   aria-controls="ecomaps" aria-selected="false" onselect="enableEcomap()">
                                     <h6>EcoMaps</h6>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="graph-tab" data-bs-toggle="tab" href="#graph" role="tab"
-                                    aria-controls="graph" aria-selected="false">
+                                   aria-controls="graph" aria-selected="false">
                                     <h6>Graph</h6>
                                 </a>
                             </li>
@@ -53,21 +52,27 @@
                         <!-- Buttons -->
                         <div class="d-flex align-items-center gap-2">
                             <button type="button" class="btn header-btn" data-bs-toggle="modal"
-                                data-bs-target="#searchModal"><i
-                                    class="icon icon-fw icon-search mx-1"></i>Search</button>
-                            <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()"><i
-                                    class="icon icon-fw icon-refresh mx-1"></i>Refresh</button>
-                                    <button type="button" class="btn header-btn" id="addCommentButton" onclick="EntryPoint.addCommentsBoxToGenogram()"><i
-                                        class="icon icon-fw icon-comment mx-1"></i>Add Comments</button>
-                    
-                            <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()"><i
-                                    class="icon icon-fw icon-print mx-1"></i>Print</button>
+                                    data-bs-target="#searchModal">
+                                <i class="icon icon-fw icon-search mx-1"></i>Search
+                            </button>
+                            <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()">
+                                <i class="icon icon-fw icon-refresh mx-1"></i>Refresh
+                            </button>
+                            <button type="button" class="btn header-btn" id="addCommentButton" onclick="EntryPoint.addCommentsBoxToGenogram()">
+                                <i class="icon icon-fw icon-comment mx-1"></i>Add Comments
+                            </button>
+
+                            <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()">
+                                <i class="icon icon-fw icon-print mx-1"></i>Print
+                            </button>
                             <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
-                                data-bs-target="#saveGenogramModal"><i
-                                    class="icon icon-fw icon-save mx-1"></i>Save</button>
+                                    data-bs-target="#saveGenogramModal">
+                                <i class="icon icon-fw icon-save mx-1"></i>Save
+                            </button>
                             <button id="openDebugButton" type="button" class="btn header-btn" data-bs-toggle="modal"
-                                    data-bs-target="#idDebugGenogramMarkup" onclick="EntryPoint.loadGenogramDebugWindow()"><i
-                                        class="icon icon-fw icon-save mx-1"></i>Debug</button>
+                                    data-bs-target="#idDebugGenogramMarkup" onclick="EntryPoint.loadGenogramDebugWindow()">
+                                <i class="icon icon-fw icon-save mx-1"></i>Debug
+                            </button>
 
                         </div>
                     </div>
@@ -79,38 +84,37 @@
                             <label class="form-check-label" for="personDetailsSwitch">Person Details</label>
                             <div class="form-check form-switch mt-1">
                                 <input class="form-check-input" type="checkbox" id="personDetailsSwitch"
-                                    onclick="EntryPoint.showAdvancedPersonDetails()">
+                                       onclick="EntryPoint.showAdvancedPersonDetails()">
                             </div>
                         </div>
-                        
+
 
                         <!-- Meta Buttons -->
                         <div class="d-flex justify-content-between gap-4">
-                           
+
                             <select class="form-select" id="addressSelect" aria-label="Default select example">
                                 <!-- JavaScript will populate options here -->
                             </select>
                             <!--select class="form-select" id="yearSelect" aria-label="Default select example">
-                              
-                            </select-->
-                            
+
+                        </select-->
+
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-                                <input type="radio" class="btn-check" name="drawRadio" id="drawRadio" autocomplete="off" onclick="EntryPoint.toggleFreeHand(true)"
-                                    >
+                                <input type="radio" class="btn-check" name="drawRadio" id="drawRadio" autocomplete="off" onclick="EntryPoint.toggleFreeHand(true)">
                                 <label class="btn btn-outline-primary px-4" for="drawRadio">Draw</label>
 
                                 <input type="radio" class="btn-check" name="drawRadio" id="drawOffRadio"
-                                    autocomplete="off" onclick="EntryPoint.toggleFreeHand(false)" checked>
+                                       autocomplete="off" onclick="EntryPoint.toggleFreeHand(false)" checked>
                                 <label class="btn btn-outline-primary" for="drawOffRadio">Off</label>
                             </div>
 
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="btnradio" id="liveRadio" autocomplete="off"
-                                    checked>
+                                       checked>
                                 <label class="btn btn-outline-primary px-4" for="liveRadio">Live</label>
 
                                 <input type="radio" class="btn-check" name="btnradio" id="analyticsRadio"
-                                    autocomplete="off">
+                                       autocomplete="off">
                                 <label class="btn btn-outline-primary" for="analyticsRadio">Analytics</label>
                             </div>
                         </div>
@@ -119,7 +123,7 @@
                     <!-- Tab Content -->
                     <div class="tab-content pb-2">
                         <div class="tab-pane fade show active" id="genogram" role="tabpanel"
-                            aria-labelledby="genogram-tab">
+                             aria-labelledby="genogram-tab">
                             <!-- Genogram Content -->
                             <div class="container-fluid position-relative">
                                 <div id="myDiagramDiv" style="position: relative;">
@@ -130,10 +134,11 @@
                                 <button id="legendButton" class="legend-button">
                                     <img src="/webresources/hs_Legend.svg" /> Legend
                                 </button>
-                               
+
                                 <div id="legendPanel" class="legend-panel">
-                                    <button id="closeLegendButton" class="close-legend-button"><i
-                                            class="fas fa-times"></i></button>
+                                    <button id="closeLegendButton" class="close-legend-button">
+                                        <i class="fas fa-times"></i>
+                                    </button>
                                     <div class="legend-content">
                                         <span class="legend-title">Legend</span>
 
@@ -149,52 +154,52 @@
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Intersex-BW.svg" />
+                                                     src="/webresources/hs_Gender-Intersex-BW.svg" />
                                                 Intersex
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Non-binary-BW.svg" />
+                                                     src="/webresources/hs_Gender-Non-binary-BW.svg" />
                                                 Non-binary
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Genderfluid-BW.svg" />
+                                                     src="/webresources/hs_Gender-Genderfluid-BW.svg" />
                                                 Gender-fluid
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Non-conforming-Female-BW.svg" />
+                                                     src="/webresources/hs_Gender-Non-conforming-Female-BW.svg" />
                                                 Gender-non-conforming (Female)
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Non-conforming-Male-BW.svg" />
+                                                     src="/webresources/hs_Gender-Non-conforming-Male-BW.svg" />
                                                 Gender-non-conforming (Male)
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Transgender-female-BW.svg" />
+                                                     src="/webresources/hs_Gender-Transgender-female-BW.svg" />
                                                 Transgender Female
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Transgender-male-BW.svg" />
+                                                     src="/webresources/hs_Gender-Transgender-male-BW.svg" />
                                                 Transgender Male
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Unknown-person-colour-BW.svg" />
+                                                     src="/webresources/hs_Unknown-person-colour-BW.svg" />
                                                 Unknown Person
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Unknown-Female-BW.svg" />
+                                                     src="/webresources/hs_Gender-Unknown-Female-BW.svg" />
                                                 Gender Unknown (Female)
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Gender-Unknown-Male-BW.svg" />
+                                                     src="/webresources/hs_Gender-Unknown-Male-BW.svg" />
                                                 Gender Unknown (Male)
                                             </div>
                                             <div class="legend-item">
@@ -219,7 +224,7 @@
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_MC-Physical-Illness.svg" />
+                                                     src="/webresources/hs_MC-Physical-Illness.svg" />
                                                 Physical Illness
                                             </div>
                                             <div class="legend-item">
@@ -237,12 +242,12 @@
                                             <span class="legend-group-title">Ethnicity</span>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_person_status_aboriginal.png" />
+                                                     src="/webresources/hs_person_status_aboriginal.png" />
                                                 Aboriginal
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_person_status_torres_strait_islander.png" />
+                                                     src="/webresources/hs_person_status_torres_strait_islander.png" />
                                                 Torres Strait Islander
                                             </div>
                                         </div>
@@ -251,59 +256,59 @@
                                             <span class="legend-group-title">Relationship</span>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-married.svg" />
+                                                     src="/webresources/hs_Relationship-icon-married.svg" />
                                                 Marriage
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-separated.svg" />
+                                                     src="/webresources/hs_Relationship-icon-separated.svg" />
                                                 Seperation
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-divorced.svg" />
+                                                     src="/webresources/hs_Relationship-icon-divorced.svg" />
                                                 Divorce
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-widowed.svg" />
+                                                     src="/webresources/hs_Relationship-icon-widowed.svg" />
                                                 Widowed
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-partnered.svg" />
+                                                     src="/webresources/hs_Relationship-icon-partnered.svg" />
                                                 In a relationship
                                             </div>
                                             <div class="legend-item">
                                                 <img class="legend-icon"
-                                                    src="/webresources/hs_Relationship-icon-defacto.svg" />
+                                                     src="/webresources/hs_Relationship-icon-defacto.svg" />
                                                 De Facto
                                             </div>
                                             <!--<div class="legend-item">
-                                                <img class="legend-icon" src="Images/Relationship icons/.svg" />
-                                                Former Relationship
-                                            </div>
-                                            <div class="legend-item">
-                                                <img class="legend-icon" src="Images/Relationship icons/.svg" />
-                                                Cultural
-                                            </div>
-                                            <div class="legend-item">
-                                                <img class="legend-icon" src="Images/Relationship icons/.svg" />
-                                                Adopted
-                                            </div>
-                                            <div class="legend-item">
-                                                <img class="legend-icon" src="Images/Relationship icons/.svg" />
-                                                Harm
-                                            </div>-->
+                                            <img class="legend-icon" src="Images/Relationship icons/.svg" />
+                                            Former Relationship
+                                        </div>
+                                        <div class="legend-item">
+                                            <img class="legend-icon" src="Images/Relationship icons/.svg" />
+                                            Cultural
+                                        </div>
+                                        <div class="legend-item">
+                                            <img class="legend-icon" src="Images/Relationship icons/.svg" />
+                                            Adopted
+                                        </div>
+                                        <div class="legend-item">
+                                            <img class="legend-icon" src="Images/Relationship icons/.svg" />
+                                            Harm
+                                        </div>-->
                                         </div>
 
                                         <!--<div class="legend-group">
-                                            <span class="legend-group-title">Other</span>
-                                            <div class="legend-item">
-                                                <img class="legend-icon" src="Images/.svg" />
-                                                Not all relationships shown
-                                            </div>
-                                        </div>-->
+                                        <span class="legend-group-title">Other</span>
+                                        <div class="legend-item">
+                                            <img class="legend-icon" src="Images/.svg" />
+                                            Not all relationships shown
+                                        </div>
+                                    </div>-->
                                     </div>
                                 </div>
                             </div>
@@ -332,198 +337,224 @@
             </div>
 
             <!-- Person Detail Sidebar Container -->
-            <div class="col-3">
-                <div class="shadow bg-white">
-                    <div class="p-2 align-items-center d-flex bg-primary">
-                        <h6 class="p-1">Relationships</h6>
-                    </div>
-                    <div>
-                        <ol class="list-group" id="tbl_relationshiplist">
-                          
-                           
-                          </ol>
-                    </div>
-                    <!-- Sidebar Header -->
-                    <div class="p-2 align-items-center d-flex bg-primary">
-                        <h6 class="p-1">Person Details</h6>
-                    </div>
-                    <!-- Sidebar Content -->
-                    <div class="p-3 pb-1">
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_pid" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Person ID</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_pid" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_rel_status" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Relationship Status</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_rel_status" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="display:none; border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_cid" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Contact ID</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_cid" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_name" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Name</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_name" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_address" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Address</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_address" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_gender" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Sex Assigned at Birth</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_gender" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_gender_identity" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Gender Identity</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_gender_identity"
-                                        class="form-control border-0 bg-transparent" style="font-weight: bold;" value=""
-                                        disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_ethinicity" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Ethnicity</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_ethinicity" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_dob" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> DOB</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_dob" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_age" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Age</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_age" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
-                        </div>
+            <div class="position-relative" id="sidebarContainer" style="overflow: hidden;">
+                <div class="shadow" style="background-color:#E2F8F4; max-height: 924px">
+                    <i class="icon icon-fw icon-global-navigation-button mx-1 position-absolute" role="button" style="top: 12px; right: 8px" id="sidebarToggle"></i>
 
-                        <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_religion" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Religion</label>
-                                </div>
-                            </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_religion" class="form-control border-0 bg-transparent"
-                                        style="font-weight: bold;" value="" disabled>
-                                </div>
-                            </div>
+                    <div id="sidebarContents" class="bg-white">
+                        <div class="p-2 align-items-center d-flex bg-primary">
+                            <h6 class="p-1">Relationships</h6>
                         </div>
-
-
-                        <div class="row mb-3" style="">
-                            <div class="col-5">
-                                <div class="form-group">
-                                    <label for="fld_cul_identity" style="color: #444444;"><i class="mdl2 mdl2-lock"
-                                            aria-hidden="true"></i> Cultural Identity</label>
+                        <div>
+                            <ol class="list-group" id="tbl_relationshiplist">
+                            </ol>
+                        </div>
+                        <!-- Sidebar Header -->
+                        <div class="p-2 align-items-center d-flex bg-primary">
+                            <h6 class="p-1">Person Details</h6>
+                        </div>
+                        <!-- Sidebar Content -->
+                        <div class="p-3 pb-1">
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_pid" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Person ID
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_pid" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-7">
-                                <div class="form-group">
-                                    <input type="text" id="fld_cul_identity"
-                                        class="form-control border-0 bg-transparent" style="font-weight: bold;" value=""
-                                        disabled>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_rel_status" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Relationship Status
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_rel_status" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="display:none; border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_cid" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Contact ID
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_cid" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_name" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Name
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_name" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_address" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Address
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_address" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_gender" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Sex Assigned at Birth
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_gender" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_gender_identity" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Gender Identity
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_gender_identity"
+                                               class="form-control border-0 bg-transparent" style="font-weight: bold;" value=""
+                                               disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_ethinicity" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Ethnicity
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_ethinicity" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_dob" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> DOB
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_dob" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_age" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Age
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_age" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3" style="border-bottom: 1px solid #e1e1e1">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_religion" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Religion
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_religion" class="form-control border-0 bg-transparent"
+                                               style="font-weight: bold;" value="" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row mb-3" style="">
+                                <div class="col-5">
+                                    <div class="form-group">
+                                        <label for="fld_cul_identity" style="color: #444444;">
+                                            <i class="mdl2 mdl2-lock"
+                                               aria-hidden="true"></i> Cultural Identity
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="form-group">
+                                        <input type="text" id="fld_cul_identity"
+                                               class="form-control border-0 bg-transparent" style="font-weight: bold;" value=""
+                                               disabled>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                 
+
                 </div>
             </div>
         </div>
@@ -561,7 +592,7 @@
 
     <!-- Save Genogram Modal -->
     <div class="modal fade" id="saveGenogramModal" tabindex="-1" aria-labelledby="saveGenogramModalLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -570,7 +601,7 @@
                 </div>
                 <div class="modal-body">
                     <p class="saveGenogramStatusMsg"></p>
-                 
+
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
@@ -579,14 +610,17 @@
                             <textarea class="form-control" id="fld_comments_genogram" rows="2"></textarea>
                         </div>
                     </form>
-                    <p class="mb-0">A snapshot of the current view of the Genogram will be saved and added to the
+                    <p class="mb-0">
+                        A snapshot of the current view of the Genogram will be saved and added to the
                         person's profile. To preview, <a href="javascript:EntryPoint.printGenoDiagram()">click here</a>.
                     </p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn btn-primary"
-                        onclick="EntryPoint.saveGenogramVersion()">Save</button>
+                            onclick="EntryPoint.saveGenogramVersion()">
+                        Save
+                    </button>
                 </div>
             </div>
         </div>
@@ -594,7 +628,7 @@
 
     <!-- Save Ecomaps Modal -->
     <div class="modal fade" id="saveEcomapModal" tabindex="-1" aria-labelledby="saveEcomapModalLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -603,7 +637,7 @@
                 </div>
                 <div class="modal-body">
                     <p class="saveEcomapstatusMsg"></p>
-                   
+
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
@@ -612,78 +646,89 @@
                             <textarea class="form-control" id="fld_comments_ecomap" rows="2"></textarea>
                         </div>
                     </form>
-                    <p class="mb-0">A snapshot of the current view of the EcoMap will be saved and added to the
+                    <p class="mb-0">
+                        A snapshot of the current view of the EcoMap will be saved and added to the
                         person's profile. To preview, <a href="javascript:EntryPoint.printEcomapDiagram()">click here</a>.
                     </p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="button" class="btn btn-primary"
-                        onclick="EntryPoint.saveEcomapVersion()">Save</button>
+                            onclick="EntryPoint.saveEcomapVersion()">
+                        Save
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div
-      class="modal fade"
-      tabindex="-1"
-      id="idDebugGenogramMarkup"
-      role="dialog"
-    >
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Debug</h5>
-            <button
-              type="button"
-              class="close"
-              data-dismiss="modal"
-              aria-label="Close"
-            >
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-          <div class="modal-body">
-            <p>
-              Used only for frontend debugging. Won't be available in
-              production.
-            </p>
-            <div style="margin: 0 auto">
-              <div class="row" style="margin: 0 auto">
-                <div class="form-group">
-                  <label for="fld_genogrammarkup">Comments</label>
-
-                  <textarea
-                    class="form-control"
-                    rows="10"
-                    id="fld_genogrammarkup"
-                  ></textarea>
+    <div class="modal fade"
+         tabindex="-1"
+         id="idDebugGenogramMarkup"
+         role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Debug</h5>
+                    <button type="button"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
-              </div>
+                <div class="modal-body">
+                    <p>
+                        Used only for frontend debugging. Won't be available in
+                        production.
+                    </p>
+                    <div style="margin: 0 auto">
+                        <div class="row" style="margin: 0 auto">
+                            <div class="form-group">
+                                <label for="fld_genogrammarkup">Comments</label>
+
+                                <textarea class="form-control"
+                                          rows="10"
+                                          id="fld_genogrammarkup"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary"
+                            onclick="EntryPoint.applyGenogramDebugData()">
+                        Apply Changes
+                    </button>
+                </div>
             </div>
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-dismiss="modal"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              class="btn btn-primary"
-              onclick="EntryPoint.applyGenogramDebugData()"
-            >
-              Apply Changes
-            </button>
-          </div>
         </div>
-      </div>
     </div>
 
     <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebarContainer = document.getElementById('sidebarContainer');
+        const sidebarContents = document.getElementById('sidebarContents');
+        let isSidebarVisible = sidebarContents.classList.contains('visible');
+        sidebarToggle.addEventListener('click', () => {
+            if (isSidebarVisible) {
+                sidebarContents.classList.remove("visible");
+                sidebarContents.classList.add("invisible");
+                sidebarContainer.style.width = '52px';
+                isSidebarVisible = false;
+            } else {
+                sidebarContents.classList.add("visible");
+                sidebarContents.classList.remove("invisible");
+                sidebarContainer.style.width = 'auto';
+                isSidebarVisible = true;
+            }
+        })
+
         // Get current year
         var currentYear = new Date().getFullYear();
 
@@ -701,15 +746,15 @@
         var addressSelect = document.getElementById("addressSelect");
         var option = document.createElement("option");
         option.text = "";
-        option.value =  "SELECT ADDRESS";
+        option.value = "SELECT ADDRESS";
         addressSelect.appendChild(option);
         var option = document.createElement("option");
         option.text = "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
-        option.value =  "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
+        option.value = "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
         addressSelect.appendChild(option);
         option = document.createElement("option");
         option.text = "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
-        option.value =  "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
+        option.value = "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
         addressSelect.appendChild(option);
     </script>
 
@@ -748,26 +793,26 @@
 
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             var target = $(e.target).attr("href");
-            //alert(target) 
+            //alert(target)
             /* something like this to pause audio or video */
             //$('video').trigger('pause');
             //$('audio').trigger("pause");
             if ((target == '#ecomaps')) {
-                saveDiagramButton.setAttribute("data-bs-target","#saveEcomapModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()");
-                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToEcomap()");
+                saveDiagramButton.setAttribute("data-bs-target", "#saveEcomapModal");
+                printDiagramButton.setAttribute("onclick", "EntryPoint.printEcomapDiagram()");
+                addCommentButton.setAttribute("onclick", "EntryPoint.addCommentsBoxToEcomap()");
             } else if ((target == '#genogram')) {
-                saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()");
-                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToGenogram()");
+                saveDiagramButton.setAttribute("data-bs-target", "#saveGenogramModal");
+                printDiagramButton.setAttribute("onclick", "EntryPoint.printGenoDiagram()");
+                addCommentButton.setAttribute("onclick", "EntryPoint.addCommentsBoxToGenogram()");
             }
             else if ((target == '#graph')) {
-                saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
-                saveDiagramButton.setAttribute("data-bs-target","");
-                printDiagramButton.setAttribute("onclick","");
-                addCommentButton.setAttribute("onclick","");
+                saveDiagramButton.setAttribute("data-bs-target", "#saveGenogramModal");
+                saveDiagramButton.setAttribute("data-bs-target", "");
+                printDiagramButton.setAttribute("onclick", "");
+                addCommentButton.setAttribute("onclick", "");
             }
-            else{
+            else {
 
             }
         });
@@ -804,11 +849,11 @@
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
-        integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
-        crossorigin="anonymous"></script>
+            integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+            crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
-        integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
-        crossorigin="anonymous"></script>
+            integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+            crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.6.0/d3.js"></script>
 
     <script src="./dist/main.js"></script>
@@ -816,8 +861,8 @@
     <script src="/WebResources/hs_genogram_main.js"></script>
     <!--script src="https://unpkg.com/gojs@3.0.2/release/go.js"></script-->
     <script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/FreehandDrawingTool.js"></script>
-<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/GeometryReshapingTool.js"></script>
-<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/RadialLayout.js"></script>
+    <script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/GeometryReshapingTool.js"></script>
+    <script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/RadialLayout.js"></script>
 </body>
 
 </html>
