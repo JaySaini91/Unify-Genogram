@@ -57,11 +57,17 @@
                                     class="icon icon-fw icon-search mx-1"></i>Search</button>
                             <button type="button" class="btn header-btn" onclick="EntryPoint.refreshDiagram()"><i
                                     class="icon icon-fw icon-refresh mx-1"></i>Refresh</button>
+                                    <button type="button" class="btn header-btn" id="addCommentButton" onclick="EntryPoint.addCommentsBoxToGenogram()"><i
+                                        class="icon icon-fw icon-comment mx-1"></i>Add Comments</button>
+                    
                             <button type="button" class="btn header-btn" id="printDiagramButton" onclick="EntryPoint.printGenoDiagram()"><i
                                     class="icon icon-fw icon-print mx-1"></i>Print</button>
                             <button id="saveDiagramButton" type="button" class="btn header-btn" data-bs-toggle="modal"
                                 data-bs-target="#saveGenogramModal"><i
                                     class="icon icon-fw icon-save mx-1"></i>Save</button>
+                            <button id="openDebugButton" type="button" class="btn header-btn" data-bs-toggle="modal"
+                                    data-bs-target="#idDebugGenogramMarkup" onclick="EntryPoint.loadGenogramDebugWindow()"><i
+                                        class="icon icon-fw icon-save mx-1"></i>Debug</button>
 
                         </div>
                     </div>
@@ -76,13 +82,27 @@
                                     onclick="EntryPoint.showAdvancedPersonDetails()">
                             </div>
                         </div>
-
+                        
 
                         <!-- Meta Buttons -->
                         <div class="d-flex justify-content-between gap-4">
-                            <select class="form-select" id="yearSelect" aria-label="Default select example">
+                           
+                            <select class="form-select" id="addressSelect" aria-label="Default select example">
                                 <!-- JavaScript will populate options here -->
                             </select>
+                            <!--select class="form-select" id="yearSelect" aria-label="Default select example">
+                              
+                            </select-->
+                            
+                            <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <input type="radio" class="btn-check" name="drawRadio" id="drawRadio" autocomplete="off" onclick="EntryPoint.toggleFreeHand(true)"
+                                    >
+                                <label class="btn btn-outline-primary px-4" for="drawRadio">Draw</label>
+
+                                <input type="radio" class="btn-check" name="drawRadio" id="drawOffRadio"
+                                    autocomplete="off" onclick="EntryPoint.toggleFreeHand(false)" checked>
+                                <label class="btn btn-outline-primary" for="drawOffRadio">Off</label>
+                            </div>
 
                             <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
                                 <input type="radio" class="btn-check" name="btnradio" id="liveRadio" autocomplete="off"
@@ -110,6 +130,7 @@
                                 <button id="legendButton" class="legend-button">
                                     <img src="/webresources/hs_Legend.svg" /> Legend
                                 </button>
+                               
                                 <div id="legendPanel" class="legend-panel">
                                     <button id="closeLegendButton" class="close-legend-button"><i
                                             class="fas fa-times"></i></button>
@@ -313,6 +334,15 @@
             <!-- Person Detail Sidebar Container -->
             <div class="col-3">
                 <div class="shadow bg-white">
+                    <div class="p-2 align-items-center d-flex bg-primary">
+                        <h6 class="p-1">Relationships</h6>
+                    </div>
+                    <div>
+                        <ol class="list-group" id="tbl_relationshiplist">
+                          
+                           
+                          </ol>
+                    </div>
                     <!-- Sidebar Header -->
                     <div class="p-2 align-items-center d-flex bg-primary">
                         <h6 class="p-1">Person Details</h6>
@@ -493,6 +523,7 @@
                             </div>
                         </div>
                     </div>
+                 
                 </div>
             </div>
         </div>
@@ -538,12 +569,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <p class="saveGenogramStatusMsg"></p>
+                 
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
                         <div class="mb-3">
-                            <label for="fld_comments" class="form-label">Comments</label>
-                            <textarea class="form-control" id="fld_comments" rows="2"></textarea>
+                            <label for="fld_comments_genogram" class="form-label">Comments</label>
+                            <textarea class="form-control" id="fld_comments_genogram" rows="2"></textarea>
                         </div>
                     </form>
                     <p class="mb-0">A snapshot of the current view of the Genogram will be saved and added to the
@@ -569,12 +602,14 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <p class="saveEcomapstatusMsg"></p>
+                   
                     <form>
                         <input type="text" class="form-control d-none" id="fld_personId" />
                         <input type="text" class="form-control d-none" id="fld_genogram_version" />
                         <div class="mb-3">
-                            <label for="fld_comments" class="form-label">Comments</label>
-                            <textarea class="form-control" id="fld_comments" rows="2"></textarea>
+                            <label for="fld_comments_ecomap" class="form-label">Comments</label>
+                            <textarea class="form-control" id="fld_comments_ecomap" rows="2"></textarea>
                         </div>
                     </form>
                     <p class="mb-0">A snapshot of the current view of the EcoMap will be saved and added to the
@@ -590,6 +625,64 @@
         </div>
     </div>
 
+    <div
+      class="modal fade"
+      tabindex="-1"
+      id="idDebugGenogramMarkup"
+      role="dialog"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Debug</h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Used only for frontend debugging. Won't be available in
+              production.
+            </p>
+            <div style="margin: 0 auto">
+              <div class="row" style="margin: 0 auto">
+                <div class="form-group">
+                  <label for="fld_genogrammarkup">Comments</label>
+
+                  <textarea
+                    class="form-control"
+                    rows="10"
+                    id="fld_genogrammarkup"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="EntryPoint.applyGenogramDebugData()"
+            >
+              Apply Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
         // Get current year
         var currentYear = new Date().getFullYear();
@@ -598,16 +691,30 @@
         var select = document.getElementById("yearSelect");
 
         // Loop to add the current year and the last 4 years to the dropdown
-        for (var i = 0; i < 5; i++) {
+        for (var i = 0; i < 5 && select; i++) {
             var option = document.createElement("option");
             option.text = currentYear - i;
             option.value = currentYear - i;
             select.appendChild(option);
         }
+
+        var addressSelect = document.getElementById("addressSelect");
+        var option = document.createElement("option");
+        option.text = "";
+        option.value =  "SELECT ADDRESS";
+        addressSelect.appendChild(option);
+        var option = document.createElement("option");
+        option.text = "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
+        option.value =  "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
+        addressSelect.appendChild(option);
+        option = document.createElement("option");
+        option.text = "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
+        option.value =  "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
+        addressSelect.appendChild(option);
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6InEtMjNmYWxldlpoaEQzaG05Q1Fia1A1TVF5VSIsImtpZCI6InEtMjNmYWxldlpoaEQzaG05Q1Fia1A1TVF5VSJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDExLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxMjAzNzY1MSwibmJmIjoxNzEyMDM3NjUxLCJleHAiOjE3MTIwNDE1NTEsImFpbyI6IkUyTmdZS2dMYXZ5ZG9xeXRjMkpidzNXWHJ0Wk9BQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwib2lkIjoiNzY3ZTAyMTAtNTMyNi00OTZjLWEwZTgtYTJiMWE2NjU1NDEwIiwicmgiOiIwLkFXY0F3Z2U1bFN0MVVFaUlyWWFUbk9VaThBY0FBQUFBQUFBQXdBQUFBQUFBQUFCbkFBQS4iLCJzdWIiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiT0MiLCJ0aWQiOiI5NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAiLCJ1dGkiOiJYdzZhVEZGT0hrdWdWWEtCWmNVdUFBIiwidmVyIjoiMS4wIiwieG1zX2NhZSI6IjEifQ.MtLanlvObvc9_CexQ5IP-srECE9zhnZRenAlaBIs1HFKsMfSO5B3VjWxouxyM0xJgu0Sy6riEHCS2gzOo7SpSgaIVFH7pCniNVzF24uet0dvNS9Ww39SJ06PPQzCBou5xcLLE5k1WhzQw_UtU4Qq3E570xVs4HFRSdmn13fAOzSXZpxP2au8dkNzbFwCN0nGu1lSFO5aAU5qKbcgIR1oNtz5GD4xZROQZk9qKUzIX7oO5UwWOj0hXs9YoQAMpCI9Y6-qkSPrBWAQSSLcWZzLvUDl6LZXJmYmIE0-aCfgNJ8xyfDGT2Cg6ODcLd8u4eBPgOZ6g6o9KQXohYRUXBC8Kw"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCIsImtpZCI6IkwxS2ZLRklfam5YYndXYzIyeFp4dzFzVUhIMCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcxNzkzMTcxOCwibmJmIjoxNzE3OTMxNzE4LCJleHAiOjE3MTc5MzU2MTgsImFpbyI6IkUyZGdZQkFTTld6OWRjQkU3dkRpcDVkMjVmVk9Bd0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6IkFCNHQ2QVR1VmtlLU5FS0ZLajBqQUEiLCJ2ZXIiOiIxLjAifQ.X3fHpPnNaRcFoU_TTVoFcuxMtYvKsp5Jo-Pin_RX9NwbYuGVcK1uz8yGkvrpTHrd-7Qmgc5E4Ew0VMkFuA2bJIbqobMYTsOqT_78fAGTn7G1F6UbLRgM22tzmlHESFcUIL6uXGClKvQjt8cBSrvz8x4LBTvUSdTvi57xY3IuQGu2_hF8LCA0RPAbikBS9vJkuSMwhhmXr5FVZ7kZ_qB-EiOZuXA1wfPXd-JcF2AiryoD4EU8dOHK0oNDSSUP4XlUQeK-TBeNLy0hR-azE1KHPIDOU4FU6sPISBLmhzlDx5OsoE19vYWLGVluxPhEiitoYQJpnXfIeI_hG6VctVaeiA"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
@@ -643,17 +750,22 @@
             var target = $(e.target).attr("href");
             //alert(target) 
             /* something like this to pause audio or video */
-            $('video').trigger('pause');
-            $('audio').trigger("pause");
+            //$('video').trigger('pause');
+            //$('audio').trigger("pause");
             if ((target == '#ecomaps')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveEcomapModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printEcomapDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToEcomap()");
             } else if ((target == '#genogram')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
-                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()")
+                printDiagramButton.setAttribute("onclick","EntryPoint.printGenoDiagram()");
+                addCommentButton.setAttribute("onclick","EntryPoint.addCommentsBoxToGenogram()");
             }
             else if ((target == '#graph')) {
                 saveDiagramButton.setAttribute("data-bs-target","#saveGenogramModal");
+                saveDiagramButton.setAttribute("data-bs-target","");
+                printDiagramButton.setAttribute("onclick","");
+                addCommentButton.setAttribute("onclick","");
             }
             else{
 
@@ -702,6 +814,10 @@
     <script src="./dist/main.js"></script>
     <!--script src="https://unpkg.com/gojs@2.2.17/extensions/RadialLayout.js"></script-->
     <script src="/WebResources/hs_genogram_main.js"></script>
+    <!--script src="https://unpkg.com/gojs@3.0.2/release/go.js"></script-->
+    <script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/FreehandDrawingTool.js"></script>
+<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/GeometryReshapingTool.js"></script>
+<script src="https://unpkg.com/create-gojs-kit@3.0.2/dist/extensions/RadialLayout.js"></script>
 </body>
 
 </html>
