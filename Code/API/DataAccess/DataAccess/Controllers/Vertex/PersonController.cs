@@ -81,7 +81,7 @@ namespace DataAccess.Controllers.Vertex
                     {
                         
 
-                        if (values[i].GetType().ToString().Equals("DataAccess.Models.Person"))
+                        if (values[i].GetType().ToString().Equals("DataAccess.Models.PersonV"))
                         {
                             var personObj = (PersonV)values[i];
                             if (!Persons.ContainsKey(personObj.ID.ToString()))
@@ -91,7 +91,7 @@ namespace DataAccess.Controllers.Vertex
 
 
                         }
-                        else if (values[i].GetType().ToString().Equals("DataAccess.Models.RelatesTo"))
+                        else if (values[i].GetType().ToString().Equals("DataAccess.Models.RelatesToE"))
                         {
                             var relationshipObj = (RelatesToE)values[i];
                             relationshipObj.FromId = ((PersonV)values[i-1]).ID;
