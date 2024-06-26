@@ -26,7 +26,7 @@ using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
-    [Route("api/Genogram/Relationship")]
+    [Route("api/Genogram/Edge/Relationship")]
     [ApiController]
     public class RelationshipController : ControllerBase
     {
@@ -44,6 +44,7 @@ namespace DataAccess.Controllers.Edge
         /// <param name="ToGUID"></param>
         /// <returns></returns>
         [HttpGet]
+        [DataHeader]
         [SwaggerOperation("GetRelationshipByFromAndTo")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesToE>), description: "Success")]
@@ -81,6 +82,7 @@ namespace DataAccess.Controllers.Edge
         /// <param name="ID"></param>
         /// <returns></returns>
         [HttpGet("{ID}")]
+        [DataHeader]
         [SwaggerOperation("GetRelationshipByID")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, type: typeof(List<RelatesToE>), description: "Success")]
@@ -109,7 +111,7 @@ namespace DataAccess.Controllers.Edge
 
         }
         [HttpPost]
-
+        [DataHeader]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -234,6 +236,7 @@ namespace DataAccess.Controllers.Edge
         /// <param name="GUID"></param>
         /// <returns></returns> 
         [HttpDelete("{ID}")]
+        [DataHeader]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

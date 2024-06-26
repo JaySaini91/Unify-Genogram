@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using DataAccess.Models;
+
 using DataAccess.Data;
 using DataAccess.Miscellaneous;
 using System.Net.Mime;
@@ -23,27 +23,32 @@ using DataAccess.Miscellaneous.Validations;
 using DataAccess.Miscellaneous.Interfaces;
 using ExRam.Gremlinq.Core;
 using ExRam.Gremlinq.Core.GraphElements;
+using DataAccess.Services;
+
 
 namespace DataAccess.Controllers.Vertex
 {
     [ApiController]
-    [Route("api/Genogram/Person")]
+    [Route("api/Genogram/Vertex/Person")]
   
 
     public class PersonController : ControllerBase
     {
         private readonly IGenogramDataStore _genogramData;
+        
         private readonly IMapper _mapper;
         public PersonController(IGenogramDataStore genogramData, IMapper mapper)
         {
             _genogramData = genogramData;
             _mapper = mapper;
+            
         }
         /// <summary>
         /// returns a list of person vertices and relationships with other person
         /// </summary>
         /// <returns></returns>
         [HttpGet("Hierarchy/{personid}")]
+        [DataHeader]
         [SwaggerOperation("GetPersonRelationship")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, description: "Success")]
@@ -164,11 +169,14 @@ namespace DataAccess.Controllers.Vertex
         /// <param name="PersonID"></param>
         /// <returns></returns>
         [HttpGet("{PersonID}")]
+        [DataHeader]
         [SwaggerOperation("GetPersonByID")]
         [Produces("application/json")]
+        
         [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<PersonV>), description: "Success")]
         public async Task<ActionResult<IEnumerable<PersonV>>> GetPerson(string PersonID)
         {
+            
             if (PersonID == null) { return BadRequest("Person Id is not valid"); }
 
             var response = await _genogramData.GetPersonById(PersonID);
@@ -192,6 +200,7 @@ namespace DataAccess.Controllers.Vertex
         /// <param name="GUID"></param>
         /// <returns></returns>
         [HttpGet]
+        [DataHeader]
         [SwaggerOperation("GetPersonByGuid")]
         [Produces("application/json")]
         [SwaggerResponse(statusCode: 200, type: typeof(List<PersonV>), description: "Success")]
@@ -199,7 +208,9 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<IEnumerable<PersonV?>>> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
+                                                                                
         {
+           
             if (GUID == null) { return BadRequest("Id is not valid"); }
 
             var response = await _genogramData.GetPersonByGUID(GUID);
@@ -224,7 +235,7 @@ namespace DataAccess.Controllers.Vertex
         /// <returns></returns>
 
         [HttpPost]
-
+        [DataHeader]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -314,6 +325,7 @@ namespace DataAccess.Controllers.Vertex
         /// <param name="GUID"></param>
         /// <returns></returns>
         [HttpDelete("{GUID}")]
+        [DataHeader]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

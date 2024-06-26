@@ -1,4 +1,6 @@
-﻿namespace DataAccess.Models
+﻿using Newtonsoft.Json;
+
+namespace DataAccess.Models
 {
     public class ErrorResponse
     {
@@ -10,5 +12,22 @@
         }
         public int StatusCode { get; set; }
         public string[] Errors { get; set; }
+    }
+    public class CustomErrorModel 
+    {
+        [JsonProperty("detail", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Detail { get; set; }
+
+        [JsonProperty("status", NullValueHandling = NullValueHandling.Ignore)]
+        public int? Status { get; set; }
+
+        [JsonProperty("title", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Title { get; set; }
+
+        [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Type { get; set; }
+
+        [JsonProperty("instance", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Instance { get; set; }
     }
 }

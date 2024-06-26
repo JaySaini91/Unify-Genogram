@@ -84,7 +84,7 @@
         "document": {
           "components": {
             "schemas": {
-              "Person": {
+              "PersonV": {
                 "required": [
                   "name"
                 ],
@@ -214,7 +214,7 @@
                 },
                 "additionalProperties": {}
               },
-              "RelatesTo": {
+              "RelatesToE": {
                 "required": [
                   "fromId",
                   "relationshipType",
@@ -249,6 +249,63 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "PermissionMode": {
+                "enum": [ 1, 2 ],
+                "type": "integer",
+                "format": "int32"
+              },
+              "PartitionKey": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "Permission": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "resourceId": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "selfLink": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  },
+                  "altLink": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "readOnly": true
+                  },
+                  "eTag": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  },
+                  "resourceLink": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "resourcePartitionKey": {
+                    "$ref": "#/components/schemas/PartitionKey"
+                  },
+                  "permissionMode": {
+                    "$ref": "#/components/schemas/PermissionMode"
+                  },
+                  "token": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  }
+                },
+                "additionalProperties": false
               }
             }
           }
@@ -267,7 +324,7 @@
       "properties": {
         "displayName": "Delete Relationship between two people",
         "method": "DELETE",
-        "urlTemplate": "/api/Genogram/Relationship/{ID}",
+        "urlTemplate": "/api/Genogram/Edge/Relationship/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -328,7 +385,7 @@
           }
         ]
       },
-      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-relationship-id')]",
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-edge-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -340,7 +397,7 @@
       "properties": {
         "displayName": "Delete Person Vertex by providing GUID of the person",
         "method": "DELETE",
-        "urlTemplate": "/api/Genogram/Person/{ID}",
+        "urlTemplate": "/api/Genogram/Vertex/Person/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -401,7 +458,7 @@
           }
         ]
       },
-      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-person-id')]",
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-vertex-person-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -413,7 +470,7 @@
       "properties": {
         "displayName": "Get person details based on guid",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Person",
+        "urlTemplate": "/api/Genogram/Vertex/Person",
         "queryParameters": [
           {
             "name": "ID",
@@ -490,7 +547,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-guid-guid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-vertex-person-guid-guid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -502,7 +559,7 @@
       "properties": {
         "displayName": "returns a list of person vertices and relationships with other person",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Person/Hierarchy/{personid}",
+        "urlTemplate": "/api/Genogram/Vertex/Person/Hierarchy/{personid}",
         "templateParameters": [
           {
             "name": "personid",
@@ -522,7 +579,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-hierarchy-personid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-vertex-hierarchy-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -534,7 +591,7 @@
       "properties": {
         "displayName": "/api/Genogram/Person/{PersonID} - GET",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Person/{PersonID}",
+        "urlTemplate": "/api/Genogram/Vertex/Person/{PersonID}",
         "templateParameters": [
           {
             "name": "PersonID",
@@ -560,7 +617,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-personid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-vertex-person-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -572,7 +629,7 @@
       "properties": {
         "displayName": "Get Relationship details from GUID and To GUID",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
+        "urlTemplate": "/api/Genogram/Edge/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
         "templateParameters": [
           {
             "name": "FromGUID",
@@ -654,7 +711,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-fromguid-fromguid-toguid-toguid')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-edge-relationship-fromguid-fromguid-toguid-toguid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -666,7 +723,7 @@
       "properties": {
         "displayName": "Get Relationship details by primary key",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Relationship/{ID}",
+        "urlTemplate": "/api/Genogram/Edge/Relationship/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -741,7 +798,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-relationship-id')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-edge-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -777,7 +834,7 @@
       "properties": {
         "displayName": "Upsert person details, if doesn't exists, it just creates the person vertex",
         "method": "POST",
-        "urlTemplate": "/api/Genogram/Person",
+        "urlTemplate": "/api/Genogram/Vertex/Person",
         "templateParameters": [],
         "description": "Upsert person details, if doesn't exists, it just creates the person vertex",
         "request": {
@@ -915,9 +972,9 @@
     },
     {
       "properties": {
-        "displayName": "/api/Genogram/Relationship - POST",
+        "displayName": "Upsert relationship details",
         "method": "POST",
-        "urlTemplate": "/api/Genogram/Relationship",
+        "urlTemplate": "/api/Genogram/Edge/Relationship",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -1118,6 +1175,300 @@
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
       ]
     },
+    {
+      "properties": {
+        "displayName": "Get security permission for user",
+        "method": "Get",
+        "urlTemplate": "/api/Genogram/Security/Permission",
+        "description": "Get security permission for user",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-permission')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2021-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Get resource token for the database",
+        "method": "GET",
+        "urlTemplate": "/api/Genogram/Security/Token",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "description": "Get resource token for the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "Token": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "string"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-token')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2021-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Get user details from the database",
+        "method": "Get",
+        "urlTemplate": "/api/Genogram/Security/User",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            }
+            
+
+
+          ],
+          "representations": []
+        },
+        "description": "Get user details from the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success"
+          },
+          
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-user')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2021-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+
     {
       "properties": {
         "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/', 'Genogram-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",

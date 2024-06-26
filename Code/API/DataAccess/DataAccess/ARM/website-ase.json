@@ -30,6 +30,13 @@
       "type": "string"
     }
   },
+  "outputs": {
+    "functionAppPrincipalId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.Web/sites', parameters('website-name')), '2021-02-01').identity.principalId]"
+    }
+  },
+ 
   "resources": [
     {
       "apiVersion": "2020-12-01",

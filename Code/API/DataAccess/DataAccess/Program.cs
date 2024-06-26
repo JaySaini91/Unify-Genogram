@@ -1,24 +1,31 @@
-using Gremlin.Net.Driver;
-using Gremlin.Net.Structure.IO.GraphSON;
-using System.Net.WebSockets;
+
 using DataAccess.Data;
-using Microsoft.OpenApi.Models;
-using System.Reflection;
-using ExRam.Gremlinq.Core;
+
+using ExRam.Gremlinq.Providers.Core;
 using DataAccess.Miscellaneous.Interfaces;
 using DataAccess.Miscellaneous;
 using ExRam.Gremlinq.Core.AspNet;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
-using static System.Collections.Specialized.BitVector32;
+using Microsoft.Extensions.DependencyInjection;
+
 using ExRam.Gremlinq.Support.NewtonsoftJson;
+using DataAccess.Services;
+using System;
+using System.Linq;
+using ExRam.Gremlinq.Core;
+using DataAccess.Options;
+using Newtonsoft.Json.Serialization;
+using Newtonsoft.Json;
+using DataAccess.Helpers;
+using DataAccess.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 
-var serviceProvider = builder.Services.BuildServiceProvider();
-var configuration = serviceProvider.GetService<IConfiguration>();
+
+var configuration = builder.Configuration;
 if (configuration == null)
 {
     throw new Exception("Unable to instantiate configuration. Error. Exiting...");
@@ -39,16 +46,33 @@ var Container = configuration["CosmosDbSettings:ContainerName"];
 //                                                                .UseNewtonsoftJson()
 //)
 //);
+
+
+
 builder.Services.AddSingleton(configuration);
 
-builder.Services.AddGremlinq(configuration => configuration.UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>()
-                                                    .Configure((config,configsection) => config.At<DataAccess.Models.Vertex>("wss://" + Host + "/"
-                                                                , Database
-                                                                , Container)
-                                                                .AuthenticateBy(PrimaryKey)
-                                                                .WithPartitionKey(x => x.pk)
-                                                                .UseNewtonsoftJson()
-                                                                ));
+builder.Services.AddOptions<CosmosDBConfiguration>()
+    .Configure<IConfiguration>((settings, configuration) =>
+    {
+        configuration.GetSection("CosmosDbSettings").Bind(settings);
+    });
+
+builder.Services.AddScoped<UserContext>();
+
+builder.Services.AddScoped<IMapper, Mapper>();
+
+builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<GremlinQuerySourceFactory>();
+builder.Services.AddScoped<ICosmosDbService, CosmosDbService>();
+
+
+
+
+
+
+
+
+
 
 
 // Add services to the container.
@@ -91,10 +115,21 @@ builder.Services.AddGremlinq(configuration => configuration.UseCosmosDb<DataAcce
 //        webSocketConfiguration);
 //    return gremlinClient;
 //});
-builder.Services.AddControllers().AddNewtonsoftJson();
+builder.Services.AddControllers()
+    .AddNewtonsoftJson(options =>
+    {
+        options.SerializerSettings.Converters.Add(new PartitionKeyConverter());
+
+        // Add other Newtonsoft.Json settings here if needed
+    });
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();/* c => {
+builder.Services.AddSwaggerGen(c =>
+{
+    c.OperationFilter<PermissionHeaderParameter>();
+    c.OperationFilter<DataHeaderParameter>();
+    c.OperationFilter<UserHeaderParameter>();
+});/* c => {
     c.SwaggerDoc("v1", new OpenApiInfo 
         { Title = "Genogram API", 
           Description ="Web API to work with genogram graph database",
@@ -107,13 +142,36 @@ builder.Services.AddSwaggerGen();/* c => {
 
 }).AddSwaggerGenNewtonsoftSupport();*/
 
+
+
+
+
+
+//builder.Services.AddGremlinq(configuration =>
+//{
+
+//    var tokenManager = configuration.Services.BuildServiceProvider().GetService<TokenManager>();
+
+//    configuration.UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>()
+//     .Configure((config, configsection) =>
+//     {
+//         return config.At<DataAccess.Models.Vertex>("wss://" + Host + "/"
+//                        , Database
+//                        , Container)
+
+//                        .AuthenticateBy(()=>tokenManager.GetToken())
+//                        .WithPartitionKey(x => x.pk)
+//                        .UseNewtonsoftJson();
+
+
+//     });
+
+
+//});
 builder.Services.AddScoped<IGenogramDataStore, GenogramDataStore>();
 
-builder.Services.AddScoped<IMapper, Mapper>();
-
-
-
 var app = builder.Build();
+app.UseMiddleware<UserContextMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

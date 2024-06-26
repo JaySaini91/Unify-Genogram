@@ -11,7 +11,6 @@
       "url": "https://api-sb.csyw.qld.gov.au/dev/genogram/v1"
     }
   ],
-  
   "paths": {
     "/error": {
       "get": {
@@ -25,12 +24,69 @@
         }
       }
     },
-    "/api/Genogram/Person/Hierarchy/{personid}": {
+    "/api/Genogram/Security/Permission": {
+      
+      "get": {
+        "tags": [
+          "Permission"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          },
+          {
+            "name": "PermissionMode",
+            "in": "header",
+            "schema": {
+              "type": "Int",
+              "description": "Permission Mode 1 for read and 2 for all."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permission"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Genogram/Vertex/Person/Hierarchy/{personid}": {
       "get": {
         "tags": [
           "Person"
         ],
-        "summary": "returns a list of person vertices and relationships with other person",
         "parameters": [
           {
             "name": "personid",
@@ -38,6 +94,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -48,7 +112,7 @@
         }
       }
     },
-    "/api/Genogram/Person/{PersonID}": {
+    "/api/Genogram/Vertex/Person/{PersonID}": {
       "get": {
         "tags": [
           "Person"
@@ -61,6 +125,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
+            }
           }
         ],
         "responses": {
@@ -71,7 +143,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Person"
+                    "$ref": "#/components/schemas/PersonV"
                   }
                 }
               }
@@ -80,21 +152,27 @@
         }
       }
     },
-    "/api/Genogram/Person": {
+    "/api/Genogram/Vertex/Person": {
       "get": {
         "tags": [
           "Person"
         ],
-        "summary": "Get person details based on guid",
         "parameters": [
           {
             "name": "GUID",
             "in": "query",
-            "description": "",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -106,7 +184,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Person"
+                    "$ref": "#/components/schemas/PersonV"
                   }
                 }
               }
@@ -138,28 +216,36 @@
         "tags": [
           "Person"
         ],
-        "summary": "Upsert person details, if doesn't exists, it just creates the person vertex",
+        "parameters": [
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
+            }
+          }
+        ],
         "requestBody": {
-          "description": "",
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/Person"
+                "$ref": "#/components/schemas/PersonV"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Person"
+                "$ref": "#/components/schemas/PersonV"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Person"
+                "$ref": "#/components/schemas/PersonV"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Person"
+                "$ref": "#/components/schemas/PersonV"
               }
             }
           }
@@ -172,7 +258,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Person"
+                    "$ref": "#/components/schemas/PersonV"
                   }
                 }
               }
@@ -185,7 +271,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Person"
+                    "$ref": "#/components/schemas/PersonV"
                   }
                 }
               }
@@ -204,21 +290,27 @@
         }
       }
     },
-    "/api/Genogram/Person/{GUID}": {
+    "/api/Genogram/Vertex/Person/{GUID}": {
       "delete": {
         "tags": [
           "Person"
         ],
-        "summary": "Delete Person Vertex by providing GUID of the person",
         "parameters": [
           {
             "name": "GUID",
             "in": "path",
-            "description": "",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -242,17 +334,15 @@
         }
       }
     },
-    "/api/Genogram/Relationship": {
+    "/api/Genogram/Edge/Relationship": {
       "get": {
         "tags": [
           "Relationship"
         ],
-        "summary": "Get Relationship details from GUID and To GUID",
         "parameters": [
           {
             "name": "FromGUID",
             "in": "query",
-            "description": "",
             "required": true,
             "schema": {
               "type": "string",
@@ -262,11 +352,18 @@
           {
             "name": "ToGUID",
             "in": "query",
-            "description": "",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -278,7 +375,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
+                    "$ref": "#/components/schemas/RelatesToE"
                   }
                 }
               }
@@ -310,26 +407,36 @@
         "tags": [
           "Relationship"
         ],
+        "parameters": [
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json-patch+json": {
               "schema": {
-                "$ref": "#/components/schemas/RelatesTo"
+                "$ref": "#/components/schemas/RelatesToE"
               }
             },
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RelatesTo"
+                "$ref": "#/components/schemas/RelatesToE"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/RelatesTo"
+                "$ref": "#/components/schemas/RelatesToE"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/RelatesTo"
+                "$ref": "#/components/schemas/RelatesToE"
               }
             }
           }
@@ -338,27 +445,11 @@
           "201": {
             "description": "Created",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
-                  }
-                }
-              },
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
+                    "$ref": "#/components/schemas/RelatesToE"
                   }
                 }
               }
@@ -367,27 +458,11 @@
           "200": {
             "description": "Success",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
-                  }
-                }
-              },
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
+                    "$ref": "#/components/schemas/RelatesToE"
                   }
                 }
               }
@@ -396,17 +471,7 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
@@ -416,21 +481,27 @@
         }
       }
     },
-    "/api/Genogram/Relationship/{ID}": {
+    "/api/Genogram/Edge/Relationship/{ID}": {
       "get": {
         "tags": [
           "Relationship"
         ],
-        "summary": "Get Relationship details by primary key",
         "parameters": [
           {
             "name": "ID",
             "in": "path",
-            "description": "",
             "required": true,
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -442,7 +513,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/RelatesTo"
+                    "$ref": "#/components/schemas/RelatesToE"
                   }
                 }
               }
@@ -474,7 +545,6 @@
         "tags": [
           "Relationship"
         ],
-        "summary": "Delete Relationship between two people",
         "parameters": [
           {
             "name": "ID",
@@ -483,6 +553,14 @@
             "schema": {
               "type": "string",
               "format": "uuid"
+            }
+          },
+          {
+            "name": "Token",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "Token to read or write data and only applicable for data operations."
             }
           }
         ],
@@ -496,17 +574,107 @@
           "400": {
             "description": "Bad Request",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
-              },
-              "text/json": {
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Genogram/Security/Token": {
+      "get": {
+        "tags": [
+          "Token"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          },
+          {
+            "name": "PermissionMode",
+            "in": "header",
+            "schema": {
+              "type": "Int",
+              "description": "Permission Mode 1 for read and 2 for all."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Genogram/Security/User": {
+      
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
@@ -519,19 +687,95 @@
   },
   "components": {
     "schemas": {
-      "Person": {
+      "PartitionKey": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "Permission": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "resourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "selfLink": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "altLink": {
+            "type": "string",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "eTag": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "resourceLink": {
+            "type": "string",
+            "nullable": true
+          },
+          "resourcePartitionKey": {
+            "$ref": "#/components/schemas/PartitionKey"
+          },
+          "permissionMode": {
+            "$ref": "#/components/schemas/PermissionMode"
+          },
+          "token": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermissionMode": {
+        "enum": [
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "PersonV": {
         "required": [
           "name"
         ],
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pk": {
+            "type": "string",
+            "nullable": true
+          },
           "personID": {
             "type": "string",
+            "nullable": true
+          },
+          "passed": {
+            "type": "boolean",
             "nullable": true
           },
           "name": {
             "minLength": 1,
             "type": "string"
+          },
+          "ageVerified": {
+            "type": "string",
+            "nullable": true
           },
           "age": {
             "type": "integer",
@@ -546,77 +790,46 @@
             "type": "string",
             "nullable": true
           },
-          "ethnicity": {
+          "ethnicities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "primaryAddress": {
             "type": "string",
             "nullable": true
           },
-          "PrimaryAddress": {
+          "religion": {
             "type": "string",
             "nullable": true
           },
-          
-		  "sexType": {
+          "caseManager": {
             "type": "string",
-			"nullable": "true"
-            
+            "nullable": true
           },
-		   "passed": {
+          "dob": {
             "type": "string",
-			"nullable": "true"
-            
+            "format": "date-time",
+            "nullable": true
           },
-		   "ageVerified": {
+          "unBornChildStatus": {
             "type": "string",
-			"nullable": "true"
-            
+            "nullable": true
           },
-		   "religion": {
-            "type": "string",
-			"nullable": "true"
-            
+          "unBornChildDetails": {
+            "type": "boolean",
+            "nullable": true
           },
-		  "caseManager": {
-            "type": "string",
-			"nullable": "true"
-            
+          "medicalConditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           },
-		  "dob": {
-            "type": "string",
-			"nullable": "true",
-			"format":"date-time"
-            
-          },
-		  "unBornChildStatus": {
-            "type": "string",
-			"nullable": "true"		
-            
-          },
-		  "unBornChildDetails": {
-            "type": "string",
-			"nullable": "true"		
-            
-          },
-		  "medicalConditions": [{
-            "type": "string",
-			"nullable": "true"		
-            
-          }],
-		  "generalIdentityTypes": [{
-            "type": "string",
-			"nullable": "true"		
-            
-          }],
-		  "generalIdentities": [{
-            "type": "string",
-			"nullable": "true"		
-            
-          }],
-		  "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-		  
-          "pk": {
+          "genderIdentities": {
             "type": "string",
             "nullable": true
           }
@@ -648,9 +861,9 @@
             "nullable": true
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": {}
       },
-      "RelatesTo": {
+      "RelatesToE": {
         "required": [
           "fromId",
           "relationshipType",
@@ -658,6 +871,14 @@
         ],
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
           "fromId": {
             "type": "string",
             "format": "uuid"
@@ -671,15 +892,6 @@
             "type": "string"
           },
           "ecoMapLevel": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "label": {
             "type": "string",
             "nullable": true
           }

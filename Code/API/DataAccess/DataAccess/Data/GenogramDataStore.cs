@@ -8,13 +8,19 @@ using DataAccess.Models;
 using System;
 using ExRam.Gremlinq.Core;
 using System.Security.Cryptography;
+using ExRam.Gremlinq.Core.AspNet;
+using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
+using DataAccess.Services;
+using ExRam.Gremlinq.Providers.Core;
+using ExRam.Gremlinq.Providers.CosmosDb;
+using ExRam.Gremlinq.Support.NewtonsoftJson;
 
 
 namespace DataAccess.Data
 {
     public class GenogramDataStore : IGenogramDataStore
     {
-        private readonly IGremlinQuerySource _g;
+        private IGremlinQuerySource _g;
         
 
         #region cosmos Table Names"
@@ -28,15 +34,17 @@ namespace DataAccess.Data
         private const string placementETable = "Placements";
 
         #endregion
+        private readonly GremlinQuerySourceFactory GremlinQuerySourceFactory;
+
+        private IGremlinQuerySource G => _g ??= GremlinQuerySourceFactory.Create();
 
 
-
-        public GenogramDataStore( IGremlinQuerySource gsource)
+        public GenogramDataStore( GremlinQuerySourceFactory gremlinQuerySourceFactory)
         {
-            _g = gsource;
-          
-            
-            
+
+            GremlinQuerySourceFactory = gremlinQuerySourceFactory;
+
+
 
         }
         #region "PersonV"
@@ -57,8 +65,8 @@ namespace DataAccess.Data
             //                                                                                        $".repeat(outE('{relationshipETable}').as('r').otherV().as('t').simplePath()).times(3).path())" +
             //                                                                                        $".dedup().as('records').fold()");
 
-          
-            return await _g.V().As("I").Union(_ => _.V()
+        
+            return await G.V().As("I").Union(_ => _.V()
 
                   .OfType<PersonV>()
                 .Where(s => s.PersonID.Equals(personid))
@@ -99,7 +107,7 @@ namespace DataAccess.Data
 
             //ResultSet<Dictionary<string, object>> resultset = await gremlinClient.SubmitAsync<Dictionary<string, object>>(requestScript: $"g.V().has('{personVTable}','PersonID','{PersonID}')");
             
-            PersonV[] result = await _g.V()
+            PersonV[] result = await G.V()
                 .OfType<PersonV>()
                 .Where(x => x.PersonID == _personId)
                 .ToArrayAsync<PersonV>();
@@ -112,14 +120,14 @@ namespace DataAccess.Data
         /// <summary>
         /// Get Person by GUID
         /// </summary>
-        /// <param name="_GUID"></param>
+        /// <param name="GUID"></param>
         /// <returns></returns>
-        public async Task<PersonV?> GetPersonByGUID(Guid _GUID)
+        public async Task<PersonV?> GetPersonByGUID(Guid GUID)
         {
 
-            PersonV? result = await _g.V()
+            PersonV? result = await G.V()
                         .OfType<PersonV>()
-                        .Where(x => x.ID.Equals(_GUID))
+                        .Where(x => x.ID.Equals(GUID))
                         .FirstOrDefaultAsync<PersonV>();
 
             return result;
@@ -133,7 +141,7 @@ namespace DataAccess.Data
         public async Task<IEnumerable<PersonV>> CreatePerson(PersonV _person)
         {
 
-            PersonV[] result = await _g.AddV<PersonV>(_person);
+            PersonV[] result = await G.AddV<PersonV>(_person);
    
 
             return result;
@@ -149,7 +157,7 @@ namespace DataAccess.Data
         {
 
 
-            PersonV? result = await _g.V<PersonV>(_person.ID)
+            PersonV? result = await G.V<PersonV>(_person.ID)
                             
 
                 .Property("Name", _person.Name)
@@ -191,7 +199,7 @@ namespace DataAccess.Data
         {
            
 
-            IEnumerable<object> result = await _g.V()
+            IEnumerable<object> result = await G.V()
                         .OfType<PersonV>()
                         .Where(x => x.ID.Equals(guid))
                         .Drop();
@@ -349,7 +357,7 @@ namespace DataAccess.Data
             try
             {
 
-                result = (RelatesToE?)await _g.V<PersonV?>(ToGUID)
+                result = (RelatesToE?)await G.V<PersonV?>(ToGUID)
                                             .OutE()
                                             .Where(__ => __
                                                 .InV<PersonV?>()
@@ -364,9 +372,9 @@ namespace DataAccess.Data
             }
             if (result != null)
             {
-                PersonV? personFrom = await _g.E<RelatesToE>()
+                PersonV? personFrom = await G.E<RelatesToE>()
                                .Where(y => y.ID.Equals(result.ID)).InV<PersonV>().SingleOrDefaultAsync();
-                PersonV? personTo = await _g.E<RelatesToE>()
+                PersonV? personTo = await G.E<RelatesToE>()
                               .Where(y => y.ID.Equals(result.ID)).OutV<PersonV>().SingleOrDefaultAsync();
                 if (personFrom != null && personTo != null)
                 {
@@ -391,15 +399,15 @@ namespace DataAccess.Data
            
 
 
-            RelatesToE? result = await _g.E()
+            RelatesToE? result = await G.E()
                                .OfType<RelatesToE>()
                                .Where(x => x.ID.Equals(_id))
                               .FirstOrDefaultAsync<RelatesToE>();
             if (result != null)
             {
-               PersonV? personFrom = await _g.E<RelatesToE>()
+               PersonV? personFrom = await G.E<RelatesToE>()
                               .Where(y => y.ID.Equals(_id)).InV<PersonV>().SingleOrDefaultAsync();
-                PersonV? personTo = await _g.E<RelatesToE>()
+                PersonV? personTo = await G.E<RelatesToE>()
                               .Where(y => y.ID.Equals(_id)).OutV<PersonV>().SingleOrDefaultAsync();
                 if (personFrom != null && personTo != null)
                 {
@@ -420,7 +428,7 @@ namespace DataAccess.Data
 
 
 
-            RelatesToE? result =  await _g.V<PersonV>(relationE.ToId)
+            RelatesToE? result =  await G.V<PersonV>(relationE.ToId)
                             .AddE<RelatesToE>(relationE)
                                .To(__ => __.V<PersonV>(relationE.FromId))
                             .Property("RelationshipType", relationE.RelationshipType)
@@ -432,9 +440,9 @@ namespace DataAccess.Data
 
             if (result != null)
             {
-                PersonV? personFrom = await _g.E<RelatesToE>()
+                PersonV? personFrom = await G.E<RelatesToE>()
                                .Where(y => y.ID.Equals(result.ID)).InV<PersonV>().SingleOrDefaultAsync();
-                PersonV? personTo = await _g.E<RelatesToE>()
+                PersonV? personTo = await G.E<RelatesToE>()
                               .Where(y => y.ID.Equals(result.ID)).OutV<PersonV>().SingleOrDefaultAsync();
                 if (personFrom != null && personTo != null)
                 {
@@ -456,7 +464,7 @@ namespace DataAccess.Data
         {
              
 
-            RelatesToE? result = await _g.E<RelatesToE>()
+            RelatesToE? result = await G.E<RelatesToE>()
                             .Where(y => y.ID.Equals(relationE.ID))
                              .Property("RelationshipType", relationE.RelationshipType)
                             .Property("EcoMapLevel", relationE.EcoMapLevel)
@@ -464,9 +472,9 @@ namespace DataAccess.Data
                             .FirstAsync();
             if (result != null)
             {
-                PersonV? personFrom = await _g.E<RelatesToE>()
+                PersonV? personFrom = await G.E<RelatesToE>()
                                .Where(y => y.ID.Equals(result.ID)).InV<PersonV>().SingleOrDefaultAsync();
-                PersonV? personTo = await _g.E<RelatesToE>()
+                PersonV? personTo = await G.E<RelatesToE>()
                               .Where(y => y.ID.Equals(result.ID)).OutV<PersonV>().SingleOrDefaultAsync();
                 if (personFrom != null && personTo != null)
                 {
@@ -489,7 +497,7 @@ namespace DataAccess.Data
         {
             
 
-            var response = await _g.E(guid).Drop();
+            var response = await G.E(guid).Drop();
 
             return response;
 

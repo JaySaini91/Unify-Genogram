@@ -72,7 +72,7 @@
             <summary>
             Get Person by GUID
             </summary>
-            <param name="_GUID"></param>
+            <param name="GUID"></param>
             <returns></returns>
         </member>
         <member name="M:DataAccess.Data.GenogramDataStore.CreatePerson(DataAccess.Models.PersonV)">

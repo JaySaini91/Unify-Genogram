@@ -23,7 +23,7 @@ namespace DirectAccess.ControllerTests
             _genogramDataStore = A.Fake<IGenogramDataStore>();
 
             _mapper = A.Fake<IMapper>();
-           _personController = new PersonController(_genogramDataStore, _mapper);
+           _personController = new  PersonController(_genogramDataStore, _mapper);
 
         }
 

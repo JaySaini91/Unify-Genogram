@@ -171,7 +171,7 @@ namespace DirectAccess.IntegrationTest
         public async void PersonDataStore_GetPersonbyid_ReturnPerson()
         {
             string _ID = _personID;
-
+            
 
             var result = await _genogramDataStore.GetPersonById(_ID);
 
