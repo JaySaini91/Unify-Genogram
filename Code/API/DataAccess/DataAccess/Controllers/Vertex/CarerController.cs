@@ -24,7 +24,7 @@
 //namespace DataAccess.Controllers.Vertex
 //{
 //    [ApiController]
-//    [Route("api/Genogram/Carer")]
+//    [Route("api/Vertex/Carer")]
 //    [Produces(MediaTypeNames.Application.Json)]
 
 //    public class CarerController : ControllerBase

@@ -26,7 +26,7 @@
 
 //namespace DataAccess.Controllers.Edge
 //{
-//    [Route("api/Genogram/Placement")]
+//    [Route("api/Edge/Placement")]
 //    [ApiController]
 //    public class PlacementController : ControllerBase
 //    {

@@ -25,7 +25,7 @@
 
 //namespace DataAccess.Controllers.Edge
 //{
-//    [Route("api/Genogram/CarerHouseHold")]
+//    [Route("api/Edge/CarerHouseHold")]
 //    [ApiController]
 //    public class CarerHouseHoldController : ControllerBase
 //    {

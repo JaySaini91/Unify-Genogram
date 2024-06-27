@@ -82,8 +82,12 @@
             },
             {
               "name": "CosmosDbSettings:EnableSSL",
-              "value":  true
-        
+              "value": true
+
+            },
+            {
+              "name": "CosmosDBSettings:TokenExpiryInSeconds",
+              "value": 3600
             }
            
             

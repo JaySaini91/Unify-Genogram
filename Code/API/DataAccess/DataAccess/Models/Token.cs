@@ -1,0 +1,7 @@
+﻿namespace DataAccess.Models
+{
+    public class Token
+    {
+        public string ResourceToken { get; set; }
+    }
+}

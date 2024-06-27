@@ -324,7 +324,7 @@
       "properties": {
         "displayName": "Delete Relationship between two people",
         "method": "DELETE",
-        "urlTemplate": "/api/Genogram/Edge/Relationship/{ID}",
+        "urlTemplate": "/api/Edge/Relationship/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -397,7 +397,7 @@
       "properties": {
         "displayName": "Delete Person Vertex by providing GUID of the person",
         "method": "DELETE",
-        "urlTemplate": "/api/Genogram/Vertex/Person/{ID}",
+        "urlTemplate": "/api/Vertex/Person/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -470,7 +470,7 @@
       "properties": {
         "displayName": "Get person details based on guid",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Vertex/Person",
+        "urlTemplate": "/api/Vertex/Person",
         "queryParameters": [
           {
             "name": "ID",
@@ -559,7 +559,7 @@
       "properties": {
         "displayName": "returns a list of person vertices and relationships with other person",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Vertex/Person/Hierarchy/{personid}",
+        "urlTemplate": "/api/Vertex/Person/Hierarchy/{personid}",
         "templateParameters": [
           {
             "name": "personid",
@@ -589,9 +589,9 @@
     },
     {
       "properties": {
-        "displayName": "/api/Genogram/Person/{PersonID} - GET",
+        "displayName": "Get Person by ID",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Vertex/Person/{PersonID}",
+        "urlTemplate": "/api/Vertex/Person/{PersonID}",
         "templateParameters": [
           {
             "name": "PersonID",
@@ -629,7 +629,7 @@
       "properties": {
         "displayName": "Get Relationship details from GUID and To GUID",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Edge/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
+        "urlTemplate": "/api/Edge/Relationship?FromGUID={FromGUID}&ToGUID={ToGUID}",
         "templateParameters": [
           {
             "name": "FromGUID",
@@ -723,7 +723,7 @@
       "properties": {
         "displayName": "Get Relationship details by primary key",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Edge/Relationship/{ID}",
+        "urlTemplate": "/api/Edge/Relationship/{ID}",
         "templateParameters": [
           {
             "name": "ID",
@@ -834,7 +834,7 @@
       "properties": {
         "displayName": "Upsert person details, if doesn't exists, it just creates the person vertex",
         "method": "POST",
-        "urlTemplate": "/api/Genogram/Vertex/Person",
+        "urlTemplate": "/api/Vertex/Person",
         "templateParameters": [],
         "description": "Upsert person details, if doesn't exists, it just creates the person vertex",
         "request": {
@@ -974,7 +974,7 @@
       "properties": {
         "displayName": "Upsert relationship details",
         "method": "POST",
-        "urlTemplate": "/api/Genogram/Edge/Relationship",
+        "urlTemplate": "/api/Edge/Relationship",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -1179,7 +1179,7 @@
       "properties": {
         "displayName": "Get security permission for user",
         "method": "Get",
-        "urlTemplate": "/api/Genogram/Security/Permission",
+        "urlTemplate": "/api/Security/Permission",
         "description": "Get security permission for user",
         "templateParameters": [],
         "request": {
@@ -1299,7 +1299,7 @@
       "properties": {
         "displayName": "Get resource token for the database",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Security/Token",
+        "urlTemplate": "/api/Security/Token",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -1397,7 +1397,7 @@
       "properties": {
         "displayName": "Get user details from the database",
         "method": "Get",
-        "urlTemplate": "/api/Genogram/Security/User",
+        "urlTemplate": "/api/Security/User",
         "templateParameters": [],
         "request": {
           "queryParameters": [],

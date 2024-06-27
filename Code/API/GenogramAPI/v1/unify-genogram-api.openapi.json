@@ -24,7 +24,7 @@
         }
       }
     },
-    "/api/Genogram/Security/Permission": {
+    "/api/Security/Permission": {
       
       "get": {
         "tags": [
@@ -82,7 +82,7 @@
         }
       }
     },
-    "/api/Genogram/Vertex/Person/Hierarchy/{personid}": {
+    "/api/Vertex/Person/Hierarchy/{personid}": {
       "get": {
         "tags": [
           "Person"
@@ -112,7 +112,7 @@
         }
       }
     },
-    "/api/Genogram/Vertex/Person/{PersonID}": {
+    "/api/Vertex/Person/{PersonID}": {
       "get": {
         "tags": [
           "Person"
@@ -152,7 +152,7 @@
         }
       }
     },
-    "/api/Genogram/Vertex/Person": {
+    "/api/Vertex/Person": {
       "get": {
         "tags": [
           "Person"
@@ -290,7 +290,7 @@
         }
       }
     },
-    "/api/Genogram/Vertex/Person/{GUID}": {
+    "/api/Vertex/Person/{GUID}": {
       "delete": {
         "tags": [
           "Person"
@@ -334,7 +334,7 @@
         }
       }
     },
-    "/api/Genogram/Edge/Relationship": {
+    "/api/Edge/Relationship": {
       "get": {
         "tags": [
           "Relationship"
@@ -481,7 +481,7 @@
         }
       }
     },
-    "/api/Genogram/Edge/Relationship/{ID}": {
+    "/api/Edge/Relationship/{ID}": {
       "get": {
         "tags": [
           "Relationship"
@@ -584,7 +584,7 @@
         }
       }
     },
-    "/api/Genogram/Security/Token": {
+    "/api/Security/Token": {
       "get": {
         "tags": [
           "Token"
@@ -641,7 +641,7 @@
         }
       }
     },
-    "/api/Genogram/Security/User": {
+    "/api/Security/User": {
       
       "get": {
         "tags": [

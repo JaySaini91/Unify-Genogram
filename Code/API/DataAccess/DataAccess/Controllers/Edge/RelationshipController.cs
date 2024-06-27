@@ -26,7 +26,7 @@ using DataAccess.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
-    [Route("api/Genogram/Edge/Relationship")]
+    [Route("api/Edge/Relationship")]
     [ApiController]
     public class RelationshipController : ControllerBase
     {

@@ -18,7 +18,7 @@ using static DataAccess.Miscellaneous.Reference;
 namespace DataAccess.Controllers
 {
     [ApiController]
-    [Route("api/Genogram/Security/User")]
+    [Route("api/Security/User")]
     public class UserController : Controller
     {     
        

@@ -17,7 +17,7 @@ using System.Security;
 namespace DataAccess.Controllers
 {
     [ApiController]
-    [Route("api/Genogram/Security/Permission")]
+    [Route("api/Security/Permission")]
     public class PermissionController : Controller
     {
         private readonly ICosmosDbService _cosmosDBService;

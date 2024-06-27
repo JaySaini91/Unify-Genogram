@@ -24,7 +24,7 @@
 //namespace DataAccess.Controllers.Vertex
 //{
 //    [ApiController]
-//    [Route("api/Genogram/ServiceOutlet")]
+//    [Route("api/Vertex/ServiceOutlet")]
 //    [Produces(MediaTypeNames.Application.Json)]
 
 //    public class ServiceOutletController : ControllerBase

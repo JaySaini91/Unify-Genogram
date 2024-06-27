@@ -24,7 +24,7 @@
 //namespace DataAccess.Controllers.Vertex
 //{
 //    [ApiController]
-//    [Route("api/Genogram/HouseHold")]
+//    [Route("api/Vertex/HouseHold")]
 //    [Produces(MediaTypeNames.Application.Json)]
 
 //    public class HouseHoldController : ControllerBase

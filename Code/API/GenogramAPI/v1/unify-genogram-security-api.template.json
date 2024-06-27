@@ -65,7 +65,7 @@
         "subscriptionRequired": true,
         "displayName": "[concat('Unify Genogram Security Services- ', parameters('environment'))]",
         "serviceUrl": "[parameters('backendApiUrl')]",
-        "path": "[concat(parameters('environment'),'/genogram')]",
+        "path": "[concat(parameters('environment'),'/genogram/security')]",
         "protocols": [
           "https"
         ],
@@ -219,7 +219,7 @@
       "properties": {
         "displayName": "Get security permission for user",
         "method": "Get",
-        "urlTemplate": "/api/Genogram/Security/Permission",
+        "urlTemplate": "/api/Security/Permission",
         "description": "Get security permission for user",
         "templateParameters": [],
         "request": {
@@ -327,7 +327,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-permission ')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-permission')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -339,7 +339,7 @@
       "properties": {
         "displayName": "Delete security permission for user",
         "method": "Delete",
-        "urlTemplate": "/api/Genogram/Security/Permission",
+        "urlTemplate": "/api/Security/Permission",
         "description": "Get security permission for user",
         "templateParameters": [],
         "request": {
@@ -447,7 +447,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/delete-api-genogram-security-permission ')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/delete-api-genogram-security-permission')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -459,7 +459,7 @@
       "properties": {
         "displayName": "Upsert security permission for user",
         "method": "Post",
-        "urlTemplate": "/api/Genogram/Security/Permission",
+        "urlTemplate": "/api/Security/Permission",
         "description": "Upsert security permission for user",
         "templateParameters": [],
         "request": {
@@ -567,7 +567,7 @@
         ]
       },
 
-      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-security-permission ')]",
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-security-permission')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
       "apiVersion": "2021-08-01",
       "dependsOn": [
@@ -579,7 +579,7 @@
       "properties": {
         "displayName": "Get resource token for the database",
         "method": "GET",
-        "urlTemplate": "/api/Genogram/Security/Token",
+        "urlTemplate": "/api/Security/Token",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -677,7 +677,7 @@
       "properties": {
         "displayName": "Get user details from the database",
         "method": "Get",
-        "urlTemplate": "/api/Genogram/Security/User",
+        "urlTemplate": "/api/Security/User",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -752,7 +752,7 @@
       "properties": {
         "displayName": "Delete user details from the database",
         "method": "Delete",
-        "urlTemplate": "/api/Genogram/Security/User",
+        "urlTemplate": "/api/Security/User",
         "templateParameters": [],
         "request": {
           "queryParameters": [],
@@ -831,7 +831,7 @@
       "properties": {
         "displayName": "Post user details to the database",
         "method": "Post",
-        "urlTemplate": "/api/Genogram/Security/User",
+        "urlTemplate": "/api/Security/User",
         "templateParameters": [],
         "request": {
           "queryParameters": [],

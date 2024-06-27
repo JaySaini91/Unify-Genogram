@@ -13,7 +13,7 @@ using System.Net;
 namespace DataAccess.Controllers
 {
     [ApiController]
-    [Route("api/Genogram/Security/Token")]
+    [Route("api/Security/Token")]
     public class TokenController : Controller
     {
         private readonly ICosmosDbService _cosmosDBService;
@@ -38,7 +38,7 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<string?> GetToken()
+        public ActionResult<dynamic?> GetToken()
         {
             try
             {
@@ -57,8 +57,9 @@ namespace DataAccess.Controllers
                     else
                         token = _tokenService.GetToken(userId, permissionType, null);
 
-
-                    return Ok(token);
+                    Token rs = new Token();
+                    rs.ResourceToken = token;
+                    return Ok(rs);
                 }
                 
                 else

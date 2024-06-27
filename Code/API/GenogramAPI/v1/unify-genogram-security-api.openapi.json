@@ -24,7 +24,7 @@
         }
       }
     },
-    "/api/Genogram/Security/Token": {
+    "/api/Security/Token": {
       "get": {
         "tags": [
           "Token"
@@ -82,7 +82,7 @@
       }
     },
 
-    "/api/Genogram/Security/User": {
+    "/api/Security/User": {
       "post": {
         "tags": [
           "User"
@@ -209,154 +209,155 @@
           }
         }
       }
-    }
-  },
-  "/api/Genogram/Security/Permission": {
-    "post": {
-      "tags": [
-        "Permission"
-      ],
-      "parameters": [
-        {
-          "name": "UserID",
-          "in": "header",
-          "schema": {
-            "type": "String",
-            "description": "UPN of the user calling."
-          }
-        },
-        {
-          "name": "PermissionMode",
-          "in": "header",
-          "schema": {
-            "type": "Int",
-            "description": "Permission Mode 1 for read and 2 for all."
-          }
-        }
-      ],
-      "responses": {
-        "200": {
-          "description": "Success"
-        },
-        "404": {
-          "description": "Not Found",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
-              }
-            }
-          }
-        },
-        "400": {
-          "description": "Bad Request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
-              }
-            }
-          }
-        }
-      }
     },
-    "delete": {
-      "tags": [
-        "Permission"
-      ],
-      "parameters": [
-        {
-          "name": "UserID",
-          "in": "header",
-          "schema": {
-            "type": "String",
-            "description": "UPN of the user calling."
+
+    "/api/Security/Permission": {
+      "post": {
+        "tags": [
+          "Permission"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          },
+          {
+            "name": "PermissionMode",
+            "in": "header",
+            "schema": {
+              "type": "Int",
+              "description": "Permission Mode 1 for read and 2 for all."
+            }
           }
-        },
-        {
-          "name": "PermissionMode",
-          "in": "header",
-          "schema": {
-            "type": "Int",
-            "description": "Permission Mode 1 for read and 2 for all."
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         }
-      ],
-      "responses": {
-        "200": {
-          "description": "Success"
-        },
-        "404": {
-          "description": "Not Found",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
-              }
+      },
+      "delete": {
+        "tags": [
+          "Permission"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          },
+          {
+            "name": "PermissionMode",
+            "in": "header",
+            "schema": {
+              "type": "Int",
+              "description": "Permission Mode 1 for read and 2 for all."
             }
           }
-        },
-        "400": {
-          "description": "Bad Request",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }
         }
-      }
-    },
-    "get": {
-      "tags": [
-        "Permission"
-      ],
-      "parameters": [
-        {
-          "name": "UserID",
-          "in": "header",
-          "schema": {
-            "type": "String",
-            "description": "UPN of the user calling."
-          }
-        },
-        {
-          "name": "PermissionMode",
-          "in": "header",
-          "schema": {
-            "type": "Int",
-            "description": "Permission Mode 1 for read and 2 for all."
-          }
-        }
-      ],
-      "responses": {
-        "200": {
-          "description": "Success",
-          "content": {
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Permission"
-              }
+      },
+      "get": {
+        "tags": [
+          "Permission"
+        ],
+        "parameters": [
+          {
+            "name": "UserID",
+            "in": "header",
+            "schema": {
+              "type": "String",
+              "description": "UPN of the user calling."
+            }
+          },
+          {
+            "name": "PermissionMode",
+            "in": "header",
+            "schema": {
+              "type": "Int",
+              "description": "Permission Mode 1 for read and 2 for all."
             }
           }
-        },
-        "404": {
-          "description": "Not Found",
-          "content": {
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Permission"
+                }
               }
             }
-          }
-        },
-        "400": {
-          "description": "Bad Request",
-          "content": {
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProblemDetails"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
               }
             }
           }

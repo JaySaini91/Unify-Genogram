@@ -29,7 +29,7 @@ using DataAccess.Services;
 namespace DataAccess.Controllers.Vertex
 {
     [ApiController]
-    [Route("api/Genogram/Vertex/Person")]
+    [Route("api/Vertex/Person")]
   
 
     public class PersonController : ControllerBase
