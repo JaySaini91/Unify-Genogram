@@ -1,0 +1,109 @@
+function getMimeType(fileName) {
+  const mimeTypes = {
+    pdf: "application/pdf",
+    txt: "text/plain",
+    html: "text/html",
+    htm: "text/html",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    gif: "image/gif",
+    bmp: "image/bmp",
+    webp: "image/webp",
+    svg: "image/svg+xml",
+    json: "application/json",
+    xml: "application/xml",
+    csv: "text/csv",
+    doc: "application/msword",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    xls: "application/vnd.ms-excel",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ppt: "application/vnd.ms-powerpoint",
+    pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    zip: "application/zip",
+    rar: "application/vnd.rar",
+    "7z": "application/x-7z-compressed",
+  };
+
+  const extension = fileName?.split(".").pop()?.toLowerCase() ?? "";
+  return mimeTypes[extension] || "application/octet-stream";
+}
+
+async function fetchDocument(documentName) {
+  const getPersonEventDocument = {
+    Target: documentName,
+    getMetadata: function () {
+      return {
+        boundParameter: null,
+        parameterTypes: {
+          Target: { typeName: "Edm.String", structuralProperty: 1 },
+        },
+        operationType: 0,
+        operationName: "hs_getpersoneventdocument",
+      };
+    },
+  };
+
+  return window.parent.Xrm.WebApi.execute(getPersonEventDocument)
+    .then(function success(response) {
+      if (response.ok) {
+        return response.json();
+      }
+    })
+    .then(function (responseBody) {
+      var response = responseBody["response"];
+      return response;
+    })
+    .catch(function (error) {
+      console.log(error.message);
+    });
+}
+
+export async function openDocument(documentName) {
+  const base64String = await fetchDocument(documentName);
+  var mimeType = getMimeType(documentName);
+  var dataUrl = "data:" + mimeType + ";base64," + base64String;
+  const newWindow = window.open();
+  if (newWindow) {
+    newWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Document</title>
+        <style>
+          html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+          }
+          iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+          }
+        </style>
+      </head>
+      <body>
+        <iframe src="${dataUrl}"></iframe>
+      </body>
+      </html>
+    `);
+  } else {
+    console.error("Failed to open new window");
+  }
+}
+
+export async function openRecord(entityName, eventId) {
+  if (window.Xrm) {
+    await window.Xrm.Navigation.navigateTo(
+      {
+        pageType: "entityrecord",
+        entityName: entityName,
+        entityId: eventId,
+      },
+      { target: 2 }
+    );
+  }
+}

@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fff;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+.ant-card .ant-card-body {
+  padding: 0;
+}
+
+.ant-table-pagination {
+  margin-right: 16px !important;
+}
+
+.expandedRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-left: 3rem;
+  padding: 4px;
+}
+
+.tableHeading {
+  margin: 4px 0 !important;
+  font-weight: 500;
+}
+
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
