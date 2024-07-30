@@ -1,0 +1,471 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <body>
+  <script src="https://unpkg.com/gojs@3.0.2/release/go.js"></script>
+  <p>
+    This is a minimalist HTML and JavaScript skeleton of the GoJS Sample
+    <a href="https://gojs.net/latest/samples/adornmentButtons.html">adornmentButtons.html</a>. It was automatically generated from a button on the sample page,
+    and does not contain the full HTML. It is intended as a starting point to adapt for your own usage.
+    For many samples, you may need to inspect the
+    <a href="https://github.com/NorthwoodsSoftware/GoJS/blob/master/samples/adornmentButtons.html">full source on Github</a>
+    and copy other files or scripts.
+  </p>
+  <div id="allSampleContent" class="p-4 w-full">
+          
+            
+            
+
+<script id="code">
+  function init() {
+    // As of 2.2, you can also author concise templates with method chaining
+    // For details, see https://gojs.net/latest/intro/buildingObjects.html
+
+    // Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make
+    // For details, see https://gojs.net/latest/intro/buildingObjects.html
+    const $ = go.GraphObject.make; // for conciseness in defining templates
+
+    myDiagram = new go.Diagram(
+      'myDiagramDiv', // create a Diagram for the DIV HTML element
+      {
+        'linkingTool.isEnabled': false, // invoked explicitly by drawLink function, below
+        'linkingTool.direction': go.LinkingDirection.ForwardsOnly, // only draw "from" towards "to"
+        'undoManager.isEnabled': true, // enable undo & redo
+      }
+    );
+
+    myDiagram.linkTemplate = $(go.Link,
+      { routing: go.Routing.AvoidsNodes, corner: 5 },
+      $(go.Shape, { strokeWidth: 1.5 }),
+      $(go.Shape, { toArrow: 'OpenTriangle' })
+    );
+
+    myDiagram.nodeTemplate = $(go.Node,
+      'Auto',
+      {
+        desiredSize: new go.Size(80, 80),
+        // rearrange the link points evenly along the sides of the nodes as links are
+        // drawn or reconnected -- these event handlers only make sense when the fromSpot
+        // and toSpot are Spot.xxxSides
+        linkConnected: (node, link, port) => {
+          if (link.fromNode !== null) link.fromNode.invalidateConnectedLinks();
+          if (link.toNode !== null) link.toNode.invalidateConnectedLinks();
+        },
+        linkDisconnected: (node, link, port) => {
+          if (link.fromNode !== null) link.fromNode.invalidateConnectedLinks();
+          if (link.toNode !== null) link.toNode.invalidateConnectedLinks();
+        },
+        locationSpot: go.Spot.Center,
+      },
+      new go.Binding('location', 'location', go.Point.parse).makeTwoWay(go.Point.stringify),
+      $(go.Shape,
+        {
+          name: 'SHAPE', // named so that changeColor can modify it
+          strokeWidth: 0, // no border
+          fill: 'lightgray', // default fill color
+          portId: '',
+          // use the following property if you want users to draw new links
+          // interactively by dragging from the Shape, and re-enable the LinkingTool
+          // in the initialization of the Diagram
+          //cursor: "pointer",
+          fromSpot: go.Spot.AllSides,
+          fromLinkable: true,
+          fromLinkableDuplicates: true,
+          fromLinkableSelfNode: true,
+          toSpot: go.Spot.AllSides,
+          toLinkable: true,
+          toLinkableDuplicates: true,
+          toLinkableSelfNode: true,
+        },
+        new go.Binding('fill', 'color').makeTwoWay()
+      ),
+      $(go.TextBlock,
+        {
+          name: 'TEXTBLOCK', // named so that editText can start editing it
+          margin: 3,
+          // use the following property if you want users to interactively start
+          // editing the text by clicking on it or by F2 if the node is selected:
+          //editable: true,
+          overflow: go.TextOverflow.Ellipsis,
+          maxLines: 5,
+        },
+        new go.Binding('text').makeTwoWay()
+      )
+    );
+
+    // a selected node shows an Adornment that includes both a blue border
+    // and a row of Buttons above the node
+    myDiagram.nodeTemplate.selectionAdornmentTemplate = $(go.Adornment,
+      'Spot',
+      $(go.Panel, 'Auto', $(go.Shape, { stroke: 'dodgerblue', strokeWidth: 2, fill: null }), $(go.Placeholder)),
+      $(go.Panel,
+        'Horizontal',
+        { alignment: go.Spot.Top, alignmentFocus: go.Spot.Bottom },
+        $('Button',
+          { click: editText }, // defined below, to support editing the text of the node
+          $(go.TextBlock, 't', { font: 'bold 10pt sans-serif', desiredSize: new go.Size(15, 15), textAlign: 'center' })
+        ),
+        $('Button',
+          { click: changeColor, _buttonFillOver: 'transparent' }, // defined below, to support changing the color of the node
+          new go.Binding('ButtonBorder.fill', 'color', nextColor),
+          $(go.Shape, { fill: null, stroke: null, desiredSize: new go.Size(14, 14) })
+        ),
+        $('Button',
+          {
+            // drawLink is defined below, to support interactively drawing new links
+            click: drawLink, // click on Button and then click on target node
+            actionMove: drawLink, // drag from Button to the target node
+          },
+          $(go.Shape, { geometryString: 'M0 0 L8 0 8 12 14 12 M12 10 L14 12 12 14' })
+        ),
+        $('Button',
+          {
+            actionMove: dragNewNode, // defined below, to support dragging from the button
+            _dragData: { text: 'a Node', color: 'lightgray' }, // node data to copy
+            click: clickNewNode, // defined below, to support a click on the button
+          },
+          $(go.Shape, { geometryString: 'M0 0 L3 0 3 10 6 10 x F1 M6 6 L14 6 14 14 6 14z', fill: 'gray' })
+        )
+      )
+    );
+
+    function editText(e, button) {
+      var node = button.part.adornedPart;
+      e.diagram.commandHandler.editTextBlock(node.findObject('TEXTBLOCK'));
+    }
+
+    // used by nextColor as the list of colors through which we rotate
+    var myColors = ['lightgray', 'lightblue', 'lightgreen', 'yellow', 'orange', 'pink'];
+
+    // used by both the Button Binding and by the changeColor click function
+    function nextColor(c) {
+      var idx = myColors.indexOf(c);
+      if (idx < 0) return 'lightgray';
+      if (idx >= myColors.length - 1) idx = 0;
+      return myColors[idx + 1];
+    }
+
+    function changeColor(e, button) {
+      var node = button.part.adornedPart;
+      var shape = node.findObject('SHAPE');
+      if (shape === null) return;
+      node.diagram.startTransaction('Change color');
+      shape.fill = nextColor(shape.fill);
+      button['_buttonFillNormal'] = nextColor(shape.fill); // update the button too
+      node.diagram.commitTransaction('Change color');
+    }
+
+    function drawLink(e, button) {
+      var node = button.part.adornedPart;
+      var tool = e.diagram.toolManager.linkingTool;
+      tool.startObject = node.port;
+      e.diagram.currentTool = tool;
+      tool.doActivate();
+    }
+
+    // used by both clickNewNode and dragNewNode to create a node and a link
+    // from a given node to the new node
+    function createNodeAndLink(data, fromnode) {
+      var diagram = fromnode.diagram;
+      var model = diagram.model;
+      var nodedata = model.copyNodeData(data);
+      model.addNodeData(nodedata);
+      var newnode = diagram.findNodeForData(nodedata);
+      var linkdata = model.copyLinkData({});
+      model.setFromKeyForLinkData(linkdata, model.getKeyForNodeData(fromnode.data));
+      model.setToKeyForLinkData(linkdata, model.getKeyForNodeData(newnode.data));
+      model.addLinkData(linkdata);
+      diagram.select(newnode);
+      return newnode;
+    }
+
+    // the Button.click event handler, called when the user clicks the "N" button
+    function clickNewNode(e, button) {
+      var data = button._dragData;
+      if (!data) return;
+      e.diagram.startTransaction('Create Node and Link');
+      var fromnode = button.part.adornedPart;
+      var newnode = createNodeAndLink(button._dragData, fromnode);
+      newnode.location = new go.Point(fromnode.location.x + 200, fromnode.location.y);
+      e.diagram.commitTransaction('Create Node and Link');
+    }
+
+    // the Button.actionMove event handler, called when the user drags within the "N" button
+    function dragNewNode(e, button) {
+      var tool = e.diagram.toolManager.draggingTool;
+      if (tool.isBeyondDragSize()) {
+        var data = button._dragData;
+        if (!data) return;
+        e.diagram.startTransaction('button drag'); // see doDeactivate, below
+        var newnode = createNodeAndLink(data, button.part.adornedPart);
+        newnode.location = e.diagram.lastInput.documentPoint;
+        // don't commitTransaction here, but in tool.doDeactivate, after drag operation finished
+        // set tool.currentPart to a selected movable Part and then activate the DraggingTool
+        tool.currentPart = newnode;
+        e.diagram.currentTool = tool;
+        tool.doActivate();
+      }
+    }
+
+    // using dragNewNode also requires modifying the standard DraggingTool so that it
+    // only calls commitTransaction when dragNewNode started a "button drag" transaction;
+    // do this by overriding DraggingTool.doDeactivate:
+    myDiagram.toolManager.draggingTool.doDeactivate = function () {
+      // method override must be function, not =>
+      // commit "button drag" transaction, if it is ongoing; see dragNewNode, above
+      if (this.diagram.undoManager.nestedTransactionNames.elt(0) === 'button drag') {
+        this.diagram.commitTransaction();
+      }
+      go.DraggingTool.prototype.doDeactivate.call(this); // call the base method
+    };
+
+    myDiagram.model = new go.GraphLinksModel(
+      [
+        { key: 1, text: 'Alpha', color: 'lightblue', location: '0 0' },
+        { key: 2, text: 'Beta', color: 'orange', location: '140 0' },
+        { key: 3, text: 'Gamma', color: 'lightgreen', location: '0 140' },
+        { key: 4, text: 'Delta', color: 'pink', location: '140 140' },
+      ],
+      [{ from: 1, to: 2 }]
+    );
+
+    myDiagram.findNodeForKey(4).isSelected = true;
+  }
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+
+<div id="sample">
+  <div id="myDiagramDiv" style="border: 1px solid black; width: 100%; height: 600px; position: relative; -webkit-tap-highlight-color: rgba(255, 255, 255, 0); cursor: auto; font: 13px sans-serif;"><canvas tabindex="0" width="1246" height="598" style="position: absolute; top: 0px; left: 0px; z-index: 2; user-select: none; touch-action: none; width: 1246px; height: 598px; cursor: auto;"></canvas><div style="position: absolute; overflow: auto; width: 1246px; height: 598px; z-index: 1;"><div style="position: absolute; width: 1px; height: 1px;"></div></div></div>
+  <p>
+    The node template uses a custom <a href="../api/symbols/Part.html#selectionAdornmentTemplate" target="api">Part.selectionAdornmentTemplate</a> to add a row of Buttons when the node is selected. Select a node and you will see the
+    Buttons for the node.
+  </p>
+  <p>The first button, "T", when clicked, starts in-place editing of the text.</p>
+  <p>The second button, "C", when clicked, changes the color of the node, rotating through a list of colors.</p>
+  <p>The third button, "L", when clicked or dragged, starts the <a href="../api/symbols/LinkingTool.html" target="api">LinkingTool</a>, drawing a new link starting at the selected node.</p>
+  <p>
+    The fourth button, "N", when clicked, adds a new node and creates a link from the selected node to the new node. Dragging from the fourth button does the
+    same thing as a click but also activates the <a href="../api/symbols/DraggingTool.html" target="api">DraggingTool</a>, allowing the user to drag the new node where they like.
+  </p>
+<p class="text-xs">GoJS version 3.0.2. Copyright 1998-2024 by Northwoods Software.</p></div>
+
+          
+        <p><a href="https://github.com/NorthwoodsSoftware/GoJS/blob/master/samples/adornmentButtons.html" target="_blank">View this sample page's source on GitHub</a></p><pre class="language-js">
+  <span class="token keyword">function</span> <span class="token function">init</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// As of 2.2, you can also author concise templates with method chaining</span>
+    <span class="token comment">// For details, see https://gojs.net/latest/intro/buildingObjects.html</span>
+
+    <span class="token comment">// Since 2.2 you can also author concise templates with method chaining instead of GraphObject.make</span>
+    <span class="token comment">// For details, see https://gojs.net/latest/intro/buildingObjects.html</span>
+    <span class="token keyword">const</span> $ <span class="token operator">=</span> go<span class="token punctuation">.</span>GraphObject<span class="token punctuation">.</span>make<span class="token punctuation">;</span> <span class="token comment">// for conciseness in defining templates</span>
+
+    myDiagram <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Diagram</span><span class="token punctuation">(</span>
+      <span class="token string">'myDiagramDiv'</span><span class="token punctuation">,</span> <span class="token comment">// create a Diagram for the DIV HTML element</span>
+      <span class="token punctuation">{</span>
+        <span class="token string-property property">'linkingTool.isEnabled'</span><span class="token operator">:</span> <span class="token boolean">false</span><span class="token punctuation">,</span> <span class="token comment">// invoked explicitly by drawLink function, below</span>
+        <span class="token string-property property">'linkingTool.direction'</span><span class="token operator">:</span> go<span class="token punctuation">.</span>LinkingDirection<span class="token punctuation">.</span>ForwardsOnly<span class="token punctuation">,</span> <span class="token comment">// only draw "from" towards "to"</span>
+        <span class="token string-property property">'undoManager.isEnabled'</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token comment">// enable undo &amp; redo</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    myDiagram<span class="token punctuation">.</span>linkTemplate <span class="token operator">=</span> <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Link<span class="token punctuation">,</span>
+      <span class="token punctuation">{</span> <span class="token literal-property property">routing</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Routing<span class="token punctuation">.</span>AvoidsNodes<span class="token punctuation">,</span> <span class="token literal-property property">corner</span><span class="token operator">:</span> <span class="token number">5</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">strokeWidth</span><span class="token operator">:</span> <span class="token number">1.5</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">toArrow</span><span class="token operator">:</span> <span class="token string">'OpenTriangle'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    myDiagram<span class="token punctuation">.</span>nodeTemplate <span class="token operator">=</span> <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Node<span class="token punctuation">,</span>
+      <span class="token string">'Auto'</span><span class="token punctuation">,</span>
+      <span class="token punctuation">{</span>
+        <span class="token literal-property property">desiredSize</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Size</span><span class="token punctuation">(</span><span class="token number">80</span><span class="token punctuation">,</span> <span class="token number">80</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token comment">// rearrange the link points evenly along the sides of the nodes as links are</span>
+        <span class="token comment">// drawn or reconnected -- these event handlers only make sense when the fromSpot</span>
+        <span class="token comment">// and toSpot are Spot.xxxSides</span>
+        <span class="token function-variable function">linkConnected</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">node<span class="token punctuation">,</span> link<span class="token punctuation">,</span> port</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+          <span class="token keyword">if</span> <span class="token punctuation">(</span>link<span class="token punctuation">.</span>fromNode <span class="token operator">!==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> link<span class="token punctuation">.</span>fromNode<span class="token punctuation">.</span><span class="token function">invalidateConnectedLinks</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+          <span class="token keyword">if</span> <span class="token punctuation">(</span>link<span class="token punctuation">.</span>toNode <span class="token operator">!==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> link<span class="token punctuation">.</span>toNode<span class="token punctuation">.</span><span class="token function">invalidateConnectedLinks</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function-variable function">linkDisconnected</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token parameter">node<span class="token punctuation">,</span> link<span class="token punctuation">,</span> port</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span>
+          <span class="token keyword">if</span> <span class="token punctuation">(</span>link<span class="token punctuation">.</span>fromNode <span class="token operator">!==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> link<span class="token punctuation">.</span>fromNode<span class="token punctuation">.</span><span class="token function">invalidateConnectedLinks</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+          <span class="token keyword">if</span> <span class="token punctuation">(</span>link<span class="token punctuation">.</span>toNode <span class="token operator">!==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> link<span class="token punctuation">.</span>toNode<span class="token punctuation">.</span><span class="token function">invalidateConnectedLinks</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token literal-property property">locationSpot</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Center<span class="token punctuation">,</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">'location'</span><span class="token punctuation">,</span> <span class="token string">'location'</span><span class="token punctuation">,</span> go<span class="token punctuation">.</span>Point<span class="token punctuation">.</span>parse<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">makeTwoWay</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Point<span class="token punctuation">.</span>stringify<span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span>
+        <span class="token punctuation">{</span>
+          <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'SHAPE'</span><span class="token punctuation">,</span> <span class="token comment">// named so that changeColor can modify it</span>
+          <span class="token literal-property property">strokeWidth</span><span class="token operator">:</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token comment">// no border</span>
+          <span class="token literal-property property">fill</span><span class="token operator">:</span> <span class="token string">'lightgray'</span><span class="token punctuation">,</span> <span class="token comment">// default fill color</span>
+          <span class="token literal-property property">portId</span><span class="token operator">:</span> <span class="token string">''</span><span class="token punctuation">,</span>
+          <span class="token comment">// use the following property if you want users to draw new links</span>
+          <span class="token comment">// interactively by dragging from the Shape, and re-enable the LinkingTool</span>
+          <span class="token comment">// in the initialization of the Diagram</span>
+          <span class="token comment">//cursor: "pointer",</span>
+          <span class="token literal-property property">fromSpot</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>AllSides<span class="token punctuation">,</span>
+          <span class="token literal-property property">fromLinkable</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">fromLinkableDuplicates</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">fromLinkableSelfNode</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">toSpot</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>AllSides<span class="token punctuation">,</span>
+          <span class="token literal-property property">toLinkable</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">toLinkableDuplicates</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+          <span class="token literal-property property">toLinkableSelfNode</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">'fill'</span><span class="token punctuation">,</span> <span class="token string">'color'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">makeTwoWay</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+      <span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>TextBlock<span class="token punctuation">,</span>
+        <span class="token punctuation">{</span>
+          <span class="token literal-property property">name</span><span class="token operator">:</span> <span class="token string">'TEXTBLOCK'</span><span class="token punctuation">,</span> <span class="token comment">// named so that editText can start editing it</span>
+          <span class="token literal-property property">margin</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span>
+          <span class="token comment">// use the following property if you want users to interactively start</span>
+          <span class="token comment">// editing the text by clicking on it or by F2 if the node is selected:</span>
+          <span class="token comment">//editable: true,</span>
+          <span class="token literal-property property">overflow</span><span class="token operator">:</span> go<span class="token punctuation">.</span>TextOverflow<span class="token punctuation">.</span>Ellipsis<span class="token punctuation">,</span>
+          <span class="token literal-property property">maxLines</span><span class="token operator">:</span> <span class="token number">5</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">'text'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">makeTwoWay</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+      <span class="token punctuation">)</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// a selected node shows an Adornment that includes both a blue border</span>
+    <span class="token comment">// and a row of Buttons above the node</span>
+    myDiagram<span class="token punctuation">.</span>nodeTemplate<span class="token punctuation">.</span>selectionAdornmentTemplate <span class="token operator">=</span> <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Adornment<span class="token punctuation">,</span>
+      <span class="token string">'Spot'</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Panel<span class="token punctuation">,</span> <span class="token string">'Auto'</span><span class="token punctuation">,</span> <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">stroke</span><span class="token operator">:</span> <span class="token string">'dodgerblue'</span><span class="token punctuation">,</span> <span class="token literal-property property">strokeWidth</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token literal-property property">fill</span><span class="token operator">:</span> <span class="token keyword">null</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Placeholder<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Panel<span class="token punctuation">,</span>
+        <span class="token string">'Horizontal'</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">alignment</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Top<span class="token punctuation">,</span> <span class="token literal-property property">alignmentFocus</span><span class="token operator">:</span> go<span class="token punctuation">.</span>Spot<span class="token punctuation">.</span>Bottom <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">'Button'</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> <span class="token literal-property property">click</span><span class="token operator">:</span> editText <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token comment">// defined below, to support editing the text of the node</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>TextBlock<span class="token punctuation">,</span> <span class="token string">'t'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">font</span><span class="token operator">:</span> <span class="token string">'bold 10pt sans-serif'</span><span class="token punctuation">,</span> <span class="token literal-property property">desiredSize</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Size</span><span class="token punctuation">(</span><span class="token number">15</span><span class="token punctuation">,</span> <span class="token number">15</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token literal-property property">textAlign</span><span class="token operator">:</span> <span class="token string">'center'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">'Button'</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span> <span class="token literal-property property">click</span><span class="token operator">:</span> changeColor<span class="token punctuation">,</span> <span class="token literal-property property">_buttonFillOver</span><span class="token operator">:</span> <span class="token string">'transparent'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token comment">// defined below, to support changing the color of the node</span>
+          <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Binding</span><span class="token punctuation">(</span><span class="token string">'ButtonBorder.fill'</span><span class="token punctuation">,</span> <span class="token string">'color'</span><span class="token punctuation">,</span> nextColor<span class="token punctuation">)</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">fill</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span> <span class="token literal-property property">stroke</span><span class="token operator">:</span> <span class="token keyword">null</span><span class="token punctuation">,</span> <span class="token literal-property property">desiredSize</span><span class="token operator">:</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Size</span><span class="token punctuation">(</span><span class="token number">14</span><span class="token punctuation">,</span> <span class="token number">14</span><span class="token punctuation">)</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">'Button'</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span>
+            <span class="token comment">// drawLink is defined below, to support interactively drawing new links</span>
+            <span class="token literal-property property">click</span><span class="token operator">:</span> drawLink<span class="token punctuation">,</span> <span class="token comment">// click on Button and then click on target node</span>
+            <span class="token literal-property property">actionMove</span><span class="token operator">:</span> drawLink<span class="token punctuation">,</span> <span class="token comment">// drag from Button to the target node</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">geometryString</span><span class="token operator">:</span> <span class="token string">'M0 0 L8 0 8 12 14 12 M12 10 L14 12 12 14'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">'Button'</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span>
+            <span class="token literal-property property">actionMove</span><span class="token operator">:</span> dragNewNode<span class="token punctuation">,</span> <span class="token comment">// defined below, to support dragging from the button</span>
+            <span class="token literal-property property">_dragData</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">'a Node'</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'lightgray'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token comment">// node data to copy</span>
+            <span class="token literal-property property">click</span><span class="token operator">:</span> clickNewNode<span class="token punctuation">,</span> <span class="token comment">// defined below, to support a click on the button</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token function">$</span><span class="token punctuation">(</span>go<span class="token punctuation">.</span>Shape<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">geometryString</span><span class="token operator">:</span> <span class="token string">'M0 0 L3 0 3 10 6 10 x F1 M6 6 L14 6 14 14 6 14z'</span><span class="token punctuation">,</span> <span class="token literal-property property">fill</span><span class="token operator">:</span> <span class="token string">'gray'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span>
+      <span class="token punctuation">)</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">function</span> <span class="token function">editText</span><span class="token punctuation">(</span><span class="token parameter">e<span class="token punctuation">,</span> button</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> node <span class="token operator">=</span> button<span class="token punctuation">.</span>part<span class="token punctuation">.</span>adornedPart<span class="token punctuation">;</span>
+      e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>commandHandler<span class="token punctuation">.</span><span class="token function">editTextBlock</span><span class="token punctuation">(</span>node<span class="token punctuation">.</span><span class="token function">findObject</span><span class="token punctuation">(</span><span class="token string">'TEXTBLOCK'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// used by nextColor as the list of colors through which we rotate</span>
+    <span class="token keyword">var</span> myColors <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'lightgray'</span><span class="token punctuation">,</span> <span class="token string">'lightblue'</span><span class="token punctuation">,</span> <span class="token string">'lightgreen'</span><span class="token punctuation">,</span> <span class="token string">'yellow'</span><span class="token punctuation">,</span> <span class="token string">'orange'</span><span class="token punctuation">,</span> <span class="token string">'pink'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// used by both the Button Binding and by the changeColor click function</span>
+    <span class="token keyword">function</span> <span class="token function">nextColor</span><span class="token punctuation">(</span><span class="token parameter">c</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> idx <span class="token operator">=</span> myColors<span class="token punctuation">.</span><span class="token function">indexOf</span><span class="token punctuation">(</span>c<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>idx <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token string">'lightgray'</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>idx <span class="token operator">&gt;=</span> myColors<span class="token punctuation">.</span>length <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> idx <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+      <span class="token keyword">return</span> myColors<span class="token punctuation">[</span>idx <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">changeColor</span><span class="token punctuation">(</span><span class="token parameter">e<span class="token punctuation">,</span> button</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> node <span class="token operator">=</span> button<span class="token punctuation">.</span>part<span class="token punctuation">.</span>adornedPart<span class="token punctuation">;</span>
+      <span class="token keyword">var</span> shape <span class="token operator">=</span> node<span class="token punctuation">.</span><span class="token function">findObject</span><span class="token punctuation">(</span><span class="token string">'SHAPE'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>shape <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+      node<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">startTransaction</span><span class="token punctuation">(</span><span class="token string">'Change color'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      shape<span class="token punctuation">.</span>fill <span class="token operator">=</span> <span class="token function">nextColor</span><span class="token punctuation">(</span>shape<span class="token punctuation">.</span>fill<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      button<span class="token punctuation">[</span><span class="token string">'_buttonFillNormal'</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">nextColor</span><span class="token punctuation">(</span>shape<span class="token punctuation">.</span>fill<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// update the button too</span>
+      node<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">commitTransaction</span><span class="token punctuation">(</span><span class="token string">'Change color'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">function</span> <span class="token function">drawLink</span><span class="token punctuation">(</span><span class="token parameter">e<span class="token punctuation">,</span> button</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> node <span class="token operator">=</span> button<span class="token punctuation">.</span>part<span class="token punctuation">.</span>adornedPart<span class="token punctuation">;</span>
+      <span class="token keyword">var</span> tool <span class="token operator">=</span> e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>toolManager<span class="token punctuation">.</span>linkingTool<span class="token punctuation">;</span>
+      tool<span class="token punctuation">.</span>startObject <span class="token operator">=</span> node<span class="token punctuation">.</span>port<span class="token punctuation">;</span>
+      e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>currentTool <span class="token operator">=</span> tool<span class="token punctuation">;</span>
+      tool<span class="token punctuation">.</span><span class="token function">doActivate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// used by both clickNewNode and dragNewNode to create a node and a link</span>
+    <span class="token comment">// from a given node to the new node</span>
+    <span class="token keyword">function</span> <span class="token function">createNodeAndLink</span><span class="token punctuation">(</span><span class="token parameter">data<span class="token punctuation">,</span> fromnode</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> diagram <span class="token operator">=</span> fromnode<span class="token punctuation">.</span>diagram<span class="token punctuation">;</span>
+      <span class="token keyword">var</span> model <span class="token operator">=</span> diagram<span class="token punctuation">.</span>model<span class="token punctuation">;</span>
+      <span class="token keyword">var</span> nodedata <span class="token operator">=</span> model<span class="token punctuation">.</span><span class="token function">copyNodeData</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      model<span class="token punctuation">.</span><span class="token function">addNodeData</span><span class="token punctuation">(</span>nodedata<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">var</span> newnode <span class="token operator">=</span> diagram<span class="token punctuation">.</span><span class="token function">findNodeForData</span><span class="token punctuation">(</span>nodedata<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">var</span> linkdata <span class="token operator">=</span> model<span class="token punctuation">.</span><span class="token function">copyLinkData</span><span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      model<span class="token punctuation">.</span><span class="token function">setFromKeyForLinkData</span><span class="token punctuation">(</span>linkdata<span class="token punctuation">,</span> model<span class="token punctuation">.</span><span class="token function">getKeyForNodeData</span><span class="token punctuation">(</span>fromnode<span class="token punctuation">.</span>data<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      model<span class="token punctuation">.</span><span class="token function">setToKeyForLinkData</span><span class="token punctuation">(</span>linkdata<span class="token punctuation">,</span> model<span class="token punctuation">.</span><span class="token function">getKeyForNodeData</span><span class="token punctuation">(</span>newnode<span class="token punctuation">.</span>data<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      model<span class="token punctuation">.</span><span class="token function">addLinkData</span><span class="token punctuation">(</span>linkdata<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      diagram<span class="token punctuation">.</span><span class="token function">select</span><span class="token punctuation">(</span>newnode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">return</span> newnode<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// the Button.click event handler, called when the user clicks the "N" button</span>
+    <span class="token keyword">function</span> <span class="token function">clickNewNode</span><span class="token punctuation">(</span><span class="token parameter">e<span class="token punctuation">,</span> button</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> data <span class="token operator">=</span> button<span class="token punctuation">.</span>_dragData<span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>data<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+      e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">startTransaction</span><span class="token punctuation">(</span><span class="token string">'Create Node and Link'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword">var</span> fromnode <span class="token operator">=</span> button<span class="token punctuation">.</span>part<span class="token punctuation">.</span>adornedPart<span class="token punctuation">;</span>
+      <span class="token keyword">var</span> newnode <span class="token operator">=</span> <span class="token function">createNodeAndLink</span><span class="token punctuation">(</span>button<span class="token punctuation">.</span>_dragData<span class="token punctuation">,</span> fromnode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      newnode<span class="token punctuation">.</span>location <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>Point</span><span class="token punctuation">(</span>fromnode<span class="token punctuation">.</span>location<span class="token punctuation">.</span>x <span class="token operator">+</span> <span class="token number">200</span><span class="token punctuation">,</span> fromnode<span class="token punctuation">.</span>location<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+      e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">commitTransaction</span><span class="token punctuation">(</span><span class="token string">'Create Node and Link'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// the Button.actionMove event handler, called when the user drags within the "N" button</span>
+    <span class="token keyword">function</span> <span class="token function">dragNewNode</span><span class="token punctuation">(</span><span class="token parameter">e<span class="token punctuation">,</span> button</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token keyword">var</span> tool <span class="token operator">=</span> e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>toolManager<span class="token punctuation">.</span>draggingTool<span class="token punctuation">;</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span>tool<span class="token punctuation">.</span><span class="token function">isBeyondDragSize</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">var</span> data <span class="token operator">=</span> button<span class="token punctuation">.</span>_dragData<span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>data<span class="token punctuation">)</span> <span class="token keyword">return</span><span class="token punctuation">;</span>
+        e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">startTransaction</span><span class="token punctuation">(</span><span class="token string">'button drag'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// see doDeactivate, below</span>
+        <span class="token keyword">var</span> newnode <span class="token operator">=</span> <span class="token function">createNodeAndLink</span><span class="token punctuation">(</span>data<span class="token punctuation">,</span> button<span class="token punctuation">.</span>part<span class="token punctuation">.</span>adornedPart<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        newnode<span class="token punctuation">.</span>location <span class="token operator">=</span> e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>lastInput<span class="token punctuation">.</span>documentPoint<span class="token punctuation">;</span>
+        <span class="token comment">// don't commitTransaction here, but in tool.doDeactivate, after drag operation finished</span>
+        <span class="token comment">// set tool.currentPart to a selected movable Part and then activate the DraggingTool</span>
+        tool<span class="token punctuation">.</span>currentPart <span class="token operator">=</span> newnode<span class="token punctuation">;</span>
+        e<span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>currentTool <span class="token operator">=</span> tool<span class="token punctuation">;</span>
+        tool<span class="token punctuation">.</span><span class="token function">doActivate</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// using dragNewNode also requires modifying the standard DraggingTool so that it</span>
+    <span class="token comment">// only calls commitTransaction when dragNewNode started a "button drag" transaction;</span>
+    <span class="token comment">// do this by overriding DraggingTool.doDeactivate:</span>
+    myDiagram<span class="token punctuation">.</span>toolManager<span class="token punctuation">.</span>draggingTool<span class="token punctuation">.</span><span class="token function-variable function">doDeactivate</span> <span class="token operator">=</span> <span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token comment">// method override must be function, not =&gt;</span>
+      <span class="token comment">// commit "button drag" transaction, if it is ongoing; see dragNewNode, above</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>diagram<span class="token punctuation">.</span>undoManager<span class="token punctuation">.</span>nestedTransactionNames<span class="token punctuation">.</span><span class="token function">elt</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token string">'button drag'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>diagram<span class="token punctuation">.</span><span class="token function">commitTransaction</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token punctuation">}</span>
+      go<span class="token punctuation">.</span><span class="token class-name">DraggingTool</span><span class="token punctuation">.</span>prototype<span class="token punctuation">.</span><span class="token function">doDeactivate</span><span class="token punctuation">.</span><span class="token function">call</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// call the base method</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    myDiagram<span class="token punctuation">.</span>model <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">go<span class="token punctuation">.</span>GraphLinksModel</span><span class="token punctuation">(</span>
+      <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">key</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">'Alpha'</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'lightblue'</span><span class="token punctuation">,</span> <span class="token literal-property property">location</span><span class="token operator">:</span> <span class="token string">'0 0'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">key</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">'Beta'</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'orange'</span><span class="token punctuation">,</span> <span class="token literal-property property">location</span><span class="token operator">:</span> <span class="token string">'140 0'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">key</span><span class="token operator">:</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">'Gamma'</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'lightgreen'</span><span class="token punctuation">,</span> <span class="token literal-property property">location</span><span class="token operator">:</span> <span class="token string">'0 140'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">key</span><span class="token operator">:</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">'Delta'</span><span class="token punctuation">,</span> <span class="token literal-property property">color</span><span class="token operator">:</span> <span class="token string">'pink'</span><span class="token punctuation">,</span> <span class="token literal-property property">location</span><span class="token operator">:</span> <span class="token string">'140 140'</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+      <span class="token punctuation">]</span><span class="token punctuation">,</span>
+      <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token literal-property property">from</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token literal-property property">to</span><span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    myDiagram<span class="token punctuation">.</span><span class="token function">findNodeForKey</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">.</span>isSelected <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  window<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'DOMContentLoaded'</span><span class="token punctuation">,</span> init<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</pre></div>
+  </body>
+  </html>
