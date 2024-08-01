@@ -32,7 +32,7 @@
   "resources": [
     {
       "type": "Microsoft.ApiManagement/service/apiVersionSets",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "name": "[concat(parameters('ApimServiceName'), '/', variables('versionSetName'))]",
       "properties": {
         "description": "Unify Genogram API",
@@ -49,12 +49,7 @@
           "subscriptionKeyRequired": true,
           "oAuth2": {
             "authorizationServerId": "[parameters('oauthServerId')]"
-          },
-          "oAuth2AuthenticationSettings": [
-            {
-              "authorizationServerId": "[parameters('oauthServerId')]"
-            }
-          ]
+          }
         },
         "subscriptionKeyParameterNames": {
           "header": "Ocp-Apim-Subscription-Key",
@@ -74,7 +69,7 @@
       },
       "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'))]",
       "type": "Microsoft.ApiManagement/service/apis",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": []
     },
     {
@@ -314,7 +309,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/', variables('schemaId'))]",
       "type": "Microsoft.ApiManagement/service/apis/schemas",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
@@ -387,7 +382,7 @@
       },
       "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-edge-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -460,7 +455,7 @@
       },
       "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'), '/delete-api-genogram-vertex-person-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -549,7 +544,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-vertex-person-guid-guid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -581,7 +576,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-person-vertex-hierarchy-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -619,7 +614,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-vertex-person-personid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -713,7 +708,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-edge-relationship-fromguid-fromguid-toguid-toguid')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -800,7 +795,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-edge-relationship-id')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -824,7 +819,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-error')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -964,7 +959,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-person')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -1169,7 +1164,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-relationship')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -1289,7 +1284,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-permission')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -1387,7 +1382,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-token')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -1462,7 +1457,7 @@
 
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-user')]",
       "type": "Microsoft.ApiManagement/service/apis/operations",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
         "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
@@ -1476,7 +1471,7 @@
       },
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
       "type": "Microsoft.ApiManagement/service/apis/policies",
-      "apiVersion": "2021-08-01",
+      "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
       ]
