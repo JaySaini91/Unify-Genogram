@@ -37,7 +37,23 @@
     },
      "productName": {
       "type": "string"
-    }
+    },
+    "version": {
+            "type": "string",
+            "defaultValue": "v1"
+        },
+        "apiRevision": {
+            "type": "string",
+            "defaultValue": "1"
+        },
+         "apiName":{
+            "type":"string",
+            "defaultValue": "unify-synapselink-v1-dev11"
+        },
+          "apiLogger":{
+            "type":"string",
+            "defaultValue": "sscommonsbai"
+        }
   },
   "resources": [
     {
@@ -68,7 +84,19 @@
           },
           "productName": {
             "value": "[parameters('productName')]"
-          }
+          },
+          "version": {
+                "value": "[parameters('version')]"
+             },
+            "apiRevision": {
+              "value": "[parameters('apiRevision')]"
+            },
+            "apiName":{
+             "Value": "[parameters('apiName')]"
+            },
+            "apiLogger":{
+            "Value": "[parameters('apiLogger')]"
+            }
         }
       },
       "name": "apisTemplate",

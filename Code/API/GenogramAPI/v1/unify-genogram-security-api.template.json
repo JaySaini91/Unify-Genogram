@@ -23,12 +23,29 @@
         },
         "productName": {
         "type": "string"
-      }
+      },
+      "version": {
+            "type": "string",
+            "defaultValue": "v1"
+        },
+        "apiRevision": {
+            "type": "string",
+            "defaultValue": "1"
+        },
+        "apiName":{
+            "type":"string",
+            "defaultValue": "unify-genogram-v1-dev11"
+        },
+        "apiLogger":{
+            "type":"string",
+            "defaultValue": "sscommonsbai"
+        }
+
     },
     "variables": {
-        "versionName": "v1",
-        "versionSetName": "unify-genogram-secuirty-versionSetName",
-        "apiName": "[concat('unify-genogram-security-', parameters('environment'), '-',variables('versionName'))]",
+        "versionName": "[parameters('version')]",
+        "versionSetName": "[concat('unify-genogram-security-versionset-',parameters('environment'))]",
+        "apiName": "[parameters('apiName')]",
         "schemaId": "[concat(variables('apiName'), '-schema-', variables('versionName'))]"
 
     },
@@ -39,7 +56,7 @@
       "name": "[concat(parameters('ApimServiceName'), '/', variables('versionSetName'))]",
       "properties": {
         "description": "Unify Genogram Security API",
-        "displayName": "[concat('Unify Genogram Security Services - ', parameters('environment') , ' - ', variables('versionName'))]",
+        "displayName": "[concat('[FRONTEND] Unify Genogram Security Services - ', parameters('environment'))]",
         "versioningScheme": "Query",
         "versionQueryName": "api-version"
       }
@@ -58,7 +75,7 @@
           "header": "Ocp-Apim-Subscription-Key",
           "query": "subscription-key"
         },
-        "apiRevision": "1",
+        "apiRevision": "[parameters('apiRevision')]",
         "isCurrent": true,
         "subscriptionRequired": true,
         "displayName": "[concat('Unify Genogram Security Services- ', parameters('environment'))]",
@@ -67,13 +84,15 @@
         "protocols": [
           "https"
         ],
-        "apiVersion": "v1",
+        "apiVersion": "[variables('versionName')]",
         "apiVersionSetId": "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName') )]"
       },
       "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'))]",
       "type": "Microsoft.ApiManagement/service/apis",
       "apiVersion": "2022-08-01",
-      "dependsOn": []
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]" 
+      ]
     },
     {
 
@@ -936,6 +955,26 @@
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), parameters('productName'))]"
       ]
-    }
+    },
+     {
+            "type": "Microsoft.ApiManagement/service/apis/diagnostics",
+            "apiVersion": "2022-08-01",
+            "name": "[concat(parameters('ApimServiceName'),'/',variables('apiName'),'/applicationinsights')]",
+            "properties": {
+                "alwaysLog": "allErrors",
+                "httpCorrelationProtocol": "Legacy",
+                "logClientIp": true,
+                "loggerId": "[resourceId('Microsoft.ApiManagement/service/loggers', parameters('apimServiceName'), parameters('apiLogger'))]",
+        
+                 "sampling": {
+                "percentage": 100,
+                "samplingType": "fixed"
+                },
+                "verbosity": "Information"
+            },
+              "dependsOn":[
+                "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+            ]
+        }
   ]
 }
