@@ -20,7 +20,10 @@
         },
         "backendApiUrl": {
             "type": "string"
-        }
+        },
+       "productName": {
+      "type": "string"
+    }
     },
     "variables": {
         "versionName": "v1",
@@ -1474,6 +1477,26 @@
       "apiVersion": "2022-08-01",
       "dependsOn": [
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/products",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', parameters('productName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ],
+      "properties": {
+        "description": "[parameters('productName')]",
+        "displayName": "[parameters('productName')]"
+      }
+    },
+     {
+      "type": "Microsoft.ApiManagement/service/products/apis",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', parameters('productName'), '/', variables('apiName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), parameters('productName'))]"
       ]
     }
   ]
