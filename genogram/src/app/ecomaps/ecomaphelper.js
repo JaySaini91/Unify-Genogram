@@ -276,7 +276,7 @@ function addLegendIfNotThere(){
     if(legend !== null) myEcoMapDiagram.remove(legend) ;
     myEcoMapDiagram.add(
         $$(go.Part, "Table",
-            { position: new go.Point(600, 100), selectable: true, name:"ecomaplegend" }, // Old cordinates were 400,300
+            { position: new go.Point(1200, 100), selectable: true, name:"ecomaplegend" }, // Old cordinates were 400,300
             $$(go.TextBlock, "EcoMap Levels",
                 { row: 0, font: "15px 'Helvetica Neue',Helvetica,Arial,sans-serif" }),  // end row 0
             $$(go.Panel, "Horizontal",
