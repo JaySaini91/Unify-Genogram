@@ -159,7 +159,10 @@ export class UnifyCRMODataProvider extends DataProvider {
         fromPersonObj.expanded = true;
         for (var i = 0; i < jsonResponse.value.length; i++) { // Loop  through relationships
             var rel = jsonResponse.value[i];
-            var ecomaplevel = rel["hs_ecomaplevel"];
+            var ecomaplevel = rel["hs_ecomaplevel"]; // Deprecated
+            var ecomaplevelfrom = rel["hs_ecomaplevelfrom@OData.Community.Display.V1.FormattedValue"]; // hs_ecomaplevelfrom@OData.Community.Display.V1.FormattedValue = "Level 2"
+            var ecomapleveltocomments = rel["hs_ecomapleveltocomments"];
+            var ecomaplevelto = rel["hs_ecomaplevelto@OData.Community.Display.V1.FormattedValue"];
             var relationshipDescription = rel["description"];            
             console.log(rel._hs_involvementrole_value, rel.hs_name);
             var toPersonObj = new Object();
@@ -236,6 +239,9 @@ export class UnifyCRMODataProvider extends DataProvider {
         for (var i = 0; i < jsonResponse.value.length; i++) { // Loop  through relationships
             var rel = jsonResponse.value[i];
             var ecomaplevel = rel["hs_ecomaplevel"];
+            var ecomaplevelfrom = rel["hs_ecomaplevelfrom"]; // hs_ecomaplevelfrom@OData.Community.Display.V1.FormattedValue = "Level 2"
+            var ecomapleveltocomments = rel["hs_ecomapleveltocomments"];
+            var ecomaplevelto = rel["hs_ecomaplevelto"];
             var relationshipDescription = rel["description"];          
             console.log(rel._hs_involvementrole_value, rel.hs_name);
             var toPersonObj = new Object();
@@ -245,7 +251,7 @@ export class UnifyCRMODataProvider extends DataProvider {
                 var toPersonObj = this.createTargetPersonObjectFromRelationship(rel)
                 this.addGraphNode(toPersonObj);
                 console.log("Add graph node = " + toPersonObj.personID)
-                this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName, ecomaplevel, relationshipDescription)
+                this.addGraphEdge(fromPersonObj, toPersonObj, toPersonObj.relationshipName, ecomaplevelto, ecomapleveltocomments)
                 console.log("add edge " + fromPersonObj.personID + " " + toPersonObj.personID)
                 // Now put this object in the graphlib instance
                 await this.getPersonRelationships(toPersonObj, currentLevel + 1) // Recursion trigger
@@ -254,7 +260,7 @@ export class UnifyCRMODataProvider extends DataProvider {
                 var toOrganizationObj = this.createTargetOrganizationObjectFromRelationship(rel);
                 this.addGraphNode(toOrganizationObj);
                 console.log("Added Organization as graph node" + toOrganizationObj.fullName);
-                this.addGraphEdge(fromPersonObj,toOrganizationObj,toOrganizationObj.relationshipName,ecomaplevel, relationshipDescription);
+                this.addGraphEdge(fromPersonObj,toOrganizationObj,toOrganizationObj.relationshipName,ecomaplevelto, ecomapleveltocomments);
 
             }
             
