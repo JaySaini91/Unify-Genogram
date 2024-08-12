@@ -38,7 +38,7 @@
                 <header>CorrelationId</header>
             </allowed-headers>
         </cors>
-        <rate-limit-by-key calls="120" renewal-period="60" counter-key="@(context.Request.IpAddress)" />
+        <rate-limit-by-key calls="__RateLimit__" renewal-period="1" counter-key="@(context.Request.IpAddress)" />
         <choose>
             
             <when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization"))|| context.Request.Headers.GetValueOrDefault("Authorization") == "undefined")">
