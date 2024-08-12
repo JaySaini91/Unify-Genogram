@@ -8,6 +8,7 @@ using DataAccess.Services;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Documents;
+using Microsoft.Azure.Documents.SystemFunctions;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Annotations;
@@ -24,6 +25,7 @@ namespace DataAccess.Controllers
        
 
         private readonly ICosmosDbService _cosmosDBService;
+        private readonly ILogger<UserController> _logger;
         private static string ERR_TITLE_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram";
         private static string ERR_DETAIL_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram. Please check credential and oauth token.";
         private static string ERR_NOTFOUND_BACKEND = "Resource not found in Genogram";
@@ -31,9 +33,10 @@ namespace DataAccess.Controllers
         private static string ERR_TITLE_UNKNOWN = "Unexpected error";
         private static string ERR_DETAIL_UNKNOWN = "Exception has been logged for troubleshooting.";
 
-        public UserController(ICosmosDbService cosmosDBService)
+        public UserController(ICosmosDbService cosmosDBService,Logger<UserController> logger)
         {
             _cosmosDBService = cosmosDBService;
+            _logger = logger;
             
             
         }
@@ -50,6 +53,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult> CreateUser()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -69,11 +81,13 @@ namespace DataAccess.Controllers
                 }
                 else
                 {
+                    _logger.LogError($"User Id could not be created for user {userId} in the genogram for correlation id {correlationalId}");
                     return BadRequest(string.Format("UserId {0} created or updated in the database", userId));
                 }
             }
             catch(DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
             
@@ -92,6 +106,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult> DeleteUser()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -104,11 +127,13 @@ namespace DataAccess.Controllers
                 }
                 else
                 {
+                    _logger.LogError($"User Id {userId} could not be deleted in the genogram for correlation id {correlationalId}");
                     return BadRequest(string.Format("UserId {0} did not delete in the database.", userId));
                 }
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
 
@@ -124,6 +149,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult> GetUser()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -137,11 +171,13 @@ namespace DataAccess.Controllers
                 }
                 else
                 {
+                    _logger.LogError($"User Id {userId} does not exist in the genogram for correlation id {correlationalId}");
                     return BadRequest(string.Format("UserId {0} doesn't exists in the database.", userId));
                 }
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
 

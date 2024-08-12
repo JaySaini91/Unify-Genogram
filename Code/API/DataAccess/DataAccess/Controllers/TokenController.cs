@@ -5,8 +5,10 @@ using DataAccess.Models;
 using DataAccess.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Documents;
+using Microsoft.Azure.Documents.SystemFunctions;
 using Polly;
 using Swashbuckle.AspNetCore.Annotations;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 
@@ -18,17 +20,18 @@ namespace DataAccess.Controllers
     {
         private readonly ICosmosDbService _cosmosDBService;
         private readonly ITokenService _tokenService;
+        private readonly ILogger<TokenController> _logger;
         private static string ERR_TITLE_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram";
         private static string ERR_DETAIL_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram. Please check credential and oauth token.";
         private static string ERR_NOTFOUND_BACKEND = "Resource not found in Genogram";
         private static string ERR_NOTFOUNDDETAIL_BACKEND = "Please check the input value or the resource doesn't exists in Genogram database";
         private static string ERR_TITLE_UNKNOWN = "Unexpected error";
         private static string ERR_DETAIL_UNKNOWN = "Exception has been logged for troubleshooting.";
-        public TokenController(ICosmosDbService cosmosDBService,ITokenService tokenService)
+        public TokenController(ICosmosDbService cosmosDBService,ITokenService tokenService, ILogger<TokenController> logger)
         {
             _cosmosDBService = cosmosDBService;
             _tokenService = tokenService;
-
+            _logger = logger;
         }
         [HttpGet]
         [PermissionHeader]
@@ -40,6 +43,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public ActionResult<dynamic?> GetToken()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -64,11 +76,13 @@ namespace DataAccess.Controllers
                 
                 else
                 {
+                    _logger.LogError($"User id is empty for correlation id {correlationalId}");
                     return BadRequest("UserId cannot be empty");
                 }
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
 

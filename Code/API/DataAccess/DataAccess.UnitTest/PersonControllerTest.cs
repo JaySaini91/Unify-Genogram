@@ -6,6 +6,7 @@ using FakeItEasy;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 
 namespace DirectAccess.ControllerTests
@@ -15,6 +16,7 @@ namespace DirectAccess.ControllerTests
 
         private readonly IGenogramDataStore _genogramDataStore;
         private readonly IMapper _mapper;
+        private readonly Logger<PersonController> _logger;
         private readonly PersonController _personController;
 
         public PersonControllerTest()
@@ -23,7 +25,8 @@ namespace DirectAccess.ControllerTests
             _genogramDataStore = A.Fake<IGenogramDataStore>();
 
             _mapper = A.Fake<IMapper>();
-           _personController = new  PersonController(_genogramDataStore, _mapper);
+            _logger = A.Fake<Logger<PersonController>>();
+           _personController = new  PersonController(_genogramDataStore, _mapper,_logger );
 
         }
 

@@ -24,6 +24,8 @@ using DataAccess.Miscellaneous.Interfaces;
 using ExRam.Gremlinq.Core;
 using ExRam.Gremlinq.Core.GraphElements;
 using DataAccess.Services;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.Azure.Documents.SystemFunctions;
 
 
 namespace DataAccess.Controllers.Vertex
@@ -37,10 +39,12 @@ namespace DataAccess.Controllers.Vertex
         private readonly IGenogramDataStore _genogramData;
         
         private readonly IMapper _mapper;
-        public PersonController(IGenogramDataStore genogramData, IMapper mapper)
+        private readonly ILogger<PersonController> _logger;
+        public PersonController(IGenogramDataStore genogramData, IMapper mapper,ILogger<PersonController> logger)
         {
             _genogramData = genogramData;
             _mapper = mapper;
+            _logger = logger;
             
         }
         /// <summary>
@@ -55,6 +59,16 @@ namespace DataAccess.Controllers.Vertex
         public async Task<ActionResult<dynamic>> GetPersonRelationship([FromRoute][Required] string personid)
         {
             // ResultSet<dynamic> persons = await _genogramData.GetHierarchy("9308043U");
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
+
             object[] persons = await _genogramData.GetHierarchy(personid);
             Dictionary<string, object> Output = new Dictionary<string, object>();
             List<string> RelationshipLabels = new List<string>();
@@ -155,7 +169,7 @@ namespace DataAccess.Controllers.Vertex
             Output.Add("nodes", nodes);
             Output.Add("edges", edges);
 
-
+            _logger.LogInformation($" Person relationship hierarchy retrieved for person id {personid} with correlation id {correlationalId} ");
             //return Ok(persons);
             return Ok(Output);
 
@@ -176,8 +190,19 @@ namespace DataAccess.Controllers.Vertex
         [SwaggerResponse(statusCode: 200, type: typeof(IEnumerable<PersonV>), description: "Success")]
         public async Task<ActionResult<IEnumerable<PersonV>>> GetPerson(string PersonID)
         {
-            
-            if (PersonID == null) { return BadRequest("Person Id is not valid"); }
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
+            if (PersonID == null) {
+                _logger.LogError($"Person id {PersonID} is invalid with correlation id {correlationalId} ");
+                return BadRequest("Person Id is not valid"); 
+            }
 
             var response = await _genogramData.GetPersonById(PersonID);
             var _personCollection = new List<PersonV>();
@@ -187,7 +212,10 @@ namespace DataAccess.Controllers.Vertex
             {
                // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
                // PersonV person = _mapper.GetPersonObj(result, _properties);
-                _personCollection.Add(result);
+               if(result !=null)
+                    _personCollection.Add(result);
+               else
+                    _logger.LogError($"Person couldn't be retrieved from genogram with person id {PersonID} and with correlation id {correlationalId}");
 
             }
             return Ok(_personCollection);
@@ -210,19 +238,36 @@ namespace DataAccess.Controllers.Vertex
         public async Task<ActionResult<IEnumerable<PersonV?>>> GetPersonByGuid([FromQuery][Required][RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
                                                                                 
         {
-           
-            if (GUID == null) { return BadRequest("Id is not valid"); }
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
+
+            if (GUID == null) {
+                _logger.LogError($"Person id {GUID} is invalid with correlation id {correlationalId} ");
+                return BadRequest("Id is not valid"); 
+            }
 
             var response = await _genogramData.GetPersonByGUID(GUID);
             var _personCollection = new List<PersonV>();
 
             if(response != null)
             {
-               // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
+                // Dictionary<string, object> _properties = (Dictionary<string, object>)result["properties"];
                 //Person person = _mapper.GetPersonObj(result, _properties);
-                _personCollection.Add(response);
+                
+                    _personCollection.Add(response);
+                
 
             }
+            else
+                _logger.LogError($"Person couldn't be retrieved from genogram with person id {GUID} and with correlation id {correlationalId}");
+
             return Ok(_personCollection);
 
 
@@ -242,10 +287,23 @@ namespace DataAccess.Controllers.Vertex
         [Produces("application/json")]
         public async Task<ActionResult<IEnumerable<PersonV>>> UpsertPerson([FromBody] PersonV personV)
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
+                
 
-                if (personV == null) { return BadRequest(); }
+                if (personV == null) {
+                    _logger.LogError($"Person details are empty with correlation id {correlationalId} ");
+                    return BadRequest(); 
+                }
                 
                 personV.pk = personV.PersonID;
 
@@ -282,6 +340,8 @@ namespace DataAccess.Controllers.Vertex
                     }
                     else
                     {
+                        
+                        _logger.LogError($"Person couldn't be updated with person id {personV.ID} and with correlation id {correlationalId}");
                         return StatusCode(StatusCodes.Status400BadRequest, "Person couldn't be updated");
                     }
 
@@ -303,6 +363,7 @@ namespace DataAccess.Controllers.Vertex
                     }
                     else
                     {
+                        _logger.LogError($"Person couldn't be created with person id {personV.ID} and with correlation id {correlationalId}");
                         return StatusCode(StatusCodes.Status400BadRequest, "Person couldn't be crated.");
                     }
                     
@@ -311,6 +372,7 @@ namespace DataAccess.Controllers.Vertex
             }
             catch (Exception ex)
             {
+                _logger.LogError($"Person couldn't be created or updated with person id {personV.ID} and with correlation id {correlationalId} as there was error : {ex.Message}");
                 return BadRequest(ex.Message);
             }
 
@@ -334,6 +396,15 @@ namespace DataAccess.Controllers.Vertex
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
 
@@ -362,6 +433,7 @@ namespace DataAccess.Controllers.Vertex
 
                     if ( _results!= null)
                     {
+                        _logger.LogError($"Person couldn't be deleted with person id {GUID} and with correlation id {correlationalId}");
                         return  BadRequest("Person couldn't be deleted as there was internal problem");
 
                     }
@@ -369,13 +441,14 @@ namespace DataAccess.Controllers.Vertex
                 }
                 else
                 {
-
+                    _logger.LogError($"Person doesn't exists with person id {GUID} and with correlation id {correlationalId}");
                     return BadRequest("Person doesn't exists");
                 }
 
             }
             catch (Exception ex)
             {
+                _logger.LogError($"Person couldn't be deleted with person id {GUID} and with correlation id {correlationalId} as there was error : {ex.Message}");
                 return BadRequest(ex.Message);
             }
 

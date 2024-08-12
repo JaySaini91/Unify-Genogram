@@ -23,6 +23,7 @@ using DataAccess.Miscellaneous.Validations;
 using DataAccess.Controllers.Vertex;
 using System.Numerics;
 using DataAccess.Miscellaneous.Interfaces;
+using Microsoft.Azure.Documents.SystemFunctions;
 
 namespace DataAccess.Controllers.Edge
 {
@@ -32,10 +33,12 @@ namespace DataAccess.Controllers.Edge
     {
         private readonly IGenogramDataStore _genogramData;
         private readonly IMapper _mapper;
-        public RelationshipController(IGenogramDataStore genogramData, IMapper mapper)
+        private readonly ILogger<RelationshipController> _logger;
+        public RelationshipController(IGenogramDataStore genogramData, IMapper mapper, ILogger<RelationshipController> logger)
         {
             _genogramData = genogramData;
             _mapper = mapper;
+            _logger = logger;
         }
         /// <summary>
         /// Get Relationship details from GUID and To GUID
@@ -61,7 +64,15 @@ namespace DataAccess.Controllers.Edge
                                                         Guid ToGUID)
         {
 
-
+            string correlationalId;
+            if (Request ==null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             var response = await _genogramData.GetRelationshipByGUID(FromGUID, ToGUID);
             var _relationshipCollection = new List<RelatesToE>();
 
@@ -71,6 +82,10 @@ namespace DataAccess.Controllers.Edge
                 
                 _relationshipCollection.Add(response);
 
+            }
+            else
+            {
+                _logger.LogError($"Person relationship is empty where from id : {FromGUID} and to id : {ToGUID} correlation id {correlationalId} ");
             }
             return Ok(_relationshipCollection);
 
@@ -94,7 +109,15 @@ namespace DataAccess.Controllers.Edge
                                                          [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid ID")]
                                                           Guid ID)
         {
-
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
 
             var response = await _genogramData.GetRelationshipByID(ID);
             var _relationshipCollection = new List<RelatesToE>();
@@ -102,9 +125,13 @@ namespace DataAccess.Controllers.Edge
 
             if (response != null)
             {
-                
+
                 _relationshipCollection.Add(response);
 
+            }
+            else
+            {
+                _logger.LogError($"Person relationship is empty with relationship id : {ID} correlation id {correlationalId} ");
             }
             return Ok(_relationshipCollection);
 
@@ -118,10 +145,22 @@ namespace DataAccess.Controllers.Edge
         [Produces("application/json")]
         public async Task<ActionResult<IEnumerable<RelatesToE>>> UpsertRelationship([FromBody] RelatesToE relationship)
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
 
-                if (relationship == null) { return BadRequest(); }
+                if (relationship == null) {
+                    _logger.LogError($"Person relationship is empty with correlation id {correlationalId} ");
+                    return BadRequest(); 
+                }
                 else if (relationship.FromId == relationship.ToId)
                 {
                     return StatusCode(StatusCodes.Status400BadRequest, "Both FromID and ToID cannot be same.");
@@ -143,6 +182,7 @@ namespace DataAccess.Controllers.Edge
                 }
                 if (_personCollection.Count != 2)
                 {
+                    _logger.LogError($"Either FromID or ToID is not found in genogram for relationship id :{relationship.ID} with correlation id {correlationalId} ");
 
                     return StatusCode(StatusCodes.Status404NotFound, "Either FromID or ToID is not found in the database.");
 
@@ -186,8 +226,8 @@ namespace DataAccess.Controllers.Edge
                         {
                             return Ok(_relationshipCollection);
                         }
-
-                        return BadRequest("Relationship couldn't be created");
+                   _logger.LogError($"Relationship couldn't be created in genogram for relationship id :{relationship.ID} with correlation id {correlationalId} ");
+                    return BadRequest("Relationship couldn't be created");
 
                   }
                     else if (_relationshipCollection.Count() == 0)
@@ -207,21 +247,25 @@ namespace DataAccess.Controllers.Edge
                         {
                             return Ok(_relationshipCollection);
                         }
-
-                        return BadRequest("Relationship couldn't be created");
+                    _logger.LogError($"Relationship couldn't be created in genogram for relationship id :{relationship.ID} with correlation id {correlationalId} ");
+                    return BadRequest("Relationship couldn't be created");
 
 
 
                     }
                     else
                     {
-                        return BadRequest("Relationship cannot be created as there are duplicate relationship");
+                    _logger.LogError($"Relationship couldn't be created as there are duplicate relationship in genogram for relationship id :{relationship.ID} " +
+                                    $"with correlation id {correlationalId} ");
+                    return BadRequest("Relationship cannot be created as there are duplicate relationship");
                     }
 
                 
             }
             catch (Exception ex)
             {
+                _logger.LogError($"Relationship couldn't be created in genogram for relationship id :{relationship.ID} with correlation id {correlationalId} " +
+                    $" as there was an error with message:{ex.Message}");
                 return BadRequest(ex.Message);
             }
 
@@ -245,6 +289,15 @@ namespace DataAccess.Controllers.Edge
                                                            [Required]
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid ID)
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
 
@@ -273,6 +326,7 @@ namespace DataAccess.Controllers.Edge
 
                     if(_response!=null)
                     {
+                        _logger.LogError($"relationship couldn't be deleted with id {ID} and with correlation id {correlationalId}");
                         return BadRequest("Relationship couldn't be deleted as there was internal problem");
 
                     }
@@ -280,13 +334,15 @@ namespace DataAccess.Controllers.Edge
                 }
                 else
                 {
-
+                    _logger.LogError($"Relationship doesn't exists with relationship id {ID} and with correlation id {correlationalId}");
                     return BadRequest("Relationship doesn't exists");
                 }
 
             }
             catch (Exception ex)
             {
+                _logger.LogError($"Relationship couldn't be deleted in genogram for relationship id :{ID} with correlation id {correlationalId} " +
+                   $" as there was an error with message:{ex.Message}");
                 return BadRequest(ex.Message);
             }
 

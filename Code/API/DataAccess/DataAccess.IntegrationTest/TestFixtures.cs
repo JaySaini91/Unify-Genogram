@@ -27,6 +27,7 @@ namespace DataAccess.IntegrationTest
     public class TestFixtures : IDisposable
     {
         private readonly IGenogramDataStore _genogramDataStore;
+        
         private readonly IMapper _mapper;
         private readonly  string _personID;
         private readonly  string _personGUID;

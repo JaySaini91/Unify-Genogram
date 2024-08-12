@@ -21,16 +21,17 @@ namespace DataAccess.Controllers
     public class PermissionController : Controller
     {
         private readonly ICosmosDbService _cosmosDBService;
+        private readonly ILogger<PermissionController> _logger;
         private static string ERR_TITLE_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram";
         private static string ERR_DETAIL_BACKEND_AUTHENTICATION = "Unauthorised access to Genogram. Please check credential and oauth token.";
         private static string ERR_NOTFOUND_BACKEND = "Resource not found in Genogram";
         private static string ERR_NOTFOUNDDETAIL_BACKEND = "Please check the input value or the resource doesn't exists in Genogram database";
         private static string ERR_TITLE_UNKNOWN = "Unexpected error";
         private static string ERR_DETAIL_UNKNOWN = "Exception has been logged for troubleshooting.";
-        public PermissionController(ICosmosDbService cosmosDBService)
+        public PermissionController(ICosmosDbService cosmosDBService, ILogger<PermissionController> logger)
         {
             _cosmosDBService = cosmosDBService;
-
+            _logger = logger;
         }
         [HttpPost]
         [PermissionHeader]
@@ -42,6 +43,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult> UpsertPermission()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try 
             { 
                 string userId = _cosmosDBService.userContext.UserId;
@@ -66,17 +76,20 @@ namespace DataAccess.Controllers
                     }
                     else
                     {
+                        _logger.LogError($"Permission {(PermissionMode)permissionType} could not created for user {userId} in the genogram for correlation id {correlationalId}");
                         return BadRequest(string.Format("Permission {0} could not created for user {1} in the database.", (PermissionMode)permissionType, userId));
                     }
                 }
                 else
                 {
+                    _logger.LogError($"User id is empty for correlation id {correlationalId}");
                     return BadRequest("UserId cannot be empty");
                 }
 
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
 
@@ -93,6 +106,16 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult> DeletePermission()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
+
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -120,17 +143,20 @@ namespace DataAccess.Controllers
                     }
                     else
                     {
+                        _logger.LogError($"Permission {(PermissionMode)permissionType} could not deleted for user {userId} in the genogram for correlation id {correlationalId}");
                         return BadRequest("Permission couldn't be deleted");
                     }
                 }
                 else
                 {
+                    _logger.LogError($"User id is empty for correlation id {correlationalId}");
                     return BadRequest("UserId cannot be empty");
                 }
 
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
 
@@ -148,6 +174,15 @@ namespace DataAccess.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<Permission>> GetPermission()
         {
+            string correlationalId;
+            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            {
+                correlationalId = Guid.NewGuid().ToString();
+            }
+            else
+            {
+                correlationalId = Request.Headers["x-correlation-id"].ToString();
+            }
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;
@@ -168,7 +203,10 @@ namespace DataAccess.Controllers
                             
                             return  Ok(response);
                         else
-                        { return BadRequest("Permission couldn't be found in the database"); }
+                        {
+                            _logger.LogError($"Permission {(PermissionMode)permissionType} could not found for user {userId} in the genogram for correlation id {correlationalId}");
+                            return BadRequest("Permission couldn't be found in the database"); 
+                        }
                     }
                     else
                     {
@@ -186,6 +224,7 @@ namespace DataAccess.Controllers
                         }
                         else
                         {
+                            _logger.LogError($"Permission {(PermissionMode)permissionType} could not found for user {userId} in the genogram for correlation id {correlationalId}");
                             return BadRequest("Permission couldn't be found in the database");
                         }
 
@@ -193,11 +232,13 @@ namespace DataAccess.Controllers
                 }
                 else
                 {
+                    _logger.LogError($"User id is empty for correlation id {correlationalId}");
                     return BadRequest("UserId cannot be empty");
                 }
             }
             catch (DocumentClientException ex)
             {
+                _logger.LogError($"Internal error for correlation id {correlationalId} with error message {ex.ToString()}");
                 return ProcessDocumentClientException(ex);
             }
         }
