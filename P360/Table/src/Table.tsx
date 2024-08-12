@@ -5,62 +5,13 @@ import { FilterDropdownProps } from "antd/es/table/interface";
 import { useState, useRef } from "react";
 import Highlighter from "react-highlight-words";
 import { openDocument, openRecord } from "./helperFunctions";
+import EventDataType from "./models/EventDataType";
+import ChildEventDataType from "./models/ChildEventDataType";
+import PartyDataType from "./models/PartyDataType";
+import DocumentsDataType from "./models/DocumentsDataType";
 
 interface TableProps {
   data: EventDataType[];
-}
-
-interface EventDataType {
-  key: React.Key;
-  // id
-  name: string;
-  type: string;
-  barDescription: string;
-  startDate: Date;
-  endDate: Date;
-  outcome: string;
-  status: string;
-  team: string;
-  assignedTo: string;
-  domain: string;
-  source: string;
-  eventId: string;
-  unifyEntityName: string;
-  unifyRecordUrl: string;
-  childEvents: ChildEventDataType[];
-  parties: PartyDataType[];
-  documents: DocumentsDataType[];
-}
-
-interface ChildEventDataType {
-  key: React.Key;
-  formId: string;
-  title: string;
-  type: string;
-  startDate: Date;
-  endDate: Date;
-  outcome: string;
-  status: string;
-  team: string;
-  assignedTo: string;
-  source: string;
-}
-
-interface PartyDataType {
-  key: React.Key;
-  givenName: string;
-  familyName: string;
-  role: string;
-  status: string | null;
-  startDate: Date;
-  endDate: Date;
-}
-
-interface DocumentsDataType {
-  key: React.Key;
-  name: string;
-  extension: string;
-  source: string;
 }
 
 type DataIndex = keyof EventDataType;
@@ -262,9 +213,27 @@ const Table: React.FC<TableProps> = ({ data }) => {
             <h4 className="tableHeading">Party Details</h4>
             <Divider style={{ margin: "4px 0" }} />
             <ATable
-              columns={partyColumns}
-              dataSource={record.parties}
+              columns={[
+                {
+                  title: "",
+                  dataIndex: "title",
+                  key: "title",
+                },
+              ]}
+              dataSource={[{ title: "Show party details" }]}
               pagination={false}
+              expandable={{
+                expandedRowRender: () => (
+                  <>
+                    <ATable
+                      columns={partyColumns}
+                      dataSource={record.parties}
+                      pagination={false}
+                    />
+                  </>
+                ),
+                rowExpandable: () => true,
+              }}
             />
           </div>
         )}
@@ -284,6 +253,13 @@ const Table: React.FC<TableProps> = ({ data }) => {
   };
 
   const columns: TableColumnsType<EventDataType> = [
+    {
+      title: "ID",
+      dataIndex: "id",
+      key: "id",
+      sorter: (a, b) => a.id.localeCompare(b.id),
+      ...getColumnSearchProps("id"),
+    },
     {
       title: "Title",
       dataIndex: "name",
@@ -379,7 +355,7 @@ const Table: React.FC<TableProps> = ({ data }) => {
       ...getColumnSearchProps("assignedTo"),
     },
     {
-      title: "Domain",
+      title: "Business Unit",
       dataIndex: "domain",
       key: "domain",
       sorter: (a, b) => a.domain.localeCompare(b.domain),

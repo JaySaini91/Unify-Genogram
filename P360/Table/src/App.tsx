@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Table from "./Table";
 import { Card, Spin } from "antd";
+import DummyData from "./models/dummyRecord";
 
 function App() {
   const [data, setData] = useState<any>([]);
@@ -24,7 +25,7 @@ function App() {
       return response.Events.map((event: any, i: number) => {
         return {
           key: `${i} ${event.Title}`,
-          // id waiting on incorporation
+          id: event.RecordId,
           name: event.Title,
           type: event.EventType,
           barDescription: event.BarDescription,
@@ -129,6 +130,8 @@ function App() {
         });
     }
     fetchHistory(personId);
+    // let dummy = new DummyData();
+    // setData(parseResponse(dummy.getAllData()));
   }, []);
 
   return (
