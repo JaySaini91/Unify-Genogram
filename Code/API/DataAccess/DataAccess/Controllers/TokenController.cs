@@ -44,7 +44,9 @@ namespace DataAccess.Controllers
         public ActionResult<dynamic?> GetToken()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+            
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -52,6 +54,7 @@ namespace DataAccess.Controllers
             {
                 correlationalId = Request.Headers["x-correlation-id"].ToString();
             }
+
             try
             {
                 string userId = _cosmosDBService.userContext.UserId;

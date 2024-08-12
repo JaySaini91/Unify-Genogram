@@ -60,7 +60,9 @@ namespace DataAccess.Controllers.Vertex
         {
             // ResultSet<dynamic> persons = await _genogramData.GetHierarchy("9308043U");
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -191,7 +193,8 @@ namespace DataAccess.Controllers.Vertex
         public async Task<ActionResult<IEnumerable<PersonV>>> GetPerson(string PersonID)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -239,7 +242,8 @@ namespace DataAccess.Controllers.Vertex
                                                                                 
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -288,7 +292,7 @@ namespace DataAccess.Controllers.Vertex
         public async Task<ActionResult<IEnumerable<PersonV>>> UpsertPerson([FromBody] PersonV personV)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -397,7 +401,9 @@ namespace DataAccess.Controllers.Vertex
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid GUID)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }

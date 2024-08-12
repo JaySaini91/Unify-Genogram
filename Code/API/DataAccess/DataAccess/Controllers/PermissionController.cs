@@ -44,7 +44,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult> UpsertPermission()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -107,7 +109,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult> DeletePermission()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -175,7 +179,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult<Permission>> GetPermission()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }

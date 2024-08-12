@@ -54,7 +54,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult> CreateUser()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -107,7 +109,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult> DeleteUser()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -150,7 +154,9 @@ namespace DataAccess.Controllers
         public async Task<ActionResult> GetUser()
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }

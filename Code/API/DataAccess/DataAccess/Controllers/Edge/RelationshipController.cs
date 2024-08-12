@@ -65,7 +65,9 @@ namespace DataAccess.Controllers.Edge
         {
 
             string correlationalId;
-            if (Request ==null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -110,7 +112,9 @@ namespace DataAccess.Controllers.Edge
                                                           Guid ID)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -146,7 +150,9 @@ namespace DataAccess.Controllers.Edge
         public async Task<ActionResult<IEnumerable<RelatesToE>>> UpsertRelationship([FromBody] RelatesToE relationship)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
@@ -290,7 +296,9 @@ namespace DataAccess.Controllers.Edge
                                                            [RegexValidation(@"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", ErrorMessage = "Invalid value for ID")] Guid ID)
         {
             string correlationalId;
-            if (Request == null || Request.Headers["x-correlation-id"].IsNull())
+
+
+            if (Request?.Headers == null || !Request.Headers.ContainsKey("x-correlation-id") || string.IsNullOrEmpty(Request.Headers["x-correlation-id"]))
             {
                 correlationalId = Guid.NewGuid().ToString();
             }
