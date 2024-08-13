@@ -16,7 +16,7 @@ namespace DirectAccess.ControllerTests
 
         private readonly IGenogramDataStore _genogramDataStore;
         private readonly IMapper _mapper;
-        private readonly Logger<PersonController> _logger;
+        private readonly ILogger<PersonController> _logger;
         private readonly PersonController _personController;
 
         public PersonControllerTest()

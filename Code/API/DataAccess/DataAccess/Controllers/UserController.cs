@@ -33,7 +33,7 @@ namespace DataAccess.Controllers
         private static string ERR_TITLE_UNKNOWN = "Unexpected error";
         private static string ERR_DETAIL_UNKNOWN = "Exception has been logged for troubleshooting.";
 
-        public UserController(ICosmosDbService cosmosDBService,Logger<UserController> logger)
+        public UserController(ICosmosDbService cosmosDBService,ILogger<UserController> logger)
         {
             _cosmosDBService = cosmosDBService;
             _logger = logger;

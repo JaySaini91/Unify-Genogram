@@ -17,7 +17,7 @@ namespace DirectAccess.ControllerTests
 
         private readonly IGenogramDataStore _genogramDataStore;
         private readonly IMapper _mapper;
-        private readonly Logger<RelationshipController> _logger;
+        private readonly ILogger<RelationshipController> _logger;
         private readonly RelationshipController _relationshipController;
 
         public RelationshipControllerTest()
