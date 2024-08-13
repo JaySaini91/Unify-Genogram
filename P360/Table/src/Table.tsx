@@ -173,6 +173,8 @@ const Table: React.FC<TableProps> = ({ data }) => {
     ];
 
     const documentColumns: TableColumnsType<DocumentsDataType> = [
+      
+      { title: "Document ID", dataIndex: "id", key: "id" },
       {
         title: "Document Name",
         dataIndex: "name",
@@ -191,8 +193,12 @@ const Table: React.FC<TableProps> = ({ data }) => {
           );
         },
       },
-      { title: "Extension", dataIndex: "extension", key: "extension" },
-      { title: "Source", dataIndex: "source", key: "source" },
+      { title: "Document Type", dataIndex: "type", key: "type" },
+      { title: "Regarding", dataIndex: "regarding", key: "regarding" },
+      { title: "Team", dataIndex: "team", key: "team" },
+      { title: "DCP Generated", dataIndex: "dcpGenerated", key: "dcpGenerated" },
+      // { title: "Extension", dataIndex: "extension", key: "extension" },
+      // { title: "Source", dataIndex: "source", key: "source" },
     ];
 
     return (
