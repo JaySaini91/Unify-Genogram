@@ -37,7 +37,7 @@ namespace DataAccess.Services
 
         public Task<ResourceResponse<Permission>?> UpsertPermission(string userid, int PermissionType, PartitionKey? partitionKey = null);
         public Task<ResourceResponse<Permission>?> DeletePermissionsForUser(string userid, int PermissionType, PartitionKey? partitionKey = null);
-        public Task<Permission?> GetPermission(string userid, int PermissionType, PartitionKey partitionKey);
+        public Task<Permission?> GetPermission(string userid, int PermissionType, PartitionKey? partitionKey = null);
 
         public Task<List<Permission>> GetAllPermissions(string userid,PartitionKey? pkey=null);
         public UserContext userContext { get; }
@@ -75,64 +75,80 @@ namespace DataAccess.Services
 
             Permission _permission;
             User user;
+            
+            string permissionId = null;
             var databaseResource = await _client.ReadDatabaseAsync(UriFactory.CreateDatabaseUri(_databaseName));
             var containerResource = await _client.ReadDocumentCollectionAsync(UriFactory.CreateDocumentCollectionUri(_databaseName, _containerName));
             user = await _client.ReadUserAsync(UriFactory.CreateUserUri(_databaseName,userid));
             var _partitionKey = PartitionKeyHelper.Parse(partitionKey);
-            
-            Permission p;
+
             if (_partitionKey != null)
-            {
-                p = new Permission
-                {
-                    PermissionMode = (PermissionMode)permissionType,
-                    ResourceLink = containerResource.Resource.SelfLink,
-                    ResourceId = containerResource.Resource.ResourceId,
-                    ResourcePartitionKey = _partitionKey,
-                    Id = Guid.NewGuid().ToString()
+                permissionId = userid + '_' + _containerName + '_' + _partitionKey.ToString() + '_' + (PermissionMode)permissionType;
 
-                };
-            }
+
             else
+                permissionId = userid + '_' + _containerName + '_' + (PermissionMode)permissionType;
+
+
+            //if (_partitionKey != null)
+            //{
+            //    p = new Permission
+            //    {
+            //        PermissionMode = (PermissionMode)permissionType,
+            //        ResourceLink = containerResource.Resource.SelfLink,
+            //        ResourceId = containerResource.Resource.ResourceId,
+            //        ResourcePartitionKey = _partitionKey,
+            //        Id = permissionId
+
+            //    };
+            //}
+            //else
+            //{
+            //    p = new Permission
+            //    {
+            //        PermissionMode = (PermissionMode)permissionType,
+            //        ResourceLink = containerResource.Resource.SelfLink,
+            //        ResourceId = containerResource.Resource.ResourceId,
+
+            //        Id = permissionId
+
+            //    };
+            //}
+            try
             {
-                p = new Permission
-                {
-                    PermissionMode = (PermissionMode)permissionType,
-                    ResourceLink = containerResource.Resource.SelfLink,
-                    ResourceId = containerResource.Resource.ResourceId,
-                    
-                    Id = Guid.NewGuid().ToString()
-
-                };
+                ResourceResponse<Permission> permissionFeed = await _client.ReadPermissionAsync(UriFactory.CreatePermissionUri(_databaseName, userid, permissionId));
+                _permission = permissionFeed.Resource;
             }
-            FeedResponse<Permission> permissionFeed = await _client.ReadPermissionFeedAsync(UriFactory.CreateUserUri(_databaseName, user.Id));
-            var permissions = permissionFeed.ToList();
-            foreach (var permission in permissions)
+            catch (Exception ex)
             {
-                if ((permission.ResourcePartitionKey != null && p.ResourcePartitionKey != null && permission.ResourcePartitionKey.ToString().Equals(p.ResourcePartitionKey.ToString()))
-                    || (permission.ResourcePartitionKey == null && p.ResourcePartitionKey == null))
-                {
-                    if (permission.PermissionMode == p.PermissionMode   &&
-                          permission.ResourceLink == p.ResourceLink)
-
-
-                    {
-
-                        p = permission;
-                        break;
-
-                    }
-                }
-
-
+                _permission = null;
             }
+            //foreach (var permission in permissions)
+            //{
+            //    if ((permission.ResourcePartitionKey != null && p.ResourcePartitionKey != null && permission.ResourcePartitionKey.ToString().Equals(p.ResourcePartitionKey.ToString()))
+            //        || (permission.ResourcePartitionKey == null && p.ResourcePartitionKey == null))
+            //    {
+            //        if (permission.PermissionMode == p.PermissionMode   &&
+            //              permission.ResourceLink == p.ResourceLink)
+
+
+            //        {
+
+            //            p = permission;
+            //            break;
+
+            //        }
+            //    }
+
+
+            //}
             
 
 
             
-            if (p.SelfLink != null)
+            if (_permission != null && _permission.SelfLink != null)
             {
-                _permission = await _client.ReadPermissionAsync(p.SelfLink);
+                               
                 return _permission.Token;
             }
 
@@ -184,11 +200,19 @@ namespace DataAccess.Services
         {
             ResourceResponse<Permission>? Response;
             User? user;
+            string? permissionId=null;
             var containerResource = await _client.ReadDocumentCollectionAsync(UriFactory.CreateDocumentCollectionUri(_databaseName, _containerName));
+            if (partitionKey != null)
+                permissionId = userid + '_' + _containerName + '_' + partitionKey.ToString() + '_' + (PermissionMode)PermissionType;
+
+
+            else
+                permissionId = userid + '_' + _containerName + '_' + (PermissionMode)PermissionType;
+
 
             if (PermissionType > 0 && PermissionType <= 2)
             {
-                Permission? _permission = await FindPermission(userid, partitionKey);
+                Permission? _permission = await FindPermission(userid,permissionId, partitionKey);
                 user = await GetUser(userid);
                 if (_permission != null && user != null)
                 {
@@ -204,15 +228,11 @@ namespace DataAccess.Services
 
                         pProperties = new Permission
                         {
-                            Id = Guid.NewGuid().ToString()
-                           ,
-                            PermissionMode = (PermissionMode)PermissionType
-                           ,
-                            ResourceLink = containerResource.Resource.SelfLink
-                           ,
-                            ResourceId = containerResource.Resource.Id
-                           ,
-                            ResourcePartitionKey = partitionKey
+                            Id = permissionId
+                           , PermissionMode = (PermissionMode)PermissionType
+                           ,ResourceLink = containerResource.Resource.SelfLink
+                           ,ResourceId = containerResource.Resource.Id
+                           ,ResourcePartitionKey = partitionKey
 
                         };
                     }
@@ -220,8 +240,8 @@ namespace DataAccess.Services
                     {
                         pProperties = new Permission
                         {
-                            Id = Guid.NewGuid().ToString()
-                          ,PermissionMode = (PermissionMode)PermissionType
+                            Id = permissionId                          
+                            ,PermissionMode = (PermissionMode)PermissionType
                           ,ResourceLink = containerResource.Resource.SelfLink
                           ,ResourceId = containerResource.Resource.Id
                           
@@ -250,6 +270,9 @@ namespace DataAccess.Services
 
 
         }
+
+     
+
         public async Task<ResourceResponse<Permission>?> DeletePermissionsForUser(string userid, int PermissionType, PartitionKey? partitionKey = null)
         {
             ResourceResponse<Permission>? Response;
@@ -270,62 +293,70 @@ namespace DataAccess.Services
         {
             User? user;
             
-            Permission pProperties;
+            //Permission pProperties;
             Permission? _permission = null;
+            string? permissionId = null;
             var containerResource = await _client.ReadDocumentCollectionAsync(UriFactory.CreateDocumentCollectionUri(_databaseName, _containerName));
             user = await _client.ReadUserAsync(UriFactory.CreateUserUri(_databaseName, userid));
-
+            
 
 
             if (partitionKey != null)
             {
-
-                pProperties = new Permission
-                {
-                    Id = Guid.NewGuid().ToString()
-                   , PermissionMode = (PermissionMode)PermissionType
-                   , ResourceLink = containerResource.Resource.SelfLink
-                   , ResourceId = containerResource.Resource.Id
-                   , ResourcePartitionKey = partitionKey
+                permissionId = userid + '_' + _containerName + '_' + partitionKey.ToString() + '_' + (PermissionMode)PermissionType;
+                //pProperties = new Permission
+                //{
+                //    Id = permissionId
+                //   , PermissionMode = (PermissionMode)PermissionType
+                //   , ResourceLink = containerResource.Resource.SelfLink
+                //   , ResourceId = containerResource.Resource.Id
+                //   , ResourcePartitionKey = partitionKey
                    
-                };
+                //};
             }
             else
             {
-                pProperties = new Permission
-                {
-                    Id = Guid.NewGuid().ToString()
-                  , PermissionMode = (PermissionMode)PermissionType
-                  , ResourceLink = containerResource.Resource.SelfLink
-                  , ResourceId = containerResource.Resource.Id,
+                permissionId = userid + '_' + _containerName + '_' + (PermissionMode)PermissionType;
+                //pProperties = new Permission
+                //{
+                //    Id = permissionId
+                //  , PermissionMode = (PermissionMode)PermissionType
+                //  , ResourceLink = containerResource.Resource.SelfLink
+                //  , ResourceId = containerResource.Resource.Id
 
-                };
+                //};
 
             }
             if (user != null)
             {
-                FeedResponse<Permission> permissionFeed = await _client.ReadPermissionFeedAsync(UriFactory.CreateUserUri(_databaseName, user.Id));
-                var permissions = permissionFeed.ToList();
-
-                foreach (var permission in permissions)
+                try
                 {
-                    if ((permission.ResourcePartitionKey!=null && pProperties.ResourcePartitionKey!= null && permission.ResourcePartitionKey.ToString().Equals(pProperties.ResourcePartitionKey.ToString()))
-                        || (permission.ResourcePartitionKey==null && pProperties.ResourcePartitionKey==null))
-                    {
-                        if (permission.PermissionMode == pProperties.PermissionMode &&
-                              permission.ResourceLink == pProperties.ResourceLink)
+                    ResourceResponse<Permission> permissionFeed = await _client.ReadPermissionAsync(UriFactory.CreatePermissionUri(_databaseName, userid, permissionId));
+                    _permission = permissionFeed.Resource;
+                }
+                catch {
+                    _permission = null;
+                }
+
+                //foreach (var permission in permissions)
+                //{
+                //    if ((permission.ResourcePartitionKey!=null && pProperties.ResourcePartitionKey!= null && permission.ResourcePartitionKey.ToString().Equals(pProperties.ResourcePartitionKey.ToString()))
+                //        || (permission.ResourcePartitionKey==null && pProperties.ResourcePartitionKey==null))
+                //    {
+                //        if (permission.PermissionMode == pProperties.PermissionMode &&
+                //              permission.ResourceLink == pProperties.ResourceLink)
 
 
-                        {
+                //        {
 
-                            _permission = permission;
-                            break;
+                //            _permission = permission;
+                //            break;
 
-                        }
-                    }
+                //        }
+                //    }
                     
 
-                }
+                //}
 
 
 
@@ -370,38 +401,44 @@ namespace DataAccess.Services
         }
 
 
-        public async Task<Permission?> FindPermission(string userid, PartitionKey? pKey = null)
+        public async Task<Permission?> FindPermission(string userid,string permissionid, PartitionKey? pKey = null)
         {
             User? user;
 
             Permission? pProperties = null;
             List<Permission> _permission = new List<Permission>();
             user = await GetUser(userid: userid);
+            var databaseResource = await _client.ReadDatabaseAsync(UriFactory.CreateDatabaseUri(_databaseName));
+            
             if (user != null)
             {
-                FeedResponse<Permission> permissionFeed = await _client.ReadPermissionFeedAsync(UriFactory.CreateUserUri(_databaseName, user.Id));
-                var permissions = permissionFeed.ToList();
-
-                foreach (var permission in permissions)
+                try
                 {
-                    if (pKey != null)
-                    {
-                        if (permission.ResourcePartitionKey!=null &&
-                            pKey!=null && permission.ResourcePartitionKey.ToString().Equals(pKey.ToString()))
-                        {
-                            pProperties = permission;
-                            break;
-                        }
-                    }
-                    else
-                    {
-                        
-                        pProperties = permission;
-                        break;
-                    }
-
-
+                    ResourceResponse<Permission> permissionFeed = await _client.ReadPermissionAsync(UriFactory.CreatePermissionUri(databaseResource.Resource.Id, user.Id, permissionid));
+                    pProperties = permissionFeed.Resource;
                 }
+                catch (Exception ex) { pProperties = null; }
+
+                //foreach (var permission in permissions)
+                //{
+                //    if (pKey != null)
+                //    {
+                //        if (permission.ResourcePartitionKey!=null &&
+                //            pKey!=null && permission.ResourcePartitionKey.ToString().Equals(pKey.ToString()))
+                //        {
+                //            pProperties = permission;
+                //            break;
+                //        }
+                //    }
+                //    else
+                //    {
+                        
+                //        pProperties = permission;
+                //        break;
+                //    }
+
+
+                //}
             }
 
             return pProperties;
