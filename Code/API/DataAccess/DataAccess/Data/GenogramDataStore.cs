@@ -14,6 +14,8 @@ using DataAccess.Services;
 using ExRam.Gremlinq.Providers.Core;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Support.NewtonsoftJson;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 
 namespace DataAccess.Data
@@ -111,9 +113,10 @@ namespace DataAccess.Data
                 .OfType<PersonV>()
                 .Where(x => x.PersonID == _personId)
                 .ToArrayAsync<PersonV>();
-                 
 
-                
+
+
+
 
             return result;
         }
@@ -126,10 +129,11 @@ namespace DataAccess.Data
         {
 
             PersonV? result = await G.V()
+                        
                         .OfType<PersonV>()
-                        .Where(x => x.ID.Equals(GUID))
+                        .Where(x => x.ID.Equals(GUID))                        
                         .FirstOrDefaultAsync<PersonV>();
-
+            
             return result;
         }
 
@@ -141,8 +145,25 @@ namespace DataAccess.Data
         public async Task<IEnumerable<PersonV>> CreatePerson(PersonV _person)
         {
 
-            PersonV[] result = await G.AddV<PersonV>(_person);
-   
+            PersonV[] result = await G.AddV<PersonV>(_person)
+
+
+
+                .SideEffect(_ => _.Properties<string[]>(f => f.Ethnicities).Drop())
+                //.SideEffect(_ => _.Property("Ethnicities", _person.Ethnicities != null ? JsonConvert.SerializeObject(_person.Ethnicities) : null))
+                .SideEffect(_ => _.Property("Ethnicities", _person.Ethnicities))
+
+
+
+               .SideEffect(_ => _.Properties<string[]>(f => f.MedicalConditions).Drop())
+               //.SideEffect(_ => _.Property("MedicalConditions", _person.MedicalConditions != null ? JsonConvert.SerializeObject(_person.MedicalConditions) : null))
+               .SideEffect(_ => _.Property("MedicalConditions", _person.MedicalConditions));
+
+
+
+
+
+
 
             return result;
 
@@ -155,32 +176,38 @@ namespace DataAccess.Data
         /// <returns></returns>
         public async Task<PersonV?> UpdatePerson(PersonV _person)
         {
+            var traversal = G.V<PersonV>(_person.ID)
+                    .Property("Name", _person.Name)
+                    .Property("PersonID", _person.PersonID)
+                    .Property("Passed", _person.Passed)
+                    .Property("AgeVerified", _person.AgeVerified)
+                    .Property("Age", _person.Age)
+                    .Property("Gender", _person.Gender)
+                    .Property("CulturalStatus", _person.CulturalStatus);
+            if (_person.Ethnicities != null)
+            {
+                traversal = traversal.SideEffect(_ => _.Properties<string[]>(f => f.Ethnicities).Drop())
+                                     .SideEffect(_=>_.Property("Ethnicities", _person.Ethnicities));
+            }
+            traversal = traversal.Property("PrimaryAddress", _person.PrimaryAddress)
+                     .Property("Religion", _person.Religion)
+                     .Property("CaseManager", _person.CaseManager)
+                     .Property("DOB", _person.DOB)
+                     .Property("UnBornChildStatus", _person.UnBornChildStatus)
+                     .Property("UnBornChildDetails", _person.UnBornChildDetails);
+
+            if (_person.MedicalConditions != null)
+            {
+                traversal = traversal.SideEffect(_ => _.Properties<string[]>(f => f.MedicalConditions).Drop())
+                                     .SideEffect(_=>_.Property("MedicalConditions", _person.MedicalConditions));
+            }
+
+            traversal = traversal.Property("GenderIdentities", _person.GenderIdentities);
+            PersonV? result = await traversal.FirstOrDefaultAsync<PersonV>();
+
+                         
 
 
-            PersonV? result = await G.V<PersonV>(_person.ID)
-                            
-
-                .Property("Name", _person.Name)
-                .Property("PersonID", _person.PersonID)
-                
-                .Property("Passed",_person.Passed)
-                .Property("AgeVerified",_person.AgeVerified)
-                .Property("Age", _person.Age)
-                .Property("Gender", _person.Gender)
-                .Property("CulturalStatus", _person.CulturalStatus)
-                .Property("Ethnicities", _person.Ethnicities)
-                .Property("PrimaryAddress", _person.PrimaryAddress)
-                .Property("Religion",_person.Religion)
-                .Property("CaseManager",_person.CaseManager)
-                .Property("DOB",_person.DOB)
-                .Property("UnBornChildStatus",_person.UnBornChildStatus)
-                .Property("UnBornChildDetails",_person.UnBornChildDetails)
-                .Property("MedicalConditions",_person.MedicalConditions)
-                
-                .Property("GeneralIdentities",_person.GenderIdentities)
-                .FirstOrDefaultAsync<PersonV>();
-               
-               
 
 
             return result;

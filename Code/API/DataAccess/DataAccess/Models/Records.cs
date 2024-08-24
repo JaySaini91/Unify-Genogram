@@ -1,6 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
+
 using DataAccess.Miscellaneous;
 using DataAccess.Miscellaneous.Validations;
 using ExRam.Gremlinq.Core.GraphElements;
@@ -9,6 +9,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using JsonConverter = Newtonsoft.Json.JsonConverter;
 using JsonConverterAttribute = Newtonsoft.Json.JsonConverterAttribute;
+using Newtonsoft.Json.Linq;
 
 namespace DataAccess.Models
 {
@@ -17,6 +18,7 @@ namespace DataAccess.Models
 
     public class PersonV : Vertex
     {
+        
 
        [JsonConverter(typeof(ArrayToSingleStringConverter))]
         public string PersonID { get; set; }
@@ -43,8 +45,20 @@ namespace DataAccess.Models
         [JsonConverter(typeof(ArrayToSingleStringConverter))]
         public string? CulturalStatus { get; set; }
 
-       
-        public string[]? Ethnicities { get; set; }
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        private string? EthnicitiesJson
+        {
+            get;
+            set;
+        }
+
+
+        public string[]? Ethnicities 
+        { 
+            get => EthnicitiesJson != null ? JsonConvert.DeserializeObject<string[]>(EthnicitiesJson) : null;
+                
+            set => EthnicitiesJson = value != null ? JsonConvert.SerializeObject(value) : null;
+        }
 
         [JsonConverter(typeof(ArrayToSingleStringConverter))]
         public string? PrimaryAddress { get; set; }
@@ -63,12 +77,30 @@ namespace DataAccess.Models
 
         [JsonConverter(typeof(ArrayToSingleStringConverter))]
         public bool? UnBornChildDetails { get; set; }
-        public string[]? MedicalConditions { get; set; }
+
+        [JsonConverter(typeof(ArrayToSingleStringConverter))]
+        private string? MedicalConditionsJson
+        {
+            get;
+            set;
+        }
+        public string[]? MedicalConditions
+        
+            
+        {
+            get => MedicalConditionsJson != null ? JsonConvert.DeserializeObject<string[]>(MedicalConditionsJson) : null;
+
+            set => MedicalConditionsJson = value != null ? JsonConvert.SerializeObject(value) : null;
+        
+        }
 
         [JsonConverter(typeof(ArrayToSingleStringConverter))]
         public string? GenderIdentities { get; set; }
 
       
+    }
+    internal static class JsonExtensions
+    { 
     }
 
 
