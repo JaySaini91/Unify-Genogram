@@ -47,3 +47,17 @@ code {
   align-items: center;
   z-index: 1000;
 }
+
+.ant-table-content {
+  max-height: 640px; 
+  overflow-y: auto !important; 
+}
+
+/* Sticky header for the table */
+.ant-table-thead th {
+  position: sticky !important;
+  top: 0 !important;
+  background: #fff; 
+  z-index: 2; 
+  box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1); 
+}

@@ -80,9 +80,10 @@ function App() {
             ? event.Documents.map((document: any, i: number) => {
                 return {
                   key: `${i} ${document.DocName}`,
-                  name: document.DocName,
+                  name: document.CalculatedDocName,
                   extension: document.Extension,
                   source: document.Source,
+                  docLink: document.DocLink
                 };
               })
             : [],
@@ -132,6 +133,7 @@ function App() {
     fetchHistory(personId);
     // let dummy = new DummyData();
     // setData(parseResponse(dummy.getAllData()));
+    // setLoading(false);
   }, []);
 
   return (

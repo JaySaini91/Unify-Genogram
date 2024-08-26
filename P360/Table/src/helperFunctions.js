@@ -29,35 +29,72 @@ function getMimeType(fileName) {
   return mimeTypes[extension] || "application/octet-stream";
 }
 
+
+async function fetchDocument2(documentName){
+  var execute_hs_getpersoneventdocument_Request = {
+    // Parameters
+    Target: "icms-forms/infopath-forms/F01/North%20Queensland%20Regional%20Intake%20Service/2013-02/Documents/A11548BB.pdf", // Edm.String
+   
+    getMetadata: function () {
+      return {
+        boundParameter: null,
+        parameterTypes: {
+          Target: { typeName: "Edm.String", structuralProperty: 1 }
+        },
+        operationType: 0, operationName: "hs_getpersoneventdocument"
+      };
+    }
+  };
+   
+  window.parent.Xrm.WebApi.execute(execute_hs_getpersoneventdocument_Request).then(
+    function success(response) {
+      if (response.ok) { return response.json(); }
+    }
+  ).then(function (responseBody) {
+    var result = responseBody;
+    // Return Type: mscrm.hs_getpersoneventdocumentResponse
+    // Output Parameters
+    var response = result["response"]; // Edm.String
+  }).catch(function (error) {
+    console.log(error.message);
+  });
+}
 async function fetchDocument(documentName) {
   const getPersonEventDocument = {
     Target: documentName,
     getMetadata: function () {
       return {
-        boundParameter: null,
+        boundParameter: null, 
         parameterTypes: {
           Target: { typeName: "Edm.String", structuralProperty: 1 },
         },
-        operationType: 0,
-        operationName: "hs_getpersoneventdocument",
+        operationType: 0, 
+        operationName: "hs_getpersoneventdocument", 
       };
     },
   };
 
-  return window.parent.Xrm.WebApi.execute(getPersonEventDocument)
-    .then(function success(response) {
-      if (response.ok) {
-        return response.json();
+  try {
+    const response = await window.parent.Xrm.WebApi.execute(getPersonEventDocument);
+    
+    // Check if response is valid
+    if (response.ok) {
+      const responseBody = await response.json();
+      const documentResponse = responseBody["response"];
+
+      if (documentResponse) {
+        return documentResponse;
+      } else {
+        console.error("Document response is null or undefined");
       }
-    })
-    .then(function (responseBody) {
-      var response = responseBody["response"];
-      return response;
-    })
-    .catch(function (error) {
-      console.log(error.message);
-    });
+    } else {
+      console.error("API request failed with status:", response.status);
+    }
+  } catch (error) {
+    console.error("Error during API call:", error.message);
+  }
 }
+
 
 export async function openDocument(documentName) {
   const base64String = await fetchDocument(documentName);

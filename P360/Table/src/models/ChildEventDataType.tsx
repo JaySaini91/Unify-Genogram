@@ -1,5 +1,6 @@
 
 interface ChildEventDataType {
+    eventId: any;
     key: React.Key;
     id: string;
     formId: string;

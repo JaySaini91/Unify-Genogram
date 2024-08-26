@@ -132,6 +132,7 @@ const Table: React.FC<TableProps> = ({ data }) => {
     const childEventColumns: TableColumnsType<ChildEventDataType> = [
       { title: "ID", dataIndex: "formId", key: "formId" },
       { title: "Title", dataIndex: "title", key: "title" },
+      { title: "Code", dataIndex: "code", key: "code" },
       { title: "Type", dataIndex: "type", key: "type" },
       {
         title: "Start Date",
@@ -151,7 +152,7 @@ const Table: React.FC<TableProps> = ({ data }) => {
       { title: "Assigned To", dataIndex: "assignedTo", key: "assignedTo" },
       { title: "Source", dataIndex: "source", key: "source" },
     ];
-
+    
     const partyColumns: TableColumnsType<PartyDataType> = [
       { title: "Given Name", dataIndex: "givenName", key: "givenName" },
       { title: "Family Name", dataIndex: "familyName", key: "familyName" },
@@ -173,30 +174,38 @@ const Table: React.FC<TableProps> = ({ data }) => {
     ];
 
     const documentColumns: TableColumnsType<DocumentsDataType> = [
-      
-      { title: "Document ID", dataIndex: "id", key: "id" },
+      { title: "Document ID", dataIndex: "documentId", key: "documentId" },
       {
         title: "Document Name",
         dataIndex: "name",
         key: "name",
-        render: (document) => {
+        render: (text, record) => {
+          // record will contain the entire document object, including docLink
           return (
             <a
-              href="#"
+              href="#" // Use record.docLink for href
               onClick={async (e) => {
                 e.preventDefault();
-                await openDocument("testpdf.pdf");
+                await openDocument(record.docLink); // Passing the entire record if needed
               }}
             >
-              {document}
+              {text}
             </a>
           );
         },
       },
-      { title: "Document Type", dataIndex: "type", key: "type" },
+      {
+        title: "Document Type",
+        dataIndex: "documentType",
+        key: "documentType",
+      },
       { title: "Regarding", dataIndex: "regarding", key: "regarding" },
       { title: "Team", dataIndex: "team", key: "team" },
-      { title: "DCP Generated", dataIndex: "dcpGenerated", key: "dcpGenerated" },
+      {
+        title: "DCP Generated",
+        dataIndex: "dcpGenerated",
+        key: "dcpGenerated",
+      },
       // { title: "Extension", dataIndex: "extension", key: "extension" },
       // { title: "Source", dataIndex: "source", key: "source" },
     ];
@@ -205,8 +214,8 @@ const Table: React.FC<TableProps> = ({ data }) => {
       <div className="expandedRow">
         {record.childEvents.length > 0 && (
           <div>
-            <h4 className="tableHeading">Secondary Records</h4>
-            <Divider style={{ margin: "4px 0" }} />
+            {/* <h4 className="tableHeading">Secondary Records</h4>
+            <Divider style={{ margin: "4px 0" }} /> */}
             <ATable
               columns={childEventColumns}
               dataSource={record.childEvents}
@@ -216,7 +225,7 @@ const Table: React.FC<TableProps> = ({ data }) => {
         )}
         {record.parties.length > 0 && (
           <div>
-            <h4 className="tableHeading">Party Details</h4>
+            {/* <h4 className="tableHeading">Party Details</h4> */}
             <Divider style={{ margin: "4px 0" }} />
             <ATable
               columns={[
@@ -245,13 +254,14 @@ const Table: React.FC<TableProps> = ({ data }) => {
         )}
         {record.documents.length > 0 && (
           <div>
-            <h4 className="tableHeading">Documents</h4>
+            {/* <h4 className="tableHeading">Documents</h4> */}
             <Divider style={{ margin: "4px 0" }} />
             <ATable
-              columns={documentColumns}
-              dataSource={record.documents}
-              pagination={false}
-            />
+                      columns={documentColumns}
+                      dataSource={record.documents}
+                      pagination={false}
+                      rowKey="documentId" // Ensure key is used as row identifier
+                    />
           </div>
         )}
       </div>
@@ -294,18 +304,18 @@ const Table: React.FC<TableProps> = ({ data }) => {
       },
     },
     {
-      title: "Type",
-      dataIndex: "type",
-      key: "type",
-      sorter: (a, b) => a.type.localeCompare(b.type),
-      ...getColumnSearchProps("type"),
-    },
-    {
       title: "Code",
       dataIndex: "barDescription",
       key: "barDescription",
       sorter: (a, b) => a.barDescription.localeCompare(b.barDescription),
       ...getColumnSearchProps("barDescription"),
+    },
+    {
+      title: "Type",
+      dataIndex: "type",
+      key: "type",
+      sorter: (a, b) => a.type.localeCompare(b.type),
+      ...getColumnSearchProps("type"),
     },
     {
       title: "Start Date",
@@ -392,7 +402,10 @@ const Table: React.FC<TableProps> = ({ data }) => {
             record.parties.length > 0 ||
             record.documents.length > 0,
         }}
-        dataSource={data}
+        dataSource={data.map((doc) => ({
+          ...doc,
+          key: doc.eventId,
+        }))}
         size="middle"
         pagination={false}
       />

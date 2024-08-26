@@ -1,13 +1,14 @@
 interface DocumentsDataType {
     key: React.Key;
-    id: string;
+    documentId: any;
     documentType: string;
     regarding: string;
+    docLink:string;
     team: string;
-    dcpGenerated: boolean;
+    dcpGenerated: string;
     name: string;
-    extension: string;
-    source: string;
+    // extension: string;
+    // source: string;
   }
   
   export default DocumentsDataType;
