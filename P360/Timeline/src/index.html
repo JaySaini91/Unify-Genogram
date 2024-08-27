@@ -4,11 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Person 360 Timeline</title>
-    <script
+    <!-- Uncomment for prod -->
+    <!-- <script
       src="../../../ClientGlobalContext.js.aspx"
       type="text/javascript"
     ></script>
     <link rel="stylesheet" type="text/css" href="./timeline.css" />
+    -->
+
+    <!-- Uncomment for local -->
+    <link rel="stylesheet" type="text/css" href="../dist/styles.timeline.css" />
+    <!-- Uncomment for local -->
   </head>
   <body>
     <section id="header" class="header">
@@ -38,10 +44,45 @@
           <div id="recordTypeSelectContainer">
             <div id="recordTypeSelect" class="custom-multiselect-container">
               <button class="custom-multiselect-button">
-                Select record types
+                <span>Select record types <span class="badge">4</span></span>
                 <img src="./icons/Dropdown.svg" alt="Dropdown Icon" />
               </button>
-              <div class="custom-multiselect-dropdown"></div>
+              <!-- <div class="custom-multiselect-dropdown"></div> -->
+              <div class="custom-multiselect-dropdown" style="display: block">
+                <div class="custom-multiselect-option" data-value="All">
+                  <input type="checkbox" value="All" id="option-All" /><label
+                    for="option-All" checked
+                    >All</label
+                  >
+                </div>
+                <div class="custom-multiselect-option" data-value="Case">
+                  <input type="checkbox" value="Case" id="option-Case" /><label
+                    for="option-Case"
+                    >Cases</label
+                  >
+                </div>
+                <div class="custom-multiselect-option" data-value="Secondary">
+                  <input
+                    type="checkbox"
+                    value="Secondary"
+                    id="option-Secondary"
+                  /><label for="option-Secondary">Secondary Records</label>
+                </div>
+                <div class="custom-multiselect-option" data-value="Order">
+                  <input
+                    type="checkbox"
+                    value="Order"
+                    id="option-Order"
+                  /><label for="option-Order">Orders</label>
+                </div>
+                <div class="custom-multiselect-option" data-value="Alert">
+                  <input
+                    type="checkbox"
+                    value="Alert"
+                    id="option-Alert"
+                  /><label for="option-Alert">Person Alerts</label>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -116,6 +157,319 @@
       <div id="timeline"></div>
     </main>
 
-    <script src="./timeline.js"></script>
+    <!-- Uncomment for local -->
+    <!-- <script type="application/json" id="data"> 
+      {
+        "Events": [
+            {
+                "DateOfBirth": "0001-01-01T00:00:00",
+                "RecordCount": 5,
+                "ChildEvents": null,
+                "Documents": null,
+                "PartyDetails": [
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Lukic",
+                        "GivenName": "Fabian",
+                        "MiddleName": null,
+                        "PersonNameID": "9337077K",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Melanie",
+                        "MiddleName": null,
+                        "PersonNameID": "0118745H",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "b86569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Jaycee-Joy",
+                        "MiddleName": null,
+                        "PersonNameID": "8052267C",
+                        "Role": "Subject Child/Young Person",
+                        "startDate": "2024-08-09T00:00:00.000Z",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "b86569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Dodie",
+                        "MiddleName": null,
+                        "PersonNameID": "9099651E",
+                        "Role": "Subject Child/Young Person",
+                        "startDate": "2024-08-09T00:00:00.000Z",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "b86569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Gracie - Mae",
+                        "MiddleName": null,
+                        "PersonNameID": "9972930C",
+                        "Role": "Subject Child/Young Person",
+                        "startDate": "2024-08-09T00:00:00.000Z",
+                        "Status": "Active"
+                    }
+                ],
+                "AdminEndDate": "",
+                "AdminStartDate": "",
+                "AssignedTo": "",
+                "BarDescription": "SCA",
+                "BusinessUnitLevel": "Child Safety",
+                "BusinessUserName": null,
+                "CategoryId": null,
+                "DepartmentalUnitName": null,
+                "Description": "",
+                "DocName": null,
+                "Domain": "CS",
+                "EndDate": "2023-04-24T03:55:32.000Z",
+                "AlternateEndDate": "",
+                "AlternateStartDate": "",
+                "EventId": "c489913b-46e1-4403-b272-dd00b1556ae9",
+                "EventStatusName": "Closed",
+                "EventType": "Scan Case",
+                "EventTypeId": null,
+                "FormInstanceCreateDate": null,
+                "FormInstanceId": null,
+                "FormStatus": null,
+                "OrderType": null,
+                "Outcome": "Complete",
+                "ParentEventId": null,
+                "PartyId": "e1149b39-ca19-ed11-b83e-00224891bb19",
+                "PartyReference": "8052267C",
+                "RecordType": "Case",
+                "RecordId": "CAS-08820-L1F9L5",
+                "Source": "Unify",
+                "StartDate": "2023-04-03T01:33:01.000Z",
+                "SubOrderType": "",
+                "SuburbTownLocalityOfBirth": "",
+                "Team": "",
+                "Title": "Kinslow - SCAN Team Case (DCYJMA) 3/04/2023 ",
+                "UnifyEntityName": "incident",
+                "UnifyRecordURL": "incident(c489913b-46e1-4403-b272-dd00b1556ae9)"
+            },
+            {
+                "DateOfBirth": "0001-01-01T00:00:00",
+                "RecordCount": 5,
+                "ChildEvents": null,
+                "Documents": null,
+                "PartyDetails": [
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "b86569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Dodie",
+                        "MiddleName": null,
+                        "PersonNameID": "9099651E",
+                        "Role": "Subject Child/Young Person",
+                        "startDate": "2024-08-09T00:00:00.000Z",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Melanie",
+                        "MiddleName": null,
+                        "PersonNameID": "0118745H",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "ba6569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Jaycee-Joy",
+                        "MiddleName": null,
+                        "PersonNameID": "8052267C",
+                        "Role": "Other Child/Young Person",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Lukic",
+                        "GivenName": "Fabian",
+                        "MiddleName": null,
+                        "PersonNameID": "9337077K",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "ba6569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Gracie - Mae",
+                        "MiddleName": null,
+                        "PersonNameID": "9972930C",
+                        "Role": "Other Child/Young Person",
+                        "startDate": "",
+                        "Status": "Active"
+                    }
+                ],
+                "AdminEndDate": "",
+                "AdminStartDate": "",
+                "AssignedTo": "",
+                "BarDescription": "SCA",
+                "BusinessUnitLevel": "Child Safety",
+                "BusinessUserName": null,
+                "CategoryId": null,
+                "DepartmentalUnitName": null,
+                "Description": "",
+                "DocName": null,
+                "Domain": "CS",
+                "EndDate": "2023-05-03T00:53:05.000Z",
+                "AlternateEndDate": "",
+                "AlternateStartDate": "",
+                "EventId": "45216d85-ee07-44bb-90c1-ab22c4fca31f",
+                "EventStatusName": "Closed",
+                "EventType": "Scan Case",
+                "EventTypeId": null,
+                "FormInstanceCreateDate": null,
+                "FormInstanceId": null,
+                "FormStatus": null,
+                "OrderType": null,
+                "Outcome": "Complete",
+                "ParentEventId": null,
+                "PartyId": "e1149b39-ca19-ed11-b83e-00224891bb19",
+                "PartyReference": "8052267C",
+                "RecordType": "Case",
+                "RecordId": "CAS-09862-W8M7N2",
+                "Source": "Unify",
+                "StartDate": "2023-04-18T00:43:44.000Z",
+                "SubOrderType": "",
+                "SuburbTownLocalityOfBirth": "",
+                "Team": "",
+                "Title": "KINSLOW (MP) - SCAN Team Case (DCYJMA) 18/04/2023 ",
+                "UnifyEntityName": "incident",
+                "UnifyRecordURL": "incident(45216d85-ee07-44bb-90c1-ab22c4fca31f)"
+            },
+            {
+                "DateOfBirth": "0001-01-01T00:00:00",
+                "RecordCount": 5,
+                "ChildEvents": null,
+                "Documents": null,
+                "PartyDetails": [
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "ba6569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Gracie - Mae",
+                        "MiddleName": null,
+                        "PersonNameID": "9972930C",
+                        "Role": "Other Child/Young Person",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "ba6569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Jaycee-Joy",
+                        "MiddleName": null,
+                        "PersonNameID": "8052267C",
+                        "Role": "Other Child/Young Person",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Lukic",
+                        "GivenName": "Fabian",
+                        "MiddleName": null,
+                        "PersonNameID": "9337077K",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "07bfaffc-d6b8-ed11-b597-000d3a6a9fe3",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Melanie",
+                        "MiddleName": null,
+                        "PersonNameID": "0118745H",
+                        "Role": "Parent",
+                        "startDate": "",
+                        "Status": "Active"
+                    },
+                    {
+                        "endDate": "",
+                        "EventRoleTypeID": "b86569de-f3b6-ed11-a37f-00224892f893",
+                        "FamilyName": "Kinslow",
+                        "GivenName": "Dodie",
+                        "MiddleName": null,
+                        "PersonNameID": "9099651E",
+                        "Role": "Subject Child/Young Person",
+                        "startDate": "2024-08-09T00:00:00.000Z",
+                        "Status": "Active"
+                    }
+                ],
+                "AdminEndDate": "",
+                "AdminStartDate": "",
+                "AssignedTo": "",
+                "BarDescription": "SCA",
+                "BusinessUnitLevel": "Child Safety",
+                "BusinessUserName": null,
+                "CategoryId": null,
+                "DepartmentalUnitName": null,
+                "Description": "",
+                "DocName": null,
+                "Domain": "CS",
+                "EndDate": "2023-04-24T03:54:52.000Z",
+                "AlternateEndDate": "",
+                "AlternateStartDate": "",
+                "EventId": "1e2529b2-48f1-4151-b1a3-1d17c3a8e053",
+                "EventStatusName": "Closed",
+                "EventType": "Scan Case",
+                "EventTypeId": null,
+                "FormInstanceCreateDate": null,
+                "FormInstanceId": null,
+                "FormStatus": null,
+                "OrderType": null,
+                "Outcome": "Complete",
+                "ParentEventId": null,
+                "PartyId": "e1149b39-ca19-ed11-b83e-00224891bb19",
+                "PartyReference": "8052267C",
+                "RecordType": "Case",
+                "RecordId": "CAS-09342-Z5V2R5",
+                "Source": "Unify",
+                "StartDate": "2023-03-29T04:27:10.000Z",
+                "SubOrderType": "",
+                "SuburbTownLocalityOfBirth": "",
+                "Team": "",
+                "Title": "KINSLOW (MP) - SCAN Team Case (DCYJMA) 29/03/2023 ",
+                "UnifyEntityName": "incident",
+                "UnifyRecordURL": "incident(1e2529b2-48f1-4151-b1a3-1d17c3a8e053)"
+            }
+        ],
+        "RetrivedTimeStamp": "/Date(1723955231564)/"
+    }
+    </script> -->
+    <!-- Uncomment for local -->
+
+    <!-- Uncomment for prod -->
+    <!-- <script src="./timeline.js"></script> -->
+    <!-- Uncomment for prod -->
+
+    <!-- Uncomment for local -->
+    <script src="../dist/main.timeline.js"></script>
+    <!-- Uncomment for local -->
   </body>
 </html>

@@ -271,7 +271,7 @@ export function initializeEvents(events) {
       startDate,
       endDate,
       renderEndDate:
-        endDate - startDate < 604800000 // Set minimum render date to a week so bar's are clickable
+        endDate - startDate < 604800000 // Set minimum render date to a week so bars are clickable
           ? new Date(
               new Date(startDate).setDate(new Date(startDate).getDate() + 7)
             )
