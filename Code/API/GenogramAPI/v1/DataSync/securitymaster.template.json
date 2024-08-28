@@ -1,0 +1,109 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "ApimServiceName": {
+      "type": "string",
+      "metadata": {
+        "description": "Name of the API Management"
+      }
+    },
+    "LinkedTemplatesBaseUrl": {
+      "type": "string",
+      "metadata": {
+        "description": "Base URL of the repository that contains the generated templates"
+      }
+    },
+    "PolicyXMLBaseUrl": {
+      "type": "string",
+      "metadata": {
+        "description": "Base URL of the repository that contains the generated policy files"
+      }
+    },
+    "PolicyXMLSasToken": {
+      "type": "securestring",
+      "metadata": {
+        "description": "The SAS token for the URL of the policy container"
+      }
+    },
+    "environment": {
+      "type": "string"
+    },
+    "oauthServerId": {
+      "type": "string"
+    },
+    "backendApiUrl": {
+      "type": "string"
+    },
+     "productName": {
+      "type": "string"
+    },
+    "version": {
+            "type": "string",
+            "defaultValue": "v1"
+        },
+        "apiRevision": {
+            "type": "string",
+            "defaultValue": "1"
+        },
+         "apiName":{
+            "type":"string",
+            "defaultValue": "unify-synapselink-v1-dev11"
+        },
+          "apiLogger":{
+            "type":"string",
+            "defaultValue": "sscommonsbai"
+        }
+  },
+  "resources": [
+    {
+      "properties": {
+        "mode": "Incremental",
+        "templateLink": {
+          "uri": "[concat(parameters('LinkedTemplatesBaseUrl'), 'unify-genogram-security-api.template.json', parameters('PolicyXMLSasToken'))]",
+          "contentVersion": "1.0.0.0"
+        },
+        "parameters": {
+          "ApimServiceName": {
+            "value": "[parameters('ApimServiceName')]"
+          },
+          "PolicyXMLBaseUrl": {
+            "value": "[parameters('PolicyXMLBaseUrl')]"
+          },
+          "PolicyXMLSasToken": {
+            "value": "[parameters('PolicyXMLSasToken')]"
+          },
+          "environment": {
+            "value": "[parameters('environment')]"
+          },
+          "oauthServerId": {
+            "value": "[parameters('oauthServerId')]"
+          },
+          "backendApiUrl": {
+            "value": "[parameters('backendApiUrl')]"
+          },
+          "productName": {
+            "value": "[parameters('productName')]"
+          },
+          "version": {
+                "value": "[parameters('version')]"
+             },
+            "apiRevision": {
+              "value": "[parameters('apiRevision')]"
+            },
+            "apiName":{
+             "Value": "[parameters('apiName')]"
+            },
+            "apiLogger":{
+            "Value": "[parameters('apiLogger')]"
+            }
+        }
+      },
+      "name": "apisTemplate",
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2022-09-01",
+      "dependsOn": [
+      ]
+    }
+  ]
+}
