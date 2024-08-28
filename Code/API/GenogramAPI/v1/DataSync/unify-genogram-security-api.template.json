@@ -1,0 +1,961 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "ApimServiceName": {
+            "type": "string"
+        },
+        "PolicyXMLSasToken": {
+            "type": "string"
+        },
+        "PolicyXMLBaseUrl": {
+            "type": "string"
+        },
+
+        "environment": {
+            "type": "string"
+        },
+        "oauthServerId": {
+            "type": "string"
+        },
+        "backendApiUrl": {
+            "type": "string"
+        },
+        "productName": {
+        "type": "string"
+      },
+      "version": {
+            "type": "string",
+            "defaultValue": "v1"
+        },
+        "apiRevision": {
+            "type": "string",
+            "defaultValue": "1"
+        },
+        "apiName":{
+            "type":"string",
+            "defaultValue": "unify-genogram-v1-dev11"
+        },
+        "apiLogger":{
+            "type":"string",
+            "defaultValue": "sscommonsbai"
+        }
+
+    },
+    "variables": {
+        "versionName": "[parameters('version')]",
+        "versionSetName": "[concat('unify-genogram-security-versionset-',parameters('environment'))]",
+        "apiName": "[parameters('apiName')]",
+        "schemaId": "[concat(variables('apiName'), '-schema-', variables('versionName'))]"
+
+    },
+  "resources": [
+    {
+      "type": "Microsoft.ApiManagement/service/apiVersionSets",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('versionSetName'))]",
+      "properties": {
+        "description": "Unify Genogram Security API",
+        "displayName": "[concat('[FRONTEND] Unify Genogram Security Services - ', parameters('environment'))]",
+        "versioningScheme": "Query",
+        "versionQueryName": "api-version"
+      }
+    },
+    {
+      "properties": {
+        "mode": "Incremental",
+        "description": "",
+        "authenticationSettings": {
+          "subscriptionKeyRequired": true,
+          "oAuth2": {
+            "authorizationServerId": "[parameters('oauthServerId')]"
+          }
+        },
+        "subscriptionKeyParameterNames": {
+          "header": "Ocp-Apim-Subscription-Key",
+          "query": "subscription-key"
+        },
+        "apiRevision": "[parameters('apiRevision')]",
+        "isCurrent": true,
+        "subscriptionRequired": true,
+        "displayName": "[concat('Unify Genogram Security Services- ', parameters('environment'))]",
+        "serviceUrl": "[parameters('backendApiUrl')]",
+        "path": "[concat(parameters('environment'),'/genogram/security')]",
+        "protocols": [
+          "https"
+        ],
+        "apiVersion": "[variables('versionName')]",
+        "apiVersionSetId": "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName') )]"
+      },
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'))]",
+      "type": "Microsoft.ApiManagement/service/apis",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]" 
+      ]
+    },
+    {
+
+      "properties": {
+        "contentType": "application/vnd.oai.openapi.components+json",
+        "document": {
+          "components": {
+            "schemas": {
+
+              "ProblemDetails": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "nullable": true
+                  },
+                  "detail": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "instance": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": {}
+              },
+
+              "PermissionMode": {
+                "enum": [ 1, 2 ],
+                "type": "integer",
+                "format": "int32"
+              },
+              "PartitionKey": {
+                "type": "object",
+                "additionalProperties": false
+              },
+              "Permission": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "resourceId": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "selfLink": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  },
+                  "altLink": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "readOnly": true
+                  },
+                  "eTag": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  },
+                  "resourceLink": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "resourcePartitionKey": {
+                    "$ref": "#/components/schemas/PartitionKey"
+                  },
+                  "permissionMode": {
+                    "$ref": "#/components/schemas/PermissionMode"
+                  },
+                  "token": {
+                    "type": "string",
+                    "nullable": true,
+                    "readOnly": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/', variables('schemaId'))]",
+      "type": "Microsoft.ApiManagement/service/apis/schemas",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
+      ]
+    },
+
+
+
+
+
+
+
+    {
+      "properties": {
+        "displayName": "/error - GET",
+        "method": "GET",
+        "urlTemplate": "/error",
+        "templateParameters": [],
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-error')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+
+    {
+      "properties": {
+        "displayName": "Get security permission for user",
+        "method": "Get",
+        "urlTemplate": "/api/Security/Permission",
+        "description": "Get security permission for user",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-permission')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Delete security permission for user",
+        "method": "Delete",
+        "urlTemplate": "/api/Security/Permission",
+        "description": "Get security permission for user",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/delete-api-genogram-security-permission')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Upsert security permission for user",
+        "method": "Post",
+        "urlTemplate": "/api/Security/Permission",
+        "description": "Upsert security permission for user",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {}
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              },
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-security-permission')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Get resource token for the database",
+        "method": "GET",
+        "urlTemplate": "/api/Security/Token",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            },
+            {
+              "name": "PermissionMode",
+              "in": "header",
+              "schema": {
+                "type": "Int",
+                "description": "Permission Mode 1 for read and 2 for all."
+              }
+            }
+
+
+          ],
+          "representations": []
+        },
+        "description": "Get resource token for the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "Token": "string"
+                      }
+                    ]
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "string"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-token')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Get user details from the database",
+        "method": "Get",
+        "urlTemplate": "/api/Security/User",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            }
+
+
+
+          ],
+          "representations": []
+        },
+        "description": "Get user details from the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success"
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/get-api-genogram-security-user')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Delete user details from the database",
+        "method": "Delete",
+        "urlTemplate": "/api/Security/User",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            }
+
+
+
+          ],
+          "representations": []
+        },
+        "description": "Delete user details from the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success"
+          },
+          {
+            "statusCode": 204,
+            "description": "No content"
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/delete-api-genogram-security-user')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "displayName": "Post user details to the database",
+        "method": "Post",
+        "urlTemplate": "/api/Security/User",
+        "templateParameters": [],
+        "request": {
+          "queryParameters": [],
+          "headers": [
+            {
+              "name": "UserID",
+              "in": "header",
+              "schema": {
+                "type": "String",
+                "description": "UPN of the user calling."
+              }
+            }
+
+
+
+          ],
+          "representations": []
+        },
+        "description": "Post user details to the database",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success"
+          },
+          {
+            "statusCode": 201,
+            "description": "Created"
+          },
+
+          {
+            "statusCode": 400,
+            "description": "Bad Request",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found",
+            "representations": [
+              {
+                "contentType": "application/json",
+                "examples": {
+                  "default": {
+                    "value": {}
+                  }
+                },
+                "schemaId": "[variables('schemaId')]",
+                "typeName": "ProblemDetails"
+              }
+            ],
+            "headers": []
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-api-genogram-security-user')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+
+    {
+      "properties": {
+        "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/DataSync/', 'Genogram-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",
+        "format": "rawxml-link"
+      },
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
+      "type": "Microsoft.ApiManagement/service/apis/policies",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/products",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', parameters('productName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ],
+      "properties": {
+        "description": "[parameters('productName')]",
+        "displayName": "[parameters('productName')]"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/products/apis",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', parameters('productName'), '/', variables('apiName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), parameters('productName'))]"
+      ]
+    }
+     
+  ]
+}
