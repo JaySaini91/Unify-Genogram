@@ -61,7 +61,32 @@
     </backend>
     <outbound>
         <base />
-    
+        <!-- apim-ss-logger is set in release variable-->
+		<set-variable name="respBody" value="@(context.Response.Body.As<string>(preserveContent: true))" />
+		<log-to-eventhub logger-id="__AUDITLOGGERID__">@{
+			var message = new JObject(
+			new JProperty("REFERENCE_ID", context.Variables["message-id"]),
+			new JProperty("DATE_TIMESTAMP", context.Variables["request-date-timestamp"]),
+			new JProperty("USER_NAME", context.Request.Headers.GetValueOrDefault("userName","")),
+			new JProperty("OPERATION_NAME", context.Operation.Name),
+			new JProperty("REQUEST_METHOD", context.Variables["api-request-method"]),
+			new JProperty("REQUEST_PATH", context.Variables["api-request-path"]),
+			new JProperty("REQUEST_QUERY", context.Variables["api-request-url-queryString"]),
+			new JProperty("REQUEST_BODY", context.Variables["api-request-body"]),
+			new JProperty("SERVICE_NAME",context.Deployment.ServiceName),
+			new JProperty("REQUEST_ID",context.RequestId),
+			new JProperty("IP_ADDRESS",context.Request.IpAddress),
+			new JProperty("BACKEND_REQUEST_METHOD", context.Request.Method),
+			new JProperty("BACKEND_REQUEST_PATH", context.Request.Url.Path),
+			new JProperty("BACKEND_REQUEST_QUERY", context.Request.Url.QueryString),
+			new JProperty("BACKEND_REQUEST_BODY", context.Request.Body?.As<string>(true)),
+			new JProperty("END_TIMESTAMP", DateTime.UtcNow),
+			new JProperty("RESPONSE_STATUSCODE", context.Response.StatusCode),
+			new JProperty("RESPONSE_STATUSREASON", context.Response.StatusReason),
+			new JProperty("RESPONSE_BODY", ((string)context.Variables["respBody"]).Replace("\n",""))
+			).ToString();
+			return message;
+			}</log-to-eventhub>
     </outbound>
     <on-error>
       <choose>

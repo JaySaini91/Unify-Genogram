@@ -28,7 +28,11 @@
     },
     "CosmosDb_Endpoint": {
       "type" : "string"
+    },
+    "ip-address-allowed-1":{
+      "type": "string"
     }
+
 
   },
   "variables": {
@@ -114,7 +118,22 @@
         "publishingUsername": "[concat('$',parameters('website-name'))]",
         "alwaysOn": true,
         "requestTracingEnabled": true,
-        "detailedErrorLoggingEnabled": true
+        "detailedErrorLoggingEnabled": true,
+        "ipSecurityRestrictions": [{
+                        "ipAddress": "[parameters('ip-address-allowed-1')]",
+                        "action": "Allow",
+                        "tag": "Default",
+                        "priority": 100,
+                        "name": "Allow from APIM (Private IP)",
+                        "description": "Allow from APIM"
+                    }, {
+                        "ipAddress": "Any",
+                        "action": "Deny",
+                        "priority": 2147483647,
+                        "name": "Deny all",
+                        "description": "Deny all access"
+                    }
+                ]
       }
     }
   ]

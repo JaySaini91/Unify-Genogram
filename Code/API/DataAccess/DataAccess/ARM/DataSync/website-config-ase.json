@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "website-name": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "app-insights-name": {
+      "type": "string"
+    },
+    "app-insights-resource-group-name": {
+      "type": "string"
+    },
+    "CosmosDb_Host": {
+      "type": "string"
+    },
+    "CosmosDB_Database": {
+      "type": "string"
+    },
+    "CosmosDB_ContainerName": {
+      "type": "string"
+    },
+    "CosmosDB_PrimaryKey": {
+      "type": "string"
+    },
+    "CosmosDb_Endpoint": {
+      "type" : "string"
+    },
+    "ip-address-allowed-1":{
+      "type": "string"
+    }
+
+
+  },
+  "variables": {
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2022-09-01",
+      "name": "[parameters('website-name')]",
+      "location": "Australia East",
+      "kind": "app",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "enabled": true,
+        "siteConfig": {
+          "appSettings": [
+            
+            {
+              "name": "ASPNETCORE_ENVIRONMENT",
+              "value": "[parameters('environment')]"
+            },
+            
+            {
+              "name": "CosmosDbSettings:Endpoint",
+              "value": "[parameters('CosmosDb_Endpoint')]"
+            },
+            {
+              "name": "CosmosDbSettings:Host",
+              "value": "[parameters('CosmosDb_Host')]"
+            },
+            {
+              "name": "CosmosDbSettings:DatabaseName",
+              "value": "[parameters('CosmosDB_Database')]"
+            },
+            {
+              "name": "CosmosDbSettings:ContainerName",
+              "value": "[parameters('CosmosDB_ContainerName')]"
+            },
+            {
+              "name": "CosmosDbSettings:PrimaryKey",
+              "value": "[parameters('CosmosDB_PrimaryKey')]"
+            },
+            {
+              "name": "CosmosDbSettings:Port",
+              "value": 443
+            },
+            {
+              "name": "CosmosDbSettings:EnableSSL",
+              "value": true
+
+            },
+            {
+              "name": "CosmosDBSettings:TokenExpiryInSeconds",
+              "value": 3600
+            }
+           
+            
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(parameters('website-name'), '/web')]",
+      "location": "Australia East",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('website-name'))]"
+      ],
+      "properties": {
+        "publishingUsername": "[concat('$',parameters('website-name'))]",
+        "alwaysOn": true,
+        "requestTracingEnabled": true,
+        "detailedErrorLoggingEnabled": true,
+        "ipSecurityRestrictions": [{
+                        "ipAddress": "[parameters('ip-address-allowed-1')]",
+                        "action": "Allow",
+                        "tag": "Default",
+                        "priority": 100,
+                        "name": "Allow from APIM (Private IP)",
+                        "description": "Allow from APIM"
+                    }, {
+                        "ipAddress": "Any",
+                        "action": "Deny",
+                        "priority": 2147483647,
+                        "name": "Deny all",
+                        "description": "Deny all access"
+                    }
+                ]
+      }
+    }
+  ]
+}
