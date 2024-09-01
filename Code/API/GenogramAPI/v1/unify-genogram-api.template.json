@@ -1487,7 +1487,7 @@
 
     {
       "properties": {
-        "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/', 'Genogram-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",
+        "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/NonDataSync/', 'Genogram-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",
         "format": "rawxml-link"
       },
       "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
