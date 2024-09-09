@@ -65,7 +65,7 @@
 		<set-variable name="respBody" value="@(context.Response.Body.As<string>(preserveContent: true))" />
 		<log-to-eventhub logger-id="__AUDITLOGGERID__">@{
 			var message = new JObject(
-			new JProperty("REFERENCE_ID", context.Variables["message-id"]),
+			
 			new JProperty("DATE_TIMESTAMP", context.Variables["request-date-timestamp"]),
 			new JProperty("USER_NAME", context.Request.Headers.GetValueOrDefault("userName","")),
 			new JProperty("OPERATION_NAME", context.Operation.Name),
