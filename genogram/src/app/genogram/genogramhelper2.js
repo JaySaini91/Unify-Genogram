@@ -198,7 +198,7 @@ export function initGenogram(loadSettings) {
   //     columnSpacing: 10,
   //   }),
   // });
-
+  go.Diagram.licenseKey = "288647e1b56743c702d90676423d6bbc5cf02d21de8616a05e5514a7ed5b3b16239ceb6a41d5de90d2f847af482d95dadac56a2192480732e43587d841e280ffb33575e1120c4fddf60173c4cdf279a9af7d78a296b027a78d7d88a1eabad39a09b8f5d41a9a0fa9397b07325361a955b2";
   myDiagram =
   new go.Diagram("myDiagramDiv",
     {

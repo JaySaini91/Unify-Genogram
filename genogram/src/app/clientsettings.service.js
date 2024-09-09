@@ -17,7 +17,7 @@ export class ClientSettings{
         this._api_base_url = params.get("_api_base_url");
         this.data =  params.get("data");
         this.mode = 1 ;
-        
+        console.log("data = "+ this.data);
         var data_params = this.data.split(";")
         for (var param in data_params){
             var keyVal = data_params[param].split(":");
@@ -26,8 +26,12 @@ export class ClientSettings{
             if(key == "cid"){
                 this.contact_id = val;
             }
-            if(key == "pid"){
+            if(key == "pid" || key == "{personId"){
                 this.person_id = val;
+            }
+            if(key == "{\"personId" && val != null){
+                console.log("person id = "+ val);
+                this.person_id = val.substring(1, val.length - 2);
             }
             if(key == "ltype"){
                 this.load_type = val;
@@ -39,6 +43,13 @@ export class ClientSettings{
                 this.mode = val;
             }
 
+        }
+        if(this.data.startsWith("{")){
+            this.data = JSON.parse(this.data);
+            if(this.data.personId != null){
+                this.person_id = this.data.personId;
+            }
+            console.log("person id = "+ this.person_id);
         }
     }
 
