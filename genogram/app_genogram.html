@@ -16,7 +16,14 @@
     <!--link rel="stylesheet" href="./src/main_new1.css"-->
     <link rel="stylesheet" href="/webresources/hs_style.css" />
     <link rel="stylesheet" href="webresources/hs_style.css" />
-
+    <style>
+        /* Add your inline CSS here */
+        .gshDisplay {
+                border-color: #c6b8f9;
+                opacity: 18%;
+                margin-bottom: 4px;
+        }
+    </style>
     <title>Genogram</title>
 </head>
 
@@ -702,19 +709,19 @@
         var option = document.createElement("option");
         option.text = "";
         option.value =  "SELECT ADDRESS";
-        addressSelect.appendChild(option);
+       // addressSelect.appendChild(option);
         var option = document.createElement("option");
         option.text = "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
         option.value =  "34 HOEY STREET, KEARNEYS SPRING, QLD, 4350";
-        addressSelect.appendChild(option);
+        //addressSelect.appendChild(option);
         option = document.createElement("option");
         option.text = "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
         option.value =  "111 GEORGE STREET, BEENLEIGH, QLD, 4207";
-        addressSelect.appendChild(option);
+        //addressSelect.appendChild(option);
     </script>
 
     <script id="code">
-        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IktRMnRBY3JFN2xCYVZWR0JtYzVGb2JnZEpvNCIsImtpZCI6IktRMnRBY3JFN2xCYVZWR0JtYzVGb2JnZEpvNCJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcyMzI3MzkzMSwibmJmIjoxNzIzMjczOTMxLCJleHAiOjE3MjMyNzc4MzEsImFpbyI6IkUyZGdZSmpwK0Yyd2JQcXJ0bHEvNEU4T01rYTJBQT09IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUJuQUFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6Ii05QVRwTXM1VjBtX2RIWUJYaGdnQUEiLCJ2ZXIiOiIxLjAiLCJ4bXNfaWRyZWwiOiI4IDcifQ.avtf_RObSOtwr477hu23_tgL6B9F0-o42Wz33dVckCdyc3175vpBMt2MhG4tpPN22T2k491Z0po7WDRyM1BCULTr6mjqOO2TadSrUBNzLXTL8BL1xnhLwlszO3fSlReJekJW0ejrF8TiHL1yT_JKvbTj7VqyC3lDSKIcsdiO4lH7mRFN9NuN4jPmjgDwJ1LeFKBrPCOtmWllqEvrqv3FGiFZvK7VkH1pj4uKwKsbshAgdlhQBJxyUKs_bnqykuGWHzlZcWZlsxh4iVCyyuuba4KMlBUe9NH1jgW2YXSKSNPc2Vdloq38ExgV4f2WKK4ftXWedcadKAj9K0Xon9BRrw"/*TE*/;
+        var AUTH_TOKEN = /*TS*/"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ikg5bmo1QU9Tc3dNcGhnMVNGeDdqYVYtbEI5dyIsImtpZCI6Ikg5bmo1QU9Tc3dNcGhnMVNGeDdqYVYtbEI5dyJ9.eyJhdWQiOiJodHRwczovL3VuaWZ5LXNpdDEwLmNybTYuZHluYW1pY3MuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTViOTA3YzItNzUyYi00ODUwLTg4YWQtODY5MzljZTUyMmYwLyIsImlhdCI6MTcyNTg4NjY3MiwibmJmIjoxNzI1ODg2NjcyLCJleHAiOjE3MjU4OTA1NzIsImFpbyI6IkUyZGdZRGorL29WMjUwemxtdHE5dFFLcmIxaDZBd0E9IiwiYXBwaWQiOiIwNWVlNTNjYi01Zjk2LTQ4MGYtOWI4OC1lZjQzOTdhYzg1NzEiLCJhcHBpZGFjciI6IjEiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC85NWI5MDdjMi03NTJiLTQ4NTAtODhhZC04NjkzOWNlNTIyZjAvIiwiaWR0eXAiOiJhcHAiLCJvaWQiOiI3NjdlMDIxMC01MzI2LTQ5NmMtYTBlOC1hMmIxYTY2NTU0MTAiLCJyaCI6IjAuQVdjQXdnZTVsU3QxVUVpSXJZYVRuT1VpOEFjQUFBQUFBQUFBd0FBQUFBQUFBQUEwQVFBLiIsInN1YiI6Ijc2N2UwMjEwLTUzMjYtNDk2Yy1hMGU4LWEyYjFhNjY1NTQxMCIsInRlbmFudF9yZWdpb25fc2NvcGUiOiJPQyIsInRpZCI6Ijk1YjkwN2MyLTc1MmItNDg1MC04OGFkLTg2OTM5Y2U1MjJmMCIsInV0aSI6ImdqaFBTNFRSV1U2a3g2ZWZCTHd2QUEiLCJ2ZXIiOiIxLjAiLCJ4bXNfaWRyZWwiOiI3IDQifQ.YrXsDz3P93bhhazbNxRRz2xJmpOJ_Fv5pbZRNayVNa6M590WLdHP6x6-ccEqDoNIF74EJCG9wR7FTvX-XTdJL_8J6RncdVBjUJd5RQ8Fhe1nX4OXfFqIktFjoHz8ZX4iR6YuN8sOJln-P3_-AZ85w02CRqE18ra0w5IrgkF6ck6M85J720_w2pR_7yE_H_tcDm2jhIbMFsVRRa3DF_fxaJ2vLgbWWdRYnqXJKO-x7X4E4Nb39JWkcWuugCdtv3BzUSzKPht39l0SZlqGZz52jhbkA3W_IEy8ABwql1F8ChxFe2CmWTeN4pJy3wF3kQFHV-awkp8vTF9kP9ILsBUG9A"/*TE*/;
 
         document.addEventListener(
             "DOMContentLoaded",
