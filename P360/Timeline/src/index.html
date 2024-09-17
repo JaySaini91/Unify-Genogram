@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Person 360 Timeline</title>
+    <!-- Uncomment for prod -->
+     <script
+      src="../../../ClientGlobalContext.js.aspx"
+      type="text/javascript"
+    ></script>
+    <link rel="stylesheet" type="text/css" href="./timeline.css" /> 
+    <!-- Uncomment for prod -->
+
+    <!-- Uncomment for local -->
+    <!--<link rel="stylesheet" type="text/css" href="../dist/styles.timeline.css" />-->
+    <!-- Uncomment for local -->
+  </head>
+  <body>
+    <section id="header" class="header">
+      <div class="menuBar" id="topBar">
+        <div><h4>Person 360 Timeline</h4></div>
+        <div class="menuButtons">
+          <span id="save" class="iconButton"
+            ><img src="./icons/PDF.svg" alt="PDF Icon" />Generate PDF</span
+          >
+          <span id="zoomOut" class="iconButton"
+            ><img src="./icons/ZoomOut.svg" alt="Zoom Out Icon" />Zoom Out</span
+          >
+          <span id="zoomIn" class="iconButton"
+            ><img src="./icons/ZoomIn.svg" alt="Zoom In Icon" />Zoom In</span
+          >
+          <div
+            id="yearSelectContainer"
+            style="display: flex; align-items: center; user-select: none"
+          >
+            <span id="yearDisplay">10 Years</span>
+          </div>
+        </div>
+      </div>
+      <div class="menuBar" id="bottomBar">
+        <div></div>
+        <div class="menuButtons">
+          <div id="recordTypeSelectContainer">
+            <div id="recordTypeSelect" class="custom-multiselect-container">
+              <button class="custom-multiselect-button">
+                <span>Select record types</span>
+                <img src="./icons/Dropdown.svg" alt="Dropdown Icon" />
+              </button>
+              <div class="custom-multiselect-dropdown"></div>
+            </div>
+          </div>
+
+          <div id="domainSelectContainer">
+            <div id="domainSelect" class="custom-multiselect-container">
+              <button class="custom-multiselect-button">
+                Select domains
+                <img src="./icons/Dropdown.svg" alt="Dropdown Icon" />
+              </button>
+              <div class="custom-multiselect-dropdown"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div id="legendButton" class="iconButton">
+        <img src="./icons/Legend.svg" alt="Legend Icon" /> Legend
+      </div>
+      <div id="legendPanel">
+        <div class="legendHeader">
+          <h4>Legend</h4>
+          <img src="./icons/Close.svg" id="closeLegend" alt="Close Icon" />
+        </div>
+
+        <section class="legendBody">
+          <div class="legendGroup">
+            <div class="legendRow">
+              <span id="secondaryRecordMark" class="legendMark"></span>
+              Secondary Record
+            </div>
+            <div class="legendRow">
+              <span id="alertMark" class="legendMark"></span>Person Alert
+            </div>
+          </div>
+
+          <div class="legendGroup">
+            <h5>Cases</h5>
+            <div class="legendRow">
+              <span id="caseCSMark" class="legendMark"></span>Child Safety
+            </div>
+            <div class="legendRow">
+              <span id="caseYJMark" class="legendMark"></span>Youth Justice
+            </div>
+            <div class="legendRow">
+              <span id="caseCommonMark" class="legendMark"></span>Common
+            </div>
+          </div>
+
+          <div class="legendGroup">
+            <h5>Orders</h5>
+            <div class="legendRow">
+              <span id="orderCSMark" class="legendMark"></span>Child Safety
+            </div>
+            <div class="legendRow">
+              <span id="orderYJMark" class="legendMark"></span>Youth Justice
+            </div>
+          </div>
+
+          <div class="legendGroup">
+            <h5>Business Unit</h5>
+            <div class="legendRow">
+              <span id="yjShape" class="legendShape"></span>Youth Justice
+            </div>
+            <div class="legendRow">
+              <span id="csShape" class="legendShape"></span>Child Safety
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="timeline"></div>
+    </main>
+    <!-- Uncomment for prod -->
+     <script src="./timeline.js"></script> 
+    <!-- Uncomment for prod -->
+
+    <!-- Uncomment for local -->
+    <!--<script src="../dist/main.timeline.js"></script>-->
+    <!-- Uncomment for local -->
+  </body>
+</html>
