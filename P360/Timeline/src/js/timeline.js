@@ -1,13 +1,13 @@
 import * as joint from "../../build/package/joint-plus.js";
-import * as d365 from "./utils/d365.js"; // Uncomment for prod
+// import * as d365 from "./utils/d365.js"; // Uncomment for prod
 import * as h from "./utils/helpers.js";
 import CustomMultiSelect from "./components/CustomMultiSelect.js";
-import DummyData from "./components/dummyRecord.js";
+import DummyData from "./components/dummyRecord.js"; // Uncomment for local
 
 h.setLoading(true, "Loading");
-const data = await d365.fetchPersonHistory(); // Uncomment for prod
-// let dummy = new DummyData(); // Uncomment for local
-// const data = dummy.getAllData(); // Uncomment for local
+// const data = await d365.fetchPersonHistory(); // Uncomment for prod
+let dummy = new DummyData(); // Uncomment for local
+const data = dummy.getAllData(); // Uncomment for local
 h.setLoading(false);
 
 if (!data || !data.Events) {
@@ -24,14 +24,9 @@ if (!data || !data.Events) {
   throw new Error("Failed to load person history. Please try again.");
 }
 
-data.Events.forEach((event) => {
-  let endDate = new Date(event.EndDate);
-  if (endDate.getUTCFullYear() > 2100) {
-    event.EndDate = "";
-  }
-});
-
 const { events, meta } = h.initializeEvents(data.Events);
+
+console.log(events);
 
 (async function (joint, document) {
   const zoomLevels = [20, 10, 5, 3, 0.12, 0.6];
@@ -50,7 +45,7 @@ const { events, meta } = h.initializeEvents(data.Events);
   const aspectRatio = 16 / 9;
 
   let timelineHeight = calculateTimelineHeight();
-  let paperWidth = timelineHeight * aspectRatio * 2; // Adjust the multiplier if needed
+  let paperWidth = timelineHeight * aspectRatio * 10; // Adjust the multiplier if needed
 
   function calculateTimelineHeight() {
     const vh = Math.max(
@@ -59,6 +54,13 @@ const { events, meta } = h.initializeEvents(data.Events);
     );
     const header = document.getElementById("header");
     return vh - (header ? header.offsetHeight : 0);
+  }
+
+  function calculateTimelineWidth() {
+    return Math.max(
+      document.documentElement.clientWidth || 0,
+      window.innerWidth || 0
+    );
   }
 
   function calculatePosition(date) {
@@ -137,25 +139,32 @@ const { events, meta } = h.initializeEvents(data.Events);
   document.getElementById("timeline").appendChild(scroller.el);
 
   // End graph and paper
-  function getHoverTitle(event) {
-    // Extract parent PersonNameID
-    const parentPersonNameID = event.PersonNameID;
-    
-    let roleVaue = event.PartyDetails?.find(
-      (person) => person.PersonNameID === parentPersonNameID
-        )?.Role || 'N/A';
-    
-    const titleContent = event.EventType + " - " + event.BarDescription + " - " + (roleVaue == null ? 'N/A' : roleVaue);
+  // function getHoverTitle(event) {
+  //   // Extract parent PersonNameID
+  //   const parentPersonNameID = event.PersonNameID;
 
-    return titleContent;
-  }
+  //   let roleVaue =
+  //     event.PartyDetails?.find(
+  //       (person) => person.PersonNameID === parentPersonNameID
+  //     )?.Role || "N/A";
+
+  //   const titleContent =
+  //     event.EventType +
+  //     " - " +
+  //     event.BarDescription +
+  //     " - " +
+  //     (roleVaue == null ? "N/A" : roleVaue);
+
+  //   return titleContent;
+  // }
 
   function createInfoPanel(event, barX, barY, barHeight) {
     //get event role
     let parentPersonNameID = event.PersonNameID;
-    let roleVaue = event.PartyDetails?.find(
+    let roleVaue =
+      event.PartyDetails?.find(
         (person) => person.PersonNameID === parentPersonNameID
-          )?.Role || 'N/A';
+      )?.Role || "N/A";
     let role = event.PersonNameID;
     const html = `
     <div class="infoPanel">
@@ -166,7 +175,9 @@ const { events, meta } = h.initializeEvents(data.Events);
           ${event.Title}
         </span>
         <span>
-          ${event.EventType} - ${event.BarDescription} - ${roleVaue == null? 'N/A': roleVaue}
+          ${event.EventType} - ${event.BarDescription} - ${
+      roleVaue == null ? "N/A" : roleVaue
+    }
         </span>
         <span>
             ${formatDate(new Date(event.startDate))} - ${
@@ -224,7 +235,7 @@ const { events, meta } = h.initializeEvents(data.Events);
     paper.on("cell:pointerclick", async function (cellView, evt, x, y) {
       if (cellView.model === infoPanel) {
         const clickedElement = evt.target;
-        
+
         const listItem = clickedElement.closest("li[data-index]");
         if (listItem) {
           var elements = paper.model.getElements();
@@ -466,13 +477,35 @@ const { events, meta } = h.initializeEvents(data.Events);
   }
 
   async function saveTimeline() {
-    joint.format.toPNG(paper, async function (imageData) {
-      let timelineSnapshot = "<div><img src='" + imageData + "' /></div>";
-      const tables = h.createTables(filteredEvents, filter);
-      const htmlTables = h.createHTMLTables(tables);
-      const payload = timelineSnapshot + htmlTables;
-      await d365.generateDocument(payload);
-    });
+    // joint.format.toPNG(paper, async function (imageData) {
+    //   // console.log(imageData);
+    //   let timelineSnapshot =
+    //     "<head></head><div><img src='" + imageData + "' /></div>";
+    //   const tables = h.createTables(filteredEvents, filter);
+    //   const htmlTables = h.createHTMLTables(tables);
+    //   const payload = timelineSnapshot + htmlTables;
+    //   await d365.generateDocument(payload);
+    // });
+
+    // joint.format.toSVG(paper, async function (svg) {
+    //   const tables = h.createTables(filteredEvents, filter);
+    //   const htmlTables = h.createHTMLTables(tables);
+    //   const payload = svg + htmlTables;
+    //   await d365.generateDocument(payload);
+    // });
+
+    // joint.format.openAsSVG(paper, {
+    //   area: {
+    //     width: calculateTimelineWidth(),
+    //     height: calculateTimelineHeight(),
+    //   },
+    // });
+
+    console.log('getArea()', paper.getArea())
+    console.log('getContentArea()', paper.getContentArea())
+    console.log('getContentBBox()', paper.getContentBBox())
+    console.log('getFitToContentArea()', paper.getFitToContentArea())
+    console.log('getFitToContentArea()', paper.getFitToContentArea())
   }
 
   window.addEventListener("resize", () => {
@@ -495,22 +528,22 @@ const { events, meta } = h.initializeEvents(data.Events);
   const saveButton = document.getElementById("save");
 
   saveButton.addEventListener("click", async () => {
-    if (isDocumentLoading) return;
+    // if (isDocumentLoading) return;
 
-    const saveButton = document.getElementById("save");
-    const originalContent = saveButton.innerHTML;
+    // const saveButton = document.getElementById("save");
+    // const originalContent = saveButton.innerHTML;
 
-    isDocumentLoading = true;
+    // isDocumentLoading = true;
 
-    saveButton.innerHTML =
-      '<img src="./icons/Spinner.svg" alt="Spinner Icon" class="spinner" />Generating PDF';
-    saveButton.style.cursor = "not-allowed";
+    // saveButton.innerHTML =
+    //   '<img src="./icons/Spinner.svg" alt="Spinner Icon" class="spinner" />Generating PDF';
+    // saveButton.style.cursor = "not-allowed";
 
-    setTimeout(() => {
-      saveButton.innerHTML = originalContent;
-      isDocumentLoading = false;
-      saveButton.style.cursor = "pointer";
-    }, 45000); // Fixed 45s timer to allow document generation based on average flow duration
+    // setTimeout(() => {
+    //   saveButton.innerHTML = originalContent;
+    //   isDocumentLoading = false;
+    //   saveButton.style.cursor = "pointer";
+    // }, 45000); // Fixed 45s timer to allow document generation based on average flow duration
 
     await saveTimeline();
   });
@@ -826,260 +859,191 @@ const { events, meta } = h.initializeEvents(data.Events);
 
   //NEW LANE CODE
 
-  function recalculateLaneNumbers(events) {
-    // Reset lane numbers for all events
-    function resetLaneNumbers(events) {
-        events.forEach(event => {
-            event.LaneNumber = null; // Reset LaneNumber field
-            if (event.ChildEvents && event.ChildEvents.length > 0) {
-                event.ChildEvents.forEach(childEvent => {
-                    childEvent.LaneNumber = null; // Reset child event LaneNumber as well
-                });
-            }
-        });
-    }
+  // function recalculateLaneNumbers(events) {
+  //   // Reset lane numbers for all events
+  //   function resetLaneNumbers(events) {
+  //     events.forEach((event) => {
+  //       event.LaneNumber = null; // Reset LaneNumber field
+  //       if (event.ChildEvents && event.ChildEvents.length > 0) {
+  //         event.ChildEvents.forEach((childEvent) => {
+  //           childEvent.LaneNumber = null; // Reset child event LaneNumber as well
+  //         });
+  //       }
+  //     });
+  //   }
 
-    // Helper function to check if two events overlap
-    function isOverlapping(event1, event2) {
-        return !(new Date(event1.endDate) <= new Date(event2.startDate) || new Date(event1.startDate) >= new Date(event2.endDate));
-    }
+  //   // Helper function to check if two events overlap
+  //   function isOverlapping(event1, event2) {
+  //     return !(
+  //       new Date(event1.endDate) <= new Date(event2.startDate) ||
+  //       new Date(event1.startDate) >= new Date(event2.endDate)
+  //     );
+  //   }
 
-    // Step 1: Assign lane numbers to parent events that have child events, and ensure parent-child relationship
-    function assignParentLaneNumbers(events) {
-        const assignedEvents = [];
+  //   // Step 1: Assign lane numbers to parent events that have child events, and ensure parent-child relationship
+  //   function assignParentLaneNumbers(events) {
+  //     const assignedEvents = [];
 
-        events.forEach(event => {
-            if (event.ChildEvents && event.ChildEvents.length > 0) {
-                let laneNumber = initializeLane(event);
-                
-                // Check for overlaps with previously assigned events
-                while (assignedEvents.some(assignedEvent => isOverlapping(assignedEvent, event) && assignedEvent.LaneNumber === laneNumber)) {
-                    laneNumber += (event.RecordType === 'Case' || event.RecordType === 'Secondary') ? -1 : 1;
-                }
+  //     events.forEach((event) => {
+  //       if (event.ChildEvents && event.ChildEvents.length > 0) {
+  //         let laneNumber = initializeLane(event);
 
-                // Assign the lane number to the parent
-                event.LaneNumber = laneNumber;
+  //         // Check for overlaps with previously assigned events
+  //         while (
+  //           assignedEvents.some(
+  //             (assignedEvent) =>
+  //               isOverlapping(assignedEvent, event) &&
+  //               assignedEvent.LaneNumber === laneNumber
+  //           )
+  //         ) {
+  //           laneNumber +=
+  //             event.RecordType === "Case" || event.RecordType === "Secondary"
+  //               ? -1
+  //               : 1;
+  //         }
 
-                // Assign the adjacent lane number to each child event, ensuring incremented adjacent number
-                assignChildLaneNumbers(event, event.LaneNumber);
+  //         // Assign the lane number to the parent
+  //         event.LaneNumber = laneNumber;
 
-                // Store assigned event for future overlap checks
-                assignedEvents.push(event);
-                assignedEvents.push(...event.ChildEvents); // Also store child events
-            }
-        });
-    }
+  //         // Assign the adjacent lane number to each child event, ensuring incremented adjacent number
+  //         assignChildLaneNumbers(event, event.LaneNumber);
 
-    // Step 2: Assign lane numbers to child (Secondary) events, adjacent to parent with an increment
-    function assignChildLaneNumbers(parentEvent, parentLaneNumber) {
-        parentEvent.ChildEvents.forEach((childEvent, index) => {
-            // Assign incremented adjacent lane number for each child event
-            childEvent.LaneNumber = parentLaneNumber + ((parentEvent.RecordType === 'Case') ? -1 * (index + 1) : (index + 1));
-        });
-    }
+  //         // Store assigned event for future overlap checks
+  //         assignedEvents.push(event);
+  //         assignedEvents.push(...event.ChildEvents); // Also store child events
+  //       }
+  //     });
+  //   }
 
-    // Step 3: Assign lane numbers to other events that don't have child events and make sure they don't overlap
-    function assignOtherLaneNumbers(events) {
-        const assignedEvents = events.filter(event => event.LaneNumber !== null); // Get events already assigned lanes (including parent-child)
+  //   // Step 2: Assign lane numbers to child (Secondary) events, adjacent to parent with an increment
+  //   function assignChildLaneNumbers(parentEvent, parentLaneNumber) {
+  //     parentEvent.ChildEvents.forEach((childEvent, index) => {
+  //       // Assign incremented adjacent lane number for each child event
+  //       childEvent.LaneNumber =
+  //         parentLaneNumber +
+  //         (parentEvent.RecordType === "Case" ? -1 * (index + 1) : index + 1);
+  //     });
+  //   }
 
-        // Filter out events that already have child events (these were assigned in previous steps)
-        let otherEvents = events.filter(event => !event.ChildEvents || event.ChildEvents.length === 0);
+  //   // Step 3: Assign lane numbers to other events that don't have child events and make sure they don't overlap
+  //   function assignOtherLaneNumbers(events) {
+  //     const assignedEvents = events.filter(
+  //       (event) => event.LaneNumber !== null
+  //     ); // Get events already assigned lanes (including parent-child)
 
-        otherEvents.forEach(event => {
-            let laneNumber = initializeLane(event);
+  //     // Filter out events that already have child events (these were assigned in previous steps)
+  //     let otherEvents = events.filter(
+  //       (event) => !event.ChildEvents || event.ChildEvents.length === 0
+  //     );
 
-            // Check for overlap with already assigned events
-            while (assignedEvents.some(assignedEvent => isOverlapping(assignedEvent, event) && assignedEvent.LaneNumber === laneNumber)) {
-                laneNumber += (event.RecordType === 'Case') ? -1 : 1;
-            }
+  //     otherEvents.forEach((event) => {
+  //       let laneNumber = initializeLane(event);
 
-            // Assign the lane number to this event
-            event.LaneNumber = laneNumber;
+  //       // Check for overlap with already assigned events
+  //       while (
+  //         assignedEvents.some(
+  //           (assignedEvent) =>
+  //             isOverlapping(assignedEvent, event) &&
+  //             assignedEvent.LaneNumber === laneNumber
+  //         )
+  //       ) {
+  //         laneNumber += event.RecordType === "Case" ? -1 : 1;
+  //       }
 
-            // Store the event in assignedEvents to avoid future overlaps
-            assignedEvents.push(event);
-        });
-    }
+  //       // Assign the lane number to this event
+  //       event.LaneNumber = laneNumber;
 
-    // Initialize lane numbers based on RecordType
-    function initializeLane(event) {
-        if (event.RecordType === 'Case') {
-            return -1;
-        } else if (event.RecordType === 'Order' || event.RecordType === 'Alert') {
-            return 1;
-        } else if (event.RecordType === 'Secondary') {
-            return null; // For secondary, we'll assign based on the parent
-        }
-    }
+  //       // Store the event in assignedEvents to avoid future overlaps
+  //       assignedEvents.push(event);
+  //     });
+  //   }
 
-    // Sort events by start date
-    events.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+  //   // Initialize lane numbers based on RecordType
+  //   function initializeLane(event) {
+  //     if (event.RecordType === "Case") {
+  //       return -1;
+  //     } else if (event.RecordType === "Order" || event.RecordType === "Alert") {
+  //       return 1;
+  //     } else if (event.RecordType === "Secondary") {
+  //       return null; // For secondary, we'll assign based on the parent
+  //     }
+  //   }
 
-    // Step 1: Reset all LaneNumber fields
-    resetLaneNumbers(events);
+  //   // Sort events by start date
+  //   events.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
 
-    // Step 2: Assign LaneNumbers to parent events with child events
-    assignParentLaneNumbers(events);
+  //   // Step 1: Reset all LaneNumber fields
+  //   resetLaneNumbers(events);
 
-    // Step 3: Assign LaneNumbers to other events
-    assignOtherLaneNumbers(events);
+  //   // Step 2: Assign LaneNumbers to parent events with child events
+  //   assignParentLaneNumbers(events);
 
-    return events;
-  }
-  //NEW LANE CODE ENDS
+  //   // Step 3: Assign LaneNumbers to other events
+  //   assignOtherLaneNumbers(events);
+
+  //   return events;
+  // }
+  // //NEW LANE CODE ENDS
 
   function renderEvents() {
     let LHS = []; // LHS of timeline, Cases and Secondary records
     let RHS = []; // RHS of timeline, Orders and Alerts
-    let alertStartLane = 1; // The lane in which alert events should start, 1 more than last order
-    let secondaryStartLane = -1; // The lane in which secondary events should start, 1 less than last case
-    
-    //assignLaneNumbers(filteredEvents);
-    //filteredEvents = events;
-    // Insert secondary events after parent cases
-    let newFilteredEvents = [];
-    for (let i = events.length - 1; i >= 0; i--) {
-      const currentEvent = events[i];
-      if (currentEvent.RecordType === "Secondary") {
-        const parentIdx = events.findIndex(
-          (e) => e.EventId === currentEvent.ParentEventId
-        );
 
-        if (parentIdx !== -1) {
-          const [secondaryEvent] = events.splice(i, 1);
-          events.splice(parentIdx + 1, 0, secondaryEvent);
+    let filteredEvents = filterEvents(events, filter);
+
+    // Helper function to place an event in a lane
+    function placeEvent(event, lanes, laneDirection) {
+      let placed = false;
+      // Iterate through existing lanes to find a suitable lane
+      for (let i = 0; i < lanes.length; i++) {
+        const lane = lanes[i];
+        if (lane.every((ev) => !isOverlap(event, ev))) {
+          event.lane = laneDirection * (i + 1); // Set the lane number
+          lane.push(event);
+          placed = true;
+          break;
         }
+      }
+      // If no suitable lane found, create a new one
+      if (!placed) {
+        event.lane = laneDirection * (lanes.length + 1);
+        lanes.push([event]);
       }
     }
 
-    events.forEach((event) => {
-      if (event.RecordType === "Case") {
-        let placed = false;
+    filteredEvents.forEach((event) => {
+      const { RecordType, ChildEvents } = event;
 
-        // Iterate through existing lanes to find a suitable lane
-        for (let i = 0; i < LHS.length; i++) {
-          const lane = LHS[i];
-          
-          if (lane.every((ev) => !isOverlap(event, ev))) {
-            event.lane = -(i + 1); // Lanes are 1-indexed
+      // Place Case and Secondary events on the LHS, Orders and Alerts on the RHS
+      if (RecordType === "Case" || RecordType === "Secondary") {
+        placeEvent(event, LHS, -1); // LHS lanes are negative
+      } else if (RecordType === "Order" || RecordType === "Alert") {
+        placeEvent(event, RHS, 1); // RHS lanes are positive
+      }
 
-            lane.push(event);
-            placed = true;
-            break;
-          }
-        }
-
-        if (!placed) {
-          event.lane = -1 * (LHS.length + 1); // New lane number
-          LHS.push([event]);
-          secondaryStartLane--;
-        }
-      } else if (event.RecordType === "Secondary") {
-        let placed = false;
-        if (event.RecordType === "Secondary" && event.ParentEventId) {
-          // Place secondary event in a new lane near its parent case
-          for (let i = 0; i < LHS.length; i++) {
-            const lane = LHS[i];
-            const parentIndex = lane.findIndex(
-              (e) => e.EventId === event.ParentEventId
-            );
-
-            if (parentIndex !== -1) {
-              // Create a new lane for the secondary event right after the parent case's lane
-              const newLaneIndex = i + 1;
-              event.lane = -1 * (newLaneIndex + 1); // Assign a new lane number, negative to signify LHS
-
-              // Insert the new lane at the calculated position
-              LHS.splice(newLaneIndex, 0, [event]);
-
-              // Update lane numbers for all subsequent lanes
-              for (let j = newLaneIndex + 1; j < LHS.length; j++) {
-                LHS[j].forEach((e) => (e.lane = -1 * (j - 1)));
-              }
-              secondaryStartLane--;
-              placed = true;
-              break;
-            }
-          }
-        }
-
-        if (!placed) {
-          // Find a suitable lane for standalone secondary events
-          for (let i = LHS.length - 1; i >= Math.abs(secondaryStartLane); i--) {
-            if (LHS[i].every((e) => !isOverlap(event, e))) {
-              event.lane = -1 * (i + 1);
-              LHS[i].push(event);
-              placed = true;
-              break;
-            }
-          }
-          if (!placed) {
-            // No non-overlapping lane found, start a new lane at the end
-            event.lane = secondaryStartLane;
-            LHS.push([event]);
-            secondaryStartLane--;
-          }
-        }
-      } else if (event.RecordType === "Order") {
-        let placed = false;
-
-        // Iterate through existing lanes to find a suitable lane
-        for (let i = 0; i < RHS.length; i++) {
-          const lane = RHS[i];
-          const lastEventInLane = lane[lane.length - 1];
-
-          // Check if the event can be placed in the current lane without overlap
-          if (!isOverlap(event, lastEventInLane)) {
-            event.lane = i + 1; // Lanes are 1-indexed
-            lane.push(event);
-            placed = true;
-            break;
-          }
-        }
-
-        // If no suitable lane was found, create a new lane
-        if (!placed) {
-          event.lane = RHS.length + 1; // New lane number
-          RHS.push([event]);
-          alertStartLane++;
-        }
-      } else if (event.RecordType === "Alert") {
-        let placed = false;
-
-        // Iterate through existing lanes to find a suitable lane
-        for (let i = alertStartLane - 1; i < RHS.length; i++) {
-          const lane = RHS[i];
-          const lastEventInLane = lane[lane.length - 1];
-
-          // Check if the event can be placed in the current lane without overlap
-          if (!isOverlap(event, lastEventInLane)) {
-            event.lane = i + 1; // Lanes are 1-indexed
-            lane.push(event);
-            placed = true;
-            break;
-          }
-        }
-
-        // If no suitable lane was found, create a new lane
-        if (!placed) {
-          event.lane = RHS.length + 1; // New lane number
-          RHS.push([event]);
-        }
+      // Handle child events if any
+      if (ChildEvents && RecordType === "Case") {
+        const parentLaneIndex = Math.abs(event.lane) - 1;
+        ChildEvents.events.forEach((childEvent) => {
+          // Child events must be placed in a lane adjacent to the parent's lane
+          placeEvent(childEvent, LHS, -1, parentLaneIndex + 1);
+        });
       }
     });
-    newFilteredEvents = filterEvents(events,filter)
-    newFilteredEvents.forEach((event) => {
+
+    // Render the bars for each event
+    filteredEvents.forEach((event) => {
       renderBar(event);
+      const { ChildEvents, RecordType } = event;
+      // Render bars for child events if they are "Secondary"
+      if (ChildEvents && RecordType === "Case") {
+        ChildEvents.events.forEach((childEvent) => {
+          if (childEvent.RecordType === "Secondary") {
+            renderBar(childEvent);
+          }
+        });
+      }
     });
-  }
-
-  function pushByOverlap(placed, event) {
-    if (!isOverlap(event, lastEventInLane)) {
-      event.lane = i + 1; // Lanes are 1-indexed
-      lane.push(event);
-      placed = true;
-    }
-    return event;
   }
 
   // Function to check if two events overlap
@@ -1092,38 +1056,47 @@ const { events, meta } = h.initializeEvents(data.Events);
 
   function renderBar(event) {
     let barX;
-    let roleValue = event.PartyDetails?.find(
-      (person) => person?.PersonNameID === event.PersonNameID
-        )?.Role || 'N/A';
-    
+    let roleValue =
+      event.PartyDetails?.find(
+        (person) => person?.PersonNameID === event.PersonNameID
+      )?.Role || "N/A";
+
     if (event.lane < 0) {
       barX = centerX(BAR_WIDTH) - barBaseGap + event.lane * barGap;
     } else {
       barX = centerX(BAR_WIDTH) + barBaseGap + event.lane * barGap;
     }
+
     let barY;
     if (event.renderEndDate > startDate) {
-      // This event ended beyond the current cut off date so cut rendering at cut off date
       barY = calculatePosition(startDate);
     } else {
       barY = calculatePosition(event.renderEndDate);
     }
+
     let endY;
     if (event.startDate < endDate) {
-      // This event started earlier than current cut off date so cut rendering at cut off date
       endY = calculatePosition(endDate);
     } else {
       endY = calculatePosition(event.startDate);
     }
-    const barHeight = endY - barY;
+
+    let barHeight = endY - barY;
+
+    // Calculate the expected text height based on the number of lines or character length
+    const textLength = event.BarDescription.length;
+    const estimatedTextHeight = textLength * 7; // Estimated height (or adjust the multiplier if needed)
+
     const bar = new joint.shapes.standard.Rectangle({ z: 4 });
     bar.position(barX, barY);
-    bar.resize(BAR_WIDTH, barHeight);
+    bar.resize(BAR_WIDTH, barHeight); // BAR_WIDTH remains unchanged
     bar.attr({
       class: "event",
       root: {
         cursor: "pointer",
-        title: `${event.BarDescription} - ${event.Domain} - ${roleValue == null ? 'N/A' : roleValue}`,
+        title: `${event.BarDescription} - ${event.Domain} - ${
+          roleValue == null ? "N/A" : roleValue
+        }`,
       },
       body: {
         fill: event.barColor,
@@ -1131,12 +1104,14 @@ const { events, meta } = h.initializeEvents(data.Events);
         stroke: event.barBorderColor,
       },
       label: {
-        text: event.BarDescription,
+        text: estimatedTextHeight < barHeight ? event.BarDescription : "",
         fill: event.barLabelColor,
         fontWeight: "600",
         transform: `rotate(-90, ${BAR_WIDTH / 2}, ${barHeight / 2})`,
       },
     });
+
+    // Additional domain-specific marks
     if (event.Domain === "CS") {
       const radius = 5;
       const circleMark = new joint.shapes.standard.Ellipse({ z: 5 });
@@ -1167,7 +1142,9 @@ const { events, meta } = h.initializeEvents(data.Events);
       diamondMark.rotate(45);
       graph.addCell(diamondMark);
     }
+
     graph.addCell(bar);
+
     const infoPanel = createInfoPanel(event, barX, barY, barHeight);
     const link = createLink(
       event.lane,
@@ -1178,6 +1155,7 @@ const { events, meta } = h.initializeEvents(data.Events);
       infoPanel.attributes.position.y,
       infoPanel.attributes.size.width
     );
+
     setupEventClickHandlers(bar, infoPanel, link, event);
   }
 
@@ -1237,101 +1215,17 @@ const { events, meta } = h.initializeEvents(data.Events);
   ];
 
   const recordTypeElement = document.getElementById("recordTypeSelect");
-  //NEW CODE TEMP
 
-  const badge = document.querySelector(".badge");
-  const allCheckbox = document.getElementById("option-All");
-  const checkboxes = document.querySelectorAll(
-    '.custom-multiselect-dropdown input[type="checkbox"]'
-  );
-  const dropdown = document.querySelector(".custom-multiselect-dropdown");
-  const dropdownButton = document.querySelector(".custom-multiselect-button");
-
-  function setDefault() {
-    allCheckbox.checked = true;
-    checkAllCheckboxes();
-  }
-
-  function updateBadge() {
-    const checkedCount = allCheckbox.checked ? 4 : filter.recordTypes.length;
-    badge.textContent = checkedCount; // Update badge with the count
-  }
-
-  function checkAllCheckboxes() {
-    checkboxes.forEach((checkbox) => {
-      if (checkbox.value !== "All") {
-        checkbox.checked = true;
-        checkbox.disabled = true;
-      }
-      if (!filter.recordTypes.includes(checkbox.value)) {
-        filter.recordTypes.push(checkbox.value);
-      }
-    });
-    handleRecordTypeChange(filter.recordTypes);
-  }
-
-  // Function to reset checkboxes and enable them when "All" is unchecked
-  function resetCheckboxes() {
-    checkboxes.forEach((checkbox) => {
-      if (checkbox.value !== "All") {
-        checkbox.checked = false;
-        checkbox.disabled = false;
-      }
-    });
-    // Clear the filters array
-    filter.recordTypes = [];
-    handleRecordTypeChange(filter.recordTypes);
-  }
-
-  // Event listener for the "All" checkbox
-  allCheckbox.addEventListener("change", (event) => {
-    if (event.target.checked) {
-      checkAllCheckboxes();
-    } else {
-      resetCheckboxes();
-    }
-    updateBadge();
-  });
-
-  // Event listeners for other checkboxes
-  checkboxes.forEach((checkbox) => {
-    if (checkbox.value !== "All") {
-      checkbox.addEventListener("change", (event) => {
-        const checkboxValue = event.target.value;
-
-        if (event.target.checked) {
-          if (!filter.recordTypes.includes(checkboxValue)) {
-            filter.recordTypes.push(checkboxValue);
-          }
-        } else {
-          filter.recordTypes = filter.recordTypes.filter(
-            (item) => item !== checkboxValue
-          );
-          allCheckbox.checked = false;
-        }
-        handleRecordTypeChange(filter.recordTypes);
-        updateBadge();
-      });
-    }
-  });
-  dropdownButton.addEventListener("click", () => {
-    if (dropdown.style.display === "none") {
-      dropdown.style.display = "block";
-    } else {
-      dropdown.style.display = "none";
-    }
-  });
-  //NEW CODE TEMP ENDS
   const handleRecordTypeChange = (selectedValues) => {
     filterProxy.recordTypes = selectedValues;
   };
 
-  // new CustomMultiSelect(
-  //   recordTypeElement,
-  //   recordTypeOptions,
-  //   "Record Types",
-  //   handleRecordTypeChange
-  // );
+  new CustomMultiSelect(
+    recordTypeElement,
+    recordTypeOptions,
+    "Record Types",
+    handleRecordTypeChange
+  );
 
   // Domain filter
   const domainOptions = [
@@ -1347,8 +1241,6 @@ const { events, meta } = h.initializeEvents(data.Events);
     filterProxy.domains = selectedValues;
   };
 
-  setDefault();
-  dropdown.style.display = "none";
   new CustomMultiSelect(
     domainElement,
     domainOptions,
@@ -1386,15 +1278,12 @@ const { events, meta } = h.initializeEvents(data.Events);
   }
 
   function filterEvents(events, filter) {
-    const cutOffDate = getCutOffDate(filter.dateRange);
-
     return events.filter((event) => {
       return (
         (filter.domains.includes("All") ||
           filter.domains.includes(event.Domain)) &&
         (filter.recordTypes.includes("All") ||
-          filter.recordTypes.includes(event.RecordType)) &&
-        event.endDate >= cutOffDate
+          filter.recordTypes.includes(event.RecordType))
       );
     });
   }

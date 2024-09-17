@@ -242,6 +242,21 @@ export function showToast(type, message) {
   }, 3000); // Adjust time as needed
 }
 
+const excludedTypes = [
+  "TAO",
+  "CAO",
+  "CPO",
+  "ESC",
+  "MOV",
+  "LIFE",
+  "TFR",
+  "YJIN",
+  "SUPP",
+  "BAIL",
+  "CPH",
+  "TCO",
+];
+
 export function initializeEvents(events) {
   let meta = {
     domains: [],
@@ -249,9 +264,22 @@ export function initializeEvents(events) {
     latestEndDate: new Date(1900, 0, 1),
   };
 
-  let initializedEvents = events.map((event) => {
+  let filteredEvents = events.filter(
+    (ev) => !excludedTypes.includes(ev.BarDescription)
+  );
+
+  let initializedEvents = filteredEvents.map((event) => {
     const startDate = event.StartDate ? new Date(event.StartDate) : new Date();
-    const endDate = event.EndDate ? new Date(event.EndDate) : new Date();
+    const endDate =
+      !event.EndDate || event.EndDate === "9999-12-31T00:00:00.000Z"
+        ? new Date()
+        : new Date(event.EndDate);
+    const renderEndDate =
+      endDate - startDate < 604800000 // Set minimum render date to a week so bars are clickable
+        ? new Date(
+            new Date(startDate).setDate(new Date(startDate).getDate() + 7)
+          )
+        : endDate;
     const { barColor, barBorderColor, barLabelColor } = getMappings(
       event.RecordType,
       event.Domain,
@@ -266,20 +294,19 @@ export function initializeEvents(events) {
     if (endDate > meta.latestEndDate) {
       meta.latestEndDate = endDate;
     }
+    let ChildEvents = event.ChildEvents;
+    if (ChildEvents) {
+      ChildEvents = initializeEvents(event.ChildEvents);
+    }
     return {
       ...event,
       startDate,
       endDate,
-      renderEndDate:
-        endDate - startDate < 604800000 // Set minimum render date to a week so bars are clickable
-          ? new Date(
-              new Date(startDate).setDate(new Date(startDate).getDate() + 7)
-            )
-          : endDate,
-
+      renderEndDate,
       barColor,
       barBorderColor,
       barLabelColor,
+      ChildEvents,
     };
   });
 
@@ -351,11 +378,6 @@ const recordTypeMappings = {
           barBorderColor: "#418325",
           barLabelColor: "#000000",
         },
-        SCAN: {
-          barColor: "#1F7A6A",
-          barBorderColor: "#1F7A6A",
-          barLabelColor: "#FFFFFF",
-        },
       },
       UNIFY: {
         SNSSI: {
@@ -404,19 +426,36 @@ const recordTypeMappings = {
 function getMappings(recordType, domain, barDescription) {
   const record = recordTypeMappings[recordType];
 
-  // If the recordType doesn't exist, return null
-  if (!record) return null;
+  // If the recordType doesn't exist, return default colors
+  if (!record) {
+    return {
+      barColor: "#E2F8F4",
+      barBorderColor: "#1F7A6A",
+      barLabelColor: "#000000",
+    };
+  }
 
   // If the recordType doesn't have a domain, return its properties directly
   if (!record.domain) {
-    const { barColor, barBorderColor, barLabelColor } = record;
+    const {
+      barColor = "#E2F8F4",
+      barBorderColor = "#1F7A6A",
+      barLabelColor = "#000000",
+    } = record;
     return { barColor, barBorderColor, barLabelColor };
   }
 
   // Retrieve the domain mappings
   const domainMappings = record.domain[domain];
-  // If the domain doesn't exist, return null
-  if (!domainMappings) return null;
+
+  // If the domain doesn't exist, return default colors
+  if (!domainMappings) {
+    return {
+      barColor: "#E2F8F4",
+      barBorderColor: "#1F7A6A",
+      barLabelColor: "#000000",
+    };
+  }
 
   // If barDescription is provided, return its properties
   if (barDescription) {
@@ -429,7 +468,11 @@ function getMappings(recordType, domain, barDescription) {
   }
 
   // If barDescription is not provided, return the domain properties
-  const { barColor, barBorderColor, barLabelColor } = domainMappings;
+  const {
+    barColor = "#E2F8F4",
+    barBorderColor = "#1F7A6A",
+    barLabelColor = "#000000",
+  } = domainMappings;
   return {
     barColor,
     barBorderColor,

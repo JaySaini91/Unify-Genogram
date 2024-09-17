@@ -15,6 +15,10 @@ export default class CustomMultiSelect {
   }
 
   createOptions() {
+    const fragment = document.createDocumentFragment(); // Batch DOM insertion
+
+    let isAllDefault = false;
+
     this.options.forEach((option) => {
       const optionElement = document.createElement("div");
       optionElement.classList.add("custom-multiselect-option");
@@ -31,13 +35,22 @@ export default class CustomMultiSelect {
 
       optionElement.appendChild(checkbox);
       optionElement.appendChild(label);
-      this.dropdown.appendChild(optionElement);
+      fragment.appendChild(optionElement);
 
       if (option.default) {
         checkbox.checked = true;
         this.selectedOptions.add(option.value);
+
+        if (option.value === "All") {
+          isAllDefault = true;
+        }
       }
     });
+    this.dropdown.appendChild(fragment); // Single DOM insertion
+
+    if (isAllDefault) {
+      this.checkAll(true);
+    }
 
     this.updateButtonText();
   }
@@ -56,19 +69,47 @@ export default class CustomMultiSelect {
 
   handleOptionClick(e) {
     const optionElement = e.target.closest(".custom-multiselect-option");
-    if (optionElement) {
-      const checkbox = optionElement.querySelector('input[type="checkbox"]');
+    if (!optionElement) return; // Ensure a valid element is clicked
+
+    const value = optionElement.dataset.value;
+    const checkbox = optionElement.querySelector('input[type="checkbox"]');
+
+    if (checkbox.disabled) return;
+
+    if (value === "All") {
+      checkbox.checked = !checkbox.checked;
+      this.checkAll(checkbox.checked);
+    } else {
       checkbox.checked = !checkbox.checked;
       this.updateSelectedOptions(checkbox);
     }
   }
 
   updateSelectedOptions(checkbox) {
+    const value = checkbox.value;
     if (checkbox.checked) {
-      this.selectedOptions.add(checkbox.value);
+      this.selectedOptions.add(value);
     } else {
-      this.selectedOptions.delete(checkbox.value);
+      this.selectedOptions.delete(value);
     }
+
+    this.onChange(Array.from(this.selectedOptions));
+    this.updateButtonText(); // Only update button text once after all changes
+  }
+
+  checkAll(checked) {
+    const checkBoxes = this.dropdown.querySelectorAll(
+      '.custom-multiselect-option:not([data-value="All"]) input[type="checkbox"]'
+    );
+
+    // Use a single loop to update selectedOptions and checkboxes in one go
+    const selected = checked ? this.options.map((opt) => opt.value) : [];
+    this.selectedOptions = new Set(checked ? selected : []);
+
+    checkBoxes.forEach((checkBox) => {
+      checkBox.checked = checked;
+      checkBox.disabled = checked; // Disable if "All" is checked
+    });
 
     this.updateButtonText();
     this.onChange(Array.from(this.selectedOptions));
