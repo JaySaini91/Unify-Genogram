@@ -33,7 +33,7 @@ function getMimeType(fileName) {
 async function fetchDocument2(documentName){
   var execute_hs_getpersoneventdocument_Request = {
     // Parameters
-    Target: "icms-forms/infopath-forms/F01/North%20Queensland%20Regional%20Intake%20Service/2013-02/Documents/A11548BB.pdf", // Edm.String
+    Target: documentName, // Edm.String
    
     getMetadata: function () {
       return {
@@ -59,6 +59,9 @@ async function fetchDocument2(documentName){
     console.log(error.message);
   });
 }
+
+
+
 async function fetchDocument(documentName) {
   const getPersonEventDocument = {
     Target: documentName,
@@ -77,7 +80,6 @@ async function fetchDocument(documentName) {
   try {
     const response = await window.parent.Xrm.WebApi.execute(getPersonEventDocument);
     
-    // Check if response is valid
     if (response.ok) {
       const responseBody = await response.json();
       const documentResponse = responseBody["response"];
@@ -133,14 +135,31 @@ export async function openDocument(documentName) {
 }
 
 export async function openRecord(entityName, eventId) {
-  if (window.Xrm) {
-    await window.Xrm.Navigation.navigateTo(
-      {
-        pageType: "entityrecord",
-        entityName: entityName,
-        entityId: eventId,
-      },
-      { target: 2 }
-    );
+  if (window.Xrm && window.Xrm.Navigation) {
+    console.log('Opening record in modal dialog');
+
+    const pageInput = {
+      pageType: "entityrecord",
+      entityName: entityName,
+      entityId: eventId, // No need for GUID formatting
+    };
+
+    const navigationOptions = {
+      target: 2, // Opens as a modal
+      position: 1, // Opens in the center
+      height: { value: 80, unit: "%" }, // Optional: Set the height of the modal
+      width: { value: 70, unit: "%" }, // Optional: Set the width of the modal
+    };
+
+    try {
+      await window.Xrm.Navigation.navigateTo(pageInput, navigationOptions);
+      console.log('Record opened successfully in modal');
+    } catch (error) {
+      console.error('Error opening record in modal:', error);
+    }
+  } else {
+    console.error('Xrm.Navigation is not available');
   }
 }
+
+

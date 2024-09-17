@@ -9,6 +9,7 @@ import EventDataType from "./models/EventDataType";
 import ChildEventDataType from "./models/ChildEventDataType";
 import PartyDataType from "./models/PartyDataType";
 import DocumentsDataType from "./models/DocumentsDataType";
+import FormDocumentDataType from "./models/FormDocumentDataType";
 
 interface TableProps {
   data: EventDataType[];
@@ -138,13 +139,13 @@ const Table: React.FC<TableProps> = ({ data }) => {
         title: "Start Date",
         dataIndex: "startDate",
         key: "startDate",
-        render: (date) => new Date(date).toLocaleDateString(),
+        render: (date) => (date ? new Date(date).toLocaleDateString() : ""),
       },
       {
         title: "End Date",
         dataIndex: "endDate",
         key: "endDate",
-        render: (date) => new Date(date).toLocaleDateString(),
+        render: (date) => (date ? new Date(date).toLocaleDateString() : ""),
       },
       { title: "Outcome", dataIndex: "outcome", key: "outcome" },
       { title: "Status", dataIndex: "status", key: "status" },
@@ -152,7 +153,7 @@ const Table: React.FC<TableProps> = ({ data }) => {
       { title: "Assigned To", dataIndex: "assignedTo", key: "assignedTo" },
       { title: "Source", dataIndex: "source", key: "source" },
     ];
-    
+
     const partyColumns: TableColumnsType<PartyDataType> = [
       { title: "Given Name", dataIndex: "givenName", key: "givenName" },
       { title: "Family Name", dataIndex: "familyName", key: "familyName" },
@@ -173,6 +174,44 @@ const Table: React.FC<TableProps> = ({ data }) => {
       },
     ];
 
+    const formDocumentColumns: TableColumnsType<FormDocumentDataType> = [
+      { title: "Document ID", dataIndex: "documentId", key: "documentId" },
+      {
+        title: "Document Name",
+        dataIndex: "documentName",
+        key: "documentName",
+        render: (text, record) => {
+          // record will contain the entire document object, including docLink
+          return (
+            <a
+              href="#" // Use record.docLink for href
+              onClick={async (e) => {
+                e.preventDefault();
+                setLoading(true);
+                await openDocument(record.documentLink); // Passing the entire record if needed
+                setLoading(false);
+              }}
+            >
+              {text}
+            </a>
+          );
+        },
+      },
+      {
+        title: "Form Type",
+        dataIndex: "formType",
+        key: "formType",
+      },
+      { title: "Regarding", dataIndex: "regarding", key: "regarding" },
+      { title: "Centre", dataIndex: "team", key: "team" },
+      {
+        title: "Uploaded On",
+        dataIndex: "uploadedOn",
+        key: "uploadedOn",
+        render: (date) => (date ? new Date(date).toLocaleDateString() : ""),
+      },
+    ];
+
     const documentColumns: TableColumnsType<DocumentsDataType> = [
       { title: "Document ID", dataIndex: "documentId", key: "documentId" },
       {
@@ -186,7 +225,9 @@ const Table: React.FC<TableProps> = ({ data }) => {
               href="#" // Use record.docLink for href
               onClick={async (e) => {
                 e.preventDefault();
+                setLoading(true);
                 await openDocument(record.docLink); // Passing the entire record if needed
+                setLoading(false);
               }}
             >
               {text}
@@ -195,16 +236,22 @@ const Table: React.FC<TableProps> = ({ data }) => {
         },
       },
       {
-        title: "Document Type",
-        dataIndex: "documentType",
-        key: "documentType",
+        title: "Form Type",
+        dataIndex: "formType",
+        key: "formType",
       },
       { title: "Regarding", dataIndex: "regarding", key: "regarding" },
-      { title: "Team", dataIndex: "team", key: "team" },
+      { title: "Centre", dataIndex: "team", key: "team" },
+      // {
+      //   title: "DCP Generated",
+      //   dataIndex: "dcpGenerated",
+      //   key: "dcpGenerated",
+      // },
       {
-        title: "DCP Generated",
-        dataIndex: "dcpGenerated",
-        key: "dcpGenerated",
+        title: "Uploaded On",
+        dataIndex: "uploadedOn",
+        key: "uploadedOn",
+        render: (date) => (date ? new Date(date).toLocaleDateString() : ""),
       },
       // { title: "Extension", dataIndex: "extension", key: "extension" },
       // { title: "Source", dataIndex: "source", key: "source" },
@@ -212,21 +259,10 @@ const Table: React.FC<TableProps> = ({ data }) => {
 
     return (
       <div className="expandedRow">
-        {record.childEvents.length > 0 && (
-          <div>
-            {/* <h4 className="tableHeading">Secondary Records</h4>
-            <Divider style={{ margin: "4px 0" }} /> */}
-            <ATable
-              columns={childEventColumns}
-              dataSource={record.childEvents}
-              pagination={false}
-            />
-          </div>
-        )}
         {record.parties.length > 0 && (
           <div>
             {/* <h4 className="tableHeading">Party Details</h4> */}
-            <Divider style={{ margin: "4px 0" }} />
+            {/* <Divider style={{ margin: "4px 0" }} /> */}
             <ATable
               columns={[
                 {
@@ -252,16 +288,41 @@ const Table: React.FC<TableProps> = ({ data }) => {
             />
           </div>
         )}
+        {record.childEvents.length > 0 && (
+          <div>
+            {/* <h4 className="tableHeading">Secondary Records</h4>
+            <Divider style={{ margin: "4px 0" }} /> */}
+            <ATable
+              columns={childEventColumns}
+              dataSource={record.childEvents}
+              pagination={false}
+              expandable={{
+                expandedRowRender: (childEvent) => (
+                  <>
+                    <ATable
+                      columns={formDocumentColumns}
+                      dataSource={childEvent.documents}
+                      rowKey="documentId" // Ensure key is used as row identifier
+                      pagination={false}
+                    />
+                  </>
+                ),
+                rowExpandable: (childEvent) => childEvent.documents.length > 0,
+              }}
+            />
+          </div>
+        )}
+
         {record.documents.length > 0 && (
           <div>
             {/* <h4 className="tableHeading">Documents</h4> */}
-            <Divider style={{ margin: "4px 0" }} />
+            {/* <Divider style={{ margin: "4px 0" }} /> */}
             <ATable
-                      columns={documentColumns}
-                      dataSource={record.documents}
-                      pagination={false}
-                      rowKey="documentId" // Ensure key is used as row identifier
-                    />
+              columns={documentColumns}
+              dataSource={record.documents}
+              rowKey="documentId" // Ensure key is used as row identifier
+              pagination={false}
+            />
           </div>
         )}
       </div>
@@ -287,10 +348,15 @@ const Table: React.FC<TableProps> = ({ data }) => {
           <>
             {event.unifyRecordUrl ? (
               <a
+                href="#"
+                data-name={event.unifyEntityName}
+                data-id={event.eventId}
                 onClick={async (e) => {
-                  e.preventDefault();
+                  //e.preventDefault();
+                  const entityName = e.currentTarget.getAttribute("data-name");
+                  const eventId = e.currentTarget.getAttribute("data-id");
                   setLoading(true);
-                  await openRecord(event.unifyEntityName, event.eventId);
+                  await openRecord(entityName, eventId); // Use entityName and eventId from data attributes
                   setLoading(false);
                 }}
               >
@@ -321,8 +387,14 @@ const Table: React.FC<TableProps> = ({ data }) => {
       title: "Start Date",
       dataIndex: "startDate",
       key: "startDate",
-      sorter: (a, b) => a.startDate.getTime() - b.startDate.getTime(),
-      render: (date) => new Date(date).toLocaleDateString(),
+      sorter: (a, b) =>
+        (a.startDate.toString() == ""
+          ? new Date().getTime()
+          : a.startDate.getTime()) -
+        (b.startDate.toString() == ""
+          ? new Date().getTime()
+          : b.startDate.getTime()),
+      render: (date) => (date ? new Date(date).toLocaleDateString() : ""),
       defaultSortOrder: "descend",
     },
     {

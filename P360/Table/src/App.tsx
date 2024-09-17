@@ -18,6 +18,13 @@ function App() {
     return firstLetter + maskedPart;
   }
 
+  function removeGUID(str: any) {
+    const guidPattern =
+      /[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i;
+
+    return str.replace(guidPattern, "");
+  }
+
   useEffect(() => {
     const personId = window.parent.Xrm.Page.data.entity.getId().slice(1, -1);
 
@@ -29,8 +36,20 @@ function App() {
           name: event.Title,
           type: event.EventType,
           barDescription: event.BarDescription,
-          startDate: event.StartDate ? new Date(event.StartDate) : new Date(),
-          endDate: event.EndDate ? new Date(event.EndDate) : new Date(),
+          startDate: event.StartDate
+            ? new Date(event.StartDate)
+            : event.EventStatusName == "In Progress"
+            ? ""
+            : event.EventStatusName == "Cancelled"
+            ? event.ReferralDate
+            : "",
+          endDate: event.EndDate
+            ? new Date(event.EndDate)
+            : event.EventStatusName == "In Progress"
+            ? ""
+            : event.EventStatusName == "Cancelled"
+            ? event.CancelledDate
+            : "",
           outcome: event.Outcome,
           status: event.EventStatusName,
           team: event.Team,
@@ -58,6 +77,23 @@ function App() {
                   team: childEvent.Team,
                   assignedTo: childEvent.AssignedTo,
                   source: childEvent.Source,
+                  documents: childEvent.Documents
+                    ? childEvent.Documents.map((document: any, i: number) => {
+                        return {
+                          key: `${i} ${document.DocumentName}`,
+                          documentLink: document.DocumentLink,
+                          documentName: document.DocumentName,
+                          calculatedDocumentName: document.CalculatedDocName,
+                          // dcpGenerated:
+                          //   document.DCPGenerated == true ? "Yes" : "No",
+                          documentId: document.DocumentID,
+                          formType: document.FormType,
+                          regarding: document.Regarding,
+                          team: document.Team,
+                          uploadedOn: document.UploadedOn,
+                        };
+                      })
+                    : [],
                 };
               })
             : [],
@@ -80,10 +116,18 @@ function App() {
             ? event.Documents.map((document: any, i: number) => {
                 return {
                   key: `${i} ${document.DocName}`,
-                  name: document.CalculatedDocName,
+                  name: document.CalculatedDocName
+                    ? document.CalculatedDocName
+                    : removeGUID(document.DocName),
                   extension: document.Extension,
                   source: document.Source,
-                  docLink: document.DocLink
+                  docLink: document.DocLink,
+                  dcpGenerated: document.DCPGenerated == true ? "Yes" : "No",
+                  formType: document.FormType,
+                  documentId: document.DocumentID,
+                  regarding: document.Regarding,
+                  team: document.Team,
+                  uploadedOn: document.UploadedOn,
                 };
               })
             : [],
