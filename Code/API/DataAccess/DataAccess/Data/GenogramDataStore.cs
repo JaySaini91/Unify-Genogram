@@ -453,7 +453,7 @@ namespace DataAccess.Data
         {
 
 
-
+            var resultObj = await G.E(relationE.ID).Drop();
 
             RelatesToE? result =  await G.V<PersonV>(relationE.ToId)
                             .AddE<RelatesToE>(relationE)
