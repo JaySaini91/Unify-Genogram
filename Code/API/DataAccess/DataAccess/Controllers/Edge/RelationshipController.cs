@@ -343,7 +343,7 @@ namespace DataAccess.Controllers.Edge
                 else
                 {
                     _logger.LogError($"Relationship doesn't exists with relationship id {ID} and with correlation id {correlationalId}");
-                    return BadRequest("Relationship doesn't exists");
+                    return Ok("Relationship doesn't exists");
                 }
 
             }
