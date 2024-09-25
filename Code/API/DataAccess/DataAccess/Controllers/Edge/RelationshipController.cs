@@ -290,6 +290,7 @@ namespace DataAccess.Controllers.Edge
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces("application/json")]
         public async Task<ActionResult> DeleteRelationship([FromRoute]
                                                            [Required]
@@ -342,8 +343,8 @@ namespace DataAccess.Controllers.Edge
                 }
                 else
                 {
-                    _logger.LogError($"Relationship doesn't exists with relationship id {ID} and with correlation id {correlationalId}");
-                    return Ok("Relationship doesn't exists");
+                    _logger.LogInformation($"Relationship doesn't exists with relationship id {ID} and with correlation id {correlationalId} ");
+                    return NotFound("Relationship doesn't exists");
                 }
 
             }

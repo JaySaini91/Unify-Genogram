@@ -395,6 +395,7 @@ namespace DataAccess.Controllers.Vertex
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Produces("application/json")]
         public async Task<ActionResult> DeletePerson([FromRoute]
                                                            [Required]
@@ -447,8 +448,8 @@ namespace DataAccess.Controllers.Vertex
                 }
                 else
                 {
-                    _logger.LogError($"Person doesn't exists with person id {GUID} and with correlation id {correlationalId}");
-                    return BadRequest("Person doesn't exists");
+                    _logger.LogInformation($"Person doesn't exists with person id {GUID} and with correlation id {correlationalId} ");
+                    return NotFound("Person doesn't exists");
                 }
 
             }
