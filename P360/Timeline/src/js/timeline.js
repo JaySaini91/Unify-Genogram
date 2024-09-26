@@ -494,7 +494,9 @@ const { events, meta } = h.initializeEvents(data.Events);
       joint.format.toSVG(
         paper,
         async function (svg) {
-          const tables = h.createTables(filteredEvents, filter);
+          let allEvents = h.initializeEvents(data.Events, false).events;
+          let fEvents = filterEvents(allEvents, filter);
+          const tables = h.createTables(fEvents, filter);
           const htmlTables = h.createHTMLTables(tables);
           const payload = svg + htmlTables;
           await d365.generateDocument(payload);
