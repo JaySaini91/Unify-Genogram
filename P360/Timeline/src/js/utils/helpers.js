@@ -96,13 +96,30 @@ export function createTables(events, filterCriteria) {
 
   // Iterate through the events and add them to the corresponding table
   events.forEach((event) => {
-    if (recordTypes.includes(event.RecordType)) {
+    if (
+      recordTypes.includes(event.RecordType) &&
+      excludedTypes.includes(event.BarDescription)
+    ) {
+      if (!tables["Additional History"]) {
+        tables["Additional History"] = [];
+      }
+      tables["Additional History"].push(event);
+    } else if (recordTypes.includes(event.RecordType)) {
       if (!tables[event.RecordType]) {
         tables[event.RecordType] = [];
       }
       tables[event.RecordType].push(event);
     }
   });
+
+  // Store the "Additional History" object
+  const additionalHistory = tables["Additional History"];
+
+  // Remove "Additional History" from its current position
+  delete tables["Additional History"];
+
+  // Add "Additional History" at the end of the object
+  tables["Additional History"] = additionalHistory;
 
   return tables;
 }
@@ -114,33 +131,167 @@ export function createHTMLTables(tables) {
   // Generate tables
   Object.keys(tables).forEach((recordType) => {
     const tableData = tables[recordType];
+    let tableTitle = "";
+
+    switch (recordType) {
+      case "Case":
+        tableTitle = "Cases";
+        break;
+      case "Secondary":
+        tableTitle = "Secondary Records";
+        break;
+      case "Order":
+        tableTitle = "Court Orders";
+        break;
+      case "Alert":
+        tableTitle = "Person Alerts";
+        break;
+      default:
+        tableTitle = "Additional History";
+        break;
+    }
 
     // Start table and header
-    html += `<div style="max-width: 800px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: sans-serif !important;">`;
-    html += `<h2 style="color: #333333; margin-bottom: 10px;">${recordType}</h2>`;
-    html += `<table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">`;
-    html +=
-      `<thead><tr><th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
-      `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">Type</th>` +
-      `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">Source</th>` +
-      `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">Status</th>` +
-      `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
-      `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 12px; color: #666666; padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th></tr></thead>`;
-    html += `<tbody>`;
+    html += `<div style="width: 100%; background-color: #ffffff; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: sans-serif !important;"><div style="height: 16px;"></div>`;
+    html += `<h4 style="color: #333333; margin-bottom: 12px;">${tableTitle}</h4>`;
+    html += `<table style="width: 100%; border-collapse: collapse; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"><thead><tr>`;
+    switch (recordType) {
+      case "Case":
+        html +=
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">ID</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Code</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Record Type</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Role</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Outcome</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Status Reason</th>`;
+        break;
+      case "Secondary":
+        html +=
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">ID</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Code</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Record Type</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Role</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Outcome</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Status Reason</th>`;
+        break;
+      case "Order":
+        html +=
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">ID</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Code</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Order Sub Type</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Status Reason</th>`;
+        break;
+      case "Alert":
+        html +=
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">ID</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Code</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Alert Type</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Status Reason</th>`;
+        break;
+      default:
+        html +=
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">ID</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Title</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Code</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Record Type</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Role</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Start Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">End Date</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Outcome</th>` +
+          `<th style="background-color: #f2f2f2; font-weight: bold; text-transform: uppercase; font-size: 10px; color: #666666; padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd;">Status Reason</th>`;
+        break;
+    }
+
+    html += `</thead><tbody>`;
 
     // Add rows
     tableData.forEach((event) => {
       html += `<tr>`;
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${event.Title}</td>`;
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${event.EventType}</td>`;
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${event.Source}</td>`;
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${event.EventStatusName}</td>`;
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${
-        event.StartDate ? formatDate(event.StartDate) : ""
-      }</td>`; // Format date as dd/mm/yyyy
-      html += `<td style="padding: 12px 15px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 14px; color: #333333;">${
-        event.EndDate ? formatDate(event.EndDate) : ""
-      }</td>`; // Format date as dd/mm/yyyy
+      switch (recordType) {
+        case "Case":
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordId}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Title}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.BarDescription}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordType}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Roles}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.StartDate ? formatDate(event.StartDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.EndDate ? formatDate(event.EndDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Outcome}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventStatusName}</td>`;
+          break;
+        case "Secondary":
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordId}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Title}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.BarDescription}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordType}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Roles}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.StartDate ? formatDate(event.StartDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.EndDate ? formatDate(event.EndDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Outcome}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventStatusName}</td>`;
+          break;
+        case "Order":
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordId}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Title}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.BarDescription}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.OrderType}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.StartDate ? formatDate(event.StartDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.EndDate ? formatDate(event.EndDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventStatusName}</td>`;
+          break;
+        case "Alert":
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordId}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Title}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.BarDescription}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventType}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.StartDate ? formatDate(event.StartDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.EndDate ? formatDate(event.EndDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventStatusName}</td>`;
+          break;
+        default:
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordId}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Title}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.BarDescription}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.RecordType}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Roles}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.StartDate ? formatDate(event.StartDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${
+            event.EndDate ? formatDate(event.EndDate) : ""
+          }</td>`; // Format date as dd/mm/yyyy
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.Outcome}</td>`;
+          html += `<td style="padding: 8px 12px; text-align: left; border-bottom: 1px solid #dddddd; font-size: 10.25px; color: #333333;">${event.EventStatusName}</td>`;
+          break;
+      }
       html += `</tr>`;
     });
 
@@ -257,16 +408,22 @@ const excludedTypes = [
   "TCO",
 ];
 
-export function initializeEvents(events) {
-  let meta = {
-    domains: [],
-    earliestStartDate: new Date(),
-    latestEndDate: new Date(1900, 0, 1),
-  };
+let meta = {
+  domains: [],
+  earliestStartDate: new Date(),
+  latestEndDate: new Date(1900, 0, 1),
+};
 
-  let filteredEvents = events.filter(
-    (ev) => !excludedTypes.includes(ev.BarDescription)
-  );
+export function initializeEvents(events, exlusive = true) {
+  let filteredEvents;
+
+  if (exlusive) {
+    filteredEvents = events.filter(
+      (ev) => !excludedTypes.includes(ev.BarDescription)
+    );
+  } else {
+    filteredEvents = events;
+  }
 
   let initializedEvents = filteredEvents.map((event) => {
     const startDate = event.StartDate ? new Date(event.StartDate) : new Date();

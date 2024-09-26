@@ -1,13 +1,13 @@
 import * as joint from "../../build/package/joint-plus.js";
-// import * as d365 from "./utils/d365.js"; // Uncomment for prod
+import * as d365 from "./utils/d365.js"; // Uncomment for prod
 import * as h from "./utils/helpers.js";
 import CustomMultiSelect from "./components/CustomMultiSelect.js";
-import DummyData from "./components/dummyRecord.js"; // Uncomment for local
+// import DummyData from "./components/dummyRecord.js"; // Uncomment for local
 
 h.setLoading(true, "Loading");
-// const data = await d365.fetchPersonHistory(); // Uncomment for prod
-let dummy = new DummyData(); // Uncomment for local
-const data = dummy.getAllData(); // Uncomment for local
+const data = await d365.fetchPersonHistory(); // Uncomment for prod
+// let dummy = new DummyData(); // Uncomment for local
+// const data = dummy.getAllData(); // Uncomment for local
 h.setLoading(false);
 
 if (!data || !data.Events) {
@@ -26,7 +26,7 @@ if (!data || !data.Events) {
 
 const { events, meta } = h.initializeEvents(data.Events);
 
-console.log(events);
+// console.log([events, meta]);
 
 (async function (joint, document) {
   const zoomLevels = [20, 10, 5, 3, 0.12, 0.6];
@@ -477,35 +477,50 @@ console.log(events);
   }
 
   async function saveTimeline() {
-    // joint.format.toPNG(paper, async function (imageData) {
-    //   // console.log(imageData);
-    //   let timelineSnapshot =
-    //     "<head></head><div><img src='" + imageData + "' /></div>";
-    //   const tables = h.createTables(filteredEvents, filter);
-    //   const htmlTables = h.createHTMLTables(tables);
-    //   const payload = timelineSnapshot + htmlTables;
-    //   await d365.generateDocument(payload);
-    // });
+    h.setLoading(true, "Preparing print");
 
-    // joint.format.toSVG(paper, async function (svg) {
-    //   const tables = h.createTables(filteredEvents, filter);
-    //   const htmlTables = h.createHTMLTables(tables);
-    //   const payload = svg + htmlTables;
-    //   await d365.generateDocument(payload);
-    // });
+    const a4Width = 1429;
+    const a4Height = 914;
 
-    // joint.format.openAsSVG(paper, {
-    //   area: {
-    //     width: calculateTimelineWidth(),
-    //     height: calculateTimelineHeight(),
-    //   },
-    // });
+    timelineHeight = a4Height;
+    paper.setDimensions(paperWidth, timelineHeight);
+    drawTimeline();
 
-    console.log('getArea()', paper.getArea())
-    console.log('getContentArea()', paper.getContentArea())
-    console.log('getContentBBox()', paper.getContentBBox())
-    console.log('getFitToContentArea()', paper.getFitToContentArea())
-    console.log('getFitToContentArea()', paper.getFitToContentArea())
+    setTimeout(() => {
+      let { x, y, width, height } = scroller.getVisibleArea();
+      x += (width - a4Width) / 2;
+      y += (height - a4Height) / 2;
+
+      joint.format.toSVG(
+        paper,
+        async function (svg) {
+          let allEvents = h.initializeEvents(data.Events, false).events;
+          let fEvents = filterEvents(allEvents, filter);
+          const tables = h.createTables(fEvents, filter);
+          const htmlTables = h.createHTMLTables(tables);
+          const payload = svg + htmlTables;
+          await d365.generateDocument(payload);
+        },
+        {
+          preserveDimensions: { width: a4Width, height: a4Height },
+          area: {
+            x: x,
+            y: y,
+            width: a4Width,
+            height: a4Height,
+          },
+        }
+      );
+    }, 3000);
+
+    setTimeout(() => {
+      timelineHeight = calculateTimelineHeight();
+      paperWidth = timelineHeight * aspectRatio * 10;
+      paper.setDimensions(paperWidth, timelineHeight);
+      // scroller.render().center();
+      drawTimeline();
+      h.setLoading(false);
+    }, 5000);
   }
 
   window.addEventListener("resize", () => {

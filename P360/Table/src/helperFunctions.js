@@ -29,57 +29,60 @@ function getMimeType(fileName) {
   return mimeTypes[extension] || "application/octet-stream";
 }
 
-
-async function fetchDocument2(documentName){
+async function fetchDocument2(documentName) {
   var execute_hs_getpersoneventdocument_Request = {
     // Parameters
     Target: documentName, // Edm.String
-   
+
     getMetadata: function () {
       return {
         boundParameter: null,
         parameterTypes: {
-          Target: { typeName: "Edm.String", structuralProperty: 1 }
+          Target: { typeName: "Edm.String", structuralProperty: 1 },
         },
-        operationType: 0, operationName: "hs_getpersoneventdocument"
+        operationType: 0,
+        operationName: "hs_getpersoneventdocument",
       };
-    }
+    },
   };
-   
-  window.parent.Xrm.WebApi.execute(execute_hs_getpersoneventdocument_Request).then(
-    function success(response) {
-      if (response.ok) { return response.json(); }
-    }
-  ).then(function (responseBody) {
-    var result = responseBody;
-    // Return Type: mscrm.hs_getpersoneventdocumentResponse
-    // Output Parameters
-    var response = result["response"]; // Edm.String
-  }).catch(function (error) {
-    console.log(error.message);
-  });
+
+  window.parent.Xrm.WebApi.execute(execute_hs_getpersoneventdocument_Request)
+    .then(function success(response) {
+      if (response.ok) {
+        return response.json();
+      }
+    })
+    .then(function (responseBody) {
+      var result = responseBody;
+      // Return Type: mscrm.hs_getpersoneventdocumentResponse
+      // Output Parameters
+      var response = result["response"]; // Edm.String
+    })
+    .catch(function (error) {
+      console.log(error.message);
+    });
 }
-
-
 
 async function fetchDocument(documentName) {
   const getPersonEventDocument = {
     Target: documentName,
     getMetadata: function () {
       return {
-        boundParameter: null, 
+        boundParameter: null,
         parameterTypes: {
           Target: { typeName: "Edm.String", structuralProperty: 1 },
         },
-        operationType: 0, 
-        operationName: "hs_getpersoneventdocument", 
+        operationType: 0,
+        operationName: "hs_getpersoneventdocument",
       };
     },
   };
 
   try {
-    const response = await window.parent.Xrm.WebApi.execute(getPersonEventDocument);
-    
+    const response = await window.parent.Xrm.WebApi.execute(
+      getPersonEventDocument
+    );
+
     if (response.ok) {
       const responseBody = await response.json();
       const documentResponse = responseBody["response"];
@@ -97,38 +100,49 @@ async function fetchDocument(documentName) {
   }
 }
 
-
 export async function openDocument(documentName) {
   const base64String = await fetchDocument(documentName);
   var mimeType = getMimeType(documentName);
-  var dataUrl = "data:" + mimeType + ";base64," + base64String;
+
+  // Convert the base64 string to binary data
+  const byteCharacters = atob(base64String);
+  const byteNumbers = new Array(byteCharacters.length);
+  for (let i = 0; i < byteCharacters.length; i++) {
+    byteNumbers[i] = byteCharacters.charCodeAt(i);
+  }
+  const byteArray = new Uint8Array(byteNumbers);
+
+  // Create a Blob from the binary data
+  const blob = new Blob([byteArray], { type: mimeType });
+  const blobURL = URL.createObjectURL(blob);
+
   const newWindow = window.open();
   if (newWindow) {
     newWindow.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Document</title>
-        <style>
-          html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-          }
-          iframe {
-            border: none;
-            width: 100%;
-            height: 100%;
-          }
-        </style>
-      </head>
-      <body>
-        <iframe src="${dataUrl}"></iframe>
-      </body>
-      </html>
-    `);
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Document</title>
+      <style>
+        html, body {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+        }
+        iframe {
+          border: none;
+          width: 100%;
+          height: 100%;
+        }
+      </style>
+    </head>
+    <body>
+      <iframe src="${blobURL}"></iframe>
+    </body>
+    </html>
+  `);
   } else {
     console.error("Failed to open new window");
   }
@@ -136,7 +150,7 @@ export async function openDocument(documentName) {
 
 export async function openRecord(entityName, eventId) {
   if (window.Xrm && window.Xrm.Navigation) {
-    console.log('Opening record in modal dialog');
+    console.log("Opening record in modal dialog");
 
     const pageInput = {
       pageType: "entityrecord",
@@ -153,13 +167,11 @@ export async function openRecord(entityName, eventId) {
 
     try {
       await window.Xrm.Navigation.navigateTo(pageInput, navigationOptions);
-      console.log('Record opened successfully in modal');
+      console.log("Record opened successfully in modal");
     } catch (error) {
-      console.error('Error opening record in modal:', error);
+      console.error("Error opening record in modal:", error);
     }
   } else {
-    console.error('Xrm.Navigation is not available');
+    console.error("Xrm.Navigation is not available");
   }
 }
-
-
