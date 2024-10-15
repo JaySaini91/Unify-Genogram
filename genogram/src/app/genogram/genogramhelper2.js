@@ -1494,8 +1494,10 @@ export function printDiagram() {
   var db = myDiagram.documentBounds.copy();
   var boundswidth = db.width;
   var boundsheight = db.height;
+  console.log("width: " + boundswidth + " height: " + boundsheight);
   var svg = myDiagram.makeImage({
-    size: new go.Size(boundswidth, boundsheight),
+    scale: NaN,
+    //size: new go.Size(boundswidth, boundsheight),
   });
   var newTab = window.open();
   newTab.document.body.appendChild(svg);
@@ -1509,8 +1511,10 @@ export function getImageData() {
   var db = myDiagram.documentBounds.copy();
   var boundswidth = db.width;
   var boundsheight = db.height;
+  console.log("width: " + boundswidth + " height: " + boundsheight);
   var svg = myDiagram.makeImage({
-    size: new go.Size(boundswidth, boundsheight),
+    scale: NaN,
+    //size: new go.Size(boundswidth, boundsheight),
   });
   removeTitle();
   return svg;
