@@ -1497,6 +1497,7 @@ export function printDiagram() {
   console.log("width: " + boundswidth + " height: " + boundsheight);
   var svg = myDiagram.makeImage({
     scale: NaN,
+    maxSize: new go.Size(boundswidth, boundsheight),
     //size: new go.Size(boundswidth, boundsheight),
   });
   var newTab = window.open();
@@ -1514,6 +1515,7 @@ export function getImageData() {
   console.log("width: " + boundswidth + " height: " + boundsheight);
   var svg = myDiagram.makeImage({
     scale: NaN,
+    maxSize: new go.Size(boundswidth, boundsheight),
     //size: new go.Size(boundswidth, boundsheight),
   });
   removeTitle();

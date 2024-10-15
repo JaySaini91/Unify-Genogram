@@ -440,6 +440,7 @@ export function ecomapherlper_printEcomapDiagram() {
     console.log("boundswidth = " + boundswidth + " boundsheight = " + boundsheight);
     var svg = myEcoMapDiagram.makeImage({
         scale: NaN,
+        maxSize: new go.Size(boundswidth, boundsheight),
         //maxSize: new go.Size(3000, 3000),
         //size: new go.Size(boundswidth, boundsheight),
     });
@@ -457,6 +458,7 @@ export function getEcomapImageData() {
     console.log("boundswidth = " + boundswidth + " boundsheight = " + boundsheight);
     var svg = myEcoMapDiagram.makeImage({
         scale: NaN,
+        maxSize: new go.Size(boundswidth, boundsheight),
         //maxSize: new go.Size(3000, 3000),
         //size: new go.Size(boundswidth, boundsheight),
     });
