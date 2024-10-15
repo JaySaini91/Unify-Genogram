@@ -437,8 +437,11 @@ export function ecomapherlper_printEcomapDiagram() {
     var db = myEcoMapDiagram.documentBounds.copy();
     var boundswidth = db.width;
     var boundsheight = db.height;
+    console.log("boundswidth = " + boundswidth + " boundsheight = " + boundsheight);
     var svg = myEcoMapDiagram.makeImage({
-        size: new go.Size(boundswidth, boundsheight),
+        scale: NaN,
+        //maxSize: new go.Size(3000, 3000),
+        //size: new go.Size(boundswidth, boundsheight),
     });
     var newTab = window.open();
     newTab.document.body.appendChild(svg);
@@ -451,8 +454,11 @@ export function getEcomapImageData() {
     var db = myEcoMapDiagram.documentBounds.copy();
     var boundswidth = db.width;
     var boundsheight = db.height;
+    console.log("boundswidth = " + boundswidth + " boundsheight = " + boundsheight);
     var svg = myEcoMapDiagram.makeImage({
-        size: new go.Size(boundswidth, boundsheight),
+        scale: NaN,
+        //maxSize: new go.Size(3000, 3000),
+        //size: new go.Size(boundswidth, boundsheight),
     });
 
     return svg;
