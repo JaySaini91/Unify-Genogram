@@ -1,8 +1,8 @@
 using DataAccess.Controllers.Edge;
 using DataAccess.Controllers.Vertex;
 using DataAccess.Data;
-using DataAccess.Miscellaneous.Interfaces;
-using DataAccess.Models;
+using Genogram.Common.Miscellaneous.Interfaces;
+using Genogram.Common.Models;
 using FakeItEasy;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;

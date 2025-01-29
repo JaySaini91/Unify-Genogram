@@ -40,7 +40,7 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(DataAccess.Models.PersonV)">
+        <member name="M:DataAccess.Controllers.Vertex.PersonController.UpsertPerson(Genogram.Common.Models.PersonV)">
             <summary>
             Upsert person details, if doesn't exists, it just creates the person vertex
             </summary>
@@ -75,14 +75,14 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Data.GenogramDataStore.CreatePerson(DataAccess.Models.PersonV)">
+        <member name="M:DataAccess.Data.GenogramDataStore.CreatePerson(Genogram.Common.Models.PersonV)">
             <summary>
             Create Person 
             </summary>
             <param name="_person"></param>
             <returns></returns>
         </member>
-        <member name="M:DataAccess.Data.GenogramDataStore.UpdatePerson(DataAccess.Models.PersonV)">
+        <member name="M:DataAccess.Data.GenogramDataStore.UpdatePerson(Genogram.Common.Models.PersonV)">
             <summary>
             
             </summary>

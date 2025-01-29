@@ -1,8 +1,7 @@
 ﻿using Azure;
-using DataAccess.Helpers;
-using DataAccess.Miscellaneous;
-using DataAccess.Models;
-using DataAccess.Services;
+using Genogram.Common.Helpers;
+using Genogram.Common.Miscellaneous;
+using Genogram.Common.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Documents;
 using Microsoft.Azure.Documents.SystemFunctions;
@@ -11,6 +10,7 @@ using Swashbuckle.AspNetCore.Annotations;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
+using Genogram.Common.Services;
 
 namespace DataAccess.Controllers
 {

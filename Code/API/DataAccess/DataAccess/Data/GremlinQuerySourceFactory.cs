@@ -1,10 +1,10 @@
-﻿using DataAccess.Models;
-using DataAccess.Services;
+﻿using Genogram.Common.Models;
 using ExRam.Gremlinq.Core;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Support.NewtonsoftJson;
 using Microsoft.Azure.Cosmos;
 using Polly;
+using Genogram.Common.Services;
 
 namespace DataAccess.Data
 {
@@ -35,10 +35,10 @@ namespace DataAccess.Data
             
     
             return ConfigurableGremlinQuerySourceExtensions
-                .UseCosmosDb<DataAccess.Models.Vertex, DataAccess.Models.Edge>(GremlinQuerySource.g,
+                .UseCosmosDb<Genogram.Common.Models.Vertex, Genogram.Common.Models.Edge>(GremlinQuerySource.g,
                  (config) =>
                  {
-                     return config.At<DataAccess.Models.Vertex>(
+                     return config.At<Genogram.Common.Models.Vertex>(
                          "wss://" + _configuration["CosmosDbSettings:Host"] + "/",
                          _configuration["CosmosDbSettings:DatabaseName"],
                          _configuration["CosmosDbSettings:ContainerName"])

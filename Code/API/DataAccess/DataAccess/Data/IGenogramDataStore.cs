@@ -1,6 +1,6 @@
 ﻿using Gremlin.Net.Driver;
 using Microsoft.AspNetCore.Mvc;
-using DataAccess.Models;
+using Genogram.Common.Models;
 
 
 namespace DataAccess.Data

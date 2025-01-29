@@ -1,29 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using DataAccess.Models;
-using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using DataAccess.Models;
+using Genogram.Common.Models;
 using DataAccess.Data;
-using DataAccess.Miscellaneous;
-using System.Net.Mime;
-using Gremlin.Net.Driver;
+using Genogram.Common.Miscellaneous;
 using Newtonsoft.Json;
-using System.Text.RegularExpressions;
-using Newtonsoft.Json.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using Gremlin.Net.Process.Traversal;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
-using Gremlin.Net.Structure;
-using DataAccess.Miscellaneous.Validations;
-using DataAccess.Controllers.Vertex;
-using System.Numerics;
-using DataAccess.Miscellaneous.Interfaces;
-using Microsoft.Azure.Documents.SystemFunctions;
+using Genogram.Common.Miscellaneous.Validations;
+using Genogram.Common.Miscellaneous.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {

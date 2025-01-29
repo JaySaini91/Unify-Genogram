@@ -2,7 +2,7 @@ using DataAccess.Controllers;
 using DataAccess.Data;
  
  
-using DataAccess.Models;
+using Genogram.Common.Models;
 using Microsoft.VisualBasic;
 using System.Collections.ObjectModel;
 using System.Collections.Generic;

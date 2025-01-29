@@ -1,25 +1,25 @@
-﻿ 
+﻿
 using DataAccess.Data;
- 
-using DataAccess.Models;
- 
+
+using Genogram.Common.Models;
+
 using FakeItEasy;
- 
-using DataAccess.Miscellaneous.Interfaces;
+
+using Genogram.Common.Miscellaneous.Interfaces;
 using ExRam.Gremlinq.Core.AspNet;
 using ExRam.Gremlinq.Providers.Core;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
- 
+
 using Microsoft.AspNetCore.Builder;
 using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
 using ExRam.Gremlinq.Support.NewtonsoftJson;
-using DataAccess.Miscellaneous;
-using DataAccess.Services;
+using Genogram.Common.Miscellaneous;
 using DataAccess.Options;
 using Microsoft.Azure.Documents;
+using Genogram.Common.Services;
 
 
 namespace DataAccess.IntegrationTest

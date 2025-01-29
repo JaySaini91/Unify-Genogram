@@ -4,6 +4,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.5.33627.172
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccess", "DataAccess\DataAccess.csproj", "{51FFD0BC-D3B5-468A-A828-671323F35458}"
+	ProjectSection(ProjectDependencies) = postProject
+		{428FCB14-571D-47BF-8490-765B121E48DF} = {428FCB14-571D-47BF-8490-765B121E48DF}
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3B656F90-1D2B-4BF9-8927-27B778AE4C06}"
 	ProjectSection(SolutionItems) = preProject
@@ -13,6 +16,15 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccess.IntegrationTest", "DataAccess.IntegrationTest\DataAccess.IntegrationTest.csproj", "{BB2FA691-4893-4FFE-987F-65F3D9D2545A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccess.UnitTest", "DataAccess.UnitTest\DataAccess.UnitTest.csproj", "{158C80FA-0575-4836-9928-DEA598BA4277}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GenogramBulkImport", "GenogramBulkImport\GenogramBulkImport.csproj", "{E74FC4FB-CFF3-4EF3-9DD8-A0AF41F6D461}"
+	ProjectSection(ProjectDependencies) = postProject
+		{428FCB14-571D-47BF-8490-765B121E48DF} = {428FCB14-571D-47BF-8490-765B121E48DF}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GenogramBulkImport.Tests", "GenogramBulkImport.Tests\GenogramBulkImport.Tests.csproj", "{2D9D29C4-B228-4823-A4A8-ED545D6B85BC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Genogram.Common", "Genogram.Common\Genogram.Common.csproj", "{428FCB14-571D-47BF-8490-765B121E48DF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -32,12 +44,21 @@ Global
 		{158C80FA-0575-4836-9928-DEA598BA4277}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{158C80FA-0575-4836-9928-DEA598BA4277}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{158C80FA-0575-4836-9928-DEA598BA4277}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E74FC4FB-CFF3-4EF3-9DD8-A0AF41F6D461}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E74FC4FB-CFF3-4EF3-9DD8-A0AF41F6D461}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E74FC4FB-CFF3-4EF3-9DD8-A0AF41F6D461}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E74FC4FB-CFF3-4EF3-9DD8-A0AF41F6D461}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D9D29C4-B228-4823-A4A8-ED545D6B85BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D9D29C4-B228-4823-A4A8-ED545D6B85BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D9D29C4-B228-4823-A4A8-ED545D6B85BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D9D29C4-B228-4823-A4A8-ED545D6B85BC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{428FCB14-571D-47BF-8490-765B121E48DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{428FCB14-571D-47BF-8490-765B121E48DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{428FCB14-571D-47BF-8490-765B121E48DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{428FCB14-571D-47BF-8490-765B121E48DF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{51FFD0BC-D3B5-468A-A828-671323F35458} = {3B656F90-1D2B-4BF9-8927-27B778AE4C06}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {1BAE5EB8-4B89-4A09-9F91-CD2DE18D46DE}

@@ -1,8 +1,7 @@
 ﻿using Azure;
-using DataAccess.Helpers;
-using DataAccess.Miscellaneous;
-using DataAccess.Models;
-using DataAccess.Services;
+using Genogram.Common.Helpers;
+using Genogram.Common.Miscellaneous;
+using Genogram.Common.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Documents;
@@ -13,6 +12,7 @@ using Polly;
 using Swashbuckle.AspNetCore.Annotations;
 using System.Net;
 using System.Security;
+using Genogram.Common.Services;
 
 namespace DataAccess.Controllers
 {

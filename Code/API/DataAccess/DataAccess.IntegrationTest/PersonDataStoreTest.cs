@@ -4,7 +4,7 @@ using FluentAssertions;
 
 using DataAccess.IntegrationTest.Miscellaneous;
 using DataAccess.Data;
-using DataAccess.Models;
+using Genogram.Common.Models;
 
 using DataAccess.IntegrationTest;
 using Microsoft.VisualBasic;

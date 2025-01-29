@@ -2,23 +2,23 @@
 using DataAccess.Data;
 
 using ExRam.Gremlinq.Providers.Core;
-using DataAccess.Miscellaneous.Interfaces;
-using DataAccess.Miscellaneous;
+using Genogram.Common.Miscellaneous.Interfaces;
+using Genogram.Common.Miscellaneous;
 using ExRam.Gremlinq.Core.AspNet;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
 using Microsoft.Extensions.DependencyInjection;
 
 using ExRam.Gremlinq.Support.NewtonsoftJson;
-using DataAccess.Services;
 using System;
 using System.Linq;
 using ExRam.Gremlinq.Core;
-using DataAccess.Options;
+using Genogram.Common.Options;
 using Newtonsoft.Json.Serialization;
 using Newtonsoft.Json;
-using DataAccess.Helpers;
-using DataAccess.Models;
+using Genogram.Common.Helpers;
+using Genogram.Common.Models;
+using Genogram.Common.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();

@@ -1,10 +1,9 @@
 ﻿using DataAccess.Data;
-using DataAccess.Miscellaneous;
-using DataAccess.Miscellaneous.Interfaces;
-using DataAccess.Miscellaneous.Validations;
-using DataAccess.Models;
-using DataAccess.Options;
-using DataAccess.Services;
+using Genogram.Common.Miscellaneous;
+using Genogram.Common.Miscellaneous.Interfaces;
+using Genogram.Common.Miscellaneous.Validations;
+using Genogram.Common.Models;
+using Genogram.Common.Options;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Documents;
@@ -14,7 +13,8 @@ using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
-using static DataAccess.Miscellaneous.Reference;
+using static Genogram.Common.Miscellaneous.Reference;
+using Genogram.Common.Services;
 
 namespace DataAccess.Controllers
 {
