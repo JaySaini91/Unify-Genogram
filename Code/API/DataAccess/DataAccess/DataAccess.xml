@@ -54,5 +54,47 @@
             <param name="GUID"></param>
             <returns></returns>
         </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetHierarchy(System.String)">
+            <summary>
+            Get Hierachy information of given person id 
+            </summary>
+            <param name="_personId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetPersonById(System.String)">
+            <summary>
+            Get by person id
+            </summary>
+            <param name="_personId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.GetPersonByGUID(System.Guid)">
+            <summary>
+            Get Person by GUID
+            </summary>
+            <param name="GUID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.CreatePerson(Genogram.Common.Models.PersonV)">
+            <summary>
+            Create Person 
+            </summary>
+            <param name="_person"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.UpdatePerson(Genogram.Common.Models.PersonV)">
+            <summary>
+            
+            </summary>
+            <param name="_person"></param>
+            <returns></returns>
+        </member>
+        <member name="M:DataAccess.Data.GenogramDataStore.DeletePerson(System.Guid)">
+            <summary>
+            Delete Person
+            </summary>
+            <param name="guid"></param>
+            <returns></returns>
+        </member>
     </members>
 </doc>

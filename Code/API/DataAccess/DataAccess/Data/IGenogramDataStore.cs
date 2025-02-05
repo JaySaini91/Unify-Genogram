@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Genogram.Common.Models;
 
 
-namespace Genogram.Common.Data
+namespace DataAccess.Data
 {
     public interface IGenogramDataStore
     {

@@ -3,10 +3,10 @@ using ExRam.Gremlinq.Core;
 using ExRam.Gremlinq.Providers.CosmosDb;
 using ExRam.Gremlinq.Support.NewtonsoftJson;
 using Microsoft.Azure.Cosmos;
+using Polly;
 using Genogram.Common.Services;
-using Microsoft.Extensions.Configuration;
 
-namespace Genogram.Common.Data
+namespace DataAccess.Data
 {
     public class GremlinQuerySourceFactory
     {

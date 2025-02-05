@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Builder;
 using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
 using ExRam.Gremlinq.Support.NewtonsoftJson;
 using Genogram.Common.Miscellaneous;
+using DataAccess.Options;
 using Microsoft.Azure.Documents;
 using Genogram.Common.Services;
 

@@ -1,12 +1,24 @@
 ﻿
 using Gremlin.Net.Driver;
 using Genogram.Common.Models;
- using ExRam.Gremlinq.Core;
- 
+using System.Collections.Immutable;
+using System.Linq;
+using System.Runtime.InteropServices;
+
+using System;
+using ExRam.Gremlinq.Core;
+using System.Security.Cryptography;
+using ExRam.Gremlinq.Core.AspNet;
+using ExRam.Gremlinq.Providers.CosmosDb.AspNet;
+using Genogram.Common.Services;
+using ExRam.Gremlinq.Providers.Core;
+using ExRam.Gremlinq.Providers.CosmosDb;
+using ExRam.Gremlinq.Support.NewtonsoftJson;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 
-
-namespace Genogram.Common.Data
+namespace DataAccess.Data
 {
     public class GenogramDataStore : IGenogramDataStore
     {
@@ -37,7 +49,6 @@ namespace Genogram.Common.Data
 
 
         }
-      
         #region "PersonV"
         /// <summary>
         /// Get Hierachy information of given person id 

@@ -63,9 +63,7 @@ namespace GenogramBulkImport.Extensions
                                                 ,edge.ToId.ToString()
                                                 ,edge.FromId.ToString()
                                                 ,invLabel
-                                                ,outVLabel
-                                                ,edge.ToId
-                                                ,edge.FromId);
+                                                ,outVLabel);
             
 
             var properties = entity.GetType().GetProperties()
