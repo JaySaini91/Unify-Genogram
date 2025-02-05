@@ -5,6 +5,12 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using GenogramBulkImport;
 using Microsoft.Extensions.Logging;
+using GenogramBulkImport.Interface;
+using GenogramBulkImport.Services;
+
+using Genogram.Common.Services;
+using Genogram.Common.Data;
+using Genogram.Common.Models;
 
 
 var builder = FunctionsApplication.CreateBuilder(args);
@@ -44,6 +50,12 @@ var host = new HostBuilder()
          }
          services.AddSingleton(configuration);
          services.AddLogging();
+         services.AddScoped<UserContext>();
+         services.AddScoped<ITokenService, TokenService>();
+         services.AddScoped<GremlinQuerySourceFactory>();
+         services.AddScoped<ICosmosDbService, CosmosDbService>();
+         services.AddScoped<IGenogramDataStore, GenogramDataStore>();
+         services.AddScoped<IDataSyncService, DataSyncService>();      
          services.AddOptions<CosmosDBConfiguration>()
                  .Configure<IConfiguration>((settings, configuration) =>
                  {
