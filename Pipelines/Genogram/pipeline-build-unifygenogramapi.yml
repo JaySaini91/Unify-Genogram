@@ -2,7 +2,7 @@ trigger:
   branches:
     include:
     - refs/heads/develop
-    - feature/*
+    - Feature/*
   paths:
     include:
     - Code/API/DataAccess/DataAccess
@@ -15,7 +15,7 @@ resources:
   repositories:
   - repository: self
     type: git
-    ref: refs/heads/feature/169764_GenogramAPI
+    ref: refs/heads/Feature/196786_BulkImport_genogram
 jobs:
 - job: Job_1
   displayName: Agent job 1
