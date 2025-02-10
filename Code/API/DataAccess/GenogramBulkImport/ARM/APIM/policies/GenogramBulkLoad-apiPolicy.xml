@@ -1,0 +1,66 @@
+﻿<policies>
+	<inbound>
+		<base />
+		<validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized. Access token is missing or invalid." require-scheme="Bearer">
+			<openid-config url="https://login.microsoftonline.com/{{tenantid}}/.well-known/openid-configuration" />
+			<required-claims>
+				<claim name="aud" match="any">
+					<!-- __JwtClaimId__ is set in release variable-->
+					<value>__JwtClaimId__</value>
+				</claim>
+			</required-claims>
+		</validate-jwt>
+		<cors>
+			<allowed-origins>
+
+				<origin>*</origin>
+
+			</allowed-origins>
+			<allowed-methods>
+				<method>POST</method>
+
+			</allowed-methods>
+			<allowed-headers>
+				<header>Ocp-Apim-Subscription-Key</header>
+				<header>Authorization</header>
+
+			</allowed-headers>
+		</cors>
+
+		<choose>
+
+			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization="""))|| context.Request.Headers.GetValueOrDefault("Authorization=""") == "undefined=""")">
+				<return-response>
+					<set-status code="400" reason="Authorization header not supplied" />
+				</return-response>
+			</when>
+		</choose>
+
+		<!--<rate-limit-by-key calls="500" renewal-period="60" counter-key="@(context.Request.IpAddress)" />-->
+		<set-backend-service base-url="__BackendServiceUrl__" />
+
+
+
+	</inbound>
+	<backend>
+		<base />
+	</backend>
+	<outbound>
+		<base />
+
+	</outbound>
+	<on-error>
+		<choose>
+			<when condition="@(context.Response.StatusCode == 401)">
+				<return-response>
+					<set-status code="401" reason="Unauthorized" />
+					<set-header name="ErrorMessage" exists-action="override">
+						<value>Access denied.</value>
+					</set-header>
+					<set-body>Access denied.</set-body>
+				</return-response>
+			</when>
+		</choose>
+		<base />
+	</on-error>
+</policies>

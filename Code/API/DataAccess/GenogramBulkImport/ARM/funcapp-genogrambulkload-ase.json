@@ -1,0 +1,271 @@
+﻿{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "app-insights-name": {
+      "type": "string"
+    },
+    "app-insights-resource-group-name": {
+      "type": "string"
+    },
+    "appUserManagedIdentityName": {
+      "type": "string"
+    },
+    "appUserManagedIdentityResourceGroupName": {
+      "type": "string"
+    },
+    "ase-location": {
+      "type": "string",
+      "metadata": {
+        "description": "Set this to the same location as the App Service Environment"
+      }
+    },
+    "ase-name": {
+      "type": "string",
+      "metadata": {
+        "description": "The name of the App Service Environment where the app service plan will be created."
+      }
+    },
+    "ase-resource-group-name": {
+      "type": "string"
+    },
+    "asp-name": {
+      "type": "string",
+      "metadata": {
+        "description": "The name of the App Service plan to use for hosting the web app."
+      }
+    },
+    "asp-resource-group-name": {
+      "type": "string"
+    },
+    "build-agent-ip": {
+      "type": "string"
+    },
+    "cdc-connection-string": {
+      "type": "string"
+    },
+    "cdc-database-name": {
+      "type": "string"
+    },
+    "cosmosdb-container-name": {
+      "type": "string"
+    },
+    "cosmosdb-databasename": {
+      "type": "string"
+    },
+    "cosmosdb-endpoint": {
+      "type": "string"
+    },
+    "cosmosdb-host": {
+      "type": "string"
+    },
+    "cosmosdb-primarykey": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "functionapp-name": {
+      "type": "string",
+      "defaultValue": "eip-dev17-genogrambulkload-fa-v1",
+      "metadata": {
+        "description": "Specify the name of the function application"
+      }
+    },
+    "hub-network-ase-subnet": {
+      "type": "string"
+    },
+    "hub-network-ase-vnet": {
+      "type": "string"
+    },
+    "hub-network-resource-group": {
+      "type": "string"
+    },
+    "netFrameworkVersion": {
+      "type": "string",
+      "defaultValue": "v8.0"
+    },
+    "runtimeStack": {
+      "type": "string",
+      "defaultValue": "dotnet-isolated",
+      "allowedValues": [
+        "powershell",
+        "dotnet",
+        "node",
+        "java",
+        "dotnet-isolated"
+      ],
+      "metadata": {
+        "description": "Pick the language runtime that you want enabled"
+      }
+    }
+  },
+  "variables": {
+    "storageAccountName": "[concat('storsl', uniquestring(resourceGroup().id))]",
+    "userMananagedIdentity": "[resourceId(parameters('appUserManagedIdentityResourceGroupName'),'Microsoft.ManagedIdentity/userAssignedIdentities', parameters('appUserManagedIdentityName') )]"
+
+  },
+  "resources": [
+    {
+      "apiVersion": "2020-12-01",
+      "name": "[parameters('functionapp-name')]",
+      "type": "Microsoft.Web/sites",
+      "location": "[parameters('ase-location')]",
+      "kind": "functionapp",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+      ],
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[variables('userMananagedIdentity')]": {}
+        }
+      },
+      "properties": {
+        "name": "[parameters('functionapp-name')]",
+        "enabled": true,
+        "serverFarmId": "[resourceId(parameters('asp-resource-group-name'),'Microsoft.Web/serverFarms',parameters('asp-name'))]",
+        "hostingEnvironmentProfile": {
+          "id": "[resourceId(parameters('ase-resource-group-name'),'Microsoft.Web/hostingEnvironments', parameters('ase-name'))]"
+        },
+        "siteConfig": {
+
+          "appSettings": [
+            {
+              "name": "FUNCTIONS_WORKER_RUNTIME",
+              "value": "[parameters('runtimeStack')]"
+            },
+            {
+              "name": "AzureWebJobsStorage",
+              "value": "[concat('DefaultEndpointsProtocol=https;AccountName=',variables('storageAccountName'),';AccountKey=',listKeys(resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName')), '2017-06-01').keys[0].value, ';EndpointSuffix=core.windows.net')]"
+            },
+            {
+              "name": "AzureWebJobsSecretStorageType",
+              "value": "Files"
+            },
+            {
+              "name": "FUNCTIONS_EXTENSION_VERSION",
+              "value": "~4"
+            },
+            {
+              "name": "WEBSITE_TIME_ZONE",
+              "value": "AUS Eastern Standard Time"
+            },
+            {
+              "name": "APPINSIGHTS_INSTRUMENTATIONKEY",
+              "value": "[reference(resourceId(parameters('app-insights-resource-group-name'),'microsoft.insights/components/', parameters('app-insights-name')), '2018-05-01-preview').InstrumentationKey]"
+            },
+            {
+              "name": "ASPNETCORE_ENVIRONMENT",
+              "value": "[parameters('environment')]"
+            },
+            {
+              "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
+              "value": "[reference(resourceId(parameters('app-insights-resource-group-name'),'microsoft.insights/components/', parameters('app-insights-name')), '2018-05-01-preview').ConnectionString]"
+            },
+            {
+              "name": "ApplicationInsightsAgent_EXTENSION_VERSION",
+              "value": "~2"
+            },
+
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:Host",
+              "value": "[parameters('cosmosdb-host')]"
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:PrimaryKey",
+              "value": "[parameters('cosmosdb-primarykey')]"
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:DatabaseName",
+              "value": "[parameters('cosmosdb-databasename')]"
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:Endpoint",
+              "value": "[parameters('cosmosdb-endpoint')]"
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:ContainerName",
+              "value": "[parameters('cosmosdb-container-name')]"
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:Port",
+              "value": 443
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:EnableSSL",
+              "value": true
+            },
+            {
+              "name": "ApplicationConfiguration:CosmosDbSettings:TokenExpiryInSeconds",
+              "value": 3600
+            },
+
+            {
+              "name": "ApplicationConfiguration:OdsDbSettings:ConnectionString",
+              "value": "[parameters('cdc-connection-string')]"
+            },
+            {
+              "name": "ApplicationConfiguration:OdsDbSettings:DatabaseName",
+              "value": "[parameters('cdc-database-name')]"
+            }
+
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites/config",
+      "apiVersion": "2022-09-01",
+      "name": "[concat(parameters('functionapp-name'), '/web')]",
+      "location": "Australia East",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', parameters('functionapp-name'))]"
+      ],
+      "properties": {
+        "publishingUsername": "[concat('$',parameters('functionapp-name'))]",
+        "alwaysOn": true,
+        "requestTracingEnabled": true,
+        "detailedErrorLoggingEnabled": true,
+        "netFrameworkVersion": "[parameters('netFrameworkVersion')]",
+        "scmIpSecurityRestrictionsUseMain": false,
+        "http20Enabled": false,
+        "minTlsVersion": "1.2",
+        "ftpsState": "FtpsOnly",
+        "use32BitWorkerProcess": false
+      }
+    },
+    {
+      "apiVersion": "2019-06-01",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "[variables('storageAccountName')]",
+      "location": "Australia East",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "properties": {
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false,
+        "networkAcls": {
+          "bypass": "AzureServices",
+          "virtualNetworkRules": [
+            {
+              "id": "[resourceId(parameters('hub-network-resource-group'), 'Microsoft.Network/virtualNetworks/subnets',parameters('hub-network-ase-vnet'), parameters('hub-network-ase-subnet'))]",
+              "action": "Allow"
+            }
+          ],
+          "ipRules": [
+            {
+              "value": "[parameters('build-agent-ip')]",
+              "action": "Allow"
+            }
+          ],
+          "defaultAction": "Deny"
+        }
+      }
+    }
+  ]
+}

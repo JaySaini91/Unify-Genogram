@@ -1,0 +1,211 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "ApimServiceName": {
+      "type": "string"
+    },
+    "PolicyXMLSasToken": {
+      "type": "string"
+    },
+    "PolicyXMLBaseUrl": {
+      "type": "string"
+    },
+
+    "environment": {
+      "type": "string",
+      "defaultValue": "Dev11"
+    },
+    "oauthServerId": {
+      "type": "string"
+    },
+
+    "version": {
+      "type": "string",
+      "defaultValue": "v1"
+    },
+    "apiRevision": {
+      "type": "string",
+      "defaultValue": "1"
+    },
+    "apiName": {
+      "type": "string",
+      "defaultValue": "unify-genogrambulkload-v1-dev17"
+    },
+    "apiLogger": {
+      "type": "string",
+      "defaultValue": "sscommonsbai"
+    }
+
+
+  },
+  "variables": {
+    "versionName": "[parameters('version')]",
+    "versionSetName": "[concat('unify-genogrambulkload-versionset-',parameters('environment'))]",
+    "apiName": "[parameters('apiName')]",
+    "schemaId": "[concat(variables('apiName'), '-schema-', variables('versionName'))]"
+
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ApiManagement/service/apiVersionSets",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('versionSetName'))]",
+      "properties": {
+        "description": "Unify Genogram Bulkload API",
+        "displayName": "[concat('[FRONTEND] Unify Genogram Bulkload -', parameters('environment') )]",
+        "versioningScheme": "Query",
+        "versionQueryName": "api-version"
+      }
+    },
+    {
+      "name": "[concat(parameters('ApimServiceName'), '/', variables('apiName'))]",
+      "type": "Microsoft.ApiManagement/service/apis",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
+      ],
+      "properties": {
+        "mode": "Incremental",
+        "description": "",
+        "authenticationSettings": {
+          "subscriptionKeyRequired": true,
+          "oAuth2": {
+            "authorizationServerId": "[parameters('oauthServerId')]"
+          }
+
+        },
+        "subscriptionKeyParameterNames": {
+          "header": "Ocp-Apim-Subscription-Key",
+          "query": "subscription-key"
+        },
+        "apiRevision": "[parameters('apiRevision')]",
+        "isCurrent": true,
+        "subscriptionRequired": true,
+        "displayName": "[concat('Unify Genogram Bulkload ', parameters('environment'))]",
+
+        "path": "[concat(parameters('environment'),'/GenogramBulkLoad')]",
+        "protocols": [
+          "https"
+        ],
+        "apiVersion": "[variables('versionName')]",
+        "apiVersionSetId": "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName') )]"
+      }
+
+    },
+    {
+
+      "properties": {
+        "contentType": "application/vnd.oai.openapi.components+json",
+        "document": {
+          "components": {
+            "securitySchemes": {
+              "apiKeyHeader": {
+                "type": "apiKey",
+                "name": "Ocp-Apim-Subscription-Key",
+                "in": "header"
+              },
+              "apiKeyQuery": {
+                "type": "apiKey",
+                "name": "subscription-key",
+                "in": "query"
+              }
+
+            }
+
+          }
+        }
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/', variables('schemaId'))]",
+      "type": "Microsoft.ApiManagement/service/apis/schemas",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets', parameters('ApimServiceName'), variables('versionSetName'))]"
+      ]
+
+    },
+    {
+      "properties": {
+        "displayName": "Post Batch Information",
+        "method": "POST",
+        "urlTemplate": "/DataSync",
+        "description": "Post Batch Information",
+        "responses": [
+          {
+            "statusCode": 200,
+            "description": "Success"
+
+          },
+          {
+            "statusCode": 400,
+            "description": "Bad Request"
+          },
+          {
+            "statusCode": 404,
+            "description": "Not Found"
+
+          }
+        ]
+      },
+
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/post-datasync')]",
+      "type": "Microsoft.ApiManagement/service/apis/operations",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]",
+        "[resourceId('Microsoft.ApiManagement/service/apis/schemas', parameters('ApimServiceName'), variables('apiName'), variables('schemaId'))]"
+      ]
+    },
+    {
+      "properties": {
+        "value": "[concat(parameters('PolicyXMLBaseUrl'), 'policies/', 'GenogramBulkLoad-apiPolicy.xml', parameters('PolicyXMLSasToken'))]",
+        "format": "rawxml-link"
+      },
+      "name": "[concat(parameters('ApimServiceName'), '/',variables('apiName'),'/policy')]",
+      "type": "Microsoft.ApiManagement/service/apis/policies",
+      "apiVersion": "2022-08-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/subscriptions",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'), '/Genogram-',parameters('environment'))]",
+
+      "properties": {
+        "allowTracing": false,
+        "displayName": "[concat('Genogram-',parameters('environment'))]",
+        "scope": "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/diagnostics",
+      "apiVersion": "2022-08-01",
+      "name": "[concat(parameters('ApimServiceName'),'/',variables('apiName'),'/applicationinsights')]",
+      "properties": {
+        "alwaysLog": "allErrors",
+        "httpCorrelationProtocol": "Legacy",
+        "logClientIp": true,
+        "loggerId": "[resourceId('Microsoft.ApiManagement/service/loggers', parameters('apimServiceName'), parameters('apiLogger'))]",
+
+        "sampling": {
+          "percentage": 100,
+          "samplingType": "fixed"
+        },
+        "verbosity": "Information"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+      ]
+    }
+
+
+  ]
+}
