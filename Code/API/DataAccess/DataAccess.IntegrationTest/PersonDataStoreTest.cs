@@ -1,13 +1,13 @@
- 
+
 using FluentAssertions;
 
 
 using DataAccess.IntegrationTest.Miscellaneous;
-using DataAccess.Data;
 using Genogram.Common.Models;
 
 using DataAccess.IntegrationTest;
 using Microsoft.VisualBasic;
+using Genogram.Common.Data.Interfaces;
 
 // Set the orderer
 
@@ -22,7 +22,7 @@ namespace DirectAccess.IntegrationTest
     public class PersonDataStoreTest:IClassFixture<TestFixtures>
     {
   
-        private readonly IGenogramDataStore _genogramDataStore;
+        private readonly IGenogramPersonVDataStore _genogramDataStore;
         //private readonly IMapper _mapper;
         private readonly string _personID;
         private readonly string _personGUID;
@@ -62,7 +62,7 @@ namespace DirectAccess.IntegrationTest
             
             //_mapper = A.Fake<IMapper>();
             TestFixtures tf = new TestFixtures();
-            _genogramDataStore = tf.genogramDS;
+            _genogramDataStore = tf.genogramPersonVDS;
             _personGUID = tf.PersonGuid;
             _personID = tf.PersonID;
 

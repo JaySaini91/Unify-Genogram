@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using GenogramBulkImport.Interface;
+using Genogram.Common.Data.Interfaces;
 
 namespace GenogramBulkImport.Tests
 {
@@ -22,12 +23,14 @@ namespace GenogramBulkImport.Tests
         private readonly Mock<IOptions<CosmosDBConfiguration>> _cosmosDBSettingsMock;
         private readonly OdsDBSettings _odsDBSettings;
         private readonly DataSyncService _dataSyncService;
+        private readonly Mock<IGenogramDataStore> _genogramDataMock;
 
         public DataSyncServiceTests()
         {
             _loggerMock = new Mock<ILogger<DataSyncService>>();
             _odsDBSettingsMock = new Mock<IOptions<OdsDBSettings>>();
             _cosmosDBSettingsMock = new Mock<IOptions<CosmosDBConfiguration>>();
+            _genogramDataMock = new Mock<IGenogramDataStore>();
 
             _odsDBSettings = new OdsDBSettings
             {
@@ -35,7 +38,7 @@ namespace GenogramBulkImport.Tests
             };
             _odsDBSettingsMock.Setup(x => x.Value).Returns(_odsDBSettings);
 
-            _dataSyncService = new DataSyncService(_loggerMock.Object, _odsDBSettingsMock.Object, _cosmosDBSettingsMock.Object);
+            _dataSyncService = new DataSyncService(_loggerMock.Object, _odsDBSettingsMock.Object, _cosmosDBSettingsMock.Object, _genogramDataMock.Object);
         }
 
 

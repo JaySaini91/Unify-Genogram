@@ -1,7 +1,6 @@
 using DataAccess.Controllers;
-using DataAccess.Data;
- 
- 
+
+
 using Genogram.Common.Models;
 using Microsoft.VisualBasic;
 using System.Collections.ObjectModel;
@@ -13,6 +12,7 @@ using FluentAssertions;
 using FakeItEasy;
 using DataAccess.IntegrationTest;
 using DataAccess.IntegrationTest.Miscellaneous;
+using Genogram.Common.Data.Interfaces;
 
 
 
@@ -30,7 +30,9 @@ namespace DirectAccess.IntegrationTest
     public class RelationshipDataStoreTest:IClassFixture<TestFixtures> 
     {
   
+        private readonly IGenogramRelatesToEDataStore _genogramRelatesToEDataStore;
         private readonly IGenogramDataStore _genogramDataStore;
+        private readonly IGenogramPersonVDataStore _genogramPersonVDataStore;
         //private readonly IMapper _mapper;
         private readonly Guid _personGUID1;
         private readonly Guid _personGUID2;
@@ -73,6 +75,9 @@ namespace DirectAccess.IntegrationTest
             //_mapper = A.Fake<IMapper>();
             TestFixtures tf = new TestFixtures();
             _genogramDataStore = tf.genogramDS;
+            _genogramPersonVDataStore = tf.genogramPersonVDS;
+            _genogramRelatesToEDataStore = tf.genogramRelatesToEDS;
+
             _personGUID1 = new Guid("ae529bc6-8c73-ee11-8179-002276433479");
             _personGUID2 = new Guid("57d1dd83-8a73-ee11-8179-002276533479");
             _relationship1 = new Guid("0cc0197d-7ebd-4325-ad6d-31728f9bad88");
@@ -107,21 +112,21 @@ namespace DirectAccess.IntegrationTest
                 PrimaryAddress = "1 test court, sping lakes, qld -4321"
             };
 
-            PersonV? getPerson1 = await _genogramDataStore.GetPersonByGUID(_personGUID1);
-            PersonV? getPerson2 = await _genogramDataStore.GetPersonByGUID(_personGUID2);
+            PersonV? getPerson1 = await _genogramPersonVDataStore.GetPersonByGUID(_personGUID1);
+            PersonV? getPerson2 = await _genogramPersonVDataStore.GetPersonByGUID(_personGUID2);
             IEnumerable<PersonV> result=null;
             IEnumerable<PersonV> result1=null;
 
             
             if (getPerson1 ==null)
             {
-                 result = await _genogramDataStore.CreatePerson(newPerson1);
+                 result = await _genogramPersonVDataStore.CreatePerson(newPerson1);
                 getPerson1 = result.FirstOrDefault<PersonV>();
                
             }
             if (getPerson2 == null)
             {
-                 result1 = await _genogramDataStore.CreatePerson(newPerson2);
+                 result1 = await _genogramPersonVDataStore.CreatePerson(newPerson2);
                 getPerson2 = result1.FirstOrDefault<PersonV>();
             }
 
@@ -137,7 +142,7 @@ namespace DirectAccess.IntegrationTest
             RelationshipType = "Brother"
         };
             //act
-            var result3 = await _genogramDataStore.CreateRelation(req);
+            var result3 = await _genogramRelatesToEDataStore.CreateRelation(req);
             
             
             //Assert
@@ -159,28 +164,28 @@ namespace DirectAccess.IntegrationTest
 
 
             //act
-            var result = await _genogramDataStore.GetRelationshipByID(_id);
+            var result = await _genogramRelatesToEDataStore.GetRelationshipByID(_id);
             if (result != null)
             {
-                deleteResult = await _genogramDataStore.DeleteRelation(_id);
+                deleteResult = await _genogramRelatesToEDataStore.DeleteRelation(_id);
                 if (deleteResult != null)
                 {
                     if (_personGUID1 != null)
 
                     {
-                         await _genogramDataStore.DeletePerson(_personGUID1);
+                         await _genogramPersonVDataStore.DeletePerson(_personGUID1);
 
                     }
                     if (_personGUID2 != null)
                     {
-                         await _genogramDataStore.DeletePerson(_personGUID2);
+                         await _genogramPersonVDataStore.DeletePerson(_personGUID2);
 
                     }
                 }
             }
 
             //assert
-            var newRelation = await _genogramDataStore.GetRelationshipByID(_id);
+            var newRelation = await _genogramRelatesToEDataStore.GetRelationshipByID(_id);
             Assert.NotNull(result);
             Assert.Null(newRelation);
 
@@ -196,7 +201,7 @@ namespace DirectAccess.IntegrationTest
            
             string ecoMap = "Level 2";
             string? oldEcomap;
-            var newRelation = await _genogramDataStore.GetRelationshipByID(_id);
+            var newRelation = await _genogramRelatesToEDataStore.GetRelationshipByID(_id);
             if (newRelation != null)
             {
                 oldEcomap = newRelation.EcoMapLevel;
@@ -208,9 +213,9 @@ namespace DirectAccess.IntegrationTest
             }
 
             //act
-            var result = await _genogramDataStore.UpdateRelation(newRelation);
+            var result = await _genogramRelatesToEDataStore.UpdateRelation(newRelation);
 
-            var _relation1 = await _genogramDataStore.GetRelationshipByID(_id);
+            var _relation1 = await _genogramRelatesToEDataStore.GetRelationshipByID(_id);
             string? newEco1 = _relation1.EcoMapLevel;
 
             //assert
@@ -232,7 +237,7 @@ namespace DirectAccess.IntegrationTest
 
             //act
 
-            var result = await _genogramDataStore.GetRelationshipByID(_ID);
+            var result = await _genogramRelatesToEDataStore.GetRelationshipByID(_ID);
 
             //Assert
 
@@ -247,7 +252,7 @@ namespace DirectAccess.IntegrationTest
             Guid _toGUID = _personGUID2;
 
             //act
-            var result = await _genogramDataStore.GetRelationshipByGUID(_fromGUID,_toGUID);
+            var result = await _genogramRelatesToEDataStore.GetRelationshipByGUID(_fromGUID,_toGUID);
 
             //Assert
             Assert.Equal(_relationship1, result.ID);

@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Genogram.Common.Models;
-using DataAccess.Data;
 using Genogram.Common.Miscellaneous;
 using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Annotations;
 using System.ComponentModel.DataAnnotations;
 using Genogram.Common.Miscellaneous.Validations;
 using Genogram.Common.Miscellaneous.Interfaces;
+using Genogram.Common.Data.Interfaces;
 
 namespace DataAccess.Controllers.Edge
 {
@@ -14,14 +14,19 @@ namespace DataAccess.Controllers.Edge
     [ApiController]
     public class RelationshipController : ControllerBase
     {
-        private readonly IGenogramDataStore _genogramData;
+        private readonly IGenogramRelatesToEDataStore _genogramData;
+        private readonly IGenogramPersonVDataStore _genogramPersonData;
         private readonly IMapper _mapper;
         private readonly ILogger<RelationshipController> _logger;
-        public RelationshipController(IGenogramDataStore genogramData, IMapper mapper, ILogger<RelationshipController> logger)
+        public RelationshipController(IGenogramRelatesToEDataStore genogramData
+                                        ,IMapper mapper
+                                        ,ILogger<RelationshipController> logger
+                                        ,IGenogramPersonVDataStore genogramPersonData)
         {
             _genogramData = genogramData;
             _mapper = mapper;
             _logger = logger;
+            _genogramPersonData = genogramPersonData;       
         }
         /// <summary>
         /// Get Relationship details from GUID and To GUID
@@ -155,8 +160,8 @@ namespace DataAccess.Controllers.Edge
                     return StatusCode(StatusCodes.Status400BadRequest, "Both FromID and ToID cannot be same.");
                 }
                 
-                var fromResponse = await _genogramData.GetPersonByGUID(relationship.FromId);
-                var toResponse = await _genogramData.GetPersonByGUID(relationship.ToId);
+                var fromResponse = await _genogramPersonData.GetPersonByGUID(relationship.FromId);
+                var toResponse = await _genogramPersonData.GetPersonByGUID(relationship.ToId);
                 var _personCollection = new List<PersonV>();
 
                 if (fromResponse != null)

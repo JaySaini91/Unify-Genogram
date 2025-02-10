@@ -1,7 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Genogram.Common.Models;
-
-using DataAccess.Data;
 using Genogram.Common.Miscellaneous;
 using Newtonsoft.Json;
 using Swashbuckle.AspNetCore.Annotations;
@@ -9,6 +7,8 @@ using System.ComponentModel.DataAnnotations;
 
 using Genogram.Common.Miscellaneous.Validations;
 using Genogram.Common.Miscellaneous.Interfaces;
+using Genogram.Common.Data.Interfaces;
+using Genogram.Common.Data;
 
 
 namespace DataAccess.Controllers.Vertex
@@ -19,11 +19,11 @@ namespace DataAccess.Controllers.Vertex
 
     public class PersonController : ControllerBase
     {
-        private readonly IGenogramDataStore _genogramData;
+        private readonly IGenogramPersonVDataStore _genogramData;
         
         private readonly IMapper _mapper;
         private readonly ILogger<PersonController> _logger;
-        public PersonController(IGenogramDataStore genogramData, IMapper mapper,ILogger<PersonController> logger)
+        public PersonController(IGenogramPersonVDataStore genogramData, IMapper mapper,ILogger<PersonController> logger)
         {
             _genogramData = genogramData;
             _mapper = mapper;

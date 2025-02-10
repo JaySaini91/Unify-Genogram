@@ -1,5 +1,5 @@
 ﻿
-using DataAccess.Data;
+using Genogram.Common.Data;
 
 using Genogram.Common.Models;
 
@@ -19,6 +19,9 @@ using ExRam.Gremlinq.Support.NewtonsoftJson;
 using Genogram.Common.Miscellaneous;
 using Microsoft.Azure.Documents;
 using Genogram.Common.Services;
+using Genogram.Common.Data.Interfaces;
+using Genogram.Common.Options;
+using Genogram.Common.Data.DataStore;
 
 
 namespace DataAccess.IntegrationTest
@@ -26,7 +29,9 @@ namespace DataAccess.IntegrationTest
     public class TestFixtures : IDisposable
     {
         private readonly IGenogramDataStore _genogramDataStore;
-        
+        private readonly IGenogramPersonVDataStore _genogramPersonDataStore;
+        private readonly IGenogramRelatesToEDataStore _genogramRelatesToEDataStore;
+
         private readonly IMapper _mapper;
         private readonly  string _personID;
         private readonly  string _personGUID;
@@ -46,7 +51,8 @@ namespace DataAccess.IntegrationTest
                                                                  {"CosmosDbSettings:DatabaseName","eip-dev-genogram-db"},
                                                                  {"CosmosDbSettings:ContainerName","genogram-dev17"},
                                                                  {"CosmosDbSettings:PrimaryKey","9SAFL6tYIfDeE7w4CLoOOMVXp1TVOoWv72IfwOLkFuUarZpAwlzkDOA7qH14kT1P7dH9sHH9XuDUACDbmxWWiQ==" },
-                                                                 {"CosmosDbSettings:Endpoint","https://eip-dev-cosmos-graph-ac.documents.azure.com:443/" }
+                                                                 {"CosmosDbSettings:Endpoint","https://eip-dev-cosmos-graph-ac.documents.azure.com:443/" },
+                                                                 {"CosmosDbSettings:TokenExpiryInSeconds","3600" }
     //...populate as needed for the test
                                                                   };
             //_genogramDataStore = A.Fake<IGenogramDataStore>();
@@ -63,6 +69,9 @@ namespace DataAccess.IntegrationTest
                                 .AddScoped<ITokenService, TokenService>()
                                 .AddScoped<GremlinQuerySourceFactory>()
                                 .AddScoped<ICosmosDbService, CosmosDbService>()
+                                .AddScoped<IGenogramDataStore, GenogramDataStore>()
+                                .AddScoped<IGenogramPersonVDataStore, PersonVDataStore>()
+                                .AddScoped<IGenogramRelatesToEDataStore, RelatesToEDataStore>()
                                 .AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
           
 
@@ -83,7 +92,7 @@ namespace DataAccess.IntegrationTest
             var tokenManager = serviceProvider.GetRequiredService<ITokenService>();
             var userContext = serviceProvider.GetRequiredService<UserContext>();
 
-            userContext.UserId = "ca_svutukur@communities.qld.gov.au";
+            userContext.UserId = "Genogram_ETL_Writer";
             userContext.PermissionMode = (PermissionMode) 2;
             //tokenManager.SetUserID("ca_svutukur@communities.qld.gov.au");
             //tokenManager.SetPermission(2);
@@ -91,8 +100,10 @@ namespace DataAccess.IntegrationTest
 
             tokenManager.GetToken(userContext.UserId, (int)userContext.PermissionMode);
 
-            var factory = new GremlinQuerySourceFactory(configuration, tokenManager,userContext);
+            var factory = new GremlinQuerySourceFactory(conf, tokenManager,userContext);
             _genogramDataStore = new GenogramDataStore(factory);
+            _genogramPersonDataStore = new PersonVDataStore(factory);
+            _genogramRelatesToEDataStore = new RelatesToEDataStore(factory);
             _mapper = A.Fake<IMapper>();
             _personGUID = "743cfffd-5ffb-ed11-8f6e-002248933de3";
             _personID = "9862145W";
@@ -102,15 +113,17 @@ namespace DataAccess.IntegrationTest
         public  string PersonGuid { get { return _personGUID; } }
         public  string PersonID { get { return _personID; } }
         public IGenogramDataStore genogramDS { get { return _genogramDataStore; } }
+        public IGenogramPersonVDataStore genogramPersonVDS { get { return _genogramPersonDataStore; } }
+        public IGenogramRelatesToEDataStore genogramRelatesToEDS { get { return _genogramRelatesToEDataStore; } }
         public async void Dispose()
         {
             Guid _GUID = new Guid(_personGUID);
 
 
-            var result = await _genogramDataStore.GetPersonByGUID(_GUID);
+            var result = await _genogramPersonDataStore.GetPersonByGUID(_GUID);
             if(result != null)
             {
-                result = (PersonV)await _genogramDataStore.DeletePerson(_GUID);
+                result = (PersonV)await _genogramPersonDataStore.DeletePerson(_GUID);
             }
              
         }

@@ -1,6 +1,5 @@
 using DataAccess.Controllers.Edge;
 using DataAccess.Controllers.Vertex;
-using DataAccess.Data;
 using Genogram.Common.Miscellaneous.Interfaces;
 using Genogram.Common.Models;
 using FakeItEasy;
@@ -8,6 +7,7 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Genogram.Common.Data.Interfaces;
 
 
 namespace DirectAccess.ControllerTests
@@ -15,7 +15,8 @@ namespace DirectAccess.ControllerTests
     public class RelationshipControllerTest
     {
 
-        private readonly IGenogramDataStore _genogramDataStore;
+        private readonly IGenogramRelatesToEDataStore _genogramDataStore;
+        private readonly IGenogramPersonVDataStore _genogramPersonDataStore;
         private readonly IMapper _mapper;
         private readonly ILogger<RelationshipController> _logger;
         private readonly RelationshipController _relationshipController;
@@ -23,11 +24,12 @@ namespace DirectAccess.ControllerTests
         public RelationshipControllerTest()
         {
 
-            _genogramDataStore = A.Fake<IGenogramDataStore>();
+            _genogramDataStore = A.Fake<IGenogramRelatesToEDataStore>();
+            _genogramPersonDataStore = A.Fake<IGenogramPersonVDataStore>();
 
             _mapper = A.Fake<IMapper>();
             _logger = A.Fake<Logger<RelationshipController>>();
-           _relationshipController = new RelationshipController(_genogramDataStore, _mapper,_logger);
+           _relationshipController = new RelationshipController(_genogramDataStore, _mapper,_logger, _genogramPersonDataStore);
 
         }
 
@@ -105,7 +107,7 @@ namespace DirectAccess.ControllerTests
            
             var _person = A.Fake<PersonV>();
             var _person1 = A.Fake<PersonV>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
+            A.CallTo(() => _genogramPersonDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
             A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesToE?>(_relationship));
             A.CallTo(()=> _genogramDataStore.UpdateRelation(_relationship)).Returns(Task.FromResult<RelatesToE?>(_relationship));
 
@@ -146,7 +148,7 @@ namespace DirectAccess.ControllerTests
 
             var _person = A.Fake<PersonV>();
             var _person1 = A.Fake<PersonV>();
-            A.CallTo(() => _genogramDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
+            A.CallTo(() => _genogramPersonDataStore.GetPersonByGUID(A<Guid>.Ignored)).ReturnsNextFromSequence(Task.FromResult<PersonV?>(_person), Task.FromResult<PersonV?>(_person1));
             A.CallTo(() => _genogramDataStore.GetRelationshipByGUID(A<Guid>.Ignored, A<Guid>.Ignored)).Returns(Task.FromResult<RelatesToE?>(null));
             A.CallTo(() => _genogramDataStore.CreateRelation(_relationship)).Returns(Task.FromResult<RelatesToE?>(_relationship));
 
@@ -213,8 +215,8 @@ namespace DirectAccess.ControllerTests
             A.CallTo(() => _genogramDataStore.DeleteRelation(A<Guid>._)).MustNotHaveHappened();
 
             // Assert: Check the result
-            Assert.IsType<BadRequestObjectResult>(result);
-            Assert.Equal("Relationship doesn't exists", (result as BadRequestObjectResult)?.Value);
+            Assert.IsType<NotFoundObjectResult>(result);
+            Assert.Equal("Relationship doesn't exists", (result as NotFoundObjectResult)?.Value);
 
             
         }

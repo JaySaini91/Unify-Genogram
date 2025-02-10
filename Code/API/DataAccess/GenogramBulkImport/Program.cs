@@ -11,6 +11,8 @@ using GenogramBulkImport.Services;
 using Genogram.Common.Services;
 using Genogram.Common.Data;
 using Genogram.Common.Models;
+using Genogram.Common.Data.Interfaces;
+using Genogram.Common.Data.DataStore;
 
 
 var builder = FunctionsApplication.CreateBuilder(args);

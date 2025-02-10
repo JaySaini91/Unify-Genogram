@@ -23,9 +23,9 @@ using Gremlin.Net.Driver.Exceptions;
 using Gremlin.Net.Structure.IO.GraphSON;
 using Microsoft.Extensions.Hosting;
 using System.Net.WebSockets;
-using Genogram.Common.Data;
 using Grpc.Core;
 using System.Diagnostics;
+using Genogram.Common.Data.Interfaces;
 
 
 namespace GenogramBulkImport.Services
@@ -37,7 +37,9 @@ namespace GenogramBulkImport.Services
         private readonly OdsDBSettings _odsDBSettings;
         private readonly CosmosDBConfiguration _cosmosDBSettings;
         private readonly IGenogramDataStore _genogramData;
-
+        private ILogger<DataSyncService> object1;
+        private IOptions<OdsDBSettings> object2;
+        private IOptions<CosmosDBConfiguration> object3;
 
         public DataSyncService(ILogger<DataSyncService> logger,
                         IOptions<OdsDBSettings> odsDBSettings ,
@@ -50,6 +52,13 @@ namespace GenogramBulkImport.Services
             _cosmosDBSettings = cosmosDBSettings.Value;
             _genogramData = genogramData;
 
+        }
+
+        public DataSyncService(ILogger<DataSyncService> object1, IOptions<OdsDBSettings> object2, IOptions<CosmosDBConfiguration> object3)
+        {
+            this.object1 = object1;
+            this.object2 = object2;
+            this.object3 = object3;
         }
 
         public async Task<int> GetTotalRecordsCount(int pageNum, int pageSize, string? tableName, bool activeStatus)

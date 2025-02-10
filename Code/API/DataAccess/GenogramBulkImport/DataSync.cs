@@ -42,7 +42,7 @@ namespace GenogramBulkImport
         
         }
 
-        [Function("DataSync")]
+        [Function(nameof(DataSync))]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Function, "post")] HttpRequest req)
         {
             _logger.LogInformation("C# HTTP trigger function processed a request.");
@@ -80,7 +80,7 @@ namespace GenogramBulkImport
                         throw new Exception("Invalid table name");
                 }
 
-                await _dataSyncService.BulkImportGraphElement(pageNum, tableName, activeStatus, entities, TotalBatches, gremlinElements);
+                await _dataSyncService.BulkImportGraphElement(pageNum, tableName, activeStatus, entities,TotalBatches, gremlinElements);
             }
             catch (Exception ex)
             {

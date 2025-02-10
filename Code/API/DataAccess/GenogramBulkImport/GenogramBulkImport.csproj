@@ -26,6 +26,9 @@
     <ProjectReference Include="..\Genogram.Common\Genogram.Common.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Update="ARM\funcapp-genogrambulkload-ase.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="host.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

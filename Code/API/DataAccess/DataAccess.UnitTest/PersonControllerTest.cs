@@ -1,5 +1,4 @@
 using DataAccess.Controllers.Vertex;
-using DataAccess.Data;
 using Genogram.Common.Miscellaneous.Interfaces;
 using Genogram.Common.Models;
 using FakeItEasy;
@@ -7,6 +6,7 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Genogram.Common.Data.Interfaces;
 
 
 namespace DirectAccess.ControllerTests
@@ -14,7 +14,7 @@ namespace DirectAccess.ControllerTests
     public class PersonControllerTest
     {
 
-        private readonly IGenogramDataStore _genogramDataStore;
+        private readonly IGenogramPersonVDataStore _genogramDataStore;
         private readonly IMapper _mapper;
         private readonly ILogger<PersonController> _logger;
         private readonly PersonController _personController;
@@ -22,7 +22,7 @@ namespace DirectAccess.ControllerTests
         public PersonControllerTest()
         {
 
-            _genogramDataStore = A.Fake<IGenogramDataStore>();
+            _genogramDataStore = A.Fake<IGenogramPersonVDataStore>();
 
             _mapper = A.Fake<IMapper>();
             _logger = A.Fake<Logger<PersonController>>();
@@ -187,8 +187,8 @@ namespace DirectAccess.ControllerTests
             A.CallTo(() => _genogramDataStore.DeletePerson(A<Guid>._)).MustNotHaveHappened();
 
             // Assert: Check the result
-            Assert.IsType<BadRequestObjectResult>(result);
-            Assert.Equal("Person doesn't exists", (result as BadRequestObjectResult)?.Value);
+            Assert.IsType<NotFoundObjectResult>(result);
+            Assert.Equal("Person doesn't exists", (result as NotFoundObjectResult)?.Value);
         }
 
     }

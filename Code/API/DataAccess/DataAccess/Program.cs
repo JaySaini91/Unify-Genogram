@@ -6,6 +6,8 @@ using Genogram.Common.Helpers;
 using Genogram.Common.Models;
 using Genogram.Common.Services;
 using Genogram.Common.Data;
+using Genogram.Common.Data.Interfaces;
+using Genogram.Common.Data.DataStore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
@@ -156,6 +158,8 @@ builder.Services.AddSwaggerGen(c =>
 
 //});
 builder.Services.AddScoped<IGenogramDataStore, GenogramDataStore>();
+builder.Services.AddScoped<IGenogramPersonVDataStore, PersonVDataStore>();
+builder.Services.AddScoped<IGenogramRelatesToEDataStore, RelatesToEDataStore>();
 
 var app = builder.Build();
 app.UseMiddleware<UserContextMiddleware>();

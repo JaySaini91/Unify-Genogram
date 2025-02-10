@@ -1,4 +1,4 @@
-﻿using DataAccess.Data;
+﻿using Genogram.Common.Data;
 using Genogram.Common.Miscellaneous;
 using Genogram.Common.Miscellaneous.Interfaces;
 using Genogram.Common.Miscellaneous.Validations;
