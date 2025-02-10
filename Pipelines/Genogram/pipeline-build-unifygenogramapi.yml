@@ -24,9 +24,9 @@ jobs:
   steps:
   - checkout: self
   - task: UseDotNet@2
-    displayName: Install .NET 7 SDK
+    displayName: Install .NET 8 SDK
     inputs:
-      version: 7.x
+      version: 8.x
   - task: NuGetToolInstaller@1
     displayName: Use NuGet 6.7.0
     inputs:
