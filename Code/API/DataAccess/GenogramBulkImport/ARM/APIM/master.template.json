@@ -32,6 +32,9 @@
     "oauthServerId": {
       "type": "string"
     },
+    "oauthServerId": {
+      "type": "string"
+    },
 
     "version": {
       "type": "string",
@@ -48,6 +51,10 @@
     "apiLogger": {
       "type": "string",
       "defaultValue": "sscommonsbai"
+    },
+    "productName": {
+      "type": "string",
+      "defaultValue": "Genogram-Dev"
     }
   },
   "resources": [
@@ -73,6 +80,9 @@
           },
           "oauthServerId": {
             "value": "[parameters('oauthServerId')]"
+          },
+          "productName": {
+            "value": "[parameters('productName')]"
           },
 
           "version": {
