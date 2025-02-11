@@ -1,0 +1,25 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated"
+  },
+  "CosmosDbSettings": {
+    "Host": "eip-dev-cosmos-graph-ac.gremlin.cosmos.azure.com",
+    "PrimaryKey": "",
+    "DatabaseName": "eip-dev-genogram-db",
+    "Endpoint": "https://eip-dev-cosmos-graph-ac.documents.azure.com:443/",
+    "ContainerName": "genogram-dev17",
+    "Port": 443,
+    "EnableSSL": true,
+    "TokenExpiryInSeconds": 3600
+
+  },
+  "OdsDbSettings": {
+
+    "ConnectionString": "Server=tcp:edpdevdatawarehouse.database.windows.net,1433;Initial Catalog=unify-pi-ods-dev17-sqldb;Persist Security Info=False;User ID=csyweipdatawarehouseadmin;Password=dw_CSYW$123456-elasticpool;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;",
+    "DatabaseName": "unify-pi-ods-dev17-sqldb"
+
+
+  }
+}
