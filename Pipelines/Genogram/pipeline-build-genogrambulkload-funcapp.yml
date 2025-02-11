@@ -44,9 +44,6 @@ resources:
       name: unify/unify-devops-tools
       ref: ${{ parameters['DevopsToolRefName'] }}
 
-
-
-
 stages:
   - stage: 'Build'
     displayName: 'Build Genogram bulk load FunctionApp'
@@ -78,6 +75,7 @@ stages:
           displayName: NuGet restore Genogram Bulk Load
           inputs:
             solution: Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj
+        
         - task: NuGetCommand@2
           displayName: NuGet restore Genogram Bulk Load Tests
           inputs:
