@@ -1,0 +1,36 @@
+trigger:
+  branches:
+    include:
+    - refs/heads/develop
+    - Feature/*
+  paths:
+    include:
+    - Code/API/DataAccess/GenogramBulkImport/ARM/APIM
+ 
+variables:
+  BuildPlatform: 'Any CPU'
+  BuildConfiguration: 'Release'
+  Build.Clean: 'All'
+  dotNetFramework: 'net8.0'
+  dotNetVersion: '8.x'
+  targetRuntime: 'win10-x64'
+
+name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/Feature/196786_BulkImport_genogram
+jobs:
+- job: Job_1
+  displayName: Agent job 1
+  pool: 
+    vmImage: windows-latest
+  steps:
+  - checkout: self
+    clean: true
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact: APIM'
+    inputs:
+      PathtoPublish: Code/API/DataAccess/GenogramBulkImport/ARM/APIM
+      ArtifactName: apimdrop
