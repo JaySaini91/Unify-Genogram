@@ -9,8 +9,7 @@ trigger:
 
 
 variables:
-  BuildConfiguration: 'Release'
-  Build.Clean: 'All'
+  BuildConfiguration: 'Release'  
   dotNetVersion: '8.0.x'
   
 
@@ -32,6 +31,7 @@ jobs:
   - task: UseDotNet@2
     displayName: Install .NET Core 8 SDK
     inputs:
+      packageType: 'sdk'
       version: $(dotNetVersion)
   - task: NuGetToolInstaller@1
     displayName: Use NuGet 6.7.0
