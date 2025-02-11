@@ -10,7 +10,7 @@ trigger:
 
 variables:
   BuildConfiguration: 'Release'  
-  dotNetVersion: '8.0.x'
+  dotNetVersion: '7.0.x'
   
 
 name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
@@ -51,12 +51,12 @@ jobs:
       
         # Build
   - task: DotNetCoreCLI@2
-    displayName: 'Build'
+    displayName: 'Build Genogram Bulk Load'
     name: 'Build'
     inputs:
       command: build
       projects: 'Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj'
-      arguments: '--configuration $(BuildConfiguration)'                        
+      arguments: '--configuration $(BuildConfiguration)'
 
 
   - task: DotNetCoreCLI@2
@@ -66,7 +66,7 @@ jobs:
       command: publish
       publishWebProjects: false
       projects: Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj
-      arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+      arguments: '--configuration $(BuildConfiguration) --output $(Build.BinariesDirectory)/GenogramBulkImport'
       zipAfterPublish: false      
   - task: ArchiveFiles@2
     displayName: 'Archive Genogram Bulk Load Function Build to Staging Directory'
