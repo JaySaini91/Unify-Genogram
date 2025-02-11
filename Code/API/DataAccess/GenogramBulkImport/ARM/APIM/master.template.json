@@ -32,10 +32,6 @@
     "oauthServerId": {
       "type": "string"
     },
-    "oauthServerId": {
-      "type": "string"
-    },
-
     "version": {
       "type": "string",
       "defaultValue": "v1"
