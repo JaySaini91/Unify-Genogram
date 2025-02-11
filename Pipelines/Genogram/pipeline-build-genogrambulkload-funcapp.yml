@@ -12,9 +12,8 @@ variables:
   BuildPlatform: 'Any CPU'
   BuildConfiguration: 'Release'
   Build.Clean: 'All'
-  dotNetFramework: 'net7.0'
   dotNetVersion: '7.0.x'
-  targetRuntime: 'win10-x64'
+  
 
 name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
 resources:
@@ -41,6 +40,7 @@ jobs:
     displayName: Use NuGet 6.7.0
     inputs:
        versionSpec: 6.7.0
+
   - task: NuGetCommand@2
     displayName: NuGet restore Genogram Bulk Load
     inputs:
@@ -57,18 +57,7 @@ jobs:
     inputs:
       command: build
       projects: 'Code/API/DataAccess/GenogramBulkImport/*.csproj'
-      arguments: '--configuration $(BuildConfiguration)'
-            
-            
-            # Publish
-            #  - task: DotNetCoreCLI@2
-            #    displayName: 'Publish Notification Function App to Staging Directory'
-            #    inputs: 
-            #      command: publish
-            #      publishWebProjects: false
-            #      projects: '**/CSYW.UNIFY.ProductIntegration.Consumer.DCOIS.Notifications.csproj'
-            #      arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
-            #      zipAfterPublish: false
+      arguments: '--configuration $(BuildConfiguration)'                        
 
 
   - task: DotNetCoreCLI@2
