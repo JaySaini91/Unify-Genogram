@@ -11,8 +11,8 @@ variables:
   BuildPlatform: 'Any CPU'
   BuildConfiguration: 'Release'
   Build.Clean: 'All'
-  dotNetFramework: 'net6.0'
-  dotNetVersion: '6.x'
+  dotNetFramework: 'net8.0'
+  dotNetVersion: '8.x'
   targetRuntime: 'win10-x64'
 
 name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
