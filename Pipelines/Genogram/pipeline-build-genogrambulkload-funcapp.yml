@@ -23,10 +23,11 @@ resources:
 jobs:
 - job: Job_1     
   displayName: Build and Publish Artifacts
-  pool:
-    vmImpage: windows-latest
+  pool: 'SonarQube - self hosted'
   steps:
   - checkout: self
+    displayName: Checkout Source
+    clean: true
 
   - task: UseDotNet@2
     displayName: Install .NET Core 8 SDK
