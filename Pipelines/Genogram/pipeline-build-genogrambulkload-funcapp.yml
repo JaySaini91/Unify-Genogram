@@ -26,14 +26,12 @@ jobs:
   displayName: Build and Publish Artifacts
   pool:
     vmImpage: windows-latest
-
   steps:
   - checkout: self
 
   - task: UseDotNet@2
     displayName: Install .NET Core 8 SDK
     inputs:
-      packageType: 'sdk'
       version: $(dotNetVersion)
   - task: NuGetToolInstaller@1
     displayName: Use NuGet 6.7.0
