@@ -47,11 +47,12 @@ resources:
 stages:
   - stage: 'Build'
     displayName: 'Build Genogram bulk load FunctionApp'
-    pool: SonarQube - self hosted
+    
     jobs:
-
-    - job: Job_1
+    - job: Job_1     
       displayName: Build and Publish Artifacts
+      pool:
+       vmImpage: windows-latest
       
       # Prepare
       steps:
@@ -64,7 +65,7 @@ stages:
 
 
         - task: UseDotNet@2
-          displayName: Install .NET Core 7 SDK
+          displayName: Install .NET Core 8 SDK
           inputs:
             packageType: 'sdk'
             version: $(dotNetVersion)
