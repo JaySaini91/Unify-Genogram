@@ -2,7 +2,7 @@ trigger:
   branches:
     include:
     - refs/heads/develop
-    - refs/Feature/*
+    - Feature/*
   paths:
     include:
       - Code/API/DataAccess/GenogramBulkImport/
