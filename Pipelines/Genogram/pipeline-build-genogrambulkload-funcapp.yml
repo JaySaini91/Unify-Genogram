@@ -30,8 +30,8 @@ variables:
   BuildPlatform: 'Any CPU'
   BuildConfiguration: 'Release'
   Build.Clean: 'All'
-  dotNetFramework: 'net8.0'
-  dotNetVersion: '8.0.x'
+  dotNetFramework: 'net7.0'
+  dotNetVersion: '7.0.x'
   targetRuntime: 'win10-x64'
   azureSPNName: 'YOUR-SPN-NAME' #get it from your AzureDevOps portal
   azureAppServiceName: 'Your-Azure-AppService-Name' #get it from your Azure portal  
