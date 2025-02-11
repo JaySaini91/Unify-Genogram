@@ -5,7 +5,7 @@ trigger:
     - Feature/*
   paths:
     include:
-      - Code/API/DataAccess/GenogramBulkImport/
+      - Code/API/DataAccess/GenogramBulkImport
 
 
 variables:
