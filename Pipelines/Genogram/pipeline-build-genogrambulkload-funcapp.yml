@@ -11,7 +11,7 @@ trigger:
 variables:
   BuildConfiguration: 'Release'
   Build.Clean: 'All'
-  dotNetVersion: '7.0.x'
+  dotNetVersion: '8.0.x'
   
 
 name: $(SourceBranchName)_$(Date:yyyyMMdd)$(Rev:.r)
