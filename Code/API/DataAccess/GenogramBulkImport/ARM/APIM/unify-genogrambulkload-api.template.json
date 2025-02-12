@@ -182,7 +182,7 @@
       "properties": {
         "allowTracing": false,
         "displayName": "[parameters('productName')]",
-        "scope": "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+        "scope": "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), variables('apiName'))]"
 
       },
       "dependsOn": [
