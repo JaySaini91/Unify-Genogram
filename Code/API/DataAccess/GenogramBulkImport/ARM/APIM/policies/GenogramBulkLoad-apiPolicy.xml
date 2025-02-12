@@ -13,7 +13,10 @@
 		<cors>
 			<allowed-origins>
 
-				<origin>*</origin>
+				<origin>https://api-sb.portal.csyw.qld.gov.au</origin>
+                <origin>https://api-test.portal.csyw.qld.gov.au</origin>
+                <origin>https://api.portal.csyw.qld.gov.au</origin>
+                <origin>https://app.swaggerhub.com</origin>
 
 			</allowed-origins>
 			<allowed-methods>
@@ -21,15 +24,20 @@
 
 			</allowed-methods>
 			<allowed-headers>
-				<header>Ocp-Apim-Subscription-Key</header>
-				<header>Authorization</header>
-
+				<header>ApplicationName</header>
+                <header>Origin</header>
+                <header>Origin</header>
+                <header>Content-Type</header>
+                <header>Accept</header>
+                <header>Cache-Control</header>
+                <header>Ocp-Apim-Subscription-Key</header>
+                <header>Authorization</header>
+                <header>CorrelationId</header>
 			</allowed-headers>
 		</cors>
-
 		<choose>
 
-			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization="""))|| context.Request.Headers.GetValueOrDefault("Authorization=""") == "undefined=""")">
+			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization="""))|| context.Request.Headers.GetValueOrDefault("Authorization=""") == "undefined=")">
 				<return-response>
 					<set-status code="400" reason="Authorization header not supplied" />
 				</return-response>
