@@ -177,11 +177,11 @@
     {
       "type": "Microsoft.ApiManagement/service/subscriptions",
       "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('ApimServiceName'), '/Genogram-',parameters('environment'))]",
+      "name": "[concat(parameters('ApimServiceName'), '/',parameters('productName'))]",
 
       "properties": {
         "allowTracing": false,
-        "displayName": "[concat('Genogram-',parameters('environment'))]",
+        "displayName": "[parameters('productName')]",
         "scope": "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
 
       },
