@@ -186,7 +186,7 @@
 
       },
       "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
+        "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), variables('apiName'))]"
       ]
     },
     {
