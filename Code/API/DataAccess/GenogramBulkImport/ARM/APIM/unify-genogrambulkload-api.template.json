@@ -174,21 +174,7 @@
         "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
       ]
     },
-    {
-      "type": "Microsoft.ApiManagement/service/subscriptions",
-      "apiVersion": "2022-08-01",
-      "name": "[concat(parameters('ApimServiceName'), '/',parameters('productName'))]",
 
-      "properties": {
-        "allowTracing": false,
-        "displayName": "[parameters('productName')]",
-        "scope": "[resourceId('Microsoft.ApiManagement/service/products', parameters('ApimServiceName'), variables('productName'))]"
-
-      },
-      "dependsOn": [
-        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('ApimServiceName'), variables('apiName'))]"
-      ]
-    },
     {
       "type": "Microsoft.ApiManagement/service/apis/diagnostics",
       "apiVersion": "2022-08-01",
