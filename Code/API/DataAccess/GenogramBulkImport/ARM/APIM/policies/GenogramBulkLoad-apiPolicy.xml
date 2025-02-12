@@ -37,7 +37,7 @@
 		</cors>
 		<choose>
 
-			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization="""))|| context.Request.Headers.GetValueOrDefault("Authorization=""") == "undefined=")">
+			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization"))|| context.Request.Headers.GetValueOrDefault("Authorization") == "undefined")">
 				<return-response>
 					<set-status code="400" reason="Authorization header not supplied" />
 				</return-response>
