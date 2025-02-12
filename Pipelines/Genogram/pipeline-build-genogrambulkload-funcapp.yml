@@ -65,7 +65,7 @@ jobs:
     inputs:
       command: publish
       publishWebProjects: false
-      projects: '**/GenogramBulkImport/GenogramBulkImport.csproj'
+      projects: 'Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj'
       arguments: --output "$(Build.BinariesDirectory)/GenogramBulkImport'
       zipAfterPublish: false
       modifyOutputPath: false     
