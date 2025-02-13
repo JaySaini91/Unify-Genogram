@@ -169,44 +169,44 @@
             },
 
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:Host",
+              "name": "CosmosDbSettings:Host",
               "value": "[parameters('cosmosdb-host')]"
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:PrimaryKey",
+              "name": "CosmosDbSettings:PrimaryKey",
               "value": "[parameters('cosmosdb-primarykey')]"
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:DatabaseName",
+              "name": "CosmosDbSettings:DatabaseName",
               "value": "[parameters('cosmosdb-databasename')]"
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:Endpoint",
+              "name": "CosmosDbSettings:Endpoint",
               "value": "[parameters('cosmosdb-endpoint')]"
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:ContainerName",
+              "name": "CosmosDbSettings:ContainerName",
               "value": "[parameters('cosmosdb-container-name')]"
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:Port",
+              "name": "CosmosDbSettings:Port",
               "value": 443
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:EnableSSL",
+              "name": "CosmosDbSettings:EnableSSL",
               "value": true
             },
             {
-              "name": "ApplicationConfiguration:CosmosDbSettings:TokenExpiryInSeconds",
+              "name": "CosmosDbSettings:TokenExpiryInSeconds",
               "value": 3600
             },
 
             {
-              "name": "ApplicationConfiguration:OdsDbSettings:ConnectionString",
+              "name": "OdsDbSettings:ConnectionString",
               "value": "[parameters('cdc-connection-string')]"
             },
             {
-              "name": "ApplicationConfiguration:OdsDbSettings:DatabaseName",
+              "name": "OdsDbSettings:DatabaseName",
               "value": "[parameters('cdc-database-name')]"
             }
 
