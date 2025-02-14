@@ -30,7 +30,7 @@ jobs:
     clean: true
 
   - task: UseDotNet@2
-    displayName: Install .NET Core 8 SDK
+    displayName: Install .NET Core 7 SDK
     inputs:
       packageType: 'sdk'
       version: $(dotNetVersion)
@@ -43,18 +43,14 @@ jobs:
     displayName: NuGet restore Genogram Bulk Load
     inputs:
        solution: Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj
-        
-  - task: NuGetCommand@2
-    displayName: NuGet restore Genogram Bulk Load Tests
-    inputs:
-      solution: Code/API/DataAccess/GenogramBulkImport.Tests/GenogramBulkImport.Tests.csproj
+
       
         # Build
   - task: DotNetCoreCLI@2
     displayName: 'Build Genogram Bulk Load'
     name: 'Build'
     inputs:
-      command: build
+      command: 'build'
       projects: 'Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj'
       arguments: '--configuration $(BuildConfiguration)'
 
@@ -65,9 +61,10 @@ jobs:
     inputs:
       command: publish
       publishWebProjects: false
-      projects: Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj
-      arguments: '--configuration $(BuildConfiguration) --output $(Build.BinariesDirectory)/GenogramBulkImport'
-      zipAfterPublish: false      
+      projects: 'Code/API/DataAccess/GenogramBulkImport/GenogramBulkImport.csproj'
+      arguments: --output "$(Build.BinariesDirectory)/GenogramBulkImport"
+      zipAfterPublish: false
+      modifyOutputPath: false
   - task: ArchiveFiles@2
     displayName: 'Archive Genogram Bulk Load Function Build to Staging Directory'
     inputs:
@@ -83,10 +80,10 @@ jobs:
     inputs:
       PathtoPublish: $(Build.ArtifactStagingDirectory)
       ArtifactName: fadrop
-      publishLocation: 'Container'
+     
 
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifact: Infra steps'
     inputs:
-      PathtoPublish: Code/API/DataAccess/GenogramBulkImport/ARM
+      PathtoPublish: 'Code/API/DataAccess/GenogramBulkImport/ARM'
       ArtifactName: infradrop
