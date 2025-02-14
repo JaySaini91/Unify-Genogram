@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data;
+using Microsoft.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,6 +26,7 @@ using System.Net.WebSockets;
 using Grpc.Core;
 using System.Diagnostics;
 using Genogram.Common.Data.Interfaces;
+using System.Data;
 
 
 namespace GenogramBulkImport.Services
@@ -75,7 +76,7 @@ namespace GenogramBulkImport.Services
                     sqlCommand.Parameters.AddWithValue("@pageSize", pageSize);
                     sqlCommand.Parameters.AddWithValue("@entityName", tableName);
                     sqlCommand.Parameters.AddWithValue("@status", activeStatus);
-                    System.Data.SqlClient.SqlParameter outputParam = new System.Data.SqlClient.SqlParameter("@TotalRecords", System.Data.SqlDbType.Int)
+                    Microsoft.Data.SqlClient.SqlParameter outputParam = new Microsoft.Data.SqlClient.SqlParameter("@TotalRecords", System.Data.SqlDbType.Int)
                     {
                         Direction = System.Data.ParameterDirection.Output
                     };
@@ -103,7 +104,7 @@ namespace GenogramBulkImport.Services
                     sqlCommand.Parameters.AddWithValue("@pageSize", pageSize);
                     sqlCommand.Parameters.AddWithValue("@entityName", tableName);
                     sqlCommand.Parameters.AddWithValue("@status", activeStatus);
-                    System.Data.SqlClient.SqlParameter outputParam = new System.Data.SqlClient.SqlParameter("@TotalRecords", System.Data.SqlDbType.Int)
+                    Microsoft.Data.SqlClient.SqlParameter outputParam = new Microsoft.Data.SqlClient.SqlParameter("@TotalRecords", System.Data.SqlDbType.Int)
                     {
                         Direction = System.Data.ParameterDirection.Output
                     };
