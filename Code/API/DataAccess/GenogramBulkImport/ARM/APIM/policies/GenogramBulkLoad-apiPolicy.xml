@@ -36,7 +36,14 @@
 			</allowed-headers>
 		</cors>
 		<choose>
-
+			  <set-variable name="functionKey" value="__FunctionCode__" />
+        	  <rewrite-uri template="@{
+                var originalUrl = context.Request.Url.Path;
+                var functionKey = context.Variables.GetValueOrDefault<string>("functionKey");                                
+                return originalUrl.Contains("?")
+                  ? originalUrl + "&code=" + functionKey
+                  : originalUrl + "?code=" + functionKey;
+                  }" />
 			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization"))|| context.Request.Headers.GetValueOrDefault("Authorization") == "undefined")">
 				<return-response>
 					<set-status code="400" reason="Authorization header not supplied" />
