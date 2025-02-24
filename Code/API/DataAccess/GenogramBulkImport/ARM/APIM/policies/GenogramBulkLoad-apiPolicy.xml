@@ -36,14 +36,21 @@
 			</allowed-headers>
 		</cors>
 		<choose>
-
+			 
 			<when condition="@(string.IsNullOrEmpty(context.Request.Headers.GetValueOrDefault("Authorization"))|| context.Request.Headers.GetValueOrDefault("Authorization") == "undefined")">
 				<return-response>
 					<set-status code="400" reason="Authorization header not supplied" />
 				</return-response>
 			</when>
 		</choose>
-
+		<set-variable name="functionKey" value="__FunctionCode__" />
+        <rewrite-uri template="@{
+                var originalUrl = context.Request.Url.Path;
+                var functionKey = context.Variables.GetValueOrDefault<string>("functionKey");                                
+                return originalUrl.Contains("?")
+                  ? originalUrl + "&code=" + functionKey
+                  : originalUrl + "?code=" + functionKey;
+                  }" />
 		<!--<rate-limit-by-key calls="500" renewal-period="60" counter-key="@(context.Request.IpAddress)" />-->
 		<set-backend-service base-url="__BackendServiceUrl__" />
 

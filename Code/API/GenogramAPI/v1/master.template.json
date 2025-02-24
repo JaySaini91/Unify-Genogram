@@ -60,7 +60,7 @@
       "properties": {
         "mode": "Incremental",
         "templateLink": {
-          "uri": "[concat(parameters('LinkedTemplatesBaseUrl'), 'unify-genogram-api.template.json', parameters('PolicyXMLSasToken'))]",
+          "uri": "[concat(parameters('LinkedTemplatesBaseUrl'), 'unify-genogram-api.template.json?', parameters('PolicyXMLSasToken'))]",
           "contentVersion": "1.0.0.0"
         },
         "parameters": {
