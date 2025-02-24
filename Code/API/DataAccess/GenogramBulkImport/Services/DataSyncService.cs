@@ -339,7 +339,7 @@ namespace GenogramBulkImport.Services
             var webSocketConfiguration =
             new Action<ClientWebSocketOptions>(options =>
             {
-                options.KeepAliveInterval = TimeSpan.FromSeconds(10);
+                options.KeepAliveInterval = TimeSpan.FromSeconds(300);
             });
             var gremlinClient = new GremlinClient(
                 gremlinServer,
