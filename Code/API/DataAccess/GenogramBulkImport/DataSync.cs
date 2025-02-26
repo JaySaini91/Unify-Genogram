@@ -67,6 +67,7 @@ namespace GenogramBulkImport
                 List<IEntity> entities = await _dataSyncService.GetRecordsFromDatabase(pageNum, pageSize, tableName, activeStatus);
                 totalRecords = await _dataSyncService.GetTotalRecordsCount(pageNum, pageSize, tableName, activeStatus);
                 int TotalBatches = (int)Math.Round((double)totalRecords / pageSize);
+                if (TotalBatches < 1) { TotalBatches = 1; }
                 List<object> gremlinElements;
                 switch (tableName)
                 {
